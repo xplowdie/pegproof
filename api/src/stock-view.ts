@@ -15,6 +15,7 @@ import { ISSUER_NAMES } from './lookup.js';
 import type { IssuerId, PillName } from './pill-types.js';
 import type { Pill, PillAsOf, PillState } from './pills.js';
 import type { Slice } from './render/control.js';
+import { possessive } from './render/layout.js';
 import { lookAlikesOf } from './render/stock-page.js';
 import type { Stock, StockToken } from './stocks.js';
 
@@ -100,7 +101,7 @@ function sourceOf(issuer: IssuerId, c: Comparison, token?: StockToken): string |
   if (token?.basis === 'found-on-chain') return `Found on chain, not on an issuer list; read ${BSTOCKS_FOUND_READ_ON}`;
   if (issuer === 'coinbase') return `Coinbase's list, read ${c.b20?.summary?.list.last_check_day ?? 'not yet'}`;
   const day = issuer in ISSUER_LISTS_AS_OF ? ISSUER_LISTS_AS_OF[issuer as keyof typeof ISSUER_LISTS_AS_OF] : null;
-  return `${ISSUER_NAMES[issuer]}'s published list${day ? `, copied ${day}` : ''}`;
+  return `${possessive(ISSUER_NAMES[issuer])} published list${day ? `, copied ${day}` : ''}`;
 }
 
 export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {

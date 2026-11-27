@@ -297,7 +297,10 @@ function buildApp() {
     const row = issuerRow('coinbase', facts, pills, pillSupply(pills.supply), { control: null, now: new Date(), b20: view });
     // This route reads only B20's summary: the events section links Coinbase's events page.
     const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts), events: renderIssuerEvents('coinbase', row.name, null) };
-    return c.html(renderIssuerPage('coinbase', facts, pills, OPEN_QUESTIONS, 8453, parts), 200, { 'Cache-Control': 'public, max-age=60' });
+    // "Its tokens": Base's count comes from the B20 list read, not from the facts written before it.
+    const listed = view.summary?.tokens.length ?? null;
+    const shown = listed === null ? facts : { ...facts, chains: facts.chains.map((ch) => (ch.chain_id === 8453 && ch.listed === null ? { ...ch, listed, block: view.lastBlock } : ch)) };
+    return c.html(renderIssuerPage('coinbase', shown, pills, OPEN_QUESTIONS, 8453, parts), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /ondo, /xstocks, /bstocks — the issuer's facts, dated and sourced, and its grey pills. 0 D1. */

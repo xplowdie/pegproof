@@ -336,7 +336,7 @@ describe('Ondo, xStocks and bStocks with the home blocks (pages round, plan 2)',
     const { renderIssuerEvents } = await import('../src/render/issuer-answers.js');
     const html = renderIssuerEvents('ondo', 'Ondo Global Markets', null);
     expect(html).not.toContain('Nothing seen yet');
-    expect(html).toContain('<a href="/events/ondo">All of Ondo Global Markets&#39;s events</a>');
+    expect(html).toContain('<a href="/events/ondo">All of Ondo Global Markets&#39; events</a>');
   });
 });
 

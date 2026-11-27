@@ -109,7 +109,7 @@ describe('GET /events', () => {
     expect(html).toContain('look-alike');
     expect(counts.statements).toBe(1);
     const ondo = await (await app.fetch(new Request('https://x/events/ondo'), env)).text();
-    expect(ondo).toContain('<h1>Ondo Global Markets&#39;s events</h1>');
+    expect(ondo).toContain('<h1>Ondo Global Markets&#39; events</h1>');
     expect(ondo).not.toContain('look-alike');
     expect(ondo).toContain('Nothing seen yet.');
   });

@@ -5,7 +5,7 @@ import app from '../src/index.js';
 import { renderLineChart, gapBands, renderSparkline, chartDataIsland, toIsland, chartLeftPad } from '../src/render/chart.js';
 import { formatCompact, formatAmount, plainUnits, formatUsd, formatPct, formatAge, sharesRaw, renderCite, usdParts, changeCell } from '../src/render/format.js';
 import { toCsv, seriesCsv, tokensCsv } from '../src/render/csv.js';
-import { formatUtc, renderLayout } from '../src/render/layout.js';
+import { formatUtc, possessive, renderLayout } from '../src/render/layout.js';
 import { CHART_SCRIPT, UPLOT_JS_SRI } from '../src/render/chart-assets.js';
 import { PAGE_CSS } from '../src/render/styles.js';
 
@@ -59,10 +59,26 @@ describe('gapBands', () => {
   });
 });
 
+describe('possessive', () => {
+  it("adds 's, or only the apostrophe after a final s", () => {
+    expect(possessive('Robinhood')).toBe("Robinhood's");
+    expect(possessive('Ondo Global Markets')).toBe("Ondo Global Markets'");
+    expect(possessive('xStocks')).toBe("xStocks'");
+  });
+});
+
 describe('renderSparkline and the data island', () => {
   it('needs two values', () => {
     expect(renderSparkline([1])).toContain('—');
     expect(renderSparkline([1, 2, 3])).toContain('<svg class="spark"');
+  });
+
+  // /robinhood draws 205 of them twice (the row and its phone fold): one x per value, y to one
+  // decimal, implicit line-tos; the box stretches to 80 px and the line keeps its width.
+  it('draws compactly, a new pen after a gap', () => {
+    expect(renderSparkline([0, 10, 5, null, 2, 4])).toBe('<svg class="spark" viewBox="0 0 5 20" preserveAspectRatio="none" width="80" height="20" aria-hidden="true"><path d="M0 20 1 0 2 10M4 16 5 12"/></svg>');
+    expect(renderSparkline([3, 3])).toContain('<path d="M0 10 1 10"/>');
+    expect(renderSparkline([0, 1, 3])).toContain('<path d="M0 20 1 13.3 2 0"/>');
   });
 
   it('cannot be closed early by a value containing a closing script tag', () => {

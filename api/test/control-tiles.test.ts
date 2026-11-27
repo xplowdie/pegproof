@@ -72,3 +72,16 @@ describe('the large tiles', () => {
     expect(html).not.toMatch(/class="[^"]*red/);
   });
 });
+
+describe('names that end in s, and the answers under the large tiles', () => {
+  it("a name ending in s takes an apostrophe only: Ondo Global Markets' five answers", () => {
+    expect(renderAnswersFold([], 'Ondo Global Markets')).toContain('<summary>Ondo Global Markets&#39; five answers</summary>');
+    expect(renderAnswersFold([], 'Robinhood')).toContain('<summary>Robinhood&#39;s five answers</summary>');
+  });
+
+  it('on a wide screen the five answer sentences sit in five columns, one under each tile', () => {
+    const wide = PAGE_CSS.slice(PAGE_CSS.indexOf('@media (min-width: 1024px) {'), PAGE_CSS.indexOf('@media', PAGE_CSS.indexOf('@media (min-width: 1024px) {') + 1));
+    // div.: the base .ctl-qs rule comes later in the sheet; the element raises this one above it.
+    expect(wide).toContain('div.ctl-qs { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 16px; }');
+  });
+});

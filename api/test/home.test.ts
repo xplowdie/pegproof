@@ -384,6 +384,6 @@ describe('homepage polish', () => {
   });
 
   it('sparklines are drawn in a neutral colour, not the "ok" green', () => {
-    expect(PAGE_CSS).toContain('svg.spark path { fill: none; stroke: var(--muted); stroke-width: 1.2; }');
+    expect(PAGE_CSS).toContain('svg.spark path { fill: none; stroke: var(--muted); stroke-width: 1.2; vector-effect: non-scaling-stroke; }');
   });
 });

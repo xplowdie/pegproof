@@ -130,6 +130,7 @@ form.search input:focus-visible, form.search button:focus-visible, .theme-toggle
   .stock-top .ct-heads > .ct-head + .ct-head, .iss-tiles .ct-heads > .ct-head + .ct-head { display: grid; }
   /* ul.: outranks the one-column rule that comes later in the sheet. */
   ul.holder-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  div.ctl-qs { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 16px; }
 }
 @media (min-width: 1280px) {
   .page-body.has-otp { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px; max-width: 1460px; }
@@ -167,7 +168,7 @@ figure.chart .grid { stroke: var(--border); }
 figure.chart .tick { fill: var(--muted); font-size: 11px; }
 figure.chart .hatch { stroke: var(--warn); stroke-width: 2; }
 figure.chart .chart-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
-svg.spark path { fill: none; stroke: var(--muted); stroke-width: 1.2; }`;
+svg.spark path { fill: none; stroke: var(--muted); stroke-width: 1.2; vector-effect: non-scaling-stroke; }`;
 
 const TOKEN_PAGE_CSS = `.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--fg-strong); font: 600 14px/1.2 ${SANS_STACK}; text-align: center; text-decoration: none; cursor: pointer; }
 .btn:hover { border-color: var(--accent); color: var(--fg-strong); }

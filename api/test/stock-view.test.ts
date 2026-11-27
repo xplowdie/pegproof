@@ -57,7 +57,7 @@ describe('stockView', () => {
     expect(ondo.addresses).toHaveLength(3);
     expect(ondo.chain_ids).toEqual([1, 56, 4663]);
     expect(ondo).toMatchObject({ symbol: 'TSLAon', state: 'grey', line: 'Not checked yet', primary: false });
-    expect(ondo.source).toBe(`Ondo Global Markets's published list, copied ${ISSUER_LISTS_AS_OF.ondo}`);
+    expect(ondo.source).toBe(`Ondo Global Markets' published list, copied ${ISSUER_LISTS_AS_OF.ondo}`);
   });
 
   it("Robinhood's card follows its Supply pill", () => {

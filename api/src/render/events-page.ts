@@ -5,7 +5,7 @@
  */
 import type { SiteEvent } from '../events.js';
 import { renderEventRow } from './control-home.js';
-import { escapeHtml, renderLayout } from './layout.js';
+import { escapeHtml, possessive, renderLayout } from './layout.js';
 import type { IssuerId } from '../pill-types.js';
 
 /** "6 November 2026" for 2026-11-06. */
@@ -32,7 +32,7 @@ function renderDays(events: readonly SiteEvent[]): string {
 
 export function renderEventsPage(events: readonly SiteEvent[], issuer?: { id: IssuerId; name: string; note?: string | null }): string {
   const head = issuer
-    ? `<h1>${escapeHtml(`${issuer.name}'s events`)}</h1>
+    ? `<h1>${escapeHtml(`${possessive(issuer.name)} events`)}</h1>
 <p class="ctl-lede">What pegproof saw on-chain for ${escapeHtml(issuer.name)}, by day, newest first. <a href="/events">All issuers</a></p>${issuer.note ? `\n<p class="muted">${escapeHtml(issuer.note)}</p>` : ''}`
     : `<h1>What happened</h1>
 <p class="ctl-lede">What pegproof saw on-chain, by day, newest first: exceptions the checks confirmed, questions still open, look-alike tokens as they were found, and Robinhood&#39;s uses of its powers. The transactions are under Details.</p>`;
@@ -42,7 +42,7 @@ ${head}
 <section aria-label="Events">
 ${renderDays(events)}
 </section>`;
-  return renderLayout(issuer ? `pegproof — ${issuer.name}'s events` : 'pegproof — what happened', body, {});
+  return renderLayout(issuer ? `pegproof — ${possessive(issuer.name)} events` : 'pegproof — what happened', body, {});
 }
 
 /** /events/{anything else}. */

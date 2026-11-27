@@ -168,6 +168,13 @@ describe('/coinbase with the home blocks', () => {
     expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
     expect(html).toContain('<a href="/events/coinbase">');
   });
+
+  it("on: its tokens count Base's from the B20 list, not 'not counted here'", async () => {
+    const html = await (await app.fetch(new Request('https://x/coinbase'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    const tokens = html.slice(html.indexOf('<section id="its-tokens"'), html.indexOf('</section>', html.indexOf('<section id="its-tokens"')));
+    expect(tokens).toMatch(/<li>Base: \d[\d,]* tokens on the issuer&#39;s list(, read at block [\d,]+)?<\/li>/);
+    expect(tokens).not.toContain('not counted here');
+  });
 });
 
 describe('/compare with B20 on', () => {

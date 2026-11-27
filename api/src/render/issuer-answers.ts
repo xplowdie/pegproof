@@ -15,7 +15,7 @@ import { renderHolderCards } from './holder-cards.js';
 import { cardGroups, holderGroups } from '../holders.js';
 import type { IssuerId } from '../pill-types.js';
 import type { Mark } from '../control.js';
-import { escapeHtml } from './layout.js';
+import { escapeHtml, possessive } from './layout.js';
 import { EXPLORER_TX } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
 
@@ -106,7 +106,7 @@ export function renderIssuerControl(row: ControlRow, facts: IssuerFacts, now: Da
   const marks: Partial<Record<'create' | 'change' | 'freeze' | 'multiplier', Mark>> = {};
   for (const s of slices ?? []) if (s.question !== 'supply') marks[s.question] = s.mark;
   return `<section id="control" aria-labelledby="control-h">
-<h2 id="control-h">${escapeHtml(`Who controls ${row.name}'s tokens`)}</h2>
+<h2 id="control-h">${escapeHtml(`Who controls ${possessive(row.name)} tokens`)}</h2>
 ${renderLargeTiles((slices ?? []).map(tileOf))}
 <div class="ctl-qs" id="record">
 ${answers}
@@ -124,6 +124,6 @@ export function renderIssuerEvents(issuer: IssuerId, name: string, events: reado
   return `<section id="happened" aria-labelledby="happened-h">
 <h2 id="happened-h">What happened</h2>
 ${list}
-<p><a href="/events/${escapeHtml(issuer)}">${escapeHtml(`All of ${name}'s events`)}</a></p>
+<p><a href="/events/${escapeHtml(issuer)}">${escapeHtml(`All of ${possessive(name)} events`)}</a></p>
 </section>`;
 }

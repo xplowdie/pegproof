@@ -6,7 +6,7 @@
  */
 import { markWords, QUESTIONS, type Mark, type QuestionId } from '../control.js';
 import { renderControlMark } from './control.js';
-import { escapeHtml } from './layout.js';
+import { escapeHtml, possessive } from './layout.js';
 
 export interface Tile {
   question: QuestionId;
@@ -40,7 +40,7 @@ export function renderTiles(tiles: readonly Tile[]): string {
 
 export function renderAnswersFold(tiles: readonly Tile[], name: string): string {
   const items = inOrder(tiles).map((t) => `<li><b>${escapeHtml(TILE_LABELS[t.question])}:</b> ${escapeHtml(t.short)}. ${escapeHtml(t.summary)}</li>`);
-  return `<details class="ct-why"><summary>${escapeHtml(`${name}'s five answers`)}</summary><ul>${items.join('')}</ul></details>`;
+  return `<details class="ct-why"><summary>${escapeHtml(`${possessive(name)} five answers`)}</summary><ul>${items.join('')}</ul></details>`;
 }
 
 /** The issuer page's five tiles: the question, the mark and the answer's two or three words. */

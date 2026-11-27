@@ -17,6 +17,11 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/** "Robinhood's", but "Ondo Global Markets'" and "xStocks'": a name ending in s takes the apostrophe only. */
+export function possessive(name: string): string {
+  return name.endsWith('s') ? `${name}'` : `${name}'s`;
+}
+
 /** The href of a token page, URL-encoded and then HTML-escaped, ready for an attribute. */
 export function tokenHref(tickerOrAddress: string): string {
   return escapeHtml(`/t/${encodeURIComponent(tickerOrAddress)}`);

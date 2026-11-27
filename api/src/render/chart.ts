@@ -130,8 +130,9 @@ export function renderSparkline(values: readonly (number | null)[] | undefined):
   if (ys.length < 2) return '<span class="muted">—</span>';
   const min = Math.min(...ys);
   const max = Math.max(...ys);
-  const w = 80;
   const h = 20;
+  // One unit of x per value, stretched to 80 px (preserveAspectRatio none; the stylesheet keeps the
+  // stroke's width): a path a third shorter than one in pixels, on a page that draws hundreds.
   let d = '';
   let pen = false;
   list.forEach((v, i) => {
@@ -139,12 +140,11 @@ export function renderSparkline(values: readonly (number | null)[] | undefined):
       pen = false;
       return;
     }
-    const x = (i / (list.length - 1)) * w;
     const y = max === min ? h / 2 : h - ((v - min) / (max - min)) * h;
-    d += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `;
+    d += `${pen ? ' ' : 'M'}${i} ${Number(y.toFixed(1))}`;
     pen = true;
   });
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${d.trim()}"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 ${list.length - 1} ${h}" preserveAspectRatio="none" width="80" height="${h}" aria-hidden="true"><path d="${d}"/></svg>`;
 }
 
 /** x in epoch seconds, as uPlot's time scale expects */
