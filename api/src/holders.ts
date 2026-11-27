@@ -19,6 +19,8 @@ export interface HolderGroup {
   questions: DesignQuestion[];
   /** Sorted, unique. */
   roles: string[];
+  /** A proxy holder's upgrader, as read with the answer (the first one seen). */
+  upgrader?: Holder['upgrader'];
 }
 
 export function holderGroups(facts: IssuerFacts): HolderGroup[] {
@@ -31,6 +33,7 @@ export function holderGroups(facts: IssuerFacts): HolderGroup[] {
       if (!g.questions.includes(q)) g.questions.push(q);
       if (!g.chain_ids.includes(h.chain_id)) g.chain_ids.push(h.chain_id);
       if (!g.roles.includes(h.role)) g.roles.push(h.role);
+      if (h.upgrader && !g.upgrader) g.upgrader = h.upgrader;
       by.set(address, g);
     }
   }
@@ -62,4 +65,42 @@ export function holderLine(groups: readonly HolderGroup[]): string {
   return rest.every((g) => g.questions.length === n)
     ? `${head}; ${inWords(rest.length)} more hold ${inWords(n)} each.`
     : `${head}; ${inWords(rest.length)} more hold two or more.`;
+}
+
+/** One card of "Who holds the keys": a holder with several powers, or holders of one power merged. */
+export interface HolderCard {
+  title: string;
+  questions: DesignQuestion[];
+  holders: HolderGroup[];
+}
+
+const CAPITAL = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const capital = (n: number) => CAPITAL[n] ?? String(n);
+
+/** A card's subject for one holder; an address whose type was not read is never called a key. */
+function cardSubject(g: HolderGroup): string {
+  if (g.kind === 'unknown') return 'An address, type not read';
+  return subject(g);
+}
+
+/** The subject for n holders of one kind. */
+function plural(g: HolderGroup, n: number): string {
+  if (g.kind === 'multisig') return `${capital(n)} multisigs needing ${g.threshold} signature${g.threshold === 1 ? '' : 's'}`;
+  if (g.kind === 'timelock') return `${capital(n)} timelocks with a ${Math.round((g.delay_s ?? 0) / 3600)}-hour delay`;
+  if (g.kind === 'unknown') return `${capital(n)} addresses, type not read`;
+  return `${capital(n)} single keys`;
+}
+
+export function cardGroups(groups: readonly HolderGroup[]): HolderCard[] {
+  const multi = groups
+    .filter((g) => g.questions.length >= 2)
+    .map((g): HolderCard => ({ title: `${cardSubject(g)}${g.kind === 'unknown' ? ',' : ''} holds ${inWords(g.questions.length)} powers`, questions: [...g.questions], holders: [g] }));
+  const singles = new Map<string, HolderGroup[]>();
+  for (const q of DESIGN_QUESTIONS)
+    for (const g of groups.filter((x) => x.questions.length === 1 && x.questions[0] === q)) {
+      const key = `${q}|${g.kind}|${g.threshold}|${g.delay_s}`;
+      singles.set(key, [...(singles.get(key) ?? []), g]);
+    }
+  const merged = [...singles.values()].map((hs): HolderCard => ({ title: hs.length === 1 ? cardSubject(hs[0]!) : plural(hs[0]!, hs.length), questions: [...hs[0]!.questions], holders: hs }));
+  return [...multi, ...merged];
 }

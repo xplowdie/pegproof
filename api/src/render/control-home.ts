@@ -149,16 +149,17 @@ ${supplyLine(r, f, now)}
 </article>`;
 }
 
+/** One event as the home's "This week" shows it: the day, its plain sentence linked, its state. */
+export function renderPlainItem(e: SiteEvent): string {
+  const text = e.href ? `<a href="${escapeHtml(e.href)}">${escapeHtml(e.plain)}</a>` : escapeHtml(e.plain);
+  return `<li><span class="ctl-day">${escapeHtml(e.day)}</span><span>${text}${stateTag(e)}</span></li>`;
+}
+
 function renderWeek(events: readonly SiteEvent[], open: number, now: Date): string {
   const from = new Date(now.getTime() - (WEEK_DAYS - 1) * 86_400_000).toISOString().slice(0, 10);
   const week = events.filter((e) => e.day >= from).slice(0, WEEK_EVENTS);
   const shown = week.length ? week : events.slice(0, QUIET_EVENTS);
-  const items = shown
-    .map((e) => {
-      const text = e.href ? `<a href="${escapeHtml(e.href)}">${escapeHtml(e.plain)}</a>` : escapeHtml(e.plain);
-      return `<li><span class="ctl-day">${escapeHtml(e.day)}</span><span>${text}${stateTag(e)}</span></li>`;
-    })
-    .join('');
+  const items = shown.map(renderPlainItem).join('');
   return `<section id="events" aria-labelledby="events-h">
 <h2 id="events-h">${week.length ? 'This week' : 'Recently'}</h2>
 <p class="muted small">${open.toLocaleString('en-US')} open question${open === 1 ? '' : 's'}: looked at, not explained yet</p>

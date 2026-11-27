@@ -8,8 +8,13 @@ import type { Holder } from '../control.js';
 import { QUESTIONS } from '../control.js';
 import type { SiteEvent } from '../events.js';
 import type { IssuerFacts } from '../issuer-facts.js';
-import { renderRosette, renderSliceCell } from './control.js';
-import { NO_LIST, renderEventList } from './control-home.js';
+import { renderRosette, renderSliceCell, renderSourceLine, renderUses, type Slice } from './control.js';
+import { NO_LIST, renderEventList, renderPlainItem } from './control-home.js';
+import { renderLargeTiles, TILE_LABELS, type Tile } from './control-tiles.js';
+import { renderHolderCards } from './holder-cards.js';
+import { cardGroups, holderGroups } from '../holders.js';
+import type { IssuerId } from '../pill-types.js';
+import type { Mark } from '../control.js';
 import { escapeHtml } from './layout.js';
 import { EXPLORER_TX } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
@@ -73,5 +78,52 @@ export function renderIssuerAnswers(row: ControlRow, facts: IssuerFacts, events:
 <h2 id="power-h">Who has power</h2>
 ${renderPower(facts)}
 ${happened}
+</section>`;
+}
+
+// The issuer pages with the home's blocks (spec 2026-11-27 pages round, plan 2).
+
+/** The rosette, the issuer's name as the one title, and one line. */
+export function renderIssuerHead(row: ControlRow, line: string): string {
+  return `<div class="ctl-ihead">${renderRosette(row.slices ?? [], 60)}<div><h1>${escapeHtml(row.name)}</h1><p class="muted">${escapeHtml(line)}</p></div></div>`;
+}
+
+const tileOf = (s: Slice): Tile => ({ question: s.question, mark: s.mark, summary: s.summary, short: s.short });
+
+/** One answer: its sentence, then its long text, record of use and sources behind "How we know". */
+function renderAnswerRow(s: Slice, now: Date): string {
+  const sources = s.sources.length ? `<p class="ans-src">${s.sources.map(renderSourceLine).join('; ')}</p>` : '';
+  const how =
+    s.mark === 'grey' && /^not /i.test(s.text) && !s.uses?.length && !sources
+      ? ''
+      : `<details class="how"><summary>How we know</summary><div class="ans-body"><p>${escapeHtml(s.text)}</p>${renderUses(s.uses, false, now)}${sources}</div></details>`;
+  return `<div class="ans-row"><p><b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}</p>${how}</div>`;
+}
+
+export function renderIssuerControl(row: ControlRow, facts: IssuerFacts, now: Date = new Date()): string {
+  const slices = row.slices;
+  const answers = slices ? slices.map((s) => renderAnswerRow(s, now)).join('\n') : `<p>${escapeHtml(NO_LIST)}</p>`;
+  const marks: Partial<Record<'create' | 'change' | 'freeze' | 'multiplier', Mark>> = {};
+  for (const s of slices ?? []) if (s.question !== 'supply') marks[s.question] = s.mark;
+  return `<section id="control" aria-labelledby="control-h">
+<h2 id="control-h">${escapeHtml(`Who controls ${row.name}'s tokens`)}</h2>
+${renderLargeTiles((slices ?? []).map(tileOf))}
+<div class="ctl-qs" id="record">
+${answers}
+</div>
+<h3 id="power-h">Who holds the keys</h3>
+${renderHolderCards(cardGroups(holderGroups(facts)), marks)}
+</section>`;
+}
+
+/** The issuer's latest five events in plain words, and the link to all of them. `null`: the page reads
+ * no events (its route stays within its D1 budget), so it only links them and claims nothing. */
+export function renderIssuerEvents(issuer: IssuerId, name: string, events: readonly SiteEvent[] | null): string {
+  const items = (events ?? []).slice(0, 5).map(renderPlainItem).join('');
+  const list = events === null ? '' : items ? `<ul class="ctl-events week">${items}</ul>` : '<p class="muted">Nothing seen yet.</p>';
+  return `<section id="happened" aria-labelledby="happened-h">
+<h2 id="happened-h">What happened</h2>
+${list}
+<p><a href="/events/${escapeHtml(issuer)}">${escapeHtml(`All of ${name}'s events`)}</a></p>
 </section>`;
 }

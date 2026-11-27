@@ -50,6 +50,35 @@ describe('GET /events', () => {
     expect(html).toContain('look-alike');
     expect(counts.statements).toBe(1);
   });
+
+  // One events page per issuer (pages round, plan 2): the issuer pages link here.
+  it('/events/{issuer}: that issuer only, its own title, a way back, the same budget', async () => {
+    const { proxy, counts } = budgetDb(env.DB);
+    const res = await app.fetch(new Request('https://x/events/robinhood'), { ...env, DB: proxy } as typeof env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=60');
+    const html = await res.text();
+    expect(html).toContain('<h1>Robinhood&#39;s events</h1>');
+    expect(html).toContain('<a href="/events">All issuers</a>');
+    expect(html).toContain('look-alike');
+    expect(counts.statements).toBe(1);
+    const ondo = await (await app.fetch(new Request('https://x/events/ondo'), env)).text();
+    expect(ondo).toContain('<h1>Ondo Global Markets&#39;s events</h1>');
+    expect(ondo).not.toContain('look-alike');
+    expect(ondo).toContain('Nothing seen yet.');
+  });
+
+  it('/events/{anything else} is a 404 page', async () => {
+    const res = await app.fetch(new Request('https://x/events/nobody'), env);
+    expect(res.status).toBe(404);
+    expect(await res.text()).toContain('<a href="/events">All events</a>');
+  });
+
+  it("/events/coinbase follows the B20 switch: off, it says when Coinbase's results come", async () => {
+    const html = await (await app.fetch(new Request('https://x/events/coinbase'), { ...env, B20_PUBLIC: '0' } as typeof env)).text();
+    expect(html).toContain('Coinbase&#39;s results are shown with the first B20 report.');
+    expect(html).not.toContain('TSLAc');
+  });
 });
 
 describe("Robinhood's uses of its powers on /events and /robinhood", () => {
@@ -78,11 +107,14 @@ describe("Robinhood's uses of its powers on /events and /robinhood", () => {
     expect(new Set(ids(html)).size).toBe(ids(html).length);
   });
 
-  it('/robinhood: what happened carries them, and #record is where the record is', async () => {
+  // Pages round, plan 2: /robinhood shows the latest five and links the rest; /events/robinhood has them all.
+  it('/robinhood links its events page, which carries them; #record is where the record is', async () => {
     const html = await (await app.fetch(new Request('https://x/robinhood'), env)).text();
     const happened = html.slice(html.indexOf('id="happened-h"'));
-    expect(happened).toContain('Paused every token');
-    expect(happened).toContain('>Blocked an account once<');
+    expect(happened).toContain('<a href="/events/robinhood">All of Robinhood&#39;s events</a>');
+    const all = await (await app.fetch(new Request('https://x/events/robinhood'), env)).text();
+    expect(all).toContain('Paused every token');
+    expect(all).toContain('Blocked an account once');
     expect(ids(html).filter((i) => i === 'record')).toHaveLength(1);
     expect(html.indexOf('id="record"')).toBeLessThan(html.indexOf('id="happened-h"'));
     expect(html.match(/<h1\b/g)).toHaveLength(1);

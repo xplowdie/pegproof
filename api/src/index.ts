@@ -38,16 +38,16 @@ import { controlRow, controlRows, issuerRows, pillSupply, pillsForToken, readCom
 import type { Mark } from './control.js';
 import type { IssuerFacts } from './issuer-facts.js';
 import { ISSUER_NAMES } from './lookup.js';
-import type { IssuerId, PillName } from './pill-types.js';
+import { ISSUER_IDS, type IssuerId, type PillName } from './pill-types.js';
 import type { Pill } from './pills.js';
-import { renderIssuerAnswers } from './render/issuer-answers.js';
+import { renderIssuerAnswers, renderIssuerControl, renderIssuerEvents, renderIssuerHead } from './render/issuer-answers.js';
 import { CHAIN_NAMES as ISSUER_CHAIN_NAMES } from './render/token-page.js';
 import { REGISTRY as RH_REGISTRY } from './registry.gen.js';
 import { eventsOf } from './events.js';
 import { renderControlHome } from './render/control-home.js';
 import { exampleStocks, mostIssuers } from './top-stocks.js';
 import { homeFigures } from './home-figures.js';
-import { renderEventsPage } from './render/events-page.js';
+import { renderEventsNotFound, renderEventsPage } from './render/events-page.js';
 import { renderComparePage } from './render/compare-page.js';
 import { listsCsv, listsTable } from './stock-lists.js';
 import { renderPillStrip } from './render/pills.js';
@@ -294,8 +294,10 @@ function buildApp() {
       return c.html(renderB20Page(grey, intro), 200, { 'Cache-Control': 'public, max-age=3600' });
     }
     const pills = coinbasePills(view, CORPORATE_ACTIONS, multiplierEnabled(c.env), new Date()).issuer;
-    const intro = renderIssuerAnswers(issuerRow('coinbase', facts, pills, pillSupply(pills.supply), { control: null, now: new Date(), b20: view }), facts, [], 'Base, checked every 10 minutes');
-    return c.html(renderIssuerPage('coinbase', facts, pills, OPEN_QUESTIONS, 8453, intro), 200, { 'Cache-Control': 'public, max-age=60' });
+    const row = issuerRow('coinbase', facts, pills, pillSupply(pills.supply), { control: null, now: new Date(), b20: view });
+    // This route reads only B20's summary: the events section links Coinbase's events page.
+    const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts), events: renderIssuerEvents('coinbase', row.name, null) };
+    return c.html(renderIssuerPage('coinbase', facts, pills, OPEN_QUESTIONS, 8453, parts), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /ondo, /xstocks, /bstocks — the issuer's facts, dated and sourced, and its grey pills. 0 D1. */
@@ -305,8 +307,10 @@ function buildApp() {
       const chainId = facts.chains[0]?.chain_id ?? 1;
       const pills = placeholderPills(id, facts.read_on);
       const chains = facts.chains.map((x) => ISSUER_CHAIN_NAMES[x.chain_id] ?? `chain ${x.chain_id}`).join(' and ');
-      const intro = renderIssuerAnswers(issuerRow(id, facts, pills, { mark: 'grey', text: 'not checked yet', short: 'Not checked yet' }), facts, [], `${chains}, facts read on ${facts.read_on}`);
-      return c.html(renderIssuerPage(id, facts, pills, OPEN_QUESTIONS, chainId, intro), 200, { 'Cache-Control': 'public, max-age=3600' });
+      const row = issuerRow(id, facts, pills, { mark: 'grey', text: 'not checked yet', short: 'Not checked yet' });
+      // 0 D1: the events section links the issuer's events page instead of reading them.
+      const parts = { head: renderIssuerHead(row, `${chains}, facts read on ${facts.read_on}`), control: renderIssuerControl(row, facts), events: renderIssuerEvents(id, row.name, null) };
+      return c.html(renderIssuerPage(id, facts, pills, OPEN_QUESTIONS, chainId, parts), 200, { 'Cache-Control': 'public, max-age=3600' });
     });
   }
 
@@ -357,6 +361,17 @@ function buildApp() {
     return c.html(renderEventsPage(eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control)), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
+  /** GET /events/{issuer} — one issuer's events (the issuer pages link here). A path, not a query: the
+   * cache key drops the query string. Budget as /events. Coinbase's follow the B20 switch. */
+  app.get('/events/:issuer', async (c) => {
+    const id = c.req.param('issuer') as IssuerId;
+    if (!ISSUER_IDS.includes(id)) return c.html(renderEventsNotFound(), 404);
+    const cmp = await readComparison(c.env, new Date());
+    const events = eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control).filter((e) => e.issuer === id);
+    const note = id === 'coinbase' && !cmp.b20?.summary ? "Coinbase's results are shown with the first B20 report." : null;
+    return c.html(renderEventsPage(events, { id, name: ISSUER_NAMES[id], note }), 200, { 'Cache-Control': 'public, max-age=60' });
+  });
+
   /** GET /compare — the five issuers' answers (controlRows), then the issuers' lists side by side
    * (stock-lists.ts), compiled in. Budget: readComparison, 1 statement, +1 on the B20 database and +1 on
    * the multiplier database when their switches are on (the lists reuse its B20 read). The query string
@@ -394,8 +409,8 @@ function buildApp() {
     const row = controlRows(cmp).find((r) => r.id === 'robinhood')!;
     const facts = ISSUER_FACTS.find((f) => f.issuer === 'robinhood')!;
     const events = eventsOf(cmp, catalogueLookAlikes(), snapshot.control).filter((e) => e.issuer === 'robinhood');
-    const intro = renderIssuerAnswers(row, facts, events, `Robinhood Chain, ${RH_REGISTRY.length} stock tokens, checked every 10 minutes`);
-    return c.html(renderIndexPage(snapshot, now, extras, new URL(c.req.url).origin, intro), 200, { 'Cache-Control': 'public, max-age=60' });
+    const parts = { head: renderIssuerHead(row, `Robinhood Chain, ${RH_REGISTRY.length} stock tokens, checked every 10 minutes`), control: renderIssuerControl(row, facts), events: renderIssuerEvents('robinhood', row.name, events) };
+    return c.html(renderIndexPage(snapshot, now, extras, new URL(c.req.url).origin, parts), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /status — how the collector has run (public_status_daily), the full-history counts and the

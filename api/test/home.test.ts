@@ -78,8 +78,8 @@ const list = (variant: string, col: 'grow' | 'shrink') =>
 const tickers = (s: string) => [...s.matchAll(/<span class="mv-tk">([^<]+)<\/span>/g)].map((m) => m[1]);
 
 describe('homepage links', () => {
-  it('points to the Coinbase-on-Base page', () => {
-    expect(html).toContain('href="/b20"');
+  it('points to the Coinbase-on-Base page (/coinbase; /b20 answers 301 to it)', () => {
+    expect(html).toContain('<a href="/coinbase">What is checked there</a>');
   });
 });
 
@@ -140,7 +140,8 @@ describe('homepage movers', () => {
   });
 });
 
-const tokensCard = between(html, '<section class="card all-tokens" id="all-tokens">', '</section>');
+// The table sits in the "All tokens" fold, which carries the #all-tokens anchor.
+const tokensCard = between(html, '<section class="card all-tokens">', '</section>');
 const tbody = between(tokensCard, '<tbody>', '</tbody>');
 const rowOf = (t: string) => between(tbody, `<tr data-search="${t.toLowerCase()} `, '</tr>');
 

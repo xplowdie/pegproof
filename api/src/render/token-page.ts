@@ -7,6 +7,7 @@
 import type { EventRow, SiteSnapshotToken, TokenPageSummaryRow, TokenSeriesJson, TokenSummaryRow } from '../reads.js';
 import { DEGRADED_SNAPSHOT_AGE_MS } from '../reads.js';
 import { REGISTRY, type ImpostorEntry, type OtherIssuerLookAlike, type OtherIssuerToken, type RegistryEntry } from '../registry.gen.js';
+import { fold } from './fold.js';
 import { escapeHtml, formatUtc, renderLayout, tokenHref } from './layout.js';
 import { renderGlyph, renderProofStamp, type Status } from './status.js';
 import { OPERATIONAL, R0_DIVERGENCES } from '../../../collector/src/incident-types.js';
@@ -837,12 +838,6 @@ export function renderTokenPage(
     contents: tokenContents(entry, impostors.length, monitored),
     ...(monitored ? { current: '/compare' } : {}),
   });
-}
-
-/** A closed fold for one section: the fold carries the section's anchor (an old link or citation still
- * lands on it), the section inside loses its own copy of the id. */
-function fold(id: string, summary: string, section: string): string {
-  return `<details class="fold" id="${id}"><summary class="fold-h">${escapeHtml(summary)}</summary>\n${section.replace(` id="${id}"`, '')}\n</details>`;
 }
 
 /** The registry's `impostor` class is a look-alike on the pages; other classes read as they are. */

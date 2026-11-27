@@ -92,22 +92,24 @@ describe('every issuer page opens with its five answers', () => {
 
   const NAMES = { robinhood: 'Robinhood', coinbase: 'Coinbase', ondo: 'Ondo Global Markets', xstocks: 'xStocks', bstocks: 'bStocks' } as const;
   for (const id of ['robinhood', 'coinbase', 'ondo', 'xstocks', 'bstocks'] as const) {
-    it(`/${id}: the answers block first, one h1`, async () => {
+    it(`/${id}: the head first, one h1, then the five questions`, async () => {
       const res = await get(`/${id}`);
       expect(res.status).toBe(200);
       const html = await res.text();
       const main = html.slice(html.indexOf('<main'));
-      expect(main.indexOf('class="ctl-issuer"'), id).toBeGreaterThan(-1);
-      expect(main.indexOf('class="ctl-issuer"'), id).toBeLessThan(main.indexOf('</h1>'));
+      expect(main.indexOf('class="ctl-ihead"'), id).toBeGreaterThan(-1);
+      expect(main.indexOf('class="ctl-ihead"'), id).toBeLessThan(main.indexOf('</h1>'));
       expect(html.match(/<h1\b/g)!.length, id).toBe(1);
       expect(html, id).toContain(`<h1>${NAMES[id]}</h1>`);
-      for (const q of ['Who can create tokens?', 'Can the contract be changed?', 'Can tokens be frozen or taken?', 'Who sets the multiplier?', 'Does supply match history?']) expect(html, id).toContain(q);
+      // /coinbase with B20 off keeps the question wording (its B20 page).
+      const labels = html.includes('class="ct-large"') ? ['Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply'] : ['Who can create tokens?', 'Can the contract be changed?', 'Can tokens be frozen or taken?', 'Who sets the multiplier?', 'Does supply match history?'];
+      for (const q of labels) expect(html, `${id} ${q}`).toContain(q);
     });
   }
 
   it("/robinhood keeps today's content below the answers", async () => {
     const html = await (await get('/robinhood')).text();
-    const block = html.indexOf('class="ctl-issuer"');
+    const block = html.indexOf('<section id="control"');
     expect(block).toBeGreaterThan(-1);
     expect(html.indexOf('id="check"')).toBeGreaterThan(block);
     expect(html).toContain('203 of 203 tokens match every mint and burn, checked every 10 minutes');
@@ -116,16 +118,16 @@ describe('every issuer page opens with its five answers', () => {
 
   it('the facts table no longer repeats who can mint or the multiplier once the five answers are there', async () => {
     const html = await (await get('/ondo')).text();
-    const facts = html.slice(html.indexOf('id="facts-h"'));
+    const facts = html.slice(html.indexOf('<details class="fold" id="facts">'), html.indexOf('<details class="fold" id="questions">'));
     expect(facts).not.toContain('Who can mint');
     expect(facts).not.toContain('>Multiplier<');
     expect(facts).toContain('Chains');
   });
 
-  it('/ondo: who has power lists the timelock read from the contracts', async () => {
+  it('/ondo: who holds the keys lists the timelocks read from the contracts', async () => {
     const html = await (await get('/ondo')).text();
-    const power = html.slice(html.indexOf('<h2 id="power-h">Who has power</h2>'));
-    expect(power).toContain('timelock, 2 h delay');
+    const power = html.slice(html.indexOf('<h3 id="power-h">Who holds the keys</h3>'));
+    expect(power).toContain('<p class="hcard-t">Two timelocks with a 2-hour delay</p>');
   });
 
   it("who has power says 'Not read yet.' when no holder is stored", async () => {
@@ -138,7 +140,7 @@ describe('every issuer page opens with its five answers', () => {
 
   it('an answer shows its source: the contract read, its chain and block', async () => {
     const html = await (await get('/ondo')).text();
-    const block = html.slice(html.indexOf('class="ctl-issuer"'), html.indexOf('id="power-h"'));
+    const block = html.slice(html.indexOf('<section id="control"'), html.indexOf('id="power-h"'));
     expect(block.toLowerCase()).toContain('href="https://eth.blockscout.com/address/0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c"');
     expect(block).toMatch(/contract 0x2c15…5c8c on Ethereum at block [\d,]+<\/a>, read \d{4}-\d{2}-\d{2}/);
   });
@@ -254,10 +256,109 @@ describe('the Coinbase page points to the kit that re-runs its checks', () => {
     const { renderIssuerPage } = await import('../src/render/issuer-page.js');
     const { placeholderPills } = await import('../src/pills/coinbase.js');
     const facts = (id: 'coinbase' | 'ondo') => ISSUER_FACTS.find((f) => f.issuer === id)!;
-    const cb = renderIssuerPage('coinbase', facts('coinbase'), placeholderPills('coinbase', null), [], 8453);
+    const parts = { head: '<h1>x</h1>', control: '', events: '' };
+    const cb = renderIssuerPage('coinbase', facts('coinbase'), placeholderPills('coinbase', null), [], 8453, parts);
     expect(cb).toContain('Re-run these checks yourself: <a href="https://github.com/xplowdie/b20-verify">b20-verify</a>');
-    expect(cb.indexOf('b20-verify')).toBeGreaterThan(cb.indexOf('id="checks-h"'));
-    expect(cb.indexOf('b20-verify')).toBeLessThan(cb.indexOf('id="facts-h"'));
-    expect(renderIssuerPage('ondo', facts('ondo'), placeholderPills('ondo', null), [], 1)).not.toContain('b20-verify');
+    expect(cb.indexOf('b20-verify')).toBeGreaterThan(cb.indexOf('id="checks"'));
+    expect(cb.indexOf('b20-verify')).toBeLessThan(cb.indexOf('id="facts"'));
+    expect(renderIssuerPage('ondo', facts('ondo'), placeholderPills('ondo', null), [], 1, parts)).not.toContain('b20-verify');
   });
+});
+
+describe('the issuer control block and the latest events (pages round, plan 2)', () => {
+  beforeEach(async () => applySchema(env.DB));
+
+  it("who controls Coinbase's tokens: five large tiles, a sentence per answer with How we know, the holder cards", async () => {
+    const { controlRows, readComparison } = await import('../src/comparison.js');
+    const { renderIssuerControl } = await import('../src/render/issuer-answers.js');
+    const row = controlRows(await readComparison(env, new Date())).find((r) => r.id === 'coinbase')!;
+    const html = renderIssuerControl(row, ISSUER_FACTS.find((f) => f.issuer === 'coinbase')!);
+    expect(html).toContain('<section id="control" aria-labelledby="control-h">');
+    expect(html).toContain('<h2 id="control-h">Who controls Coinbase&#39;s tokens</h2>');
+    expect((html.match(/class="ctg ct-/g) ?? []).length).toBe(5);
+    expect((html.match(/<div class="ans-row">/g) ?? []).length).toBe(5);
+    for (const s of row.slices!) expect(html, s.question).toContain(s.summary.replace(/'/g, '&#39;').replace(/&(?!#39;)/g, '&amp;'));
+    expect((html.match(/<details class="how"><summary>How we know<\/summary>/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect(html).toContain('id="record"');
+    expect(html).toContain('<h3 id="power-h">Who holds the keys</h3>');
+    expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
+    expect(html.indexOf('class="ct-large"')).toBeLessThan(html.indexOf('id="record"'));
+    expect(html.indexOf('id="record"')).toBeLessThan(html.indexOf('id="power-h"'));
+  });
+
+  it('an issuer without answers: five grey tiles, the no-list sentence once, holders not read yet', async () => {
+    const { controlRows, readComparison } = await import('../src/comparison.js');
+    const { renderIssuerControl } = await import('../src/render/issuer-answers.js');
+    const { NO_LIST } = await import('../src/render/control-home.js');
+    const row = { ...controlRows(await readComparison(env, new Date())).find((r) => r.id === 'bstocks')!, slices: null };
+    const html = renderIssuerControl(row, { ...ISSUER_FACTS.find((f) => f.issuer === 'bstocks')!, answers: null });
+    expect((html.match(/class="ctg ct-grey"/g) ?? []).length).toBe(5);
+    expect((html.match(new RegExp(NO_LIST.slice(0, 30).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) ?? []).length).toBe(1);
+    expect(html).toContain('Holders not read yet.');
+  });
+
+  it('the latest five events in plain words, and the link to all of the issuer\'s', async () => {
+    const { renderIssuerEvents } = await import('../src/render/issuer-answers.js');
+    const ev = (i: number) => ({ day: `2026-11-${String(20 - i).padStart(2, '0')}`, issuer: 'robinhood' as const, symbol: 'SOXX', text: `t${i}`, plain: `Robinhood did thing ${i}`, state: null, txs: [], href: '/t/SOXX', question: null });
+    const html = renderIssuerEvents('robinhood', 'Robinhood', Array.from({ length: 8 }, (_, i) => ev(i)));
+    expect(html).toContain('<section id="happened" aria-labelledby="happened-h">');
+    expect(html).toContain('<h2 id="happened-h">What happened</h2>');
+    expect((html.match(/<li>/g) ?? []).length).toBe(5);
+    expect(html).toContain('Robinhood did thing 0');
+    expect(html).not.toContain('Robinhood did thing 5');
+    expect(html).toContain('<p><a href="/events/robinhood">All of Robinhood&#39;s events</a></p>');
+    expect(renderIssuerEvents('ondo', 'Ondo Global Markets', [])).toContain('<p class="muted">Nothing seen yet.</p>');
+  });
+});
+
+describe('Ondo, xStocks and bStocks with the home blocks (pages round, plan 2)', () => {
+  beforeEach(async () => applySchema(env.DB));
+
+  for (const id of ['ondo', 'xstocks', 'bstocks'] as const) {
+    it(`/${id}: control, events, its tokens, then the checks, facts and open questions folded; nothing lost`, async () => {
+      const res = await get(`/${id}`);
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const at = (m: string) => html.indexOf(m);
+      const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">'].map(at);
+      expect(order.every((x) => x > 0), order.join(',')).toBe(true);
+      expect([...order].sort((a, b) => a - b)).toEqual(order);
+      expect(html).not.toMatch(/<details class="fold"[^>]* open/);
+      expect(html).not.toContain('class="ctl-power"');
+      expect(html).toContain(`<a href="/events/${id}">`);
+      expect(html.match(/<h1\b/g)).toHaveLength(1);
+      const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+  }
+
+  it('without an events read the section links to the issuer\'s events and claims nothing', async () => {
+    const { renderIssuerEvents } = await import('../src/render/issuer-answers.js');
+    const html = renderIssuerEvents('ondo', 'Ondo Global Markets', null);
+    expect(html).not.toContain('Nothing seen yet');
+    expect(html).toContain('<a href="/events/ondo">All of Ondo Global Markets&#39;s events</a>');
+  });
+});
+
+describe('/robinhood with the home blocks (pages round, plan 2)', () => {
+  beforeEach(async () => {
+    await applySchema(env.DB);
+    await seedSnapshot();
+  });
+
+  it('control, events, its tokens (the address check), then the folds; the anchors others link to, once each', async () => {
+    const html = await (await get('/robinhood')).text();
+    const at = (m: string) => html.indexOf(m);
+    const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', 'id="check"', '<details class="fold" id="all-tokens">'].map(at);
+    expect(order.every((x) => x > 0), order.join(',')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    for (const id of ['record', 'all-tokens', 'check']) expect((html.match(new RegExp(` id="${id}"`, 'g')) ?? []).length, id).toBe(1);
+    expect(html).not.toMatch(/<details class="fold"[^>]* open/);
+    expect(html).not.toContain('class="ctl-issuer"');
+    expect(html).toContain('<a href="/events/robinhood">All of Robinhood&#39;s events</a>');
+    expect(html).toContain('203 of 203 tokens match every mint and burn, checked every 10 minutes');
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
 });

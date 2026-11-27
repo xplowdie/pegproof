@@ -155,6 +155,21 @@ describe("Coinbase's figures on the stock page", () => {
   });
 });
 
+describe('/coinbase with the home blocks', () => {
+  beforeEach(seed);
+
+  it('on: control, events link, its tokens, then checks (with b20-verify), facts and open questions folded', async () => {
+    const html = await (await app.fetch(new Request('https://x/coinbase'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    const at = (m: string) => html.indexOf(m);
+    const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">'].map(at);
+    expect(order.every((x) => x > 0), order.join(',')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html.slice(at('id="checks"'), at('id="facts"'))).toContain('Re-run these checks yourself');
+    expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
+    expect(html).toContain('<a href="/events/coinbase">');
+  });
+});
+
 describe('/compare with B20 on', () => {
   beforeEach(seed);
 

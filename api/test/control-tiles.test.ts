@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderAnswersFold, renderTileHead, renderTiles, TILE_LABELS, type Tile } from '../src/render/control-tiles.js';
+import { renderAnswersFold, renderLargeTiles, renderTileHead, renderTiles, TILE_LABELS, type Tile } from '../src/render/control-tiles.js';
 import { PAGE_CSS } from '../src/render/styles.js';
 
 // The five small control tiles (spec 2026-11-27 pages round, control visual "A"): same order, labels
@@ -57,5 +57,18 @@ describe('the small tiles', () => {
     expect(PAGE_CSS).toContain(".fold > summary.fold-h::after { content: '▸';");
     expect(PAGE_CSS).toContain(".fold[open] > summary.fold-h::after { content: '▾';");
     expect(PAGE_CSS).toContain('.fold > summary.fold-h::-webkit-details-marker { display: none; }');
+  });
+});
+
+describe('the large tiles', () => {
+  it('five tiles with the question, the mark and the short words, in question order; a missing one grey', () => {
+    const html = renderLargeTiles([...FIVE].reverse().filter((t) => t.question !== 'freeze'));
+    expect(html.startsWith('<div class="ct-large">')).toBe(true);
+    expect([...html.matchAll(/class="ctg ct-([a-z]+)"/g)].map((m) => m[1])).toEqual(['onekey', 'match', 'grey', 'differs', 'grey']);
+    expect([...html.matchAll(/<span class="ctg-q">([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(['Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply']);
+    expect(html).toContain('<span class="ctg-a">create short</span>');
+    expect(html).toContain('<span class="ctg-a">Not read yet</span>');
+    expect(html).toContain('<span class="sr">Freeze: not read yet.</span>');
+    expect(html).not.toMatch(/class="[^"]*red/);
   });
 });

@@ -73,7 +73,7 @@ export function renderSourceLine(s: AnswerSource): string {
  * elsewhere) and its sources. A grey answer whose sentence only says what is missing ("not read
  * yet") has nothing more to open, so it is shown once, as plain words. */
 /** The record of use under an answer; a table cell (`short`) leaves out the long address lists. */
-function renderUses(uses: readonly UseLine[] | undefined, short: boolean, now: Date): string {
+export function renderUses(uses: readonly UseLine[] | undefined, short: boolean, now: Date): string {
   if (!uses || uses.length === 0) return '';
   const items = uses
     .map((u) => {

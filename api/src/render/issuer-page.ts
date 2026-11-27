@@ -11,6 +11,7 @@ import type { Pill } from '../pills.js';
 import { escapeHtml, renderLayout } from './layout.js';
 import { PILL_LEGEND_HTML, renderPillStrip } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
+import { fold } from './fold.js';
 
 const n = (v: number) => v.toLocaleString('en-US');
 const link = (text: string, href: string) => `${escapeHtml(text)} <a href="${escapeHtml(href)}">source</a>`;
@@ -29,7 +30,6 @@ function renderQuestion(q: OpenQuestion): string {
   return `<li class="iq iq-${q.state}"><b>${state}: ${escapeHtml(q.title)}</b> <span class="muted">since ${escapeHtml(q.since)}</span><p>${escapeHtml(q.detail)}</p>${did ? `<p class="muted">What pegproof did:</p><ul>${did}</ul>` : ''}</li>`;
 }
 
-/** `intro`: the five answers block (render/issuer-answers.ts); it carries the page's h1. */
 /** bStocks: no published list, so its contracts were found on chain; how, when, and how many. */
 function foundOnChain(facts: IssuerFacts): string {
   const f = facts.found_on_chain;
@@ -41,7 +41,10 @@ function foundOnChain(facts: IssuerFacts): string {
 /** The public kit that rebuilds Coinbase's B20 checks from public data (MIT). */
 const B20_VERIFY_REPO = 'https://github.com/xplowdie/b20-verify';
 
-export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, intro = ''): string {
+/** The issuer page with the home's blocks (spec 2026-11-27 pages round): `parts` carries the head
+ * (the one h1), the control block and the events section (render/issuer-answers.ts); then the issuer's
+ * tokens, and the checks, facts and open questions folded. */
+export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, parts: { head: string; control: string; events: string }): string {
   const name = ISSUER_NAMES[id];
   const mine = questions.filter((q) => q.issuer === id && q.state !== 'green');
   const rows = [
@@ -58,23 +61,30 @@ export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record
   ]
     .map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`)
     .join('\n');
-  const body = `${intro || `<h1>${escapeHtml(name)}</h1>`}
-<p class="muted">${escapeHtml(facts.control)}. Facts read on ${escapeHtml(facts.read_on)}.</p>
-<section aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2>
+  const tokens = facts.chains.map((c) => `<li>${chainLine(c)}</li>`).join('');
+  const body = `${parts.head}
+${parts.control}
+${parts.events}
+<section id="its-tokens" aria-labelledby="its-tokens-h"><h2 id="its-tokens-h">Its tokens</h2>
+<ul class="tok-chains">${tokens}</ul>
+<p><a href="/compare">Every stock and which issuers list it</a></p>
+</section>
+${fold('checks', 'Checks', `<section aria-label="Checks">
 ${renderPillStrip(pills, chainId)}
 ${PILL_LEGEND_HTML}
 ${id === 'coinbase' ? `<p>Re-run these checks yourself: <a href="${B20_VERIFY_REPO}">b20-verify</a> rebuilds them from Coinbase's published list and Base's logs and state.</p>` : ''}
-</section>
-<section aria-labelledby="facts-h"><h2 id="facts-h">Facts</h2>
+</section>`)}
+${fold('facts', 'Facts and sources', `<section aria-label="Facts">
+<p class="muted">${escapeHtml(facts.control)}. Facts read on ${escapeHtml(facts.read_on)}.</p>
 <div class="table-scroll"><table class="facts"><tbody>
 ${rows}
 </tbody></table></div>
 <p>${escapeHtml(facts.reserves_line)}</p>
 ${foundOnChain(facts)}
-</section>
-<section aria-labelledby="q-h"><h2 id="q-h">Open questions</h2>
+</section>`)}
+${fold('questions', `Open questions (${mine.length})`, `<section aria-label="Open questions">
 ${mine.length ? `<ul class="iq-list">${mine.map(renderQuestion).join('\n')}</ul>` : '<p class="muted">None.</p>'}
-</section>
+</section>`)}
 <p class="muted">The comparison with the other issuers is on the <a href="/#issuers">home page</a>.</p>`;
   return renderLayout(`pegproof — ${name}`, body, {});
 }

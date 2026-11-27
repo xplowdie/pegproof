@@ -1316,7 +1316,8 @@ describe('GET / — the report layout', () => {
     const now = Date.now();
     await seedSnapshot(env.DB, [tokenEntry({ token_id: 1, ...ADBE }, now)], { referenceMs: now });
     // The answers block asks "Can tokens be frozen or taken?"; the report wording is what must stay out.
-    const outsideAnswers = (h: string) => h.replace(/<section class="ctl-issuer">[\s\S]*?<\/section>/, '');
+    // The answers live in the control block and in the head's rosette (its slices are titled by question).
+    const outsideAnswers = (h: string) => h.replace(/<section id="control"[\s\S]*?<\/section>/, '').replace(/<svg class="rose"[\s\S]*?<\/svg>/g, '');
     let html = await (await app.fetch(new Request('https://x/robinhood'), env)).text();
     expect(html).not.toContain('Cite this page');
     expect(outsideAnswers(html)).not.toContain('frozen');
@@ -1395,6 +1396,27 @@ describe('GET / — budget at full size', () => {
     expect(counts.statements).toBe(2);
     expect(counts.rowsRead).toBeLessThanOrEqual(HOME_ROWS_CEILING);
     expect(await res.text()).toContain('2026-w30');
+  });
+
+  it('/robinhood lists the largest eight by value, linked, in value order, above the folded table', () => {
+    const now = Date.now();
+    const tokens = REGISTRY.slice(0, 10).map((e, i) =>
+      tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker, figures: { ticker: e.ticker, supply: 1000, price_usd: 1, price_updated_at: 1, price_paused: false, usd: (i + 1) * 1000, change_7d_pct: null, change_30d_pct: null } }, now)
+    );
+    const html = renderIndexPage({ as_of_time: freshIso(now), as_of_block: 64_000_000, last_event_block: 64_000_000, tokens }, new Date(now), undefined, undefined, { head: '<h1>Robinhood</h1>', control: '', events: '' });
+    const list = html.slice(html.indexOf('<ol class="largest">'), html.indexOf('</ol>', html.indexOf('<ol class="largest">')));
+    expect([...list.matchAll(/<a href="\/t\/([^"]+)">/g)].map((m) => m[1])).toEqual(REGISTRY.slice(2, 10).map((e) => e.ticker).reverse());
+    expect(html.indexOf('<ol class="largest">')).toBeLessThan(html.indexOf('<details class="fold" id="all-tokens">'));
+  });
+
+  // Pages round, plan 2: /robinhood was 505,885 bytes on 2026-11-27, most of it its events.
+  it('with every registry token, /robinhood stays under 500,000 characters', async () => {
+    const now = Date.now();
+    const tokens = REGISTRY.map((e, i) => tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker }, now));
+    await seedSnapshot(env.DB, tokens, { referenceMs: now });
+    const html = await (await app.fetch(new Request('https://x/robinhood'), env)).text();
+    expect(html).toContain(`All ${REGISTRY.length} tokens: value, shares, 7 days`);
+    expect(html.length).toBeLessThan(500_000);
   });
 });
 

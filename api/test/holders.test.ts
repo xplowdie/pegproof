@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ISSUER_FACTS } from '../src/curated.gen.js';
-import { holderGroups, holderLine } from '../src/holders.js';
+import { cardGroups, holderGroups, holderLine } from '../src/holders.js';
 import type { IssuerId } from '../src/pill-types.js';
 
 // Who holds each issuer's keys, grouped by holder (spec 2026-11-27 pages round, control visual "C").
@@ -40,5 +40,34 @@ describe('holderLine', () => {
 
   it('nothing read: the line says so', () => {
     expect(holderLine([])).toBe('Holders not read yet.');
+  });
+});
+
+describe('cardGroups', () => {
+  it('Coinbase: a key with several powers is its own card, first; single powers follow in question order', () => {
+    const cards = cardGroups(holderGroups(facts('coinbase')));
+    expect(cards.map((c) => c.title)).toEqual(['One key holds three powers', 'One key holds two powers', 'One key', 'One key', 'One key']);
+    expect(cards.map((c) => c.questions)).toEqual([['create', 'change', 'freeze'], ['create', 'change'], ['create'], ['freeze'], ['multiplier']]);
+  });
+
+  it('Robinhood: the two mint/burn addresses, then single keys of one power merged', () => {
+    const cards = cardGroups(holderGroups(facts('robinhood')));
+    expect(cards.map((c) => c.title)).toEqual([
+      'An address, type not read, holds two powers',
+      'An address, type not read, holds two powers',
+      'One key',
+      'Two single keys',
+      'Five single keys',
+      'One key',
+    ]);
+    expect(cards.map((c) => c.questions)).toEqual([['create', 'freeze'], ['create', 'freeze'], ['create'], ['change'], ['freeze'], ['multiplier']]);
+    expect(cards[4]!.holders).toHaveLength(5);
+  });
+
+  it('Ondo: multisigs and timelocks merge by kind, threshold and delay', () => {
+    const titles = cardGroups(holderGroups(facts('ondo'))).map((c) => c.title);
+    expect(titles[0]).toBe('A multisig needing 4 signatures holds three powers');
+    expect(titles).toContain('Two timelocks with a 2-hour delay');
+    expect(titles).toContain('Two multisigs needing 1 signature');
   });
 });

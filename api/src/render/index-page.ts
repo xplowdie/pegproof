@@ -3,6 +3,7 @@
  * the movers, then every token. Rendered from the public_site_snapshot row plus readHomeExtras;
  * token names come from the registry bundle (D1 has no name column), links use the ticker.
  */
+import { fold } from './fold.js';
 import type { HomeExtras, SiteAggregatesJson, SiteHistoryJson, SiteSnapshot, SiteSnapshotToken, TokenFiguresJson } from '../reads.js';
 import { DEGRADED_SNAPSHOT_AGE_MS, NO_HOME_EXTRAS } from '../reads.js';
 import { entryForAddress } from '../resolve.js';
@@ -446,6 +447,19 @@ ${renderHeatmap(tokens)}
 </section>`;
 }
 
+/** The eight largest by value estimate, linked to their pages (the full table is folded below). */
+function renderLargest(sorted: readonly SiteSnapshotToken[]): string {
+  const priced = sorted.filter((t) => t.figures?.usd).slice(0, 8);
+  if (priced.length === 0) return '';
+  const items = priced
+    .map((t) => {
+      const entry = entryForAddress(t.address);
+      return `<li><a href="/t/${escapeHtml(t.ticker)}"><b>${escapeHtml(t.ticker)}</b> ${escapeHtml(entry ? displayName(entry.name) : t.ticker)}</a><span class="num">${renderUsdCompact(t.figures)}</span></li>`;
+    })
+    .join('');
+  return `<p class="muted small">Largest by value estimate:</p>\n<ol class="largest">${items}</ol>`;
+}
+
 /** Nothing to cite until a weekly report exists: this page changes every hour. */
 /** The address check: a plain GET form to /search, which sends an address to its /t/ page. */
 function renderAddressCheck(): string {
@@ -469,27 +483,35 @@ export function renderIndexPage(
   now: Date = new Date(),
   extras: HomeExtras = NO_HOME_EXTRAS,
   origin: string = DEFAULT_ORIGIN,
-  /** The issuer's five answers (render/issuer-answers.ts), above everything else. */
-  intro = ''
+  /** The issuer page's blocks (render/issuer-answers.ts, spec 2026-11-27 pages round): the head with
+   * the one h1, the control block and the latest events. Without them the page is its figures alone. */
+  parts: { head: string; control: string; events: string } = { head: '', control: '', events: '' }
 ): string {
   const stale = now.getTime() - Date.parse(snapshot.as_of_time) > DEGRADED_SNAPSHOT_AGE_MS;
   const banner = stale
     ? `<div class="banner">⛔ The index has not advanced in over 2 hours (last update: ${escapeHtml(formatUtc(snapshot.as_of_time))}). The figures shown remain the most recent known, dated below, never hidden.</div>`
     : '';
   const sentence = snapshot.sentence ?? 'Not enough history yet to compare supply week over week.';
+  const sorted = sortTokens(snapshot.tokens);
+  const cite = renderHomeCite(extras.latestWeek, origin);
   const body = [
     banner,
-    intro,
+    parts.head,
     renderMarketIndicator(now),
     `<p class="lead">${escapeHtml(sentence)}</p>`,
     renderHomeTiles(snapshot, now, stale),
     renderReadAtLine(snapshot.as_of_block, snapshot.as_of_time, now),
-    renderAddressCheck(),
-    `<p class="muted small">pegproof also reads Coinbase&#39;s stock tokens on Base. <a href="/b20">What is checked there</a></p>`,
-    renderTotalValue(snapshot, extras),
-    renderHomeMovers(snapshot.tokens),
-    renderTokensTable(sortTokens(snapshot.tokens), extras, now),
-    renderHomeCite(extras.latestWeek, origin),
+    parts.control,
+    parts.events,
+    `<section id="its-tokens" aria-labelledby="its-tokens-h"><h2 id="its-tokens-h">Its tokens</h2>
+${renderAddressCheck()}
+<p class="muted small">pegproof also reads Coinbase&#39;s stock tokens on Base. <a href="/coinbase">What is checked there</a></p>
+${renderLargest(sorted)}
+</section>`,
+    fold('total-value', 'Total value estimate', `<section class="card">${renderTotalValue(snapshot, extras)}</section>`),
+    fold('movers', 'Who grew, who shrank this week', renderHomeMovers(snapshot.tokens)),
+    fold('all-tokens', `All ${sorted.length} tokens: value, shares, 7 days`, renderTokensTable(sorted, extras, now)),
+    cite ? fold('cite', 'Cite this page', cite) : '',
   ]
     .filter(Boolean)
     .join('\n');

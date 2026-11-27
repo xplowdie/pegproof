@@ -42,3 +42,15 @@ export function renderAnswersFold(tiles: readonly Tile[], name: string): string 
   const items = inOrder(tiles).map((t) => `<li><b>${escapeHtml(TILE_LABELS[t.question])}:</b> ${escapeHtml(t.short)}. ${escapeHtml(t.summary)}</li>`);
   return `<details class="ct-why"><summary>${escapeHtml(`${name}'s five answers`)}</summary><ul>${items.join('')}</ul></details>`;
 }
+
+/** The issuer page's five tiles: the question, the mark and the answer's two or three words. */
+export function renderLargeTiles(tiles: readonly Tile[]): string {
+  const cells = inOrder(tiles).map(
+    (t) =>
+      `<div class="ctg ct-${TOKEN[t.mark]}"><span class="ctg-q">${escapeHtml(TILE_LABELS[t.question])}</span>${renderControlMark(t.mark)}<span class="ctg-a">${escapeHtml(t.short)}</span><span class="sr">${escapeHtml(TILE_LABELS[t.question])}: ${escapeHtml(markWords(t.question, t.mark))}.</span></div>`
+  );
+  return `<div class="ct-large">${cells.join('')}</div>`;
+}
+
+/** The theme token a mark's tile uses (match, onekey, open, differs, grey). */
+export const tileToken = (m: Mark): string => TOKEN[m];
