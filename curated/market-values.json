@@ -1,0 +1,14 @@
+{
+  "source": "CoinGecko",
+  "source_url": "https://docs.coingecko.com/reference/rwa-overview",
+  "read_at": "2026-11-26T07:40:37.663Z",
+  "data_time": "2026-11-26T06:00:00.000Z",
+  "sha256": "e09502456ab7625a17a2d98cf756394e1c1b73b46cd6068c42249b6e7adf55fd",
+  "values": {
+    "robinhood": 150786367.15237486,
+    "coinbase": 37665608.48658764,
+    "ondo": 802365413.2453942,
+    "xstocks": 1032908425.3394766,
+    "bstocks": 1126369028.0805657
+  }
+}

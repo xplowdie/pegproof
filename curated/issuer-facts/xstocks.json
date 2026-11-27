@@ -1,0 +1,250 @@
+{
+  "issuer": "xstocks",
+  "read_on": "2026-11-26",
+  "chains": [
+    {
+      "chain_id": 1,
+      "listed": 1520,
+      "with_supply": 1520,
+      "block": 26497936
+    },
+    {
+      "chain_id": 56,
+      "listed": 1520,
+      "with_supply": 1520,
+      "block": 135808337
+    }
+  ],
+  "control": "One minter address per token",
+  "minting": {
+    "text": "TSLAx's minter() returns one address (0x0a93…4c2a on Ethereum, 0x0a93…4c2a on BNB Chain).",
+    "source": "https://etherscan.io/address/0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0"
+  },
+  "daily_cap": null,
+  "multiplier": {
+    "text": "A multiplier variable on the token, changed by one multiplierUpdater address (0x5f7a…a2ad on Ethereum, 0x5f7a…a2ad on BNB Chain).",
+    "source": "https://etherscan.io/address/0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0"
+  },
+  "price_feeds": [],
+  "reserves_line": "pegproof sees issuance on-chain, not shares held by a custodian.",
+  "answers": {
+    "create": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x0a934bc9c64309c9654451f23d8331c2dad34c2a",
+          "chain_id": 1,
+          "role": "minter",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x0a934bc9c64309c9654451f23d8331c2dad34c2a",
+          "chain_id": 56,
+          "role": "minter",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "minter() on every token: one key (0x0a93…4c2a). No cap read in the token. Read on Ethereum (1520 tokens) and BNB Chain (1520 tokens), the chains on the list pegproof copies; other chains xStocks uses are not read.",
+      "summary": "One key mints on every token; no cap read",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 26499029
+        },
+        {
+          "url": "https://bscscan.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 135837731
+        }
+      ]
+    },
+    "change": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x49754062e35f7591b93cc4f9915965be89643a65",
+          "chain_id": 1,
+          "role": "proxy admin owner",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        },
+        {
+          "address": "0x49754062e35f7591b93cc4f9915965be89643a65",
+          "chain_id": 56,
+          "role": "proxy admin owner",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        },
+        {
+          "address": "0x49754062e35f7591b93cc4f9915965be89643a65",
+          "chain_id": 1,
+          "role": "owner",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        },
+        {
+          "address": "0x49754062e35f7591b93cc4f9915965be89643a65",
+          "chain_id": 56,
+          "role": "owner",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "Proxy admin owner (3 token implementations): a 2-signature multisig (0x4975…3a65); token owner on every token, who sets the minter, burner, pauser and updater: a 2-signature multisig (0x4975…3a65). Read on Ethereum (1520 tokens) and BNB Chain (1520 tokens), the chains on the list pegproof copies; other chains xStocks uses are not read.",
+      "summary": "A multisig needing 2 signatures owns the code and the roles",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 26499029
+        },
+        {
+          "url": "https://bscscan.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 135837731
+        }
+      ],
+      "uses": [
+        {
+          "text": "On Ethereum, code replaced 2 times since 6 August 2025, on 184 tokens; last on 2 July 2026.",
+          "read_on": "2026-11-19",
+          "block": 26447923
+        },
+        {
+          "text": "On BNB Chain, code replaced 2 times since 4 July 2025, on 184 tokens; last on 2 July 2026.",
+          "read_on": "2026-11-19",
+          "block": 134471689
+        }
+      ]
+    },
+    "freeze": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x8768cda7a463dae1baa6b2500efb025ebd7ffc50",
+          "chain_id": 1,
+          "role": "pauser",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        },
+        {
+          "address": "0x8768cda7a463dae1baa6b2500efb025ebd7ffc50",
+          "chain_id": 56,
+          "role": "pauser",
+          "kind": "multisig",
+          "threshold": 3,
+          "delay_s": null
+        },
+        {
+          "address": "0xdf900dc8991474ab9d69f2c3b9c900c055fb36cd",
+          "chain_id": 1,
+          "role": "sanctions list owner",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xdf900dc8991474ab9d69f2c3b9c900c055fb36cd",
+          "chain_id": 56,
+          "role": "sanctions list owner",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "Pause on every token: a 2-signature multisig (0x8768…fc50) on Ethereum, a 3-signature multisig (0x8768…fc50) on BNB Chain. Transfers to and from addresses on the sanctions list contract at 0x40c5…c8fb (it names itself \"Chainalysis sanctions oracle\") are blocked; its owner adds and removes addresses: one key (0xdf90…36cd). The burner can burn only its own tokens. Read on Ethereum (1520 tokens) and BNB Chain (1520 tokens), the chains on the list pegproof copies; other chains xStocks uses are not read.",
+      "summary": "A multisig pauses; one single key keeps the sanctions list that blocks addresses",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 26499029
+        },
+        {
+          "url": "https://bscscan.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 135837731
+        },
+        {
+          "url": "https://eth.blockscout.com/address/0x40c57923924b5c5c5455c48d93317139addac8fb",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x40c57923924b5c5c5455c48d93317139addac8fb",
+          "block": 26499029
+        },
+        {
+          "url": "https://bscscan.com/address/0x40c57923924b5c5c5455c48d93317139addac8fb",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x40c57923924b5c5c5455c48d93317139addac8fb",
+          "block": 135837731
+        }
+      ]
+    },
+    "multiplier": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+          "chain_id": 1,
+          "role": "multiplierUpdater",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+          "chain_id": 56,
+          "role": "multiplierUpdater",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "multiplierUpdater() on every token: one key (0x5f7a…a2ad). Read on Ethereum (1520 tokens) and BNB Chain (1520 tokens), the chains on the list pegproof copies; other chains xStocks uses are not read.",
+      "summary": "One key updates it on every token",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 26499029
+        },
+        {
+          "url": "https://bscscan.com/address/0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x72d35810c94b29d52dd57719f355f89cc4f37dab",
+          "block": 135837731
+        }
+      ]
+    }
+  }
+}

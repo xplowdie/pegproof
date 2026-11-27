@@ -1,0 +1,1274 @@
+{
+  "actions": [
+    {
+      "id": "crwd-split-2026-07",
+      "underlying": "CRWD",
+      "kind": "split",
+      "ratio_num": "4",
+      "ratio_den": "1",
+      "ex_date": "2026-07-02",
+      "exchange": "NASDAQ",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000022/crwd-20260603xex991.htm",
+          "publisher": "CrowdStrike Holdings, Inc., Form 8-K exhibit 99.1 (2026-06-03): four-for-one split, record June 25, split-adjusted trading expected July 2, 2026",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "soxx-split-2026-11",
+      "underlying": "SOXX",
+      "kind": "split",
+      "ratio_num": "3",
+      "ratio_den": "1",
+      "ex_date": "2026-11-05",
+      "exchange": "NASDAQ",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001100663/000119312526361162/d133118d497.htm",
+          "publisher": "iShares Trust, Form 497 supplement (2026-08-21): 3:1 forward split, record November 3, effectuated after the close on November 4, split-adjusted trading from November 5, 2026",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "mu-div-2026-07-21",
+      "underlying": "MU",
+      "kind": "cash_dividend",
+      "declared": "2026-06-24",
+      "pay": "2026-07-21",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000015/mu-20260528.htm",
+          "publisher": "Micron Technology, Inc., Form 10-Q: dividend declared 2026-06-24, payable 2026-07-21",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "orcl-div-2026-07-24",
+      "underlying": "ORCL",
+      "kind": "cash_dividend",
+      "declared": "2026-06-10",
+      "pay": "2026-07-24",
+      "sources": [
+        {
+          "url": "https://www.oracle.com/in/news/announcement/q4fy26-earnings-release-2026-06-10",
+          "publisher": "Oracle Corporation, Q4 FY26 results release: dividend declared 2026-06-10, payable 2026-07-24",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "cost-div-2026-08-07",
+      "underlying": "COST",
+      "kind": "cash_dividend",
+      "declared": "2026-07-07",
+      "pay": "2026-08-07",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000909832/000090983226000060/costex9918-k7726.htm",
+          "publisher": "Costco Wholesale Corporation, Form 8-K exhibit 99.1: dividend declared 2026-07-07, payable 2026-08-07",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "aapl-div-2026-08-13",
+      "underlying": "AAPL",
+      "kind": "cash_dividend",
+      "declared": "2026-07-30",
+      "pay": "2026-08-13",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20260730284687/en/Apple-reports-third-quarter-results",
+          "publisher": "Apple Inc., Q3 FY26 results release: dividend declared 2026-07-30, payable 2026-08-13",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "f-div-2026-09-01",
+      "underlying": "F",
+      "kind": "cash_dividend",
+      "declared": "2026-07-28",
+      "pay": "2026-09-01",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20260728809116/en/",
+          "publisher": "Ford Motor Company, release: dividend declared 2026-07-28, payable 2026-09-01",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "ups-div-2026-09-03",
+      "underlying": "UPS",
+      "kind": "cash_dividend",
+      "declared": "2026-08-05",
+      "pay": "2026-09-03",
+      "sources": [
+        {
+          "url": "https://about.ups.com/ca/en/newsroom/press-releases/financials/ups-announces-quarterly-dividend6.html",
+          "publisher": "United Parcel Service, Inc., release: dividend declared 2026-08-05, payable 2026-09-03",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "kss-div-2026-09-23",
+      "underlying": "KSS",
+      "kind": "cash_dividend",
+      "declared": "2026-08-18",
+      "pay": "2026-09-23",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000885639/000119312526355669/kss-ex99_1.htm",
+          "publisher": "Kohl's Corporation, Form 8-K exhibit 99.1: dividend declared 2026-08-18, payable 2026-09-23",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "jnj-div-2026-09-08",
+      "underlying": "JNJ",
+      "kind": "cash_dividend",
+      "declared": "2026-07-15",
+      "pay": "2026-09-08",
+      "sources": [
+        {
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-third-quarter-2026",
+          "publisher": "Johnson & Johnson, release: dividend declared 2026-07-15, payable 2026-09-08",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "msft-div-2026-09-10",
+      "underlying": "MSFT",
+      "kind": "cash_dividend",
+      "declared": "2026-06-10",
+      "pay": "2026-09-10",
+      "sources": [
+        {
+          "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/",
+          "publisher": "Microsoft Corporation, release: dividend declared 2026-06-10, payable 2026-09-10",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "lly-div-2026-09-10",
+      "underlying": "LLY",
+      "kind": "cash_dividend",
+      "declared": "2026-06-22",
+      "pay": "2026-09-10",
+      "sources": [
+        {
+          "url": "https://investor.lilly.com/node/54461",
+          "publisher": "Eli Lilly and Company, release: dividend declared 2026-06-22, payable 2026-09-10",
+          "kind": "primary",
+          "read_on": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "dell-div-2026-07-31",
+      "underlying": "DELL",
+      "kind": "cash_dividend",
+      "declared": "2026-06-16",
+      "pay": "2026-07-31",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20260616188737/en/Dell-Technologies-Declares-Quarterly-Cash-Dividend",
+          "publisher": "Dell Technologies Inc., release (2026-06-16): quarterly dividend $0.63 per share, record 2026-07-21, payable 2026-07-31",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "asml-div-2026-08-05",
+      "underlying": "ASML",
+      "kind": "cash_dividend",
+      "declared": "2026-07-15",
+      "pay": "2026-08-05",
+      "sources": [
+        {
+          "url": "https://ourbrand.asml.com/asset/c8dbf3fc-4c5e-4406-83f6-27694b138245/Press-Release-Financial-Results-Q2-2026.pdf",
+          "publisher": "ASML Holding N.V., Q2 2026 results release (2026-07-15): interim dividend EUR 1.88 per ordinary share, payable 2026-08-05",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ccl-div-2026-08-28",
+      "underlying": "CCL",
+      "kind": "cash_dividend",
+      "declared": "2026-07-09",
+      "pay": "2026-08-28",
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/carnival-corporation-declares-dividend-302821508.html",
+          "publisher": "Carnival Corporation, release (2026-07-09, PR Newswire): dividend $0.15 per share, record 2026-08-07, payable 2026-08-28",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "wdc-div-2026-09-17",
+      "underlying": "WDC",
+      "kind": "cash_dividend",
+      "declared": "2026-08-05",
+      "pay": "2026-09-17",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000106040/000162828026053305/a4ex991-pressreleaseq426.htm",
+          "publisher": "Western Digital Corporation, fiscal Q4 2026 results release (2026-08-05), Form 8-K exhibit 99.1: dividend $0.15 per share, record 2026-09-08, payable 2026-09-17",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "nvda-div-2026-10-01",
+      "underlying": "NVDA",
+      "kind": "cash_dividend",
+      "declared": "2026-08-26",
+      "pay": "2026-10-01",
+      "sources": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+          "publisher": "NVIDIA Corporation, Q2 fiscal 2027 results release (2026-08-26): dividend $0.25 per share, record 2026-09-10, payable 2026-10-01",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "amat-div-2026-09-10",
+      "underlying": "AMAT",
+      "kind": "cash_dividend",
+      "declared": "2026-06-09",
+      "pay": "2026-09-10",
+      "sources": [
+        {
+          "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-cash-dividend-68",
+          "publisher": "Applied Materials, Inc., release (2026-06-09): dividend $0.53 per share, record 2026-08-20, payable 2026-09-10",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "xom-div-2026-09-10",
+      "underlying": "XOM",
+      "kind": "cash_dividend",
+      "declared": "2026-07-31",
+      "pay": "2026-09-10",
+      "sources": [
+        {
+          "url": "https://investor.exxonmobil.com/company-information/press-releases/detail/1208/exxonmobil-announces-second-quarter-2026-results",
+          "publisher": "ExxonMobil, Q2 2026 results release (2026-07-31): third-quarter dividend $1.03 per share, record 2026-08-17, payable 2026-09-10",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "vrt-div-2026-09-24",
+      "underlying": "VRT",
+      "kind": "cash_dividend",
+      "declared": "2026-09-02",
+      "pay": "2026-09-24",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026059961/exhibit991vrt-q32026divide.htm",
+          "publisher": "Vertiv Holdings Co, release (2026-09-02), Form 8-K exhibit 99.1: dividend $0.0625 per Class A share, record 2026-09-14, payable 2026-09-24",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "unh-div-2026-09-22",
+      "underlying": "UNH",
+      "kind": "cash_dividend",
+      "declared": "2026-08-12",
+      "pay": "2026-09-22",
+      "sources": [
+        {
+          "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-08-12-uhg-authorizes-payment-quarterly-dividend.html",
+          "publisher": "UnitedHealth Group Incorporated, release (2026-08-12): dividend $2.32 per share, record 2026-09-14, payable 2026-09-22",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "googl-div-2026-09-14",
+      "underlying": "GOOGL",
+      "kind": "cash_dividend",
+      "declared": "2026-07-22",
+      "pay": "2026-09-14",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm",
+          "publisher": "Alphabet Inc., Q2 2026 results release (2026-07-22), Form 8-K exhibit 99.1: dividend $0.22 per Class A, B and C share, record 2026-09-07, payable 2026-09-14",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "tsm-div-2026-10-08",
+      "underlying": "TSM",
+      "kind": "cash_dividend",
+      "declared": "2026-05-12",
+      "pay": "2026-10-08",
+      "sources": [
+        {
+          "url": "https://pr.tsmc.com/english/news/3311",
+          "publisher": "TSMC, board resolutions (2026-05-12): NT$7.0 per share for Q1 2026, ADS ex-dividend and record date 2026-09-16, paid 2026-10-08",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "pr-div-2026-09-30",
+      "underlying": "PR",
+      "kind": "cash_dividend",
+      "declared": "2026-08-05",
+      "pay": "2026-09-30",
+      "sources": [
+        {
+          "url": "https://permianres.com/permian-resources-declares-quarterly-cash-dividend-14/",
+          "publisher": "Permian Resources Corporation, release (2026-08-05): base dividend $0.16 per Class A share, record 2026-09-16, payable 2026-09-30",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "hpe-div-2026-10-16",
+      "underlying": "HPE",
+      "kind": "cash_dividend",
+      "declared": "2026-09-02",
+      "pay": "2026-10-16",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001645590/000164559026000078/ex-991x922026x8k.htm",
+          "publisher": "Hewlett Packard Enterprise, fiscal Q3 2026 results (2026-09-02), Form 8-K exhibit 99.1: dividend $0.1425 per share, record 2026-09-17, payable on or about 2026-10-16",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "crm-div-2026-10-08",
+      "underlying": "CRM",
+      "kind": "cash_dividend",
+      "declared": "2026-09-03",
+      "pay": "2026-10-08",
+      "sources": [
+        {
+          "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Quarterly-Dividend-96de7d58a/default.aspx",
+          "publisher": "Salesforce, Inc., release (2026-09-03): dividend $0.44 per share, record 2026-09-17, payable 2026-10-08",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "avgo-div-2026-09-30",
+      "underlying": "AVGO",
+      "kind": "cash_dividend",
+      "declared": "2026-09-02",
+      "pay": "2026-09-30",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
+          "publisher": "Broadcom Inc., Q3 fiscal 2026 results (2026-09-02), Form 8-K exhibit 99: dividend $0.65 per share, record 2026-09-21, payable 2026-09-30",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "meta-div-2026-09-28",
+      "underlying": "META",
+      "kind": "cash_dividend",
+      "declared": "2026-09-10",
+      "pay": "2026-09-28",
+      "sources": [
+        {
+          "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8-2026.pdf",
+          "publisher": "Meta Platforms, Inc., release (2026-09-10): dividend $0.525 per Class A and Class B share, record 2026-09-21, payable 2026-09-28",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "vst-div-2026-09-30",
+      "underlying": "VST",
+      "kind": "cash_dividend",
+      "declared": "2026-07-29",
+      "pay": "2026-09-30",
+      "sources": [
+        {
+          "url": "https://investor.vistracorp.com/2026-07-29-Vistra-Declares-Dividend-on-Common-Stock-and-Series-A-Preferred-Stock",
+          "publisher": "Vistra Corp., release (2026-07-29): common dividend $0.23 per share, record 2026-09-21, payable 2026-09-30",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "lhx-div-2026-09-18",
+      "underlying": "LHX",
+      "kind": "cash_dividend",
+      "declared": "2026-07-23",
+      "pay": "2026-09-18",
+      "sources": [
+        {
+          "url": "https://s205.q4cdn.com/565046976/files/doc_news/L3Harris-Announces-Quarterly-Dividend-222d0da89-2026.pdf",
+          "publisher": "L3Harris Technologies, release (2026-07-23): dividend $1.25 per share, record 2026-09-04, payable 2026-09-18",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "lrcx-div-2026-10-14",
+      "underlying": "LRCX",
+      "kind": "cash_dividend",
+      "declared": "2026-08-27",
+      "pay": "2026-10-14",
+      "sources": [
+        {
+          "url": "https://newsroom.lamresearch.com/2026-08-27-Lam-Research-Corporation-Announces-a-27-Increase-in-Quarterly-Dividend",
+          "publisher": "Lam Research Corporation, release (2026-08-27): dividend $0.33 per share, record 2026-09-23, payable 2026-10-14",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "amkr-div-2026-09-22",
+      "underlying": "AMKR",
+      "kind": "cash_dividend",
+      "declared": "2026-08-12",
+      "pay": "2026-09-22",
+      "sources": [
+        {
+          "url": "https://ir.amkor.com/news-releases/news-release-details/amkor-technology-declares-quarterly-dividend-12",
+          "publisher": "Amkor Technology, Inc., release (2026-08-12): dividend $0.08352 per share, record 2026-09-02, payable 2026-09-22",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "qcom-div-2026-09-24",
+      "underlying": "QCOM",
+      "kind": "cash_dividend",
+      "declared": "2026-07-17",
+      "pay": "2026-09-24",
+      "sources": [
+        {
+          "url": "https://investor.qualcomm.com/news-events/press-releases/news-details/2026/Qualcomm-Announces-Quarterly-Cash-Dividend-26b7f8bdb/default.aspx",
+          "publisher": "Qualcomm Incorporated, release (2026-07-17): dividend $0.92 per share, record 2026-09-03, payable 2026-09-24",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "lmt-div-2026-09-25",
+      "underlying": "LMT",
+      "kind": "cash_dividend",
+      "declared": "2026-07-22",
+      "pay": "2026-09-25",
+      "sources": [
+        {
+          "url": "https://news.lockheedmartin.com/2026-07-22-Lockheed-Martin-Declares-Third-Quarter-2026-Dividend",
+          "publisher": "Lockheed Martin Corporation, release (2026-07-22): third-quarter dividend $3.45 per share, record 2026-09-01, payable 2026-09-25",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ter-div-2026-09-25",
+      "underlying": "TER",
+      "kind": "cash_dividend",
+      "declared": "2026-08-24",
+      "pay": "2026-09-25",
+      "sources": [
+        {
+          "url": "https://investors.teradyne.com/news-events/press-releases/detail/446",
+          "publisher": "Teradyne, Inc., release (2026-08-24): dividend $0.13 per share, record 2026-09-04, payable 2026-09-25",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "mpwr-div-2026-10-15",
+      "underlying": "MPWR",
+      "kind": "cash_dividend",
+      "declared": "2026-09-10",
+      "pay": "2026-10-15",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001280452/000162828026061318/mpwr-ex991x09102026.htm",
+          "publisher": "Monolithic Power Systems, Inc., release (2026-09-10), Form 8-K exhibit 99.1: dividend $2.00 per share, record 2026-09-30, paid 2026-10-15",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "csco-div-2026-10-21",
+      "underlying": "CSCO",
+      "kind": "cash_dividend",
+      "declared": "2026-08-12",
+      "pay": "2026-10-21",
+      "sources": [
+        {
+          "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m08/cisco-reports-fourth-quarter-earnings.html",
+          "publisher": "Cisco Systems, Inc., Q4 fiscal 2026 results release (2026-08-12): dividend $0.42 per share, record 2026-10-02, paid 2026-10-21",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ge-div-2026-10-26",
+      "underlying": "GE",
+      "kind": "cash_dividend",
+      "declared": "2026-09-21",
+      "pay": "2026-10-26",
+      "sources": [
+        {
+          "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-board-directors-authorizes-quarterly-dividend-1",
+          "publisher": "GE Aerospace, release (2026-09-21): dividend $0.47 per share, record and ex-dividend 2026-10-05, payable 2026-10-26",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "intu-div-2026-10-16",
+      "underlying": "INTU",
+      "kind": "cash_dividend",
+      "declared": "2026-08-25",
+      "pay": "2026-10-16",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000896878/000089687826000029/intu-20260825.htm",
+          "publisher": "Intuit Inc., Form 8-K (2026-08-25): dividend $1.38 per share, record 2026-10-08, paid 2026-10-16",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "orcl-div-2026-10-23",
+      "underlying": "ORCL",
+      "kind": "cash_dividend",
+      "declared": "2026-09-10",
+      "pay": "2026-10-23",
+      "sources": [
+        {
+          "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/",
+          "publisher": "Oracle Corporation, Q1 fiscal 2027 results release (2026-09-10): dividend $0.50 per share, record 2026-10-09, payment 2026-10-23",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "mrvl-div-2026-10-29",
+      "underlying": "MRVL",
+      "kind": "cash_dividend",
+      "declared": "2026-09-25",
+      "pay": "2026-10-29",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001835632/000162828026063592/a20260925dividendpressrele.htm",
+          "publisher": "Marvell Technology, Inc., release (2026-09-25), Form 8-K exhibit: dividend $0.06 per share, record 2026-10-09, payable 2026-10-29",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "mu-div-2026-10-29",
+      "underlying": "MU",
+      "kind": "cash_dividend",
+      "declared": "2026-09-30",
+      "pay": "2026-10-29",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+          "publisher": "Micron Technology, Inc., fiscal Q4 2026 results (2026-09-30), Form 8-K exhibit 99.1: dividend $0.15 per share declared 2026-09-30, record 2026-10-14, payable 2026-10-29",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "dell-div-2026-10-30",
+      "underlying": "DELL",
+      "kind": "cash_dividend",
+      "declared": "2026-09-01",
+      "pay": "2026-10-30",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm",
+          "publisher": "Dell Technologies Inc., Q2 fiscal 2027 results (2026-09-01), Form 8-K exhibit 99.1: dividend $0.63 per share declared 2026-09-01, record 2026-10-20, payable 2026-10-30",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "asml-div-2026-11-04",
+      "underlying": "ASML",
+      "kind": "cash_dividend",
+      "declared": "2026-10-14",
+      "pay": "2026-11-04",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm",
+          "publisher": "ASML Holding N.V., Q3 2026 results release (2026-10-14), Form 6-K: interim dividend EUR 1.88 per ordinary share, payable 2026-11-04",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "cost-div-2026-11-13",
+      "underlying": "COST",
+      "kind": "cash_dividend",
+      "declared": "2026-10-14",
+      "pay": "2026-11-13",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000909832/000090983226000096/costex9918-k101426.htm",
+          "publisher": "Costco Wholesale Corporation, release (2026-10-14), Form 8-K exhibit 99.1: dividend $1.47 per share, record 2026-10-30, payable 2026-11-13",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ccl-div-2026-11-27",
+      "underlying": "CCL",
+      "kind": "cash_dividend",
+      "declared": "2026-10-22",
+      "pay": "2026-11-27",
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/carnival-corporation-declares-dividend-302917310.html",
+          "publisher": "Carnival Corporation, release (2026-10-22, PR Newswire): dividend $0.15 per share, record 2026-11-06, payable 2026-11-27",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "pfe-div-2026-12-07",
+      "underlying": "PFE",
+      "kind": "cash_dividend",
+      "declared": "2026-10-06",
+      "pay": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://s206.q4cdn.com/795948973/files/doc_news/Pfizer-Declares-Fourth-Quarter-2026-Dividend-2026.pdf",
+          "publisher": "Pfizer Inc., release (2026-10-06): fourth-quarter dividend $0.43 per share, record 2026-11-06, payable 2026-12-07",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "hwm-div-2026-11-25",
+      "underlying": "HWM",
+      "kind": "cash_dividend",
+      "declared": "2026-10-14",
+      "pay": "2026-11-25",
+      "sources": [
+        {
+          "url": "https://www.howmet.com/press-release/2026-10-14/howmet-aerospace-board-approves-common-stock-dividend-6/",
+          "publisher": "Howmet Aerospace Inc., release (2026-10-14): dividend $0.14 per share, record 2026-11-06, payable 2026-11-25",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "f-div-2026-12-01",
+      "underlying": "F",
+      "kind": "cash_dividend",
+      "declared": "2026-10-28",
+      "pay": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000037996/000003799626000190/exhibit99tooctober282026.htm",
+          "publisher": "Ford Motor Company, Q3 2026 results (2026-10-28), Form 8-K exhibit 99: fourth-quarter regular dividend $0.15 per share, record 2026-11-10, payable 2026-12-01",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ibm-div-2026-12-10",
+      "underlying": "IBM",
+      "kind": "cash_dividend",
+      "declared": "2026-10-21",
+      "pay": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000093/ibm-20261021xex991.htm",
+          "publisher": "IBM, Q3 2026 results (2026-10-21), Form 8-K exhibit 99.1: dividend $1.69 per share, record 2026-11-10, payable 2026-12-10",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "v-div-2026-12-01",
+      "underlying": "V",
+      "kind": "cash_dividend",
+      "declared": "2026-10-27",
+      "pay": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001403161/000140316126000126/v-20261027.htm",
+          "publisher": "Visa Inc., Form 8-K (2026-10-27): dividend $0.780 per class A share, record 2026-11-10, payable 2026-12-01",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "aapl-div-2026-11-16",
+      "underlying": "AAPL",
+      "kind": "cash_dividend",
+      "declared": "2026-11-02",
+      "pay": "2026-11-16",
+      "sources": [
+        {
+          "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "publisher": "Apple Inc., Q4 fiscal 2026 results release (2026-11-02): dividend $0.27 per share, record 2026-11-12, payable 2026-11-16",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "fix-div-2026-11-23",
+      "underlying": "FIX",
+      "kind": "cash_dividend",
+      "declared": "2026-10-22",
+      "pay": "2026-11-23",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001035983/000110465926118156/fix-ex99d2.htm",
+          "publisher": "Comfort Systems USA, Inc., release (2026-10-22), Form 8-K exhibit 99.2: dividend $1.00 per share, record 2026-11-12, payable 2026-11-23",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "lly-div-2026-12-10",
+      "underlying": "LLY",
+      "kind": "cash_dividend",
+      "declared": "2026-10-26",
+      "pay": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://investor.lilly.com/node/55166",
+          "publisher": "Eli Lilly and Company, release (2026-10-26): fourth-quarter dividend $1.73 per share, record 2026-11-13, payable 2026-12-10",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "glw-div-2026-12-11",
+      "underlying": "GLW",
+      "kind": "cash_dividend",
+      "declared": "2026-10-06",
+      "pay": "2026-12-11",
+      "sources": [
+        {
+          "url": "https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/10/corning-announces-quarterly-dividend.html",
+          "publisher": "Corning Incorporated, release (2026-10-06): dividend $0.28 per share, record 2026-11-13, payable 2026-12-11",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ctsh-div-2026-11-25",
+      "underlying": "CTSH",
+      "kind": "cash_dividend",
+      "declared": "2026-10-29",
+      "pay": "2026-11-25",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001058290/000105829026000039/exhibit9919302026.htm",
+          "publisher": "Cognizant Technology Solutions, Q3 2026 results (2026-10-29), Form 8-K exhibit 99.1: dividend $0.33 per share, record 2026-11-13, payable 2026-11-25",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "ups-div-2026-12-03",
+      "underlying": "UPS",
+      "kind": "cash_dividend",
+      "declared": "2026-11-04",
+      "pay": "2026-12-03",
+      "sources": [
+        {
+          "url": "https://investors.ups.com/news-events/press-releases/detail/2173/ups-announces-quarterly-dividend",
+          "publisher": "United Parcel Service, Inc., release (2026-11-04): dividend $1.64 per Class A and Class B share, record 2026-11-16, payable 2026-12-03",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "xom-div-2026-12-10",
+      "underlying": "XOM",
+      "kind": "cash_dividend",
+      "declared": "2026-10-30",
+      "pay": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0002115436/000211543626000018/livef8k3q26991.htm",
+          "publisher": "ExxonMobil, Q3 2026 results (2026-10-30), Form 8-K exhibit 99.1: fourth-quarter dividend $1.07 per share, record 2026-11-16, payable 2026-12-10",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "klac-div-2026-12-01",
+      "underlying": "KLAC",
+      "kind": "cash_dividend",
+      "declared": "2026-11-05",
+      "pay": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000319201/000119312526451824/d76372dex991.htm",
+          "publisher": "KLA Corporation, release (2026-11-05), Form 8-K exhibit 99.1: dividend $0.23 per share, record 2026-11-16, payable 2026-12-01",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "amat-div-2026-12-10",
+      "underlying": "AMAT",
+      "kind": "cash_dividend",
+      "declared": "2026-09-10",
+      "pay": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://ir.appliedmaterials.com/stock-information/dividend-history",
+          "publisher": "Applied Materials, Inc., investor relations dividend history: declared 2026-09-10, ex-date 2026-11-19, record 2026-11-19, payable 2026-12-10, $0.53 per share",
+          "kind": "primary",
+          "read_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "cost-special-div-2026-12-04",
+      "underlying": "COST",
+      "kind": "cash_dividend",
+      "declared": "2026-11-10",
+      "pay": "2026-12-04",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "publisher": "Costco Wholesale Corporation, release (2026-11-10), Form 8-K exhibit 99.1: special cash dividend $30 per share, record 2026-11-24, payable 2026-12-04",
+          "kind": "primary",
+          "read_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "jnj-div-2026-12-08",
+      "underlying": "JNJ",
+      "kind": "cash_dividend",
+      "declared": "2026-10-13",
+      "pay": "2026-12-08",
+      "sources": [
+        {
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+          "publisher": "Johnson & Johnson, release (2026-10-13): dividend $1.34 per share, record 2026-11-24, ex-dividend 2026-11-24, payable 2026-12-08",
+          "kind": "primary",
+          "read_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "vrt-div-2026-12-17",
+      "underlying": "VRT",
+      "kind": "cash_dividend",
+      "declared": "2026-11-13",
+      "pay": "2026-12-17",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026073564/exhibit991vrt-q42026divide.htm",
+          "publisher": "Vertiv Holdings Co, release (2026-11-13), Form 8-K exhibit 99.1: dividend $0.10 per Class A share, record 2026-11-24, payable 2026-12-17",
+          "kind": "primary",
+          "read_on": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "ceg-div-2026-12-04",
+      "underlying": "CEG",
+      "kind": "cash_dividend",
+      "declared": "2026-10-30",
+      "pay": "2026-12-04",
+      "sources": [
+        {
+          "url": "https://www.constellationenergy.com/news/2026/10/constellation-energy-corporation-declares-dividend-q3-2026.html",
+          "publisher": "Constellation Energy Corporation, release (2026-10-30): dividend $0.4265 per share, record 2026-11-16, payable 2026-12-04",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "simo-div-2026-11-19",
+      "underlying": "SIMO",
+      "kind": "cash_dividend",
+      "declared": "2026-10-16",
+      "pay": "2026-11-19",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0001329394/000119312526424083/d413725dex991.htm",
+          "publisher": "Silicon Motion Technology Corporation, release (2026-10-16), Form 6-K exhibit 99.1: annual dividend $2.30 per ADS in four installments of $0.575, first anticipated record 2026-11-05, payment 2026-11-19",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sgov-dist-2026-07-07",
+      "underlying": "SGOV",
+      "kind": "fund_distribution",
+      "ex_date": "2026-07-01",
+      "pay": "2026-07-07",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/314116/",
+          "publisher": "iShares (BlackRock), iShares 0-3 Month Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Jul 01, 2026, payable Jul 07, 2026, $0.295765",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sgov-dist-2026-08-06",
+      "underlying": "SGOV",
+      "kind": "fund_distribution",
+      "ex_date": "2026-08-03",
+      "pay": "2026-08-06",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/314116/",
+          "publisher": "iShares (BlackRock), iShares 0-3 Month Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Aug 03, 2026, payable Aug 06, 2026, $0.306812",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sgov-dist-2026-09-04",
+      "underlying": "SGOV",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-01",
+      "pay": "2026-09-04",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/314116/",
+          "publisher": "iShares (BlackRock), iShares 0-3 Month Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Sep 01, 2026, payable Sep 04, 2026, $0.307098",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sgov-dist-2026-10-06",
+      "underlying": "SGOV",
+      "kind": "fund_distribution",
+      "ex_date": "2026-10-01",
+      "pay": "2026-10-06",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/314116/",
+          "publisher": "iShares (BlackRock), iShares 0-3 Month Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Oct 01, 2026, payable Oct 06, 2026, $0.300547",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "sgov-dist-2026-11-05",
+      "underlying": "SGOV",
+      "kind": "fund_distribution",
+      "ex_date": "2026-11-02",
+      "pay": "2026-11-05",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/314116/",
+          "publisher": "iShares (BlackRock), iShares 0-3 Month Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Nov 02, 2026, payable Nov 05, 2026, $0.328581",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "shy-dist-2026-10-06",
+      "underlying": "SHY",
+      "kind": "fund_distribution",
+      "ex_date": "2026-10-01",
+      "pay": "2026-10-06",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/239452/",
+          "publisher": "iShares (BlackRock), iShares 1-3 Year Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Oct 01, 2026, payable Oct 06, 2026, $0.241001",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "shy-dist-2026-11-05",
+      "underlying": "SHY",
+      "kind": "fund_distribution",
+      "ex_date": "2026-11-02",
+      "pay": "2026-11-05",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/239452/",
+          "publisher": "iShares (BlackRock), iShares 1-3 Year Treasury Bond ETF page, Data Download file, Distributions sheet: record and ex-date Nov 02, 2026, payable Nov 05, 2026, $0.254426",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "soxx-dist-2026-09-18",
+      "underlying": "SOXX",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-15",
+      "pay": "2026-09-18",
+      "sources": [
+        {
+          "url": "https://www.ishares.com/us/products/239705/",
+          "publisher": "iShares (BlackRock), iShares Semiconductor ETF page, Data Download file, Distributions sheet: record and ex-date Sep 15, 2026, payable Sep 18, 2026, $0.108349",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "spy-dist-2026-10-30",
+      "underlying": "SPY",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-18",
+      "pay": "2026-10-30",
+      "sources": [
+        {
+          "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf",
+          "publisher": "State Street, SPDR Dividend Distribution Schedule, calendar year 2026: SPDR S&P 500 ETF Trust (SPY), September: ex-date and record date 9/18/2026, payable 10/30/2026",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "xlk-dist-2026-09-23",
+      "underlying": "XLK",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-21",
+      "pay": "2026-09-23",
+      "sources": [
+        {
+          "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf",
+          "publisher": "State Street, SPDR Dividend Distribution Schedule, calendar year 2026: Technology Select Sector SPDR ETF (XLK), quarterly, September: ex-date and record date 9/21/2026, payable 9/23/2026",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "qqq-dist-2026-10-08",
+      "underlying": "QQQ",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-21",
+      "pay": "2026-10-08",
+      "sources": [
+        {
+          "url": "https://www.invesco.com/content/dam/invesco/us/en/documents/tax-documents/ETF-Dividend-Calendar-2026-05.xlsx",
+          "publisher": "Invesco, 2026 Dividend Calendar, Invesco Exchange Traded Funds (ETF Tax Center): Invesco QQQ Trust (QQQ), record and ex-date 2026-09-21, payable 2026-10-08",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        },
+        {
+          "url": "https://www.invesco.com/content/dam/invesco/hk/en/pdf/distribution-announcement-20260914-EN.pdf",
+          "publisher": "Invesco Capital Management LLC, sponsor of the Invesco QQQ Trust, Series 1, third quarter distribution announcement for Hong Kong investors (2026-09-04): declaration 20 September, record 21 September, payment 8 October 2026 (Hong Kong ex-date 18 September)",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "spmo-dist-2026-09-25",
+      "underlying": "SPMO",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-21",
+      "pay": "2026-09-25",
+      "sources": [
+        {
+          "url": "https://www.invesco.com/content/dam/invesco/us/en/documents/tax-documents/ETF-Dividend-Calendar-2026-05.xlsx",
+          "publisher": "Invesco, 2026 Dividend Calendar, Invesco Exchange Traded Funds (ETF Tax Center): Invesco S&P 500 Momentum ETF (SPMO), record and ex-date 2026-09-21, payable 2026-09-25",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        },
+        {
+          "url": "https://www.investing.com/etfs/powershares-sp-500-momentum-portfo-dividends",
+          "publisher": "Investing.com, SPMO dividends: ex-date Sep 21, 2026, paid Sep 25, 2026, 0.24322",
+          "kind": "corroboration",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "schd-dist-2026-09-28",
+      "underlying": "SCHD",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-23",
+      "pay": "2026-09-28",
+      "sources": [
+        {
+          "url": "https://www.schwabassetmanagement.com/products/schd",
+          "publisher": "Schwab Asset Management, Schwab U.S. Dividend Equity ETF (SCHD) page, distributions: ex-date 09/23/2026, paid 09/28/2026, $0.2665 per share (as quoted from this page in search results on 2026-11-16; the page itself did not open for pegproof)",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        },
+        {
+          "url": "https://www.wallstreethorizon.com/SCHD-dividend-calendar",
+          "publisher": "Wall Street Horizon, SCHD dividend calendar: ex-date 9/23/2026, pay date 9/28/2026, $0.2665",
+          "kind": "corroboration",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "vti-dist-2026-09-30",
+      "underlying": "VTI",
+      "kind": "fund_distribution",
+      "ex_date": "2026-09-28",
+      "pay": "2026-09-30",
+      "sources": [
+        {
+          "url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+          "publisher": "Vanguard, Total Stock Market ETF (VTI) profile, distributions: dividend $0.9555, record date and reinvest date 09/28/2026, payable 09/30/2026 (with T+1 settlement the ex-date is the record date)",
+          "kind": "primary",
+          "read_on": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "msft-div-2026-12-10",
+      "underlying": "MSFT",
+      "kind": "cash_dividend",
+      "declared": "2026-09-15",
+      "pay": "2026-12-10",
+      "sources": [
+        {
+          "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/",
+          "publisher": "Microsoft Corporation, release (2026-09-15): dividend $0.98 per share, record and ex-dividend date 2026-11-19, payable 2026-12-10",
+          "kind": "primary",
+          "read_on": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "powl-div-2026-12-16",
+      "underlying": "POWL",
+      "kind": "cash_dividend",
+      "declared": "2026-11-03",
+      "pay": "2026-12-16",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000136/ex991-powlq4xfy2026dividen.htm",
+          "publisher": "Powell Industries, Inc., Form 8-K exhibit 99.1 (release of 2026-11-03): dividend $0.09 per share, record 2026-11-18, payable 2026-12-16",
+          "kind": "primary",
+          "read_on": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "ter-div-2026-12-16",
+      "underlying": "TER",
+      "kind": "cash_dividend",
+      "declared": "2026-11-09",
+      "pay": "2026-12-16",
+      "sources": [
+        {
+          "url": "https://investors.teradyne.com/news-events/press-releases/detail/457/teradyne-declares-quarterly-cash-dividend",
+          "publisher": "Teradyne, Inc., release (2026-11-09): dividend $0.13 per share, record 2026-11-23, payable 2026-12-16",
+          "kind": "primary",
+          "read_on": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "sndk-split-2026-11",
+      "underlying": "SNDK",
+      "kind": "split",
+      "ratio_num": "8",
+      "ratio_den": "1",
+      "ex_date": "2026-11-20",
+      "exchange": "NASDAQ",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0002023554/000162828026075127/sndk-20261119.htm",
+          "publisher": "Sandisk Corporation, Form 8-K (2026-11-19): 8-for-1 forward split effective 4:01 p.m. ET November 19, trading expected to commence on a split-adjusted basis at market open on Friday, November 20, 2026",
+          "kind": "primary",
+          "read_on": "2026-11-23"
+        }
+      ]
+    }
+  ],
+  "reviews": []
+}

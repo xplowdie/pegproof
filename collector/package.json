@@ -1,0 +1,27 @@
+{
+  "name": "pegproof-collector",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "wrangler types",
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "gen": "tsx scripts/gen-registry.ts",
+    "gen:feeds": "tsx scripts/gen-price-feeds.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "migrate:local": "wrangler d1 execute pegproof --local --file=./schema.sql",
+    "migrate:remote": "wrangler d1 execute pegproof --remote --file=./schema.sql"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.6",
+    "vitest": "4.1.11",
+    "wrangler": "4.149.0"
+  }
+}

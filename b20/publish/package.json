@@ -1,0 +1,23 @@
+{
+  "name": "b20-verify",
+  "version": "0.1.0",
+  "description": "Rebuild pegproof's checks of Coinbase's B20 stock tokens on Base from public data alone.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "verify": "tsx scripts/b20-verify.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "2.57.16"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  }
+}

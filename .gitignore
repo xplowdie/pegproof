@@ -1,0 +1,11 @@
+node_modules
+.wrangler/
+.dev.vars
+*.log
+dist/
+
+# local tool output
+.superpowers/
+
+# local identity needles for the hygiene gates (never commit)
+.hygiene-needles

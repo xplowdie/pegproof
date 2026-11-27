@@ -1,0 +1,171 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { env } from 'cloudflare:test';
+// @ts-ignore - vitest pool-workers handles ?raw imports
+import b20Schema from '../../b20/schema.sql?raw';
+import app from '../src/index.js';
+import { CORPORATE_ACTIONS, ISSUER_FACTS, OPEN_QUESTIONS } from '../src/curated.gen.js';
+import { escapeHtml } from '../src/render/layout.js';
+import { B20_AAVE_TOKENS } from '../src/render/b20-page.js';
+import type { B20PublicSummary, B20PublicToken } from '../../b20/src/core/public-summary.js';
+import { applySchema, budgetDb } from './helpers/d1-budget.js';
+import { __resetGuardianForTest } from '../src/guardian.js';
+
+const TSLAC = '0xb2000000000000000000001e800a7f5189430cd0';
+/** A figure no page would print by chance: TSLAc's supply in the seeded summary. */
+const FIGURE = '987654321987654321';
+const DIFF = '424242';
+
+const token = (over: Partial<B20PublicToken> = {}): B20PublicToken => ({
+  address: TSLAC,
+  symbol: 'TSLAc',
+  name: 'Tesla Inc.',
+  decimals: 18,
+  isin: 'US88160R1014',
+  aave: true,
+  first_mint_date: '2026-10-01',
+  listed_multiplier: '1',
+  total_supply: FIGURE,
+  checks_as_of_block: 38_000_000,
+  supply: { status: 'mismatch', diff: DIFF, at_block: 38_000_000 },
+  mint_path: { mints: 3, with_created: 3, without_created: [] },
+  minters: [],
+  allowance: { callers: [], history: [] },
+  multiplier: { current: '1000000000000000000', pending: null, updates: [] },
+  admin_events: 0,
+  ...over,
+});
+
+async function apply(db: D1Database, sql: string) {
+  const text = sql.replace(/\/\*[\s\S]*?\*\//g, '').replace(/--[^\n]*/g, '');
+  for (const s of text.split(';').map((x) => x.trim()).filter(Boolean)) await db.prepare(s).run();
+}
+
+async function seed() {
+  await applySchema(env.DB);
+  await apply(env.DB, b20Schema);
+  const summary: B20PublicSummary = { version: 1, built_at: new Date().toISOString(), list: { last_check_day: '2026-11-10', last_ok_at: null, tokens: 1 }, tokens: [token()], ...{ takes: TAKES } } as B20PublicSummary;
+  await env.DB.prepare("INSERT INTO b20_public_summary (id, json, list_day, built_at) VALUES (1, ?, '2026-11-10', ?)").bind(JSON.stringify(summary), summary.built_at).run();
+  await env.DB.prepare('INSERT INTO b20_cursor (id, start_block, last_block, updated_at) VALUES (1, 30000000, 38000100, ?)').bind(new Date().toISOString()).run();
+}
+
+/** Coinbase's 5 October takes of DKNGc, off its list: public only through the record of use, with the switch on. */
+const TAKES = [
+  { address: '0xb2000000000000000000009b870441031d4d8a41', symbol: 'DKNGc', event: 'Seized', block: 52_217_012, block_time: 1_791_223_371, tx_hash: '0x' + '7'.repeat(64), from: '0x3f81c5d9378eaeb5051ea0d6cace7e146daef098', amount: '1290264', listed: false },
+  { address: '0xb2000000000000000000009b870441031d4d8a41', symbol: 'DKNGc', event: 'Seized', block: 52_217_028, block_time: 1_791_223_403, tx_hash: '0x' + '8'.repeat(64), from: '0x35b9ba2970fbc8fd8a32ae3fd6a3be8a07b20564', amount: '45', listed: false },
+];
+
+const ROUTES = ['/', '/compare', '/events', '/t/TSLA', '/coinbase', '/v1/issuers', '/v1/stock/TSLA', `/v1/lookup/${TSLAC}`, '/search?q=TSLAc', '/compare.csv', '/sitemap.xml', '/llms.txt', '/changes', '/ondo'];
+/** /coinbase's static text already lists the eight Aave tokens' addresses (public on /b20 since 11-09). */
+const PUBLIC_ON_COINBASE = new Set(B20_AAVE_TOKENS.map((t) => t.address.toLowerCase()));
+
+async function fetchAll(e: Record<string, unknown>): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const r of ROUTES) {
+    const res = await app.fetch(new Request(`https://x${r}`), e as typeof env);
+    out[r] = `${res.headers.get('Location') ?? ''}\n${await res.text()}`;
+  }
+  return out;
+}
+
+describe('the B20 switch', () => {
+  beforeEach(seed);
+
+  it('off: no Coinbase figure, address or curated Coinbase entry on any route, and 0 statements on the B20 database', async () => {
+    const { proxy, counts } = budgetDb(env.DB);
+    const pages = await fetchAll({ ...env, B20_DB: proxy, B20_PUBLIC: '0' });
+    for (const [route, body] of Object.entries(pages)) {
+      expect(body, route).not.toContain(FIGURE);
+      expect(body, route).not.toContain(DIFF);
+      if (route.startsWith('/v1/lookup/')) {
+        // The answer echoes the address asked about; what must stay out is a Coinbase match.
+        expect(JSON.parse(body.slice(body.indexOf('\n') + 1)).matches, route).toEqual([]);
+      } else if (!(route === '/coinbase' && PUBLIC_ON_COINBASE.has(TSLAC))) {
+        expect(body.toLowerCase(), route).not.toContain(TSLAC);
+      }
+      for (const q of OPEN_QUESTIONS.filter((x) => x.issuer === 'coinbase')) expect(body, route).not.toContain(q.title);
+      for (const r of CORPORATE_ACTIONS.reviews.filter((x) => x.chain_id === 8453)) expect(body, route).not.toContain(r.tx_hash);
+    }
+    expect(counts.statements).toBe(0);
+  });
+
+  it('on: Coinbase rows, figures and the lookup match appear, one statement per route on the B20 database', async () => {
+    for (const route of ['/', '/compare', '/compare.csv', '/t/TSLA', '/v1/issuers', '/v1/stock/TSLA', `/v1/lookup/${TSLAC}`, '/coinbase']) {
+      const { proxy, counts } = budgetDb(env.DB);
+      const res = await app.fetch(new Request(`https://x${route}`), { ...env, B20_DB: proxy, B20_PUBLIC: '1' } as typeof env);
+      expect(res.status, route).toBe(200);
+      const body = await res.text();
+      expect(counts.statements, route).toBe(1);
+      if (['/t/TSLA', '/v1/stock/TSLA', `/v1/lookup/${TSLAC}`].includes(route)) expect(body.toLowerCase(), route).toContain(TSLAC);
+      if (route === '/compare' || route === '/compare.csv') expect(body, route).toContain('TSLAc');
+      // The supply answer leaves its placeholder; the documented role answers keep their own wording.
+      if (route === '/') expect(body, route).not.toContain('not read yet</span> with the first B20 report</span>');
+    }
+    const lookup = (await (await app.fetch(new Request(`https://x/v1/lookup/${TSLAC}`), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).json()) as any;
+    expect(lookup.matches.map((m: any) => [m.issuer, m.chain_id])).toEqual([['coinbase', 8453]]);
+    const home = await (await app.fetch(new Request('https://x/compare'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    expect(home).toContain('<th scope="col">Coinbase<span class="muted">1, list read 2026-11-10</span></th>');
+  });
+
+  it("on: /coinbase and the home show Coinbase's four role answers as read, the seizures under the freeze answer", async () => {
+    const answers = ISSUER_FACTS.find((f) => f.issuer === 'coinbase')!.answers!;
+    const e = { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env;
+    const page = await (await app.fetch(new Request('https://x/coinbase'), e)).text();
+    for (const q of ['create', 'change', 'freeze', 'multiplier'] as const) {
+      expect(answers[q].holders.length, q).toBeGreaterThan(0);
+      // The issuer page shows each answer's full text; the home shows the summary.
+      expect(page, q).toContain(escapeHtml(answers[q].text));
+    }
+    expect(page).toContain('DKNGc');
+    const home = await (await app.fetch(new Request('https://x/'), e)).text();
+    expect(home).toContain(escapeHtml(answers.change.summary));
+  });
+
+  it("list_address_issuers answers what /v1/lookup answers; Base's list is read only with the switch on", async () => {
+    for (const on of ['0', '1']) {
+      __resetGuardianForTest();
+      const e = { ...env, B20_DB: env.DB, B20_PUBLIC: on, PUBLIC_LIMITER: undefined } as typeof env;
+      await caches.default.delete(`https://x/v1/lookup/${TSLAC}`);
+      const http = (await (await app.fetch(new Request(`https://x/v1/lookup/${TSLAC}`), e)).json()) as any;
+      const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_address_issuers', arguments: { address: TSLAC } } });
+      const result = ((await (await app.fetch(new Request('https://x/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }), e)).json()) as any).result;
+      expect(result.structuredContent, on).toEqual(http);
+      expect(http.chains_read.includes(8453), on).toBe(on === '1');
+      expect(http.matches.map((m: any) => m.issuer), on).toEqual(on === '1' ? ['coinbase'] : []);
+    }
+  });
+});
+
+describe('/compare with B20 on', () => {
+  beforeEach(seed);
+
+  it("with Coinbase's whole list in its column (150 tokens, more than its 138), /compare stays under 500,000 characters", async () => {
+    const { stockIndex } = await import('../src/stocks.js');
+    const keys = [...stockIndex().values()].sort((a, b) => b.tokens.length - a.tokens.length).slice(0, 150).map((s) => s.key);
+    const tokens = keys.map((k, i) => token({ address: '0xb2' + i.toString(16).padStart(38, '0'), symbol: `${k}c`, name: `${k} Inc.`, isin: null }));
+    const summary = { version: 1, built_at: new Date().toISOString(), list: { last_check_day: '2026-11-10', last_ok_at: null, tokens: tokens.length }, tokens, takes: TAKES };
+    await env.DB.prepare('UPDATE b20_public_summary SET json = ? WHERE id = 1').bind(JSON.stringify(summary)).run();
+    const html = await (await app.fetch(new Request('https://x/compare'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    expect(html).toContain('<th scope="col">Coinbase<span class="muted">150, list read 2026-11-10</span></th>');
+    expect(html.length).toBeLessThan(500_000);
+  });
+});
+
+describe("Coinbase's takes behind the switch", () => {
+  beforeEach(seed);
+
+  it('off: no Seized and no DKNGc on any route', async () => {
+    const pages = await fetchAll({ ...env, B20_DB: env.DB, B20_PUBLIC: '0' });
+    for (const [route, body] of Object.entries(pages)) {
+      expect(body, route).not.toContain('Seized');
+      expect(body, route).not.toContain('DKNGc');
+      expect(body.toLowerCase(), route).not.toContain('0xb2000000000000000000009b870441031d4d8a41');
+    }
+  });
+
+  it('on: /coinbase says how often and when, under the freeze answer', async () => {
+    const html = await (await app.fetch(new Request('https://x/coinbase'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    const freeze = html.slice(html.indexOf('Can tokens be frozen or taken?'));
+    expect(freeze).toContain('Seized tokens not on its list 2 times; last on 5 October 2026 (DKNGc).');
+    expect(html).toContain(`https://basescan.org/tx/0x${'7'.repeat(64)}`);
+  });
+});

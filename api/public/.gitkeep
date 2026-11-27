@@ -1,0 +1,2 @@
+Placeholder so `assets.directory` in wrangler.jsonc resolves even before this directory holds the
+dashboard's static files (registry.json, registry.csv, robots.txt, CSS).

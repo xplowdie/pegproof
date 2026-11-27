@@ -1,0 +1,112 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { env as rawEnv } from 'cloudflare:test';
+import { budgetDb, applySchema } from './helpers/d1-budget.js';
+import { __resetGuardianForTest } from '../src/guardian.js';
+import { paidRoutesApp as handlersApp } from '../src/paid-routes.js';
+
+const env = { ...rawEnv };
+
+const OPERATIONAL_ROWS = 600;
+
+// Two integrity rows are the OLDEST (lowest ids), buried under a pile of newer operational
+// noise — the production shape (2 r0a_divergence under 8,639 collector_error). A third integrity
+// row (rebaseline) sits in between so the default scope has three kinds to return.
+async function seedIncidents(db: D1Database): Promise<void> {
+  const ins = (type: string, i: number) =>
+    db
+      .prepare('INSERT INTO integrity_incidents (token_id, opened_at, type, details, resolved) VALUES (NULL, ?, ?, ?, 0)')
+      .bind(`2026-09-01T00:00:${String(i % 60).padStart(2, '0')}.000Z`, type, `d${i}`);
+  const stmts = [ins('r0a_divergence', 0), ins('r0b_divergence', 1), ins('rebaseline', 2)];
+  for (let i = 0; i < OPERATIONAL_ROWS; i++) stmts.push(ins('collector_error', 10 + i));
+  await db.batch(stmts);
+}
+
+async function get(path: string, db: D1Database = env.DB) {
+  const res = await handlersApp.fetch(new Request(`https://x${path}`), { ...env, DB: db });
+  return { res, body: (await res.json()) as any };
+}
+
+const types = (b: any): string[] => b.data.incidents.map((r: any) => r.type);
+
+describe('GET /api/v1/incidents type scope', () => {
+  beforeEach(() => __resetGuardianForTest());
+  afterEach(() => __resetGuardianForTest());
+  beforeEach(async () => {
+    await applySchema(env.DB);
+    await seedIncidents(env.DB);
+  });
+
+  it('defaults to integrity incidents only, newest first, despite operational rows being newer', async () => {
+    const { res, body } = await get('/api/v1/incidents?limit=100');
+    expect(res.status).toBe(200);
+    expect(types(body)).toEqual(['rebaseline', 'r0b_divergence', 'r0a_divergence']);
+  });
+
+  it('?type=integrity is identical to the default', async () => {
+    const a = await get('/api/v1/incidents?limit=100');
+    const b = await get('/api/v1/incidents?limit=100&type=integrity');
+    expect(types(b.body)).toEqual(types(a.body));
+  });
+
+  it('?type=operational returns only collector_error', async () => {
+    const { body } = await get('/api/v1/incidents?limit=100&type=operational');
+    expect(body.data.incidents.length).toBe(100);
+    expect(new Set(types(body))).toEqual(new Set(['collector_error']));
+  });
+
+  it('?type=all returns both kinds, newest id first', async () => {
+    // Trim the noise so a single page spans both categories.
+    await env.DB.prepare("DELETE FROM integrity_incidents WHERE type = 'collector_error' AND id > 5").run();
+    const { body } = await get('/api/v1/incidents?limit=100&type=all');
+    expect(types(body)).toEqual(['collector_error', 'collector_error', 'rebaseline', 'r0b_divergence', 'r0a_divergence']);
+  });
+
+  it.each(['bogus', 'INTEGRITY', '', 'integrity,all', 'constructor'])('an invalid ?type=%j is a 400, not the default', async (t) => {
+    const { res, body } = await get(`/api/v1/incidents?type=${encodeURIComponent(t)}`);
+    expect(res.status).toBe(400);
+    expect(body.error).toMatch(/Invalid type/);
+    expect(body.data).toBeUndefined();
+  });
+
+  it('limit is still clamped (never rejected) alongside type', async () => {
+    const hi = await get('/api/v1/incidents?type=operational&limit=100000');
+    expect(hi.res.status).toBe(200);
+    expect(hi.body.data.incidents.length).toBe(100);
+    const lo = await get('/api/v1/incidents?type=operational&limit=0');
+    expect(lo.res.status).toBe(200);
+    expect(lo.body.data.incidents.length).toBe(1);
+    const two = await get('/api/v1/incidents?type=integrity&limit=2');
+    expect(types(two.body)).toEqual(['rebaseline', 'r0b_divergence']);
+  });
+
+  it('integrity query does not scan the operational rows (idx_incidents_type_id)', async () => {
+    const { proxy, counts } = budgetDb(env.DB);
+    const { res } = await get('/api/v1/incidents?limit=100', proxy);
+    expect(res.status).toBe(200);
+    console.log(`incidents integrity feed rows_read: ${counts.rowsRead} (operational rows=${OPERATIONAL_ROWS})`);
+    expect(counts.rowsRead).toBeLessThan(40);
+  });
+
+  // The plan is pinned with INDEXED BY, so a missing index must fail LOUDLY rather than degrade
+  // into a silent full scan of a table that only ever grows. This is the property that matters:
+  // a deploy that ran ahead of its index migration is visible on the first request.
+  it('a missing index is a loud failure, not a silent full scan', async () => {
+    await env.DB.prepare('DROP INDEX idx_incidents_type_id').run();
+    // Raw fetch, not get(): an unhandled D1 error is a plain-text 500, not JSON.
+    const res = await handlersApp.fetch(new Request('https://x/api/v1/incidents'), env);
+    expect(res.status).toBeGreaterThanOrEqual(500);
+    // The generic body never echoes the D1 error text (which names the schema).
+    expect(await res.text()).not.toMatch(/idx_incidents_type_id|SQLITE/);
+  });
+
+  // `all` has no WHERE clause, so the newest-first primary-key walk stops after `limit` rows; an
+  // all-types IN-list would have sorted the whole table to find the newest few.
+  it('type=all reads about `limit` rows, not the whole table', async () => {
+    const { proxy, counts } = budgetDb(env.DB);
+    const { res, body } = await get('/api/v1/incidents?type=all&limit=5', proxy);
+    expect(res.status).toBe(200);
+    expect(body.data.incidents.length).toBe(5);
+    console.log(`incidents all feed rows_read at limit=5: ${counts.rowsRead} (table rows=${OPERATIONAL_ROWS + 3})`);
+    expect(counts.rowsRead).toBeLessThan(40);
+  });
+});

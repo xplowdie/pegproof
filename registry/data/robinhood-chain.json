@@ -1,0 +1,6271 @@
+[
+  {
+    "ticker": "ABCL",
+    "name": "Abcellera Biologics • Robinhood Token",
+    "underlying": "ABCL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x3139d77ace0cbaa5bdfd38bd1f1911a794af0b0e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x3139d77ace0cbaa5bdfd38bd1f1911a794af0b0e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ADBE",
+    "name": "Adobe • Robinhood Token",
+    "underlying": "ADBE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x232b8ed6377be97813853b0ac104c4cda8378d1b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x232b8ed6377be97813853b0ac104c4cda8378d1b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AEIS",
+    "name": "Advanced Energy • Robinhood Token",
+    "underlying": "AEIS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xfaf9cb261b5fcc1f404bb10cd39c5c6c1974e612",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xfaf9cb261b5fcc1f404bb10cd39c5c6c1974e612.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AEHR",
+    "name": "Aehr • Robinhood Token",
+    "underlying": "AEHR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x5f604fba1162193a4388a5dfa56f556f3e133cc2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x5f604fba1162193a4388a5dfa56f556f3e133cc2.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AVAV",
+    "name": "AeroVironment • Robinhood Token",
+    "underlying": "AVAV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf6290b5e7c26502e2da514c31509849718ea76a5",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf6290b5e7c26502e2da514c31509849718ea76a5.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BABA",
+    "name": "Alibaba • Robinhood Token",
+    "underlying": "BABA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xad25ac6c84d497db898fa1e8387bf6af3532a1c4",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xad25ac6c84d497db898fa1e8387bf6af3532a1c4.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "GOOGL",
+    "name": "Alphabet Class A • Robinhood Token",
+    "underlying": "GOOGL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMZN",
+    "name": "Amazon • Robinhood Token",
+    "underlying": "AMZN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x12f190a9f9d7d37a250758b26824b97ce941bf54",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x12f190a9f9d7d37a250758b26824b97ce941bf54.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMBA",
+    "name": "Ambarella • Robinhood Token",
+    "underlying": "AMBA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x99d9d8663545151603863c5acbd6fc3218899009",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x99d9d8663545151603863c5acbd6fc3218899009.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMC",
+    "name": "AMC Entertainment • Robinhood Token",
+    "underlying": "AMC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x05a3d1cd21d0c88145e82600e62e7e496e0f222b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x05a3d1cd21d0c88145e82600e62e7e496e0f222b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMD",
+    "name": "AMD • Robinhood Token",
+    "underlying": "AMD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x86923f96303d656e4aa86d9d42d1e57ad2023fdc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMKR",
+    "name": "Amkor Technology • Robinhood Token",
+    "underlying": "AMKR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xdd356aa38f40a7b7076755ac854b6fbb1f0d305b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xdd356aa38f40a7b7076755ac854b6fbb1f0d305b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "AAPL",
+    "name": "Apple • Robinhood Token",
+    "underlying": "AAPL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xaf3d76f1834a1d425780943c99ea8a608f8a93f9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "APLD",
+    "name": "Applied Digital • Robinhood Token",
+    "underlying": "APLD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb8dbf92f9741c9ac1c32115e78581f23509916fd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb8dbf92f9741c9ac1c32115e78581f23509916fd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AMAT",
+    "name": "Applied Materials • Robinhood Token",
+    "underlying": "AMAT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x36046893810a7e7fce501229d57dc3fc8c8716d0",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x36046893810a7e7fce501229d57dc3fc8c8716d0.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AAOI",
+    "name": "Applied Optoelectronics • Robinhood Token",
+    "underlying": "AAOI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x521cf887e6531c6f667b5bc4d896e5d9bfe8eb2e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x521cf887e6531c6f667b5bc4d896e5d9bfe8eb2e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "APP",
+    "name": "AppLovin • Robinhood Token",
+    "underlying": "APP",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa249baf1063af884807c1e1400aef7784836917e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa249baf1063af884807c1e1400aef7784836917e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ANET",
+    "name": "Arista • Robinhood Token",
+    "underlying": "ANET",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x28babd556b60e53663b8615036479a29c2cdd1bf",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x28babd556b60e53663b8615036479a29c2cdd1bf.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ASML",
+    "name": "ASML Holding NV • Robinhood Token",
+    "underlying": "ASML",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x47f93d52cbec7c6d2cfc080e154002370a60daea",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x47f93d52cbec7c6d2cfc080e154002370a60daea.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ALAB",
+    "name": "Astera Labs, Inc. • Robinhood Token",
+    "underlying": "ALAB",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x748c32c3ca24edf31ea597db1f3d330a7a6da3dc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x748c32c3ca24edf31ea597db1f3d330a7a6da3dc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ASTS",
+    "name": "AST SpaceMobile • Robinhood Token",
+    "underlying": "ASTS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1af6446f07eb1d97c546afc8c9544cbdf3ad5137",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1af6446f07eb1d97c546afc8c9544cbdf3ad5137.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TEAM",
+    "name": "Atlassian Corporation • Robinhood Token",
+    "underlying": "TEAM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x5b97476b922f3305131b8f0b9d333172e87f4aae",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x5b97476b922f3305131b8f0b9d333172e87f4aae.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AUR",
+    "name": "Aurora Innovation • Robinhood Token",
+    "underlying": "AUR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x373c06c4f7bde527d7dae4ba169e42b55e393ced",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x373c06c4f7bde527d7dae4ba169e42b55e393ced.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AXON",
+    "name": "Axon • Robinhood Token",
+    "underlying": "AXON",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc27dbd474af5181c5a8777903690d8d262d12648",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc27dbd474af5181c5a8777903690d8d262d12648.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "AXTI",
+    "name": "AXT • Robinhood Token",
+    "underlying": "AXTI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x141eea040c2250eec0314e336975e81f85f6585e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x141eea040c2250eec0314e336975e81f85f6585e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BB",
+    "name": "Blackberry • Robinhood Token",
+    "underlying": "BB",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x48e39e56acdba37b09020c0b734a613c9a2f100a",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x48e39e56acdba37b09020c0b734a613c9a2f100a.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BE",
+    "name": "Bloom Energy • Robinhood Token",
+    "underlying": "BE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x822cc93ffd030293e9842c30bbd678f530701867",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x822cc93ffd030293e9842c30bbd678f530701867.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BA",
+    "name": "Boeing • Robinhood Token",
+    "underlying": "BA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4d21483a44bf67a86b77e3da301411880797d452",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4d21483a44bf67a86b77e3da301411880797d452.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "AVGO",
+    "name": "Broadcom • Robinhood Token",
+    "underlying": "AVGO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x156e175dd063a8ce274c50654ef40e0032b3fbcf",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x156e175dd063a8ce274c50654ef40e0032b3fbcf.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CCL",
+    "name": "Carnival Corporation • Robinhood Token",
+    "underlying": "CCL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9651342cea770ae9a2969ba2a52611523146aef9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9651342cea770ae9a2969ba2a52611523146aef9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CVNA",
+    "name": "Carvana • Robinhood Token",
+    "underlying": "CVNA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa4f319104089fe321dc8093c6e707d4fe190a988",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa4f319104089fe321dc8093c6e707d4fe190a988.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CLS",
+    "name": "Celestica • Robinhood Token",
+    "underlying": "CLS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbf449977089c718c004a66c554b26b94ef3ad4de",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xbf449977089c718c004a66c554b26b94ef3ad4de.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "CELH",
+    "name": "Celsius • Robinhood Token",
+    "underlying": "CELH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8cf07c5a878945185d327aaa6e33faa95f95e7bf",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x8cf07c5a878945185d327aaa6e33faa95f95e7bf.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CBRS",
+    "name": "Cerebras Systems • Robinhood Token",
+    "underlying": "CBRS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x5c90450bbb4273d7b2f17cf6917aeb237a569679",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x5c90450bbb4273d7b2f17cf6917aeb237a569679.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CIEN",
+    "name": "Ciena • Robinhood Token",
+    "underlying": "CIEN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x44f6d488021f8233b9416294d1fe9b1fee28382d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x44f6d488021f8233b9416294d1fe9b1fee28382d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "CRCL",
+    "name": "Circle Internet Group • Robinhood Token",
+    "underlying": "CRCL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CSCO",
+    "name": "Cisco Systems • Robinhood Token",
+    "underlying": "CSCO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf543967eebb6f1917992ef0e68de63ab07a5a0da",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf543967eebb6f1917992ef0e68de63ab07a5a0da.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CLSK",
+    "name": "CleanSpark • Robinhood Token",
+    "underlying": "CLSK",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xcbb95bbf36099d34da091dc6fa6f49efa257cee3",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xcbb95bbf36099d34da091dc6fa6f49efa257cee3.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "NET",
+    "name": "Cloudflare, Inc. Class A common stock • Robinhood Token",
+    "underlying": "NET",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x116f00968269b7bfbad4109ce591d6e74c0601d4",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x116f00968269b7bfbad4109ce591d6e74c0601d4.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CLOV",
+    "name": "Clover Health Investments • Robinhood Token",
+    "underlying": "CLOV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x62200915e7deab1ec7f79fb246dadbb80eacddd0",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x62200915e7deab1ec7f79fb246dadbb80eacddd0.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CTSH",
+    "name": "Cognizant • Robinhood Token",
+    "underlying": "CTSH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x63d5a3b6939a33f1e75d8bcd85759858239600db",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x63d5a3b6939a33f1e75d8bcd85759858239600db.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "COHR",
+    "name": "Coherent • Robinhood Token",
+    "underlying": "COHR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x92f9f459f1a9a5ad266b182be7bffd1c6c666894",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x92f9f459f1a9a5ad266b182be7bffd1c6c666894.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "COIN",
+    "name": "Coinbase • Robinhood Token",
+    "underlying": "COIN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x6330d8c3178a418788df01a47479c0ce7ccf450b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FIX",
+    "name": "Comfort Systems • Robinhood Token",
+    "underlying": "FIX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x93dbb1d2dc5d63f4abacff30485273f538df68ac",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x93dbb1d2dc5d63f4abacff30485273f538df68ac.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CEG",
+    "name": "Constellation Energy • Robinhood Token",
+    "underlying": "CEG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xae517a2903e68bd929dfd15be875f8369d53e94a",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xae517a2903e68bd929dfd15be875f8369d53e94a.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CRWV",
+    "name": "CoreWeave • Robinhood Token",
+    "underlying": "CRWV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x5f10a1c971b69e47e059e1dc91901b59b3fb49c3",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x5f10a1c971b69e47e059e1dc91901b59b3fb49c3.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "GLW",
+    "name": "Corning • Robinhood Token",
+    "underlying": "GLW",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7c04e6a3368f2a1de3874f0e80d2e0a1a9915da6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7c04e6a3368f2a1de3874f0e80d2e0a1a9915da6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "COST",
+    "name": "Costco • Robinhood Token",
+    "underlying": "COST",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4ea005168d7f09a7a0ba9d1def21a479950e44c2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4ea005168d7f09a7a0ba9d1def21a479950e44c2.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CRDO",
+    "name": "Credo Technology Group • Robinhood Token",
+    "underlying": "CRDO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4d67253bc223e6b0e104f1084c1fb2b669ddc41b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4d67253bc223e6b0e104f1084c1fb2b669ddc41b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CRWD",
+    "name": "CrowdStrike Holdings • Robinhood Token",
+    "underlying": "CRWD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xea72ecca2d0f6bfa1394dbbcff85b52cd4233931",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xea72ecca2d0f6bfa1394dbbcff85b52cd4233931.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "DDOG",
+    "name": "Datadog • Robinhood Token",
+    "underlying": "DDOG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x27c99fbde9d0d2aa4f4bfb4943f237843ddf6958",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x27c99fbde9d0d2aa4f4bfb4943f237843ddf6958.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "DELL",
+    "name": "Dell • Robinhood Token",
+    "underlying": "DELL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "DOCN",
+    "name": "DigitalOcean • Robinhood Token",
+    "underlying": "DOCN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc02f12b9fe9e707079ec0d546f3050d3f6c1f8bd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc02f12b9fe9e707079ec0d546f3050d3f6c1f8bd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "QBTS",
+    "name": "D-Wave Quantum Inc. Common Stock • Robinhood Token",
+    "underlying": "QBTS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc583c60aef9dc401da72cec1b404743a93cea1cc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc583c60aef9dc401da72cec1b404743a93cea1cc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SATS",
+    "name": "EchoStar • Robinhood Token",
+    "underlying": "SATS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x95052ddcd5dc25641657424a8cf04834997e1730",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x95052ddcd5dc25641657424a8cf04834997e1730.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "ELF",
+    "name": "e.l.f. Beauty • Robinhood Token",
+    "underlying": "ELF",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x39ec44bee4f6a116c6f9b8de566848a985c53c60",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x39ec44bee4f6a116c6f9b8de566848a985c53c60.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "LLY",
+    "name": "Eli Lilly • Robinhood Token",
+    "underlying": "LLY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x8005d266423c7ea827372c9c864491e5786600ea.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "P",
+    "name": "Everpure • Robinhood Token",
+    "underlying": "P",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1cdad396db64bda184d5182a97dd9b3c62100b7d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1cdad396db64bda184d5182a97dd9b3c62100b7d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "XOM",
+    "name": "ExxonMobil Holdings Corporation • Robinhood Token",
+    "underlying": "XOM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf9b46d3d1b22199d4d1025a9cedb540a33f1a2d5",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf9b46d3d1b22199d4d1025a9cedb540a33f1a2d5.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FICO",
+    "name": "Fair Isaac • Robinhood Token",
+    "underlying": "FICO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa48f22a46c0f1c46ca7d111cb6c137c271987180",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa48f22a46c0f1c46ca7d111cb6c137c271987180.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FIG",
+    "name": "Figma • Robinhood Token",
+    "underlying": "FIG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x41f4267525a8aff329540ef24fd83d9044758b33",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x41f4267525a8aff329540ef24fd83d9044758b33.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FLY",
+    "name": "Firefly Aerospace Inc. • Robinhood Token",
+    "underlying": "FLY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x03bc731ffb162cdd7b98d3c6542bfc291126075d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x03bc731ffb162cdd7b98d3c6542bfc291126075d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FISV",
+    "name": "Fiserv • Robinhood Token",
+    "underlying": "FISV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9ece29a4a2397c0a35fb5fa8ee2b9509130a98cc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9ece29a4a2397c0a35fb5fa8ee2b9509130a98cc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FLNC",
+    "name": "Fluence Energy • Robinhood Token",
+    "underlying": "FLNC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x282e87451e10fa6679bc7d76c69be44cd3fc777c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x282e87451e10fa6679bc7d76c69be44cd3fc777c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "F",
+    "name": "Ford Motor • Robinhood Token",
+    "underlying": "F",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x25c288e6d899b9bc30160965ad9644c67e73be0c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x25c288e6d899b9bc30160965ad9644c67e73be0c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FTNT",
+    "name": "Fortinet • Robinhood Token",
+    "underlying": "FTNT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x3fb8976980d486084b2eb4a404bd12e72823958f",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x3fb8976980d486084b2eb4a404bd12e72823958f.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "FUTU",
+    "name": "Futu Holdings • Robinhood Token",
+    "underlying": "FUTU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xeb30663bdff0622ef4e4e5cbb4e975f19f33f51d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xeb30663bdff0622ef4e4e5cbb4e975f19f33f51d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "GLXY",
+    "name": "Galaxy Digital Inc. • Robinhood Token",
+    "underlying": "GLXY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x2d427692e928fa156ec22acfabafa0447c5805b7",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x2d427692e928fa156ec22acfabafa0447c5805b7.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "GME",
+    "name": "GameStop • Robinhood Token",
+    "underlying": "GME",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1b0e319c6a659f002271b69db8a7df2f911c153e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1b0e319c6a659f002271b69db8a7df2f911c153e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "GEV",
+    "name": "GE Vernova • Robinhood Token",
+    "underlying": "GEV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x94b8aae43a1ccc08aa64b7d1f29b4d920af4a0c9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x94b8aae43a1ccc08aa64b7d1f29b4d920af4a0c9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "GE",
+    "name": "General Electric • Robinhood Token",
+    "underlying": "GE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x63b814ddbd6bf339f25fed8c36158a008d5b373e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x63b814ddbd6bf339f25fed8c36158a008d5b373e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "HIMS",
+    "name": "Hims & Hers Health • Robinhood Token",
+    "underlying": "HIMS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xccee82fe024c36fa15e1005ede3e9e4787e23d09",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xccee82fe024c36fa15e1005ede3e9e4787e23d09.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "HWM",
+    "name": "Howmet Aerospace • Robinhood Token",
+    "underlying": "HWM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xaea445c5f3db1a462998ccc422a875a361ee5d99",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xaea445c5f3db1a462998ccc422a875a361ee5d99.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "HPE",
+    "name": "HP Enterprise • Robinhood Token",
+    "underlying": "HPE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x59dd09d4900c2e4b5f75b7c0d4e6796fcc234cb1",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x59dd09d4900c2e4b5f75b7c0d4e6796fcc234cb1.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "HII",
+    "name": "Huntington Ingalls • Robinhood Token",
+    "underlying": "HII",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xeb61c0ed490a367d4e3631ccf8a74b3bfc7e775d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xeb61c0ed490a367d4e3631ccf8a74b3bfc7e775d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "IBM",
+    "name": "IBM • Robinhood Token",
+    "underlying": "IBM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x980dcf6766fa79f5cf0c4aadb3ab477ff15a9619",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x980dcf6766fa79f5cf0c4aadb3ab477ff15a9619.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "IBRX",
+    "name": "ImmunityBio, • Robinhood Token",
+    "underlying": "IBRX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7c148f74ac7445d1f28366b7fcdc6792a9fcd0cf",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7c148f74ac7445d1f28366b7fcdc6792a9fcd0cf.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "INFQ",
+    "name": "Infleqtion • Robinhood Token",
+    "underlying": "INFQ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb853bc83a753342a4f8320ea680b4b1e84118d21",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb853bc83a753342a4f8320ea680b4b1e84118d21.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "INOD",
+    "name": "Innodata • Robinhood Token",
+    "underlying": "INOD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf1953dab6fad537488d5a022361ffaa8b4c95ec6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf1953dab6fad537488d5a022361ffaa8b4c95ec6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "INTC",
+    "name": "Intel • Robinhood Token",
+    "underlying": "INTC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc72b96e0e48ecd4dc75e1e45396e26300bc39681.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "INTU",
+    "name": "Intuit • Robinhood Token",
+    "underlying": "INTU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x56d23bee5f41a7120170b0c603dae30128e460e9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x56d23bee5f41a7120170b0c603dae30128e460e9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "LUNR",
+    "name": "Intuitive Machines • Robinhood Token",
+    "underlying": "LUNR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa5d4968421ba94814be3b136b15cf422101ac1a3",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa5d4968421ba94814be3b136b15cf422101ac1a3.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "QQQ",
+    "name": "Invesco QQQ • Robinhood Token",
+    "underlying": "QQQ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xd5f3879160bc7c32ebb4dc785f8a4f505888de68.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SPMO",
+    "name": "Invesco S&P 500 Momentum ETF • Robinhood Token",
+    "underlying": "SPMO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xad622320e520de39e72d41ef07438c3fd3354875",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xad622320e520de39e72d41ef07438c3fd3354875.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "IONQ",
+    "name": "IonQ • Robinhood Token",
+    "underlying": "IONQ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x558378e000d634a36593e338ebacdd6207640efe",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x558378e000d634a36593e338ebacdd6207640efe.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "IREN",
+    "name": "IREN Limited • Robinhood Token",
+    "underlying": "IREN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf0ab0c93be6f41369d302e55db1a96b3c430212d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf0ab0c93be6f41369d302e55db1a96b3c430212d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "INDA",
+    "name": "iShares MSCI India ETF • Robinhood Token",
+    "underlying": "INDA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xacef2e09adb47ad6abebad9ff06689e60615c2b6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xacef2e09adb47ad6abebad9ff06689e60615c2b6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "EWT",
+    "name": "iShares MSCI Taiwan Capped ETF • Robinhood Token",
+    "underlying": "EWT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1c690498150252222c275a5ced69d3a6b1f52d5e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1c690498150252222c275a5ced69d3a6b1f52d5e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SGOV",
+    "name": "iShares 0-3 Month Treasury Bond • Robinhood Token",
+    "underlying": "SGOV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x92fd66527192e3e61d4ddd13322aa222de86f9b5",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x92fd66527192e3e61d4ddd13322aa222de86f9b5.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "EWY",
+    "name": "iShares MSCI South Korea fund • Robinhood Token",
+    "underlying": "EWY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7f0abef0c07280f82c6a08ead09ded6bae2c13fc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7f0abef0c07280f82c6a08ead09ded6bae2c13fc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SOXX",
+    "name": "iShares Semiconductor ETF • Robinhood Token",
+    "underlying": "SOXX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SLV",
+    "name": "iShares Silver Trust • Robinhood Token",
+    "underlying": "SLV",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x411efb0e7f985935daec3d4c3ebaea0d0ad7d89f",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x411efb0e7f985935daec3d4c3ebaea0d0ad7d89f.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "JBL",
+    "name": "Jabil Inc. • Robinhood Token",
+    "underlying": "JBL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xeaf2512dfc1beac608f8794b3793cd4e02894aa6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xeaf2512dfc1beac608f8794b3793cd4e02894aa6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "JOBY",
+    "name": "Joby Aviation • Robinhood Token",
+    "underlying": "JOBY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb334c5ce741b80b5b671f47f5c269cb193fe8e24",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb334c5ce741b80b5b671f47f5c269cb193fe8e24.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "JNJ",
+    "name": "Johnson & Johnson • Robinhood Token",
+    "underlying": "JNJ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x03dfbbe0ac4e7bcdafd08ed41a400326b77d8c80",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x03dfbbe0ac4e7bcdafd08ed41a400326b77d8c80.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "KLAC",
+    "name": "KLA • Robinhood Token",
+    "underlying": "KLAC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x96b933c74ecb4a0926b9210cef7b743ef46be2e9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x96b933c74ecb4a0926b9210cef7b743ef46be2e9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "KSS",
+    "name": "Kohls Corporation • Robinhood Token",
+    "underlying": "KSS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x12e3c047bf9aecaf9ddc98c05c31bfd1dd043993",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x12e3c047bf9aecaf9ddc98c05c31bfd1dd043993.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "KTOS",
+    "name": "Kratos Defense & Security Solutions • Robinhood Token",
+    "underlying": "KTOS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7fd06a4d81ccfa3f351394e144d5191874c31313",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7fd06a4d81ccfa3f351394e144d5191874c31313.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "LHX",
+    "name": "L3Harris • Robinhood Token",
+    "underlying": "LHX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x48d60243c66437c6ac3c2495be94747aed5dfe25",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x48d60243c66437c6ac3c2495be94747aed5dfe25.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "LRCX",
+    "name": "Lam Research Corp • Robinhood Token",
+    "underlying": "LRCX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x57b0030166db0c31690d1a5aa167e2e26e2c29a4",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x57b0030166db0c31690d1a5aa167e2e26e2c29a4.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "LMT",
+    "name": "Lockheed • Robinhood Token",
+    "underlying": "LMT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x329fcaceb9ad6f9580dd5f643fed0646900d043c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x329fcaceb9ad6f9580dd5f643fed0646900d043c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "LULU",
+    "name": "Lululemon • Robinhood Token",
+    "underlying": "LULU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4e62068525ab11fe768e29dfd00ef909b9803016",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4e62068525ab11fe768e29dfd00ef909b9803016.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "LITE",
+    "name": "Lumentum • Robinhood Token",
+    "underlying": "LITE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8ef20885f94e3d9bc7eb3080279188bd5ed7c08c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x8ef20885f94e3d9bc7eb3080279188bd5ed7c08c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MTSI",
+    "name": "MACOM • Robinhood Token",
+    "underlying": "MTSI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc93f4d80e268ab922e871bd169156c3cc41894e6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc93f4d80e268ab922e871bd169156c3cc41894e6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "MRVL",
+    "name": "Marvell Technology • Robinhood Token",
+    "underlying": "MRVL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x62fd0668e10d8b72339be2dcf7643001688ff13b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x62fd0668e10d8b72339be2dcf7643001688ff13b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MXL",
+    "name": "MaxLinear • Robinhood Token",
+    "underlying": "MXL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x48961813349333209994750ffa89b3c5c22ec969",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x48961813349333209994750ffa89b3c5c22ec969.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "META",
+    "name": "Meta Platforms • Robinhood Token",
+    "underlying": "META",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc0d6457c16cc70d6790dd43521c899c87ce02f35",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc0d6457c16cc70d6790dd43521c899c87ce02f35.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MU",
+    "name": "Micron Technology • Robinhood Token",
+    "underlying": "MU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xff080c8ce2e5feadaca0da81314ae59d232d4afd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MSFT",
+    "name": "Microsoft • Robinhood Token",
+    "underlying": "MSFT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xe93237c50d904957cf27e7b1133b510c669c2e74",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xe93237c50d904957cf27e7b1133b510c669c2e74.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MRNA",
+    "name": "Moderna • Robinhood Token",
+    "underlying": "MRNA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x43b07d15ce533bec5476d70c22a78a1b2b662155",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x43b07d15ce533bec5476d70c22a78a1b2b662155.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MOD",
+    "name": "Modine • Robinhood Token",
+    "underlying": "MOD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc6cbad1016b38b797610c25e1dc7d95988b1f362",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc6cbad1016b38b797610c25e1dc7d95988b1f362.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MDB",
+    "name": "MongoDB • Robinhood Token",
+    "underlying": "MDB",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xddf2266b79abf0b48898959b0ed6e6adf512be74",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xddf2266b79abf0b48898959b0ed6e6adf512be74.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MPWR",
+    "name": "Monolithic Power Systems • Robinhood Token",
+    "underlying": "MPWR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x52d50d0280ad1054b43f052bd70a49a212a1b128",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x52d50d0280ad1054b43f052bd70a49a212a1b128.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "NNE",
+    "name": "Nano Nuclear Energy • Robinhood Token",
+    "underlying": "NNE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbef75684c43c4ea7bd18dd532a2244674ee8b926",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xbef75684c43c4ea7bd18dd532a2244674ee8b926.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "NAVN",
+    "name": "Navan • Robinhood Token",
+    "underlying": "NAVN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf7181b63fdb858558a74ba96bc42732684cd7965",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf7181b63fdb858558a74ba96bc42732684cd7965.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "NVTS",
+    "name": "Navitas Semiconductor • Robinhood Token",
+    "underlying": "NVTS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbe6702d7b70315376dc48a3293f24f0982f86386",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xbe6702d7b70315376dc48a3293f24f0982f86386.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "NBIS",
+    "name": "Nebius Group • Robinhood Token",
+    "underlying": "NBIS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9d9c6684f596f66a64c030b93a886d51fd4d7931",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9d9c6684f596f66a64c030b93a886d51fd4d7931.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "NFLX",
+    "name": "Netflix • Robinhood Token",
+    "underlying": "NFLX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xe0444ef8bf4ed74f74fd73686e2ddf4c1c5591e8",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xe0444ef8bf4ed74f74fd73686e2ddf4c1c5591e8.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "NU",
+    "name": "Nu • Robinhood Token",
+    "underlying": "NU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x408c14038a04f7bd235329e26d2bf569ee20e250",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x408c14038a04f7bd235329e26d2bf569ee20e250.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SMR",
+    "name": "NuScale Power • Robinhood Token",
+    "underlying": "SMR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1eebee7f74517e0279dfb09d25b0407beec3fdd6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1eebee7f74517e0279dfb09d25b0407beec3fdd6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "NVDA",
+    "name": "NVIDIA • Robinhood Token",
+    "underlying": "NVDA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "OKLO",
+    "name": "Oklo • Robinhood Token",
+    "underlying": "OKLO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8b2f88497f15a18e9d4ffa1a8ffb8538399ae774",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x8b2f88497f15a18e9d4ffa1a8ffb8538399ae774.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "ON",
+    "name": "ON Semiconductor • Robinhood Token",
+    "underlying": "ON",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbbd09f72b025360fee5c928053dca6248d35be54",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xbbd09f72b025360fee5c928053dca6248d35be54.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ONTO",
+    "name": "Onto Innovation • Robinhood Token",
+    "underlying": "ONTO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8ff63eaeee3fe54ba450c4f5538064ec5a893aef",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x8ff63eaeee3fe54ba450c4f5538064ec5a893aef.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "ORCL",
+    "name": "Oracle • Robinhood Token",
+    "underlying": "ORCL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb0992820e760d836549ba69bc7598b4af75dee03",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb0992820e760d836549ba69bc7598b4af75dee03.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "OUST",
+    "name": "Ouster • Robinhood Token",
+    "underlying": "OUST",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x40e7a279850e443f582059ae5dc1c3b6563e6395",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x40e7a279850e443f582059ae5dc1c3b6563e6395.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "PLTR",
+    "name": "Palantir Technologies • Robinhood Token",
+    "underlying": "PLTR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x894e1ec2d74ffe5aef8dc8a9e84686accb964f2a",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x894e1ec2d74ffe5aef8dc8a9e84686accb964f2a.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PANW",
+    "name": "Palo Alto Networks • Robinhood Token",
+    "underlying": "PANW",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb039597ed45cba7b6e2fb9e8be51802969cee5be",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb039597ed45cba7b6e2fb9e8be51802969cee5be.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PENG",
+    "name": "Penguin Solutions • Robinhood Token",
+    "underlying": "PENG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9b23573b156b52565012f5ce02cdf60afbaa70be",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9b23573b156b52565012f5ce02cdf60afbaa70be.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PR",
+    "name": "Permian Resources • Robinhood Token",
+    "underlying": "PR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4189f0c66ebbb0bfef1c31f763131361ef32f77c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4189f0c66ebbb0bfef1c31f763131361ef32f77c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PFE",
+    "name": "Pfizer • Robinhood Token",
+    "underlying": "PFE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7066a64c24e4206cd62e83bf198c1e7eb361f51e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7066a64c24e4206cd62e83bf198c1e7eb361f51e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PL",
+    "name": "Planet Labs • Robinhood Token",
+    "underlying": "PL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xaa4d64474c172010ab57719cb9951e6142a100d3",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xaa4d64474c172010ab57719cb9951e6142a100d3.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "POET",
+    "name": "POET Technologies • Robinhood Token",
+    "underlying": "POET",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xcf6b2d875361be807eafa57458c80f28521f9333",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xcf6b2d875361be807eafa57458c80f28521f9333.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "POWL",
+    "name": "Powell Industries • Robinhood Token",
+    "underlying": "POWL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x237c16d66590f67b886d978acd362eaead8b18c7",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x237c16d66590f67b886d978acd362eaead8b18c7.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "QCOM",
+    "name": "Qualcomm • Robinhood Token",
+    "underlying": "QCOM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0f17206447090e464c277571124dd2688e48aea9",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x0f17206447090e464c277571124dd2688e48aea9.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PWR",
+    "name": "Quanta • Robinhood Token",
+    "underlying": "PWR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9ab02ead789b6903c3c44d0ed32f9c707cdf12fd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9ab02ead789b6903c3c44d0ed32f9c707cdf12fd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "QUBT",
+    "name": "Quantum Computing • Robinhood Token",
+    "underlying": "QUBT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x59818904ab4ce163b3ce4ffb64f2d6ca02c434b4",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x59818904ab4ce163b3ce4ffb64f2d6ca02c434b4.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RCAT",
+    "name": "Red Cat • Robinhood Token",
+    "underlying": "RCAT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xfde6b5d9bb419b10c23268c74e369abff39c0460",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xfde6b5d9bb419b10c23268c74e369abff39c0460.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RDDT",
+    "name": "Reddit • Robinhood Token",
+    "underlying": "RDDT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x05b37fb53a299a1b874a619e1c4c404d52c36f4c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x05b37fb53a299a1b874a619e1c4c404d52c36f4c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RDW",
+    "name": "Redwire • Robinhood Token",
+    "underlying": "RDW",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x92ef19e82bd8ff36661de838d5eae7e5cef0effe",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x92ef19e82bd8ff36661de838d5eae7e5cef0effe.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "RGTI",
+    "name": "Rigetti Computing • Robinhood Token",
+    "underlying": "RGTI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x284358abc07f9359f19f4b5b4ac91901be2597ba",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x284358abc07f9359f19f4b5b4ac91901be2597ba.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "RIVN",
+    "name": "Rivian Automotive • Robinhood Token",
+    "underlying": "RIVN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb1bf26c1d20ff267a4f93550d1e0d06ac40a114b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb1bf26c1d20ff267a4f93550d1e0d06ac40a114b.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RBLX",
+    "name": "Roblox • Robinhood Token",
+    "underlying": "RBLX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf0c4bf4c582cb3836e98394b1d4e7b7281101be8",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf0c4bf4c582cb3836e98394b1d4e7b7281101be8.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RKLB",
+    "name": "Rocket Lab Corporation • Robinhood Token",
+    "underlying": "RKLB",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x3b14c39e89d60d627b42a1a4ca45b5bb45fc12e2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x3b14c39e89d60d627b42a1a4ca45b5bb45fc12e2.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "CRM",
+    "name": "Salesforce • Robinhood Token",
+    "underlying": "CRM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd95b44124e475743a7589e68f3d74008a5536d44",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xd95b44124e475743a7589e68f3d74008a5536d44.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SNDK",
+    "name": "Sandisk Corporation • Robinhood Token",
+    "underlying": "SNDK",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb90a19ff0af67f7779aff50a882a9cff42446400",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb90a19ff0af67f7779aff50a882a9cff42446400.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SCHD",
+    "name": "Schwab US Dividend Equity ETF • Robinhood Token",
+    "underlying": "SCHD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd63abb2c13d7a8421a8017a712802053568e3c1d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xd63abb2c13d7a8421a8017a712802053568e3c1d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SLS",
+    "name": "SELLAS Life Sciences • Robinhood Token",
+    "underlying": "SLS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x285b231728c7e4333799183df1094d775246a535",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x285b231728c7e4333799183df1094d775246a535.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "NOW",
+    "name": "ServiceNow • Robinhood Token",
+    "underlying": "NOW",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0c3260af4b8f13a69c4c2dfb84fd667890cdfa14",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x0c3260af4b8f13a69c4c2dfb84fd667890cdfa14.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SHOP",
+    "name": "Shopify • Robinhood Token",
+    "underlying": "SHOP",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf53f66751b1eff985311b693531e3290f600c410",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf53f66751b1eff985311b693531e3290f600c410.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SIMO",
+    "name": "Silicon Motion • Robinhood Token",
+    "underlying": "SIMO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x77e655e37f4d913fb9540e0d541d824171a60e81",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x77e655e37f4d913fb9540e0d541d824171a60e81.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SKHY",
+    "name": "SK hynix Inc. American Depositary Shares • Robinhood Token",
+    "underlying": "SKHY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x84cab63bc87912e71ad199ff14a0ba45de68fef8",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x84cab63bc87912e71ad199ff14a0ba45de68fef8.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SNAP",
+    "name": "Snap • Robinhood Token",
+    "underlying": "SNAP",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf6589f11bc40b669e584073f428b05562f568733",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf6589f11bc40b669e584073f428b05562f568733.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SNOW",
+    "name": "Snowflake • Robinhood Token",
+    "underlying": "SNOW",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xba0cab75495255d0cb58e22b648bfed4ecd1f47e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xba0cab75495255d0cb58e22b648bfed4ecd1f47e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SOFI",
+    "name": "SoFi Technologies • Robinhood Token",
+    "underlying": "SOFI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x98e75885157c80992a8d41b696d8c9c6fb30a926",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x98e75885157c80992a8d41b696d8c9c6fb30a926.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SOUN",
+    "name": "SoundHound AI • Robinhood Token",
+    "underlying": "SOUN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x6e3dfd9f7e1649baa14d25cac18c94d62db10a54",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x6e3dfd9f7e1649baa14d25cac18c94d62db10a54.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SPCX",
+    "name": "Space Exploration Technologies Corp. Class A Common Stock • Robinhood Token",
+    "underlying": "SPCX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SPY",
+    "name": "SPDR S&P 500 ETF Trust • Robinhood Token",
+    "underlying": "SPY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x117cc2133c37b721f49de2a7a74833232b3b4c0c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "XLK",
+    "name": "State Street Technology Select Sector SPDR ETF • Robinhood Token",
+    "underlying": "XLK",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x15cd20759ce7f3285c29a319de2d1a2e098c6f43",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x15cd20759ce7f3285c29a319de2d1a2e098c6f43.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "MSTR",
+    "name": "Strategy Inc. • Robinhood Token",
+    "underlying": "MSTR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xec262a75e413fafd0df80480274532c79d42da09",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xec262a75e413fafd0df80480274532c79d42da09.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "RUN",
+    "name": "Sunrun • Robinhood Token",
+    "underlying": "RUN",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x756bc80af765c82da966a788858d65adf14f3793",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x756bc80af765c82da966a788858d65adf14f3793.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SMCI",
+    "name": "Super Micro Computer • Robinhood Token",
+    "underlying": "SMCI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc01aa1fecec0605b13bc84874ff7256c0f5f562a",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xc01aa1fecec0605b13bc84874ff7256c0f5f562a.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TE",
+    "name": "T1 Energy • Robinhood Token",
+    "underlying": "TE",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb1969f6604ca1ae7a2cd3f1827876e914594ca2d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb1969f6604ca1ae7a2cd3f1827876e914594ca2d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TSM",
+    "name": "Taiwan Semiconductor Manufacturing • Robinhood Token",
+    "underlying": "TSM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x58ffe4a942d3885baa22d7520691f611ef09e7aa",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x58ffe4a942d3885baa22d7520691f611ef09e7aa.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TTWO",
+    "name": "Take-Two Interactive Software • Robinhood Token",
+    "underlying": "TTWO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x5e81213613b6b86eab4c6c50d718d34359459786",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x5e81213613b6b86eab4c6c50d718d34359459786.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TEM",
+    "name": "Tempus AI • Robinhood Token",
+    "underlying": "TEM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xb1cc0ec7db69cf43539119814df40071b9d61793",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xb1cc0ec7db69cf43539119814df40071b9d61793.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TER",
+    "name": "Teradyne • Robinhood Token",
+    "underlying": "TER",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x2778c5024d5ca2cdb0f8ead671ffc69963adcd9c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x2778c5024d5ca2cdb0f8ead671ffc69963adcd9c.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "WULF",
+    "name": "TeraWulf • Robinhood Token",
+    "underlying": "WULF",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x348be1a8663f15edde5cdf8a96bb69078f7ab6fd",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x348be1a8663f15edde5cdf8a96bb69078f7ab6fd.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TSLA",
+    "name": "Tesla • Robinhood Token",
+    "underlying": "TSLA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x322f0929c4625ed5bad873c95208d54e1c003b2d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x322f0929c4625ed5bad873c95208d54e1c003b2d.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TSEM",
+    "name": "Tower Semiconductor • Robinhood Token",
+    "underlying": "TSEM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x89776d4cd68193597a2fc132cfac1fde36ccea8a",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x89776d4cd68193597a2fc132cfac1fde36ccea8a.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "TTD",
+    "name": "Trade Desk • Robinhood Token",
+    "underlying": "TTD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0b5fb4031cae9163db10b169ee72685f0edc8545",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x0b5fb4031cae9163db10b169ee72685f0edc8545.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "DJT",
+    "name": "Trump Media & Technology Group • Robinhood Token",
+    "underlying": "DJT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x1d11f0496982706c5e14a514d4e79f2e6bde4516",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x1d11f0496982706c5e14a514d4e79f2e6bde4516.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "PATH",
+    "name": "UiPath • Robinhood Token",
+    "underlying": "PATH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xfb2664f07b6aadd29ea7a59d8859b1aeb8645cda",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xfb2664f07b6aadd29ea7a59d8859b1aeb8645cda.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "UNH",
+    "name": "UnitedHealth • Robinhood Token",
+    "underlying": "UNH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xcf364ea52787e289de6f32077834056e3e70d6a8",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xcf364ea52787e289de6f32077834056e3e70d6a8.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "UMC",
+    "name": "United Microelectronics • Robinhood Token",
+    "underlying": "UMC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0e6e67ba88e7b5d9b67636a215c76779b948de79",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x0e6e67ba88e7b5d9b67636a215c76779b948de79.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "USO",
+    "name": "United States Oil Fund • Robinhood Token",
+    "underlying": "USO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "UPS",
+    "name": "UPS • Robinhood Token",
+    "underlying": "UPS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf23250dac154d05bb671cb0d0ebef3c635c79ce2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf23250dac154d05bb671cb0d0ebef3c635c79ce2.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "USAR",
+    "name": "USA Rare Earth • Robinhood Token",
+    "underlying": "USAR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd917b029c761d264c6a312bbbcda868658ef86a6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xd917b029c761d264c6a312bbbcda868658ef86a6.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "SMH",
+    "name": "VanEck Semiconductor ETF • Robinhood Token",
+    "underlying": "SMH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x072f979c2cac8e1391b0162a87fee094bf8744a0",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x072f979c2cac8e1391b0162a87fee094bf8744a0.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "VTI",
+    "name": "Vanguard Morningstar Total Stock Market ETF • Robinhood Token",
+    "underlying": "VTI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0594134df3f171a354d9c85ebd65b7a6148f6d09",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x0594134df3f171a354d9c85ebd65b7a6148f6d09.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BND",
+    "name": "Vanguard Total Bond Market ETF • Robinhood Token",
+    "underlying": "BND",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x2f62fc9fabb470c690f141c28340ed832bb27020",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x2f62fc9fabb470c690f141c28340ed832bb27020.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "VRT",
+    "name": "Vertiv • Robinhood Token",
+    "underlying": "VRT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xfa78c12e6488814a0262e4e802749a4a737d5fb7",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xfa78c12e6488814a0262e4e802749a4a737d5fb7.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "VSAT",
+    "name": "ViaSat • Robinhood Token",
+    "underlying": "VSAT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x26dcbfb34fc83cabd6990f449674efdc6097ff85",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x26dcbfb34fc83cabd6990f449674efdc6097ff85.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "VICR",
+    "name": "Vicor • Robinhood Token",
+    "underlying": "VICR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x6006ed4b2f94110851ff7509d97d034f0eed9226",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x6006ed4b2f94110851ff7509d97d034f0eed9226.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "VST",
+    "name": "Vistra • Robinhood Token",
+    "underlying": "VST",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x561e2a49212b7ccf47f2744ccb83e200722fadbc",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x561e2a49212b7ccf47f2744ccb83e200722fadbc.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "BULL",
+    "name": "Webull • Robinhood Token",
+    "underlying": "BULL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xcef9027c7d6985b85f0ba431125073529a947a68",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xcef9027c7d6985b85f0ba431125073529a947a68.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "WDC",
+    "name": "Western Digital • Robinhood Token",
+    "underlying": "WDC",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xf52597345a8edf418bc4071b4a35112472277d3e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xf52597345a8edf418bc4071b4a35112472277d3e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "WYFI",
+    "name": "WhiteFiber, Inc. • Robinhood Token",
+    "underlying": "WYFI",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9e7abd3c9139d14e4c86dce0e455aab7a0c2fb3e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x9e7abd3c9139d14e4c86dce0e455aab7a0c2fb3e.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "WDAY",
+    "name": "Workday • Robinhood Token",
+    "underlying": "WDAY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x82da4646242e1d962e96e932269dc644c94a9caa",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x82da4646242e1d962e96e932269dc644c94a9caa.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "XNDU",
+    "name": "Xanadu Quantum • Robinhood Token",
+    "underlying": "XNDU",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa8eb3bccbf2017ee7cbfb652eb51cf2e1b153289",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0xa8eb3bccbf2017ee7cbfb652eb51cf2e1b153289.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "ZM",
+    "name": "Zoom • Robinhood Token",
+    "underlying": "ZM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x44c4f142009036cf477ed2d09932051843137cf1",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x44c4f142009036cf477ed2d09932051843137cf1.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ]
+  },
+  {
+    "ticker": "ZS",
+    "name": "Zscaler • Robinhood Token",
+    "underlying": "ZS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x7dc013eb55e436f30d7ed1afe4e36d6e45e3c3f7",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-02",
+    "sources": [
+      {
+        "url": "https://cdn.robinhood.com/ncw_assets/logos/0x7dc013eb55e436f30d7ed1afe4e36d6e45e3c3f7.png",
+        "as_of": "2026-09-02"
+      }
+    ],
+    "redemption_addresses": []
+  },
+  {
+    "ticker": "GLD",
+    "name": "SPDR Gold Trust • Robinhood Token",
+    "underlying": "GLD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-09",
+    "sources": [
+      {
+        "url": "discovered via treasury-mint scan (listed ~2026-09-08)",
+        "as_of": "2026-09-09"
+      }
+    ]
+  },
+  {
+    "ticker": "SHY",
+    "name": "iShares 1-3 Year Treasury Bond ETF • Robinhood Token",
+    "underlying": "SHY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbe274710bf3d9567e1b290ef6a5f9f90ca016fd8",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94"
+    ],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "rpc-only",
+    "status": "active",
+    "first_seen": "2026-09-09",
+    "sources": [
+      {
+        "url": "discovered via treasury-mint scan (listed ~2026-09-08)",
+        "as_of": "2026-09-09"
+      }
+    ]
+  },
+  {
+    "ticker": "ZETA",
+    "name": "Zeta Global • Robinhood Token",
+    "underlying": "ZETA",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xe674c5c071821f48bb2d12cadb83617eff438f9e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-26",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-26"
+      }
+    ]
+  },
+  {
+    "ticker": "V",
+    "name": "Visa • Robinhood Token",
+    "underlying": "V",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9bff87700337babf5099e99f322f888dafb1d551",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "JPM",
+    "name": "JPMorgan Chase • Robinhood Token",
+    "underlying": "JPM",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x07c44da0848960bff894f17584db8b2f60b2409e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "MCD",
+    "name": "McDonald's • Robinhood Token",
+    "underlying": "MCD",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x2fdaa4604f10f4ae7f66fa48a174bcd25b1ece20",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "GDX",
+    "name": "VanEck Gold Miners ETF • Robinhood Token",
+    "underlying": "GDX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbdfa7a06458aa26b8e736e0fc87ad37c3bb8ac2e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "PYPL",
+    "name": "PayPal • Robinhood Token",
+    "underlying": "PYPL",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xa45abdc77918f7b9199b022eee400c0bc5712bd2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "BMNR",
+    "name": "BitMine Immersion Technologies • Robinhood Token",
+    "underlying": "BMNR",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9a7842eded60b0fe1e03eec342c82a397c821ed0",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "DIS",
+    "name": "Disney • Robinhood Token",
+    "underlying": "DIS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x501b1b3b79750313ad2c4cccd08586c4c17d7283",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "UBER",
+    "name": "Uber • Robinhood Token",
+    "underlying": "UBER",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbd335aa5a1693f0121a5c0ef18a080e9958da78b",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-10-29",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic, PBC Class A Common Stock • Robinhood Token",
+    "underlying": "ANT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "treasury",
+    "treasury_addresses": [
+      "0xcfaece2151502da2a21d47234ae1f08618a60a94",
+      "0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616"
+    ],
+    "redemption_addresses": [
+      "0xa8553db0049fc6843c0d00d0efc08d31848e3c74"
+    ],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-11-20",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "ticker": "TTEQ",
+    "name": "T. Rowe Price Exchange-Traded Funds, Inc. T. Rowe Price Technology ETF • Robinhood Token",
+    "underlying": "TTEQ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x80e10255a83b257f5a8674d363f547842aa53b8e",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-11-20",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-11-20"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "pegproof-collector",
+  "account_id": "<your-cloudflare-account-id>",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pegproof", "database_id": "<your-d1-database-id>" }
+  ],
+  "vars": {
+    "RH_RPC": "https://rpc.mainnet.chain.robinhood.com",
+    "ANCHOR_MODE": "alchemy-finalized",
+    "RELAY_WORKFLOW": "xplowdie/pegproof-ops/cron-relay.yml",
+    "HYPERSYNC_RH_URL": "https://4663.hypersync.xyz/query"
+  }
+}

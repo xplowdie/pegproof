@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pegproof/pegproof",
+  "description": "Free stock token checks: address lookups across issuers, supply and events on Robinhood Chain",
+  "version": "1.3.0",
+  "websiteUrl": "https://pegproof.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pegproof.com/mcp"
+    }
+  ]
+}

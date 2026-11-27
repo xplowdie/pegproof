@@ -1,0 +1,145 @@
+import { describe, it, expect } from 'vitest';
+import { VERIFY_SCRIPT } from '../api/src/render/token-page.js';
+import { CHART_RANGES_JS, TABLE_SCRIPT, TICK_LABELS_JS } from '../api/src/render/chart-assets.js';
+
+/**
+ * Inline page scripts run against small stand-ins for the elements they touch. Plain Node,
+ * because the Workers runtime the api suite runs in refuses code built from strings.
+ */
+interface FakeEl {
+  attrs: Map<string, string>;
+  classes: Set<string>;
+  hidden: boolean;
+  tabIndex: number;
+  textContent: string;
+  listeners: Map<string, (e: unknown) => void>;
+  getAttribute: (k: string) => string | null;
+  setAttribute: (k: string, v: string) => void;
+  classList: { toggle: (c: string, on?: boolean) => void; contains: (c: string) => boolean };
+  addEventListener: (t: string, f: (e: unknown) => void) => void;
+  querySelector: (s: string) => FakeEl | null;
+  click: () => void;
+}
+
+function el(attrs: Record<string, string> = {}, children: Record<string, FakeEl> = {}): FakeEl {
+  const e: FakeEl = {
+    attrs: new Map(Object.entries(attrs)),
+    classes: new Set(),
+    hidden: false,
+    tabIndex: -1,
+    textContent: '',
+    listeners: new Map(),
+    getAttribute: (k) => e.attrs.get(k) ?? null,
+    setAttribute: (k, v) => void e.attrs.set(k, v),
+    classList: {
+      toggle: (c, on) => void ((on ?? !e.classes.has(c)) ? e.classes.add(c) : e.classes.delete(c)),
+      contains: (c) => e.classes.has(c),
+    },
+    addEventListener: (t, f) => void e.listeners.set(t, f),
+    querySelector: (s) => children[s] ?? null,
+    click: () => e.listeners.get('click')?.({}),
+  };
+  return e;
+}
+
+function verifyBox() {
+  const terms = [el({ 'data-term': 'supply', 'data-name': 'token supply' }), el({ 'data-term': 'mult', 'data-name': 'multiplier' })];
+  const calls = [el({ 'data-terms': 'supply shares value' }), el({ 'data-terms': 'mult shares' })];
+  const selName = el();
+  const sel = el({}, { b: selName });
+  sel.hidden = true;
+  const box = el();
+  const all: Record<string, FakeEl[]> = { '.call[data-terms]': calls, '.term[data-term]': terms, '.expect input[type=checkbox]': [] };
+  const q = (s: string) => (s === '.eq-sel' ? sel : null);
+  Object.assign(box, { querySelector: q, querySelectorAll: (s: string) => all[s] ?? [] });
+  new Function('document', VERIFY_SCRIPT)({ getElementById: (id: string) => (id === 'verify' ? box : null) });
+  return { terms, calls, sel };
+}
+
+describe('Verify it yourself: picking a figure', () => {
+  it('shows only the calls behind the picked figure', () => {
+    const { terms, calls, sel } = verifyBox();
+    terms[1].click();
+    expect(calls.map((c) => c.hidden)).toEqual([true, false]);
+    expect(terms[1].getAttribute('aria-pressed')).toBe('true');
+    expect(sel.hidden).toBe(false);
+  });
+
+  it('picking the same figure again shows every call again', () => {
+    const { terms, calls, sel } = verifyBox();
+    terms[1].click();
+    terms[1].click();
+    expect(calls.map((c) => c.hidden)).toEqual([false, false]);
+    expect(terms.map((t) => t.getAttribute('aria-pressed'))).toEqual(['false', 'false']);
+    expect(terms[1].classList.contains('on')).toBe(false);
+    expect(sel.hidden).toBe(true);
+  });
+});
+
+function tokenTable(n: number) {
+  const rows = Array.from({ length: n }, (_, i) => el({ 'data-order': String(i), 'data-search': `t${i}`, 'data-ticker': `T${i}`, 'data-priced': '1' }));
+  const ids: Record<string, FakeEl> = {
+    'token-filter': el(),
+    'tokens-more': el(),
+    'tokens-shown': el(),
+  };
+  const table = el();
+  Object.assign(table, { tBodies: [{ rows, appendChild: () => undefined }], querySelectorAll: () => [] });
+  ids.tokens = table;
+  const seeAll = el({ href: '#all-tokens' });
+  const doc = {
+    getElementById: (id: string) => ids[id] ?? null,
+    querySelectorAll: (s: string) => (s === 'a[href="#all-tokens"]' ? [seeAll] : []),
+  };
+  new Function('document', TABLE_SCRIPT)(doc);
+  return { rows, shown: ids['tokens-shown'], more: ids['tokens-more'], seeAll };
+}
+
+describe('All tokens table: the pager', () => {
+  it('starts with 50 rows', () => {
+    const { rows, shown } = tokenTable(80);
+    expect(rows.filter((r) => !r.hidden).length).toBe(50);
+    expect(shown.textContent).toBe('Showing 50 of 80, sorted by value estimate');
+  });
+
+  it('"See all N in the table below" shows every row', () => {
+    const { rows, shown, more, seeAll } = tokenTable(80);
+    seeAll.click();
+    expect(rows.filter((r) => !r.hidden).length).toBe(80);
+    expect(shown.textContent).toBe('Showing 80 of 80, sorted by value estimate');
+    expect(more.hidden).toBe(true);
+  });
+});
+
+describe('chart y-axis labels', () => {
+  const tickLabels = new Function(`${TICK_LABELS_JS}; return tickLabels;`)() as (vals: number[], usd: boolean) => string[];
+
+  it('keeps the short B / M / k form when it already tells the ticks apart', () => {
+    expect(tickLabels([0, 500000, 1000000, 1500000], false)).toEqual(['0.00', '500.0k', '1.00M', '1.50M']);
+    expect(tickLabels([20e6, 40e6], true)).toEqual(['$20.00M', '$40.00M']);
+  });
+
+  it('adds decimals until neighbouring ticks read differently on a narrow range', () => {
+    const labels = tickLabels([1291000, 1291500, 1292000, 1292500, 1293000], false);
+    expect(new Set(labels).size).toBe(5);
+    expect(labels[0]).toBe('1.2910M');
+    expect(labels[1]).toBe('1.2915M');
+  });
+});
+
+describe('chart range buttons', () => {
+  const rangeChoices = new Function(`${CHART_RANGES_JS}; return rangeChoices;`)() as (x: number[]) => [string, number][];
+  const days = (n: number) => Array.from({ length: n + 1 }, (_, i) => 1_791_000_000 + i * 86_400);
+
+  it('offers no buttons when every range would draw the same chart', () => {
+    expect(rangeChoices(days(3))).toEqual([]);
+    expect(rangeChoices(days(7))).toEqual([]);
+    expect(rangeChoices([1_791_000_000])).toEqual([]);
+  });
+
+  it('offers a range only when the series is longer than it, plus All', () => {
+    expect(rangeChoices(days(10))).toEqual([['7d', 7], ['All', 0]]);
+    expect(rangeChoices(days(45))).toEqual([['7d', 7], ['30d', 30], ['All', 0]]);
+    expect(rangeChoices(days(120))).toEqual([['7d', 7], ['30d', 30], ['90d', 90], ['All', 0]]);
+  });
+});

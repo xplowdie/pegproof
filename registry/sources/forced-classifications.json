@@ -1,0 +1,432 @@
+[
+  {
+    "address": "0x6d93934B93fCAE2E5b5b932FeA01AAB1B2281926",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xD9b177F285cEB7803f548a15f18a072DDd956Fb9",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x56664778A3d488270cb2f61C67c308350a547AF7",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x827A374f4FD32a0Ff6f0E7f8a7c33c18F6700A43",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xFa361daA4f3122d73F6600556A652D5B82bf9461",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x2993a697a6983E31A5E506051A2785c62791Bef2",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x131BBEd3e883a1c75411cdB8bB138d522dDE2843",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x274C8C4665c0343730C78B184e560F902A8Bf200",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xc285368EaC3712b974d31a54BaDe7A68A69F19AE",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xb6e8218ABe37F3f39d8b19A7c1529a0a6C813FC7",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x1836EEB2224b6E8F4b7a76d11Cf08e30D423adCD",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x9902d1804d67AdEfD2E0cB9fAc4396b0530875D2",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x751a9CF97E2a223228d4b8eebb5289EEC49cdd8C",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xE8FA3799eB2EEB4C03b1D10dc66731124456fa24",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xB25b649400f27bdDDd4562dc5Dd83447F508a61F",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xCA54952facF7ad94206198E382Eb34df356Ff6D8",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x816196b44bE50715f4ba8A0190591d54529962eB",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x8FD0daD32cCeA94ba03e5DCD52e8150f818E7f58",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x5726C6F864986315171F5Dcc6bb39B7B2fbc5dA5",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x25E9CD8a9F857fc4ADc3EAd3bd9151C9e4Ee6E98",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xCf5318162e5b91269a7736D1522463f07BD24Acc",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xC15b2d9CC31374bAf8D94293FDCa2Bc3e65e22CE",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x6687e250E6C7A837E04588b5596c5d3205632882",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x3C1bD504938c692E234BAb064b3398073e0ED0D7",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xC6E696cf4d6590BD844F7aa00d54518e8fF2BE9f",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x6e5c1Ab23ffeE6ce21c90E25735cb1efDB1d7d56",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xF4CE52c9d4E9E7887B15cD216dF4160aa15DA5aB",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xf222711d5C691505F4CF1141AEBf2A4E5893E5ac",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x999321Baa42e89614817F19d292396578f4eF78c",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x355b7A7119E3BD9C1A4837f15254D9921E738021",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x716d9C3917077061BCbD1b278eF8AEf46ae7b4aa",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x6dA102FaA28E697D146010c0e4cF13322A1B636d",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xe86922A809f85d469767E8F22cDA16C0ca658419",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x868F4B84cE22CB0eA204a82D0c046108eaD64DB1",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x39685371FAeF6ef86F519ff5F2e041153f873fF1",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x4B04a032Fe3646bE69873d0d2d5E52c0EBfaf220",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x686A60A510DFEC8A8cBbb6E2D4aE32bf6Bdc7048",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xEd8E051F2E11CAEfc9b4339d06d8eBFa1d7ac8Af",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xF86753030a81F30B3BE443A152D7575e5a094eb3",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x6c051BFBdAbF51e9601E7dF4a867A78F5CBBe164",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xcCe08e1A857e2BEd338b0DE735Df7B4923731612",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x68bab9Ef9212160323C154eAac9c66dCd241D25C",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xb3a8316f2F1828f25E0b43cE9B3D2302FcC7d455",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x17A9DE811E62793585EBc0f77bbf59fFF8ACfF8F",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x3f55D851614536ed5e3f03Ae154C84B3c332b8Db",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xc7db6eA9C2B7c8f518D4C958BbBB6A357cF63DB1",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xB8D2eAfdca86A12b0112fD1dda435ccC377d573B",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x9c02444F0ADf74920Ad9346d55E5F4600CE28893",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xC2DE6AAa0DBD6C7992d6aB63af4bAA6f69A542Ca",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xF9b800550fF8956Cf8690B3f49A87d9D5517A9D2",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x82B7272fe23C4Fa892698e8729aa48bDe1AdbF01",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xd889bf7fB8B34D89650d78089C92bB8452f89C2F",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x0dAAd2565fA575f2E760180d5a3d1366e502D57F",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xE9f7a85E4a6655BAbD983A67a1Db05b916F037D6",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xbA8AB80ce5C999Ce9dFBd472Db3c4B1fC7c1A99e",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x1A7064D3810a0E2960Bd51320EB9c0Fd01959Cdc",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xa10255E3e0fB577FB04925227358fB15e559607f",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x9E931e538a0aF3247b59661A64450C50FbD4666c",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x4F20290EeDf1989f1f7752903D538C17Aa38996D",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x1D45f0d84b83497874cb38560eb9f6D332A8372b",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xfd529023677385E4Fb874e80F374F09655907867",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x9e8eC93C9Ba9B513Da26cbB062a4B63698784939",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xE50B04c656C2F7a0062C80BC59071bd6Ae452579",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xA0f54F4DE786c0210F08478fc6c15aB57Da0d9A7",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xc7eb91382Dddfae9Ab930985cF740B628437a59d",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x99A90B1218419c62A2Fa7E427284C6c7D058d47a",
+    "classification": "unknown",
+    "evidence": "one of 66 contracts with the same 5,150-byte code, deployed July 11-16, 2026; the three checked were created by 0xf2dc25b8a5231667d8cf0ecd476fb46805186572, which minted their whole supply to itself. The batch copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x30768B5482e5dd8a2487cE0BE61E01fA03Af37ff",
+    "classification": "unknown",
+    "evidence": "name=\"Bull\" symbol=\"BULL\" vs official=\"Webull • Robinhood Token\" (0xcef9027c7d6985b85f0ba431125073529a947a68); exact ticker symbol and a name equal to it, but \"bull\" is a common market word and the name does not contain the company name (Webull), so a person reviewed it (2026-11-16) and it is not classified"
+  },
+  {
+    "address": "0x0339f5459FC690aC85F1782e15782A151b4A9E1b",
+    "classification": "unknown",
+    "evidence": "name=\"Robinhood Wallet\" symbol=\"WALLET\"; the name uses \"Robinhood\", but WALLET is not the ticker of any Robinhood Stock Token and the contract is not on Robinhood's token list, so a person reviewed it (2026-11-16) and it is not classified"
+  },
+  {
+    "address": "0x8FFEDCA52305f4C3A22B5dbB1Fce6398b96b7EFB",
+    "classification": "unknown",
+    "evidence": "name=\"Robinhood Assets Jersey Limited\" symbol=\"RHJ\"; the name uses \"Robinhood\", but RHJ is not the ticker of any Robinhood Stock Token and the contract is not on Robinhood's token list, so a person reviewed it (2026-11-23) and it is not classified"
+  },
+  {
+    "address": "0x35344De4C915dCfAB9FDa15946f6d32730143262",
+    "classification": "unknown",
+    "evidence": "name=\"Robinhood Stock Exchange\" symbol=\"RHSE\"; the name uses \"Robinhood\", but RHSE is not the ticker of any Robinhood Stock Token and the contract is not on Robinhood's token list, so a person reviewed it (2026-11-23) and it is not classified"
+  },
+  {
+    "address": "0xdFdB9Bc929430d3033195c0D0Dfa7d38cD999999",
+    "classification": "unknown",
+    "evidence": "name=\"Fly\" symbol=\"FLY\" vs official=\"Firefly Aerospace Inc. • Robinhood Token\" (0x03bc731ffb162cdd7b98d3c6542bfc291126075d); exact ticker symbol and a name equal to it, but \"fly\" is a common word and the name does not contain the company name (Firefly Aerospace), so a person reviewed it (2026-11-23) and it is not classified"
+  },
+  {
+    "address": "0xcAC0F734710130353cdB04BC9009Ca6D4C143cd0",
+    "classification": "unknown",
+    "evidence": "name=\"Robinhood Index\" symbol=\"RINDEX\"; the name uses \"Robinhood\", but RINDEX is not the ticker of any Robinhood Stock Token and the contract is not on Robinhood's token list, so a person reviewed it (2026-11-23) and it is not classified"
+  },
+  {
+    "address": "0x208920083a67B1C31Aa63d78732780b527E7c6b4",
+    "classification": "unknown",
+    "evidence": "name=\"Space Exploration Technologies Corp.\" symbol=\"SPCX\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x73eF7E4959a6Dd5c75E6bFDb2F8C99F32067Df89",
+    "classification": "unknown",
+    "evidence": "name=\"Credo Technology Group Holding Ltd Ordinary Shares\" symbol=\"CRDO\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x92Bc4Eaf4791126811BE980E43C1ba9a000813bb",
+    "classification": "unknown",
+    "evidence": "name=\"Applied Materials Inc. Common Stock\" symbol=\"AMAT\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x36b145A44497AE6743164e025f90a5E9892c2494",
+    "classification": "unknown",
+    "evidence": "name=\"Corning (bStocks)\" symbol=\"GLWB\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x46606E6488F4AAE4679Dc0b0EC369FA532E7dB1d",
+    "classification": "unknown",
+    "evidence": "name=\"KLA Corporation Common Stock\" symbol=\"KLAC\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xbefa90488Ae75895A8933d9560D10c29c71dfEcA",
+    "classification": "unknown",
+    "evidence": "name=\"Lam Research Corporation Common Stock\" symbol=\"LRCX\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xA762c8003373A480Bf6cF43651c054c926Fa5C56",
+    "classification": "unknown",
+    "evidence": "name=\"XY Oracle\" symbol=\"XYO\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x0d94327dd9753165C14EB0346b8616aA58FE924F",
+    "classification": "unknown",
+    "evidence": "name=\"Qualcomm (bStocks)\" symbol=\"QCOMB\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x455eFba7918DAfc53a593A4DB4C680346a3309Cd",
+    "classification": "unknown",
+    "evidence": "name=\"VISA Inc.\" symbol=\"VISA\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x9459a75B67Da40890EC396b27bfCE6a1F73dc1cB",
+    "classification": "unknown",
+    "evidence": "name=\"JPMorgan Chase & Co.\" symbol=\"JPM\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x102a39df6A7Bc8173b60a7B60948A268cbCbF7Aa",
+    "classification": "unknown",
+    "evidence": "name=\"PayPal USD\" symbol=\"PYUSD\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0xEC33a9C013Fc051A10603F5d0611F886b54F11dE",
+    "classification": "unknown",
+    "evidence": "name=\"Uber Technologies Inc.\" symbol=\"UBER\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "address": "0x1C4B5f6587EDC3dB65C6c39FEF7DfF6d072D647B",
+    "classification": "impostor",
+    "evidence": "name=\"Anthropic\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol and the company's own short name, which the rule does not match because it looks for the full registry name; a person reviewed it (2026-11-24) and classified it as a look-alike: it trades under Robinhood's ANT ticker and name ($911,930 24h volume on DexScreener, 2026-11-22)"
+  },
+  {
+    "address": "0x318fDA96655534e825aCdC5046AC7aa39B6b3701",
+    "classification": "impostor",
+    "evidence": "name=\"Anthropic\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol and the company's own short name, which the rule does not match because it looks for the full registry name; a person reviewed it (2026-11-24) and classified it as a look-alike: it trades under Robinhood's ANT ticker and name ($644,120 24h volume on DexScreener, 2026-11-22)"
+  }
+]

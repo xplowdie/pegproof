@@ -1,0 +1,38 @@
+{
+  "name": "pegproof-api",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json",
+    "typecheck:scripts": "tsc --noEmit -p scripts/tsconfig.json",
+    "gen": "tsx scripts/gen-registry.ts && tsx scripts/gen-curated.ts && tsx scripts/gen-issuer-lists.ts",
+    "gen:methodology": "tsx scripts/gen-methodology.ts",
+    "types": "wrangler types",
+    "lists:fetch": "tsx scripts/lists-fetch.ts"
+  },
+  "dependencies": {
+    "@coinbase/x402": "2.1.0",
+    "@x402/core": "2.28.0",
+    "@x402/evm": "2.28.0",
+    "@x402/extensions": "2.28.0",
+    "@x402/hono": "2.28.0",
+    "hono": "^4.13.13",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.6",
+    "vitest": "4.1.11",
+    "wrangler": "4.149.0"
+  },
+  "overrides": {
+    "@coinbase/cdp-sdk": "1.56.0",
+    "undici-types": "7.29.1",
+    "follow-redirects": "1.16.1"
+  }
+}

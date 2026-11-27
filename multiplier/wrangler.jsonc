@@ -1,0 +1,19 @@
+{
+  // Reads the multiplier events of the registry's tokens on Robinhood Chain from HyperSync into its own D1.
+  // No public surface; the api reads the table through a binding of its own.
+  "name": "pegproof-multiplier",
+  "account_id": "<your-cloudflare-account-id>",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pegproof-multiplier", "database_id": "<your-d1-database-id>" }
+  ],
+  "vars": {
+    "HYPERSYNC_URL": "https://4663.hypersync.xyz/query"
+  }
+}

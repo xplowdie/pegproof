@@ -1,0 +1,244 @@
+{
+  "issuer": "robinhood",
+  "read_on": "2026-11-26",
+  "chains": [
+    {
+      "chain_id": 4663,
+      "listed": 203,
+      "with_supply": null,
+      "block": null
+    }
+  ],
+  "control": "One operator account mints, to Robinhood's emission addresses",
+  "minting": {
+    "text": "The same account makes every mint, to Robinhood's emission address: 0xcfae…0a94 up to block 90,479,585, 0xc584…e616 from block 92,178,167. Each token's mints are checked against these addresses.",
+    "source": "https://pegproof.com/methodology"
+  },
+  "daily_cap": null,
+  "multiplier": {
+    "text": "A multiplier on each token (uiMultiplier()), changed by scheduled updates; compared daily with the value Robinhood's token list gives.",
+    "source": "https://pegproof.com/methodology"
+  },
+  "price_feeds": [
+    {
+      "name": "Chainlink Data Feeds on Robinhood Chain, one per token where one exists",
+      "source": "https://pegproof.com/methodology"
+    }
+  ],
+  "reserves_line": "pegproof sees issuance on-chain, not shares held by a custodian.",
+  "answers": {
+    "create": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x2b94105fff37630f98e1f24811dad588fc5c3a87",
+          "chain_id": 4663,
+          "role": "MINTER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x13643b89b19245201b29d556edde5cf18f749c08",
+          "chain_id": 4663,
+          "role": "MINTER_ROLE",
+          "kind": "unknown",
+          "threshold": null,
+          "delay_s": null,
+          "upgrader": {
+            "address": "0xe114ba87ce4a236ab526a198a7db07edc71e721e",
+            "kind": "eoa",
+            "admin": "0x862b9f2cdfb3ce0fcc03d14d7ac3d39659bccb53"
+          }
+        },
+        {
+          "address": "0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8",
+          "chain_id": 4663,
+          "role": "MINTER_ROLE",
+          "kind": "unknown",
+          "threshold": null,
+          "delay_s": null,
+          "upgrader": {
+            "address": "0x0285cb981d1b292793b618d50683aaf11e7d7a59",
+            "kind": "eoa",
+            "admin": "0x5582a37d54917dc86f9bc47e3d2cfb5eced4944e"
+          }
+        }
+      ],
+      "limit": null,
+      "text": "MINTER_ROLE on Robinhood's role registry: one key (0x2b94…3a87), a contract (0x1364…9c08) whose code one key can replace at once (0xe114…721e), a contract (0x23e5…34c8) whose code one key can replace at once (0x0285…7a59). The token's mint has no cap. The roles' admin is one key (0xd6f8…b66d), who can grant any of them.",
+      "summary": "One key and two contracts hold the minter role; the mint has no cap",
+      "sources": [
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "block": 123623480
+        },
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xb35490d6f9163DE4F80d88dc75c3516eb64C5aE2",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2",
+          "block": 123623480
+        }
+      ]
+    },
+    "change": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0xcd8c6182e7c6ca3b5156d6a90a67719d7e2be094",
+          "chain_id": 4663,
+          "role": "BEACON_UPGRADER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xd6f8378f8e440c65f8382f5f2728c78dfd55b66d",
+          "chain_id": 4663,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "One registry holds the code of all 205 tokens; BEACON_UPGRADER_ROLE can replace it at once: one key (0xcd8c…e094). The roles' admin is one key (0xd6f8…b66d), who can grant any of them. The tokens live on Robinhood Chain, which Robinhood operates; its own upgrade path is not read yet.",
+      "summary": "One single key can replace the code of all 205 tokens at once",
+      "sources": [
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "block": 123623480
+        }
+      ]
+    },
+    "freeze": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0xe7bcb188254bc6ebbff63014dfed4cd4a024f22a",
+          "chain_id": 4663,
+          "role": "PAUSER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xfccf56b674113d9c4eb0f9b3370930ced9e6ab23",
+          "chain_id": 4663,
+          "role": "TOKEN_PAUSER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x913ca87347391218e5de2c17c5a0aeba8b0b28fd",
+          "chain_id": 4663,
+          "role": "BLOCKER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x957b6de6525c63349f7619743ef1e0ad93cd74d4",
+          "chain_id": 4663,
+          "role": "ADMIN_BURNER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x6e40b50a40c1db42a85a0e8fe8ff7d9cbfc2d8c1",
+          "chain_id": 4663,
+          "role": "BURNER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x13643b89b19245201b29d556edde5cf18f749c08",
+          "chain_id": 4663,
+          "role": "BURNER_ROLE",
+          "kind": "unknown",
+          "threshold": null,
+          "delay_s": null,
+          "upgrader": {
+            "address": "0xe114ba87ce4a236ab526a198a7db07edc71e721e",
+            "kind": "eoa",
+            "admin": "0x862b9f2cdfb3ce0fcc03d14d7ac3d39659bccb53"
+          }
+        },
+        {
+          "address": "0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8",
+          "chain_id": 4663,
+          "role": "BURNER_ROLE",
+          "kind": "unknown",
+          "threshold": null,
+          "delay_s": null,
+          "upgrader": {
+            "address": "0x0285cb981d1b292793b618d50683aaf11e7d7a59",
+            "kind": "eoa",
+            "admin": "0x5582a37d54917dc86f9bc47e3d2cfb5eced4944e"
+          }
+        }
+      ],
+      "limit": null,
+      "text": "Pause every token: one key (0xe7bc…f22a); pause one token: one key (0xfccf…ab23); block accounts: one key (0x913c…28fd); burn from any account at any time: one key (0x957b…74d4); burn from any account that is not blocked, while not paused: one key (0x6e40…d8c1), a contract (0x1364…9c08) whose code one key can replace at once (0xe114…721e), a contract (0x23e5…34c8) whose code one key can replace at once (0x0285…7a59).",
+      "summary": "Single keys can pause, block accounts and burn from any account",
+      "sources": [
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "block": 123623480
+        },
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xb35490d6f9163DE4F80d88dc75c3516eb64C5aE2",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2",
+          "block": 123623480
+        }
+      ]
+    },
+    "multiplier": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x92905e8d0e2301ba143215b8d86d63ffd4188143",
+          "chain_id": 4663,
+          "role": "MULTIPLIER_UPDATER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "MULTIPLIER_UPDATER_ROLE schedules each change: one key (0x9290…8143). pegproof matches every change to a split or a dividend.",
+      "summary": "One key schedules each change",
+      "sources": [
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xe10b6f6b275de231345c20d14ab812db62151b00",
+          "block": 123623480
+        },
+        {
+          "url": "https://robinhoodchain.blockscout.com/address/0xb35490d6f9163DE4F80d88dc75c3516eb64C5aE2",
+          "read_on": "2026-11-26",
+          "chain_id": 4663,
+          "contract": "0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2",
+          "block": 123623480
+        }
+      ]
+    }
+  }
+}

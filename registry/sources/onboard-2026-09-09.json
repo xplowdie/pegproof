@@ -1,0 +1,21 @@
+{
+  "_note": "Manual onboarding batch (2026-09-09): 2 tokens discovered via a treasury-mint scan (mint destination = the shared emission treasury 0xcfaece2151502da2a21d47234ae1f08618a60a94), absent from the 192-token catalog. Ran once via `tsx registry/scripts/onboard-tokens.ts --candidates registry/sources/onboard-2026-09-09.json`. Emission left 'unknown' here on purpose — the >=95%/>=10-mint rule (collector/scripts/attribute-emission.mjs) will pick both up once real ingest events exist for them (GLD already has 621 observed mints per the discovery scan, well over the threshold).",
+  "candidates": [
+    {
+      "chainId": 4663,
+      "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e",
+      "ticker": "GLD",
+      "sourceUrl": "discovered via treasury-mint scan (listed ~2026-09-08)",
+      "sourceClass": "catalog",
+      "note": "621 mints to the known emission treasury in 36h; on-chain name/symbol/decimals verified live by this script, never assumed"
+    },
+    {
+      "chainId": 4663,
+      "address": "0xbe274710bf3d9567e1b290ef6a5f9f90ca016fd8",
+      "ticker": "SHY",
+      "sourceUrl": "discovered via treasury-mint scan (listed ~2026-09-08)",
+      "sourceClass": "catalog",
+      "note": "on-chain name/symbol/decimals verified live by this script, never assumed"
+    }
+  ]
+}

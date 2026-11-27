@@ -1,0 +1,75 @@
+[
+  {
+    "id": "rh-minters-sgov-replicator",
+    "issuer": "robinhood",
+    "pill": "minters",
+    "state": "green",
+    "tokens": [
+      "0x92fd66527192e3e61d4ddd13322aa222de86f9b5"
+    ],
+    "txs": [
+      "0x9f560ecdb95539a8f4e0ac66f0ef0ce447ed102fd521e3497aa98181317fed3f",
+      "0x4b4a8e95181afaa8b49513479d28727fd9bd58807a1231adc792ec45bbf12078",
+      "0x74ff96c555d817addf00775b9206dcd8354c90f042ad1d1b58e835f9506c86ad",
+      "0xff3aa202f40184e0a371faf86e1c1eb57cb41774c0ccc8cdd448bf5a29923c0e",
+      "0xcbf952584c72bb3306c66d10cb4e51942dfa28cf86c3431fa8df5c85ac4efcd1",
+      "0xdc4d3291ff9f5c28d391b74b1e13deb8980b8214c52a29d6a1fdaf3a9363a150",
+      "0xd3abda22c03c81e6b05a15d7870eb310ee40617510148b0e6ed7f7fee2f090bf"
+    ],
+    "title": "SGOV minted to a contract that holds Robinhood's minter role, then burned",
+    "detail": "On 2026-10-30 and 2026-11-02, 7 mints of SGOV went to 0x13643b89b19245201b29d556edde5cf18f749c08 (an ERC-1967 proxy) and the same amount, 0.048800708691472926 SGOV, was burned from it; the proxy held 0 SGOV on 2026-11-06. On 2026-11-06 SGOV was the only one of Robinhood's 203 tokens with replicatorEnabled set in Robinhood's asset list. pegproof reads these as a test of that feature; Robinhood has not said so. On 2026-11-11 pegproof read Robinhood's role registry (0xe10b6f6b275de231345c20d14ab812db62151b00, the beacon of all 203 tokens at the time): the proxy holds MINTER_ROLE and BURNER_ROLE there, granted by the registry's admin.",
+    "since": "2026-11-06",
+    "actions": [
+      {
+        "date": "2026-11-06",
+        "what": "Read the mints and burns, the proxy and its implementation, and the proxy's SGOV balance (0)"
+      },
+      {
+        "date": "2026-11-11",
+        "what": "Read Robinhood's role registry from its role events: the proxy holds MINTER_ROLE and BURNER_ROLE"
+      },
+      {
+        "date": "2026-11-24",
+        "what": "After an eighth mint into the proxy (2026-11-23, block 121,310,159), added it to the platform emission set with Robinhood's other mint and burn contract: its mints are no longer outside the emission set"
+      }
+    ]
+  },
+  {
+    "id": "bstocks-no-published-list",
+    "issuer": "bstocks",
+    "pill": null,
+    "state": "open",
+    "tokens": [],
+    "txs": [],
+    "title": "No address list published by the issuer",
+    "detail": "pegproof has not found a list of bStocks token addresses published by BTech Holdings or Binance. Addresses from third-party tables are not used, so no bStocks address is shown and the address check has no bStocks answers.",
+    "since": "2026-11-09",
+    "actions": [
+      {
+        "date": "2026-11-09",
+        "what": "Searched binance.com for a published bStocks address list; none found"
+      }
+    ]
+  },
+  {
+    "id": "rh-multiplier-mod-2026-11-18",
+    "issuer": "robinhood",
+    "pill": "multiplier",
+    "state": "open",
+    "tokens": [
+      "0xc6cbad1016b38b797610c25e1dc7d95988b1f362"
+    ],
+    "txs": [
+      "0x8eb50177fd0e569a1dee760fd9e65f5f89d2ffd1c70f22c9154ce073e7760bbb"
+    ],
+    "title": "MOD's multiplier rose 3.28% on 2026-11-18 without a corporate action found for it",
+    "detail": "On 2026-11-18 at 16:01 UTC Robinhood set the MOD token's multiplier from 1 to 1.032769854745640387, effective 16:10 UTC (block 117,521,850). The step is larger than a quarterly dividend. Modine announced on 2026-10-01 that the spin-off of its Performance Technologies business into Gentherm was complete (0.44619 Gentherm shares per Modine share); pegproof has not found a source that ties the 11-18 step to that or to another action.",
+    "since": "2026-11-23",
+    "actions": [
+      {
+        "date": "2026-11-23",
+        "what": "Read the multiplier event and searched for a Modine corporate action around 2026-11-18"
+      }
+    ]
+  }
+]

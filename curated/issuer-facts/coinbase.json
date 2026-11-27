@@ -1,0 +1,259 @@
+{
+  "issuer": "coinbase",
+  "read_on": "2026-11-26",
+  "chains": [
+    {
+      "chain_id": 8453,
+      "listed": null,
+      "with_supply": null,
+      "block": null
+    }
+  ],
+  "control": "Mints go through a token supply manager; each minter has a 24-hour allowance",
+  "minting": {
+    "text": "Every mint should go through Coinbase's token supply manager, which records an order with it; each minter may create a set amount per 24 hours, refilled continuously.",
+    "source": "https://pegproof.com/coinbase"
+  },
+  "daily_cap": {
+    "text": "A per-minter allowance per 24 hours, refilled continuously, so up to twice the configured amount can be created within one 24-hour window.",
+    "source": "https://pegproof.com/coinbase"
+  },
+  "multiplier": {
+    "text": "A multiplier on each token, with Coinbase's own on-chain announcement of each change.",
+    "source": "https://pegproof.com/coinbase"
+  },
+  "price_feeds": [],
+  "reserves_line": "pegproof sees issuance on-chain, not shares held by a custodian.",
+  "answers": {
+    "create": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x06fb2c28169d9f82d32339bc652b66558fababa8",
+          "chain_id": 8453,
+          "role": "minting caller",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+          "chain_id": 8453,
+          "role": "supply manager DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+          "chain_id": 8453,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x7d4d28399ab14111d7a556ed65c2bea333c6a106",
+          "chain_id": 8453,
+          "role": "supply manager UPGRADER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": {
+        "text": "a 24-hour allowance per caller, set on the supply manager",
+        "changers": [
+          {
+            "address": "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+            "chain_id": 8453,
+            "role": "supply manager DEFAULT_ADMIN_ROLE",
+            "kind": "eoa",
+            "threshold": null,
+            "delay_s": null
+          },
+          {
+            "address": "0x7d4d28399ab14111d7a556ed65c2bea333c6a106",
+            "chain_id": 8453,
+            "role": "supply manager UPGRADER_ROLE",
+            "kind": "eoa",
+            "threshold": null,
+            "delay_s": null
+          }
+        ]
+      },
+      "text": "MINT_ROLE on each of the 138 tokens: Coinbase's token supply manager (0xd1ca…664c), a contract. It mints when one key (0x06fb…aba8) asks, within an allowance per token refilled over 24 hours. The manager's admin, one key (0x3846…72b1), sets that allowance and is also each token's admin, who can grant any role, MINT_ROLE included. The manager's code can be replaced at once by one key (0x7d4d…a106).",
+      "summary": "One key mints through the supply manager, within a 24-hour allowance one key sets",
+      "sources": [
+        {
+          "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xb200000000000000000000000d3176ee4af1102d",
+          "block": 62519872
+        },
+        {
+          "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "block": 62519872
+        },
+        {
+          "url": "https://base.blockscout.com/address/0x3f27d252526470a04d6222252e37b84580a4c6e3",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0x3f27d252526470a04d6222252e37b84580a4c6e3",
+          "block": 62519872
+        },
+        {
+          "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        }
+      ]
+    },
+    "change": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x7d4d28399ab14111d7a556ed65c2bea333c6a106",
+          "chain_id": 8453,
+          "role": "supply manager UPGRADER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+          "chain_id": 8453,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "B20 tokens are Rust precompiles, not contracts with an upgrade key: their behaviour changes with Base network upgrades (the specification names Everest and Cobalt). How Base itself is upgraded is not read yet. Coinbase's token supply manager (0xd1ca…664c), which holds MINT_ROLE and BURN_ROLE on every token, is an upgradeable proxy whose code UPGRADER_ROLE can replace at once: one key (0x7d4d…a106). Each token's admin, one key (0x3846…72b1), can grant any role.",
+      "summary": "The tokens change with Base upgrades; one key can replace the supply manager's code at once",
+      "sources": [
+        {
+          "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "block": 62519872
+        },
+        {
+          "url": "https://base.blockscout.com/address/0x3f27d252526470a04d6222252e37b84580a4c6e3",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0x3f27d252526470a04d6222252e37b84580a4c6e3",
+          "block": 62519872
+        },
+        {
+          "url": "https://docs.base.org/base-chain/specs/upgrades/beryl/b20.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        }
+      ]
+    },
+    "freeze": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x2fb501c548aa3fe46811855c69be64ce72aebcdd",
+          "chain_id": 8453,
+          "role": "PAUSE_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+          "chain_id": 8453,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "PAUSE_ROLE pauses transfers, mints, burns or seizures, each on its own: one key (0x2fb5…bcdd); UNPAUSE_ROLE: one key (0x2fb5…bcdd). SEIZE_ROLE, which takes tokens from an account, and BURN_BLOCKED_ROLE, which burns the tokens of a blocked account, are held by no account on any of the 138 tokens now. Each token's admin, one key (0x3846…72b1), can grant both, and sets the token's policies, which can block addresses and decide which accounts can be seized. Each seizure pegproof reads is listed under this answer.",
+      "summary": "One key pauses; nobody holds the seize role now, and one admin key can grant it",
+      "sources": [
+        {
+          "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xb200000000000000000000000d3176ee4af1102d",
+          "block": 62519872
+        },
+        {
+          "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
+          "block": 62519872
+        },
+        {
+          "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        },
+        {
+          "url": "https://docs.base.org/specifications/b20/concepts/policies.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        }
+      ]
+    },
+    "multiplier": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x5da41bddc73406f246d73cbe2e319f3cfc814d9a",
+          "chain_id": 8453,
+          "role": "OPERATOR_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "OPERATOR_ROLE announces and schedules each change, and can also apply a value at once with the older updateMultiplier: one key (0x5da4…4d9a). pegproof checks that every change sits inside Coinbase's on-chain announcement.",
+      "summary": "One key announces and schedules each change, and can apply one at once",
+      "sources": [
+        {
+          "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
+          "read_on": "2026-11-26",
+          "chain_id": 8453,
+          "contract": "0xb200000000000000000000000d3176ee4af1102d",
+          "block": 62519872
+        },
+        {
+          "url": "https://docs.base.org/specifications/b20/concepts/multipliers.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        },
+        {
+          "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        }
+      ]
+    }
+  }
+}

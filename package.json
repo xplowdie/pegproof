@@ -1,0 +1,27 @@
+{
+  "name": "pegproof",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "vitest run && tsc --noEmit && tsx registry/scripts/export-csv.ts",
+    "registry:sync": "tsx scripts/registry-sync.ts",
+    "export:source": "tsx scripts/export-source.ts",
+    "export:b20": "tsx scripts/export-b20-verify.ts",
+    "copycat:watch": "tsx scripts/copycat-watch.ts",
+    "parity:watch": "tsx scripts/parity-watch.ts"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "4.1.11"
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "issuer": "bstocks",
+  "read_on": "2026-11-26",
+  "chains": [
+    {
+      "chain_id": 56,
+      "listed": null,
+      "with_supply": null,
+      "block": null
+    }
+  ],
+  "control": "No address list published by the issuer yet",
+  "minting": {
+    "text": "Issued by BTech Holdings Limited (ADGM). pegproof has not found a list of bStocks token addresses published by the issuer, so it reads none of them.",
+    "source": "https://www.binance.com/en/proof-of-collateral/bstocks"
+  },
+  "daily_cap": null,
+  "multiplier": {
+    "text": "Not read: no published address list.",
+    "source": "https://www.binance.com/en/proof-of-collateral/bstocks"
+  },
+  "price_feeds": [],
+  "reserves_line": "pegproof sees issuance on-chain, not shares held by a custodian.",
+  "answers": {
+    "create": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0xa42436335a41fa6c82cde224ae2b82c025027e5b",
+          "chain_id": 56,
+          "role": "ISSUER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xa42436335a41fa6c82cde224ae2b82c025027e5b",
+          "chain_id": 56,
+          "role": "OperatorWallet operator",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xb2f56fc21efe0f3921fc28adecacc36a4bfdcac1",
+          "chain_id": 56,
+          "role": "OperatorWallet owner",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x7cfe99c15537753682def016d17d4b29a7cab4ee",
+          "chain_id": 56,
+          "role": "BurnWallet proxy admin",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x45e35fe982f3869221b222abea372fa97aa7679d",
+          "chain_id": 56,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "ISSUER_ROLE on each of the 127 tokens: one key (0xa424…7e5b); an operator wallet (0x5948…dad1, verified OperatorWallet) through which its operator, one key (0xa424…7e5b), and its owner, one key (0xb2f5…cac1), mint; a burn wallet (0xc94e…6b8b, verified BurnWallet), which can only burn the tokens it holds, for its owner, one key (0xa424…7e5b). The wallets are proxies whose code one key (0x7cfe…b4ee) can replace at once. Each token's admin, one key (0x45e3…679d), can mint too and grant the role. The token's mint has no cap.",
+      "summary": "Single keys mint on all 127 tokens, directly or through an operator wallet; no cap in the token",
+      "sources": [
+        {
+          "url": "https://bscscan.com/address/0x5b1910eaad6450e50f816082aa078c41f10c292f",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x5b1910eaad6450e50f816082aa078c41f10c292f",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0xcfed6c4679297ea4889f8183bc057b4a86c64e46#code",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xcfed6c4679297ea4889f8183bc057b4a86c64e46",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0x5948602680fe4aea08d98302337a2715b3aadad1",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x5948602680fe4aea08d98302337a2715b3aadad1",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0xc94e485510c458860f89d23dcb8dd34bd10e6b8b",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xc94e485510c458860f89d23dcb8dd34bd10e6b8b",
+          "block": 135847243
+        }
+      ]
+    },
+    "change": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x4333daf4481f281f3d3d2b8735ce80bc00028d0c",
+          "chain_id": 56,
+          "role": "beacon owner",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "One beacon holds the code of all 127 tokens; its owner can replace it at once: one key (0x4333…8d0c).",
+      "summary": "One single key can replace the code of all 127 tokens at once",
+      "sources": [
+        {
+          "url": "https://bscscan.com/address/0x156d6dce9a4f6139a3406f1f021f1a4880de93a3",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x156d6dce9a4f6139a3406f1f021f1a4880de93a3",
+          "block": 135847243
+        }
+      ]
+    },
+    "freeze": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x6a8ba4a89e6877be3170a559c4cec29a4cf77f46",
+          "chain_id": 56,
+          "role": "pause manager OPS_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xf3eff082d1b859c75cde44871e96968e543ea491",
+          "chain_id": 56,
+          "role": "pause manager DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xa4e4975433038361edc07d726022cb29a6aabc3e",
+          "chain_id": 56,
+          "role": "compliance OPS_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x6f64f80b50efbf0f5f13d72d16ec17a59abbe5c6",
+          "chain_id": 56,
+          "role": "compliance DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x45e35fe982f3869221b222abea372fa97aa7679d",
+          "chain_id": 56,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "Pause one token or all of them (PauseManager 0x9fc7…700a): OPS_ROLE, one key (0x6a8b…7f46), or its admin, one key (0xf3ef…a491). Block an address on one token, or on every token through a sanctions list (Compliance 0x53db…14f4): OPS_ROLE, one key (0xa4e4…bc3e); COMPLIANCE_ROLE, no holder; or its admin, one key (0x6f64…e5c6). A paused token, or a blocked or sanctioned sender or receiver, stops the transfer. Each token's admin, one key (0x45e3…679d), can point the token at another pause manager or compliance contract. The token has no function that takes tokens from an account; replacing its code could add one (see the contract answer).",
+      "summary": "Single keys pause tokens and block addresses; the token has no function that takes tokens",
+      "sources": [
+        {
+          "url": "https://bscscan.com/address/0x9fc74be63f3589485b2423984a7a0557e0cf700a#code",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x9fc74be63f3589485b2423984a7a0557e0cf700a",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0x53dba7aabde774787a1f57236b235567da8e14f4#code",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x53dba7aabde774787a1f57236b235567da8e14f4",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0xcfed6c4679297ea4889f8183bc057b4a86c64e46#code",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xcfed6c4679297ea4889f8183bc057b4a86c64e46",
+          "block": 135847243
+        }
+      ]
+    },
+    "multiplier": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0xa42436335a41fa6c82cde224ae2b82c025027e5b",
+          "chain_id": 56,
+          "role": "ISSUER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xb2f56fc21efe0f3921fc28adecacc36a4bfdcac1",
+          "chain_id": 56,
+          "role": "OperatorWallet owner",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x45e35fe982f3869221b222abea372fa97aa7679d",
+          "chain_id": 56,
+          "role": "DEFAULT_ADMIN_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "setUIMultiplier on each token: its admin, one key (0x45e3…679d); ISSUER_ROLE, one key (0xa424…7e5b); and, through the operator wallet, its owner, one key (0xb2f5…cac1). Any value from 0.000000001x to 1,000,000,000x, taking effect from one second to 365 days later; a pending change can be replaced before it takes effect.",
+      "summary": "One key sets any value, taking effect a second later or up to a year ahead",
+      "sources": [
+        {
+          "url": "https://bscscan.com/address/0x5b1910eaad6450e50f816082aa078c41f10c292f",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x5b1910eaad6450e50f816082aa078c41f10c292f",
+          "block": 135847243
+        },
+        {
+          "url": "https://bscscan.com/address/0xcfed6c4679297ea4889f8183bc057b4a86c64e46#code",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xcfed6c4679297ea4889f8183bc057b4a86c64e46",
+          "block": 135847243
+        }
+      ]
+    }
+  },
+  "found_on_chain": {
+    "method": "Contracts created on the beacon 0x156d…93a3, whose owner is 0x4333…8d0c, named with a ticker and a B suffix, whose compliance() is 0x53db…14f4; the issuer's test token is left out.",
+    "chain_id": 56,
+    "read_on": "2026-11-26",
+    "block": 135847243,
+    "tokens": 127
+  }
+}

@@ -1,0 +1,200 @@
+/**
+ * Shared HTML shell for every public HTML page — one shell so every page looks and behaves the
+ * same, rather than each page re-inventing its own chrome. ONE inline <style> (styles.ts), no
+ * framework, no build step. Without JavaScript the page is light and fully readable, the menu
+ * opens by checkbox; with it, the sidebar toggle switches to dark (theme.ts).
+ */
+import { CHART_SCRIPT, TABLE_SCRIPT, chartHeadTags } from './chart-assets.js';
+import { PAGE_CSS, PRELOAD_FONTS } from './styles.js';
+import { monoClass, THEME_HEAD_SCRIPT, THEME_TOGGLE_SCRIPT } from './theme.js';
+
+export function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** The href of a token page, URL-encoded and then HTML-escaped, ready for an attribute. */
+export function tokenHref(tickerOrAddress: string): string {
+  return escapeHtml(`/t/${encodeURIComponent(tickerOrAddress)}`);
+}
+
+/** The block (and time) a page's figures were read at, for the footer. */
+export interface AsOf {
+  block: number;
+  time: string | null;
+}
+
+/** A timestamp as readers see it, "2026-10-08 09:50 UTC": no seconds, no "T" or "Z". Takes an
+ * ISO string or epoch milliseconds. JSON and CSV keep the ISO form. */
+export function formatUtc(t: string | number): string {
+  const ms = typeof t === 'number' ? t : Date.parse(t);
+  if (!Number.isFinite(ms)) return String(t);
+  return `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
+
+/** "as of block 83,210,978 at 2026-10-08 09:50 UTC": the same format on every page. */
+export function formatAsOf(a: AsOf): string {
+  const time = a.time === null ? '' : ` at ${formatUtc(a.time)}`;
+  return `as of block ${a.block.toLocaleString('en-US')}${time}`;
+}
+
+export interface LayoutOptions {
+  /** Left out on a page with nothing to date, and the footer then says nothing about time. */
+  asOf?: AsOf;
+  /** Loads uPlot and the chart enhancement; the body must carry a #chart-data island. */
+  charts?: boolean;
+  /** Enables the client-side filter and sort of table#tokens. */
+  tableTools?: boolean;
+  /** The reading column: narrow, serif body text (reports, methodology, docs). */
+  reading?: boolean;
+  /** One more inline enhancement script for this page, run after the shared ones. */
+  script?: string;
+  /** The page's sections, for "On this page": a rail on wide screens, a disclosure under the title. */
+  contents?: readonly { id: string; label: string }[];
+  /** The sidebar link to mark as the current section (its href). */
+  current?: string;
+}
+
+export const SITE_NAV: readonly { href: string; label: string }[] = [
+  { href: '/', label: 'Overview' },
+  { href: '/compare', label: 'Stocks' },
+  { href: '/events', label: 'Events' },
+  { href: '/reports', label: 'Reports' },
+  // No page of its own yet: the methodology's section on checking the figures independently.
+  { href: '/methodology#verifying-independently', label: 'Verify it yourself' },
+  { href: '/methodology', label: 'How we check' },
+  { href: '/docs', label: 'API and MCP' },
+];
+
+export const SIDEBAR_ISSUERS: readonly { href: string; name: string; mono: string }[] = [
+  { href: '/robinhood', name: 'Robinhood', mono: 'R' },
+  { href: '/xstocks', name: 'xStocks', mono: 'x' },
+  { href: '/ondo', name: 'Ondo', mono: 'O' },
+  { href: '/coinbase', name: 'Coinbase', mono: 'C' },
+  { href: '/bstocks', name: 'bStocks', mono: 'b' },
+];
+
+const BRAND_MARK =
+  '<svg class="brand-mark" viewBox="0 0 84 64" width="17" height="13" aria-hidden="true"><rect width="84" height="20" rx="4"/><rect y="44" width="84" height="20" rx="4"/></svg>';
+
+/** The brand, ticker search, the site's sections, the issuers and the theme toggle. On a wide
+ * screen a sidebar; below 1024 px a top bar where search and the menu fold behind "Search" and
+ * "Menu": two visually hidden checkboxes, named by their visible labels, whose `:checked ~` rules
+ * open them, so the menu works without JavaScript. They come before what they open because a `~`
+ * rule only reaches later siblings. The toggle starts hidden: without JavaScript it could do
+ * nothing, and the page stays light. */
+export function renderSidebar(current?: string): string {
+  const mark = (href: string) => (href === current ? ' aria-current="page"' : '');
+  const nav = SITE_NAV.map((l) => `<a href="${escapeHtml(l.href)}"${mark(l.href)}>${escapeHtml(l.label)}</a>`).join('');
+  const issuers = SIDEBAR_ISSUERS.map(
+    (i) => `<a href="${escapeHtml(i.href)}"${mark(i.href)}><span class="${monoClass(i.href.slice(1))}" aria-hidden="true">${escapeHtml(i.mono)}</span>${escapeHtml(i.name)}</a>`
+  ).join('');
+  return `<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-name">pegproof</span>${BRAND_MARK}</a>
+<input class="hs-toggle" type="checkbox" id="hs-search">
+<label class="hs-btn hs-search-btn" for="hs-search">Search</label>
+<input class="hs-toggle" type="checkbox" id="hs-menu">
+<label class="hs-btn" for="hs-menu">Menu</label>
+<form class="search" action="/search" method="get" role="search"><label class="sr" for="q">Stock, ticker or address</label><input id="q" name="q" placeholder="Stock, ticker or address" autocomplete="off" spellcheck="false"> <button type="submit">Go</button></form>
+<nav class="site-nav" aria-label="Site">${nav}</nav>
+<nav class="issuer-nav" aria-label="Issuers"><p class="side-h">Issuers</p>${issuers}</nav>
+<button id="theme-toggle" class="theme-toggle" type="button" hidden aria-pressed="false">Dark theme</button>
+</aside>`;
+}
+
+/** "On this page": a rail (wide screens) or a disclosure (narrower); CSS shows one at a time. */
+export function renderContents(items: readonly { id: string; label: string }[], variant: 'rail' | 'phone'): string {
+  const links = items.map((i) => `<a href="#${escapeHtml(i.id)}">${escapeHtml(i.label)}</a>`).join('');
+  return variant === 'rail'
+    ? `<nav class="otp" aria-label="On this page"><p class="otp-h">On this page</p>${links}</nav>`
+    : `<details class="otp-phone"><summary>On this page</summary>${links}</details>`;
+}
+
+/** Marks the rail link of the first section in the upper part of the screen. Enhancement only:
+ * without IntersectionObserver the rail is a plain list of links. */
+export const CONTENTS_SCRIPT = `(function () {
+  var rail = document.querySelector('.otp');
+  if (!rail || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]'));
+  var shown = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { shown[e.target.id] = e.isIntersecting; });
+    var current = null;
+    for (var i = 0; i < links.length && !current; i++) if (shown[links[i].getAttribute('href').slice(1)]) current = links[i];
+    if (!current) return;
+    links.forEach(function (a) {
+      if (a === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '0px 0px -60% 0px' });
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) io.observe(el);
+  });
+})();`;
+
+/** The phone disclosure goes right after the page's title, or opens the page without one. */
+function withPhoneContents(body: string, items: readonly { id: string; label: string }[]): string {
+  const details = renderContents(items, 'phone');
+  const at = body.indexOf('</h1>');
+  return at === -1 ? `${details}\n${body}` : `${body.slice(0, at + 5)}${details}${body.slice(at + 5)}`;
+}
+
+export function renderLayout(title: string, body: string, opts: LayoutOptions): string {
+  const contents = opts.contents && opts.contents.length > 0 ? opts.contents : null;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${PRELOAD_FONTS.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<title>${escapeHtml(title)}</title>
+<link rel="alternate" type="application/rss+xml" title="pegproof: what's new" href="/changes.xml">
+<script>${THEME_HEAD_SCRIPT}</script>
+${opts.charts ? chartHeadTags() : ''}
+<style>
+${PAGE_CSS}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+${renderSidebar(opts.current)}
+<div class="column"><div class="page-body${contents ? ' has-otp' : ''}"><main id="main"${opts.reading ? ' class="reading"' : ''}>
+${contents ? withPhoneContents(body, contents) : body}
+</main>${contents ? renderContents(contents, 'rail') : ''}</div>
+<footer><p class="footer-note">pegproof has no token. Any token that uses the name is not ours.</p><nav class="link-row"><a href="/methodology">Methodology</a><a href="/docs">API docs</a><a href="/status">Status</a><a href="/changes">What's new</a><a href="/privacy">Privacy</a><a href="https://github.com/xplowdie/rwa-registry">Registry (GitHub)</a><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></nav>${opts.asOf ? escapeHtml(formatAsOf(opts.asOf)) : ''}</footer></div>
+</div>
+<script>
+/* Progressive enhancement only — every page reads correctly without this. One delegated listener
+   for every "copy address" button on the page (present and future rows alike), rather than an
+   inline handler per button: a button's address lives in its own "data-copy" attribute (an HTML
+   attribute value, which escapeHtml above is the correct primitive for) instead of being
+   interpolated into a JavaScript string, which HTML-entity escaping does NOT make safe — entities
+   decode before a script parses, so that combination is the shape of script injection even when
+   today's inputs (checksummed on-chain addresses) happen to be safe. A copy button rendered
+   hidden is shown only where a clipboard exists: without one it could do nothing. */
+if (navigator.clipboard) document.querySelectorAll('.copy-btn[hidden]').forEach(function (b) { b.hidden = false; });
+document.addEventListener('click', function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+  if (!btn) return;
+  var value = btn.getAttribute('data-copy');
+  if (!value || !navigator.clipboard) return;
+  navigator.clipboard.writeText(value);
+  var prev = btn.textContent;
+  btn.textContent = '✓';
+  setTimeout(function () { btn.textContent = prev; }, 1500);
+});
+</script>
+<script>${THEME_TOGGLE_SCRIPT}</script>
+${opts.charts ? `<script>${CHART_SCRIPT}</script>` : ''}
+${opts.tableTools ? `<script>${TABLE_SCRIPT}</script>` : ''}
+${contents ? `<script>${CONTENTS_SCRIPT}</script>` : ''}
+${opts.script ? `<script>${opts.script}</script>` : ''}
+</body>
+</html>`;
+}

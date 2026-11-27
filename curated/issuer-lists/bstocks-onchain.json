@@ -1,0 +1,642 @@
+{
+  "method": "Contracts created on the beacon 0x156d…93a3, whose owner is 0x4333…8d0c, named with a ticker and a B suffix, whose compliance() is 0x53db…14f4; the issuer's test token is left out.",
+  "read_on": "2026-11-26",
+  "block": 135847243,
+  "tokens": [
+    {
+      "address": "0x5b1910eaad6450e50f816082aa078c41f10c292f",
+      "symbol": "TSLAB",
+      "name": "Tesla, Inc."
+    },
+    {
+      "address": "0x80f3d493ebce97e343c53d29a137942416b4ffc0",
+      "symbol": "CRCLB",
+      "name": "Circle Internet Group Inc."
+    },
+    {
+      "address": "0xcdf2f3e0fa43c47a6662a91c9e4a7c5f69762699",
+      "symbol": "MUB",
+      "name": "Micron Technology Inc"
+    },
+    {
+      "address": "0x3ee4df61bd4f867e349beae8bfe07bc31b4850fb",
+      "symbol": "SNDKB",
+      "name": "Sandisk Corporation"
+    },
+    {
+      "address": "0x02fca66c1d1afb4e2a7884261eb00f63598a7436",
+      "symbol": "NVDAB",
+      "name": "NVIDIA Corp"
+    },
+    {
+      "address": "0xbe9d156892e55e7154bcd3cb0fea677f9d3103e1",
+      "symbol": "SPCXB",
+      "name": "SpaceX"
+    },
+    {
+      "address": "0xe87afb3076aeb0f9b14e368de8145ae6a2826a14",
+      "symbol": "MSTRB",
+      "name": "Strategy Inc."
+    },
+    {
+      "address": "0xe614e2fc6c787035ff51f452e8e826bfd32d5283",
+      "symbol": "INTCB",
+      "name": "Intel Corporation"
+    },
+    {
+      "address": "0xbe82f76637dba2c114c41df856c2c51e522e2cb8",
+      "symbol": "EWYB",
+      "name": "iShares MSCI South Korea ETF"
+    },
+    {
+      "address": "0x75fd4cf6f8392e41e70391d60c90c0d5211603a1",
+      "symbol": "AMDB",
+      "name": "Advanced Micro Devices Inc"
+    },
+    {
+      "address": "0x205812cdbed920aff76c6580abd681a46d11efc7",
+      "symbol": "QQQB",
+      "name": "Invesqo QQQ"
+    },
+    {
+      "address": "0x7425889fe94f9d693e8daefe88bcced6acfef4c0",
+      "symbol": "METAB",
+      "name": "Meta Platforms"
+    },
+    {
+      "address": "0x64748bea17b6d19e242adf20425de2440c656142",
+      "symbol": "LITEB",
+      "name": "Lumentum Holdings"
+    },
+    {
+      "address": "0x0ca5d51d0277bd006fd9607d3e560785ebad8222",
+      "symbol": "PLTRB",
+      "name": "Palantir Technologies"
+    },
+    {
+      "address": "0x80106cb3ead06659a5ad19df39d9b4733863b9b0",
+      "symbol": "MSFTB",
+      "name": "Microsoft"
+    },
+    {
+      "address": "0x3f53de71c126bdabae20f9cd64848d317f6c3238",
+      "symbol": "GOOGLB",
+      "name": "Alphabet"
+    },
+    {
+      "address": "0x5f7a56e877b9130608bf8be962621011182fefe1",
+      "symbol": "QCOMB",
+      "name": "Qualcomm"
+    },
+    {
+      "address": "0x585bde7c54abb5ccd7791f923d6c2187635f3952",
+      "symbol": "COINB",
+      "name": "Coinbase"
+    },
+    {
+      "address": "0x7138b48df7d98d7e3cc221bfe7192d0a178182d8",
+      "symbol": "SPYB",
+      "name": "SPY"
+    },
+    {
+      "address": "0xebe29695f8047c13d36e7a790ca8c1b239ffad1c",
+      "symbol": "WDCB",
+      "name": "Western Digital"
+    },
+    {
+      "address": "0x740e075cbbea22a082b9d6679e65e82767875b6a",
+      "symbol": "GLWB",
+      "name": "Corning"
+    },
+    {
+      "address": "0xe256bc2a4f5297f8ba6f043f180a46300ecbcbb1",
+      "symbol": "NBISB",
+      "name": "Nebius"
+    },
+    {
+      "address": "0xd97d097a89113fa59b76c572e5b2eb647e8eefaf",
+      "symbol": "SOXLB",
+      "name": "Semicon Bull 3X ETF"
+    },
+    {
+      "address": "0x93862d63fd9fd488b1328e9b47717d75e994a84b",
+      "symbol": "DRAMB",
+      "name": "Roundhill Memory ETF"
+    },
+    {
+      "address": "0xe81c6bb0266cd68b4f17278531dd03ea1f12da4e",
+      "symbol": "CBRSB",
+      "name": "Cerebras"
+    },
+    {
+      "address": "0xca750ef65f295bbecd685abf54e82caf297bdb61",
+      "symbol": "SKHYB",
+      "name": "SK Hynix"
+    },
+    {
+      "address": "0x10343ef7da3301493d7ecb647d68a288c6c1db2f",
+      "symbol": "AAOIB",
+      "name": "Applied Optoelectronics"
+    },
+    {
+      "address": "0xfa273b076feb8c0fb34e554ae341082323d016a3",
+      "symbol": "IBMB",
+      "name": "IBM"
+    },
+    {
+      "address": "0xc8da12cbcce7c45180692a6420b0076e03a5179a",
+      "symbol": "RKLBB",
+      "name": "Rocket Lab"
+    },
+    {
+      "address": "0x7c4d7a180d737dd5a70d8065a90e6746a69c37ea",
+      "symbol": "NOKB",
+      "name": "Nokia"
+    },
+    {
+      "address": "0xab78b89b5bb00236be0b4b20704cbfa04efc711c",
+      "symbol": "TSMB",
+      "name": "TSMC"
+    },
+    {
+      "address": "0x4ef9d3062c7f6eba4aae4990c5036598c6eff4ec",
+      "symbol": "BABAB",
+      "name": "Alibaba"
+    },
+    {
+      "address": "0x76682c454467b3a1150ad8b6a92fc5ee2c21d7ed",
+      "symbol": "AVGOB",
+      "name": "Broadcom"
+    },
+    {
+      "address": "0x16cd4fe7e8880ecc3ba222795229e20489fc2c76",
+      "symbol": "MRVLB",
+      "name": "Marvell Technology"
+    },
+    {
+      "address": "0xa394dcea3fd3847fd793afbfd163e2e3858b7c65",
+      "symbol": "HOODB",
+      "name": "Robinhood"
+    },
+    {
+      "address": "0xd42a79ebb7f527f40faecd196ffb47ad5e8d6f8c",
+      "symbol": "ARMB",
+      "name": "Arm"
+    },
+    {
+      "address": "0x1ffad32d69c5fead99f88c25ca0191edc3757636",
+      "symbol": "KORUB",
+      "name": "South Korea Bull 3X ETF"
+    },
+    {
+      "address": "0x9bdc8b470dbf89dbcb123587c6f5e49cca3463be",
+      "symbol": "AXTIB",
+      "name": "AXT"
+    },
+    {
+      "address": "0x33e7317e17838fee56b10fe8d0b9ca6ca3090c95",
+      "symbol": "CRWVB",
+      "name": "CoreWeave"
+    },
+    {
+      "address": "0x0bb3fa77e0809f42948e435f04883c25415e8263",
+      "symbol": "MUUB",
+      "name": "Direxion MU Bull 2X ETF"
+    },
+    {
+      "address": "0x7c26a12f20507e2cee22ceebed9e88fda47f866c",
+      "symbol": "MVLLB",
+      "name": "GraniteShares 2X Long MRVL ETF"
+    },
+    {
+      "address": "0x9e82e3da8f1115b73d24bb24113ab836ffdab6b6",
+      "symbol": "SNXXB",
+      "name": "Tradr 2X Long SNDK ETF"
+    },
+    {
+      "address": "0x0735d9904b7e34e6fe39b0f66e00c111b3f2b681",
+      "symbol": "INTWB",
+      "name": "GraniteShares 2X Long INTC ETF"
+    },
+    {
+      "address": "0x462b5f13b7c7748279358962925c5de83bb9e598",
+      "symbol": "TQQQB",
+      "name": "ProShares UltraPro QQQ"
+    },
+    {
+      "address": "0xd721c192d612db77621df57a9fab38418033c02e",
+      "symbol": "QNTB",
+      "name": "Quantinuum"
+    },
+    {
+      "address": "0x4684d9887fc1c71cba7bab8e88835cec217eb598",
+      "symbol": "ORCLB",
+      "name": "Oracle"
+    },
+    {
+      "address": "0x431a3bee82e2ca41e49895cbece5bb0f76a89b7a",
+      "symbol": "AAPLB",
+      "name": "Apple"
+    },
+    {
+      "address": "0x5519de00f5388c17d886b97cb5d2d43a812a82bc",
+      "symbol": "BEB",
+      "name": "Bloom Energy"
+    },
+    {
+      "address": "0x1a4b499833a79a09ad7cf1d42d7dacf71e92eb00",
+      "symbol": "AMZNB",
+      "name": "Amazon"
+    },
+    {
+      "address": "0xe28cd11c99af2df76bb8ada4cd0ef3904378280f",
+      "symbol": "SOXSB",
+      "name": "Direxion Semiconductor Bear 3X ETF"
+    },
+    {
+      "address": "0x0e7a51966c66648999d506e1372efdea1b78cb0b",
+      "symbol": "DELLB",
+      "name": "Dell"
+    },
+    {
+      "address": "0x4af1d41cd9dd950dca43984b43aaa2a8702714ac",
+      "symbol": "FLNCB",
+      "name": "Fluence Energy"
+    },
+    {
+      "address": "0xa304bd78e739c0f777202b3eb73ac3736d1df801",
+      "symbol": "AMATB",
+      "name": "Applied Materials"
+    },
+    {
+      "address": "0x2806a561fc1f9259b2d54a281796bde0d92762ae",
+      "symbol": "PYPLB",
+      "name": "Paypal"
+    },
+    {
+      "address": "0x20cce6656e5f7f79f280e2d0f5db55b401bdbfce",
+      "symbol": "GSB",
+      "name": "Goldman Sachs"
+    },
+    {
+      "address": "0xbe1fced7047fdce935f45700727845df2c76877a",
+      "symbol": "SMHB",
+      "name": "VanEck Semiconductor ETF"
+    },
+    {
+      "address": "0x3548da95a9effe481e8604664d75e95821e557f5",
+      "symbol": "BMNRB",
+      "name": "BitMine Immersion Technologies"
+    },
+    {
+      "address": "0x387dea1d2772d716d081a29116f3effa0ffe1f36",
+      "symbol": "SMCIB",
+      "name": "Super Micro Computer"
+    },
+    {
+      "address": "0xfdc2f2cab77b28f7ef6c819a404706cfa9bca33b",
+      "symbol": "IRENB",
+      "name": "IREN Limited"
+    },
+    {
+      "address": "0xfbfb4f79cfb4c34dcd7c82bdee5a0fa199b2e7f9",
+      "symbol": "ASMLB",
+      "name": "ASML"
+    },
+    {
+      "address": "0xd6829ea836b6fa224d099d40e54b31262f874631",
+      "symbol": "NFLXB",
+      "name": "Netflix"
+    },
+    {
+      "address": "0x58b6f5feeb8436489f5bf4a56619092b1fa8e777",
+      "symbol": "ASTSB",
+      "name": "AST SpaceMobile"
+    },
+    {
+      "address": "0x5131859a059b2446abeefe0f5d313b3c54ff3d36",
+      "symbol": "COHRB",
+      "name": "Coherent"
+    },
+    {
+      "address": "0x6e7d451f9d30327d32020f116fa79c23b24e9c8d",
+      "symbol": "CRDOB",
+      "name": "Credo Technology"
+    },
+    {
+      "address": "0xcd345d4450e04cdef422a60b97d9265d24e0bcee",
+      "symbol": "USARB",
+      "name": "USA Rare Earth"
+    },
+    {
+      "address": "0x1282493ede6a22753d45cb2c0fdbd8d35e97555a",
+      "symbol": "ALABB",
+      "name": "Astera Labs"
+    },
+    {
+      "address": "0x814981cf5df4a14d4d7328f9abf0d02e9ed54cd1",
+      "symbol": "CRWDB",
+      "name": "CrowdStrike"
+    },
+    {
+      "address": "0x46ceefda28dd7207059ed19b0acdc026955bb15c",
+      "symbol": "GMEB",
+      "name": "GameStop"
+    },
+    {
+      "address": "0xae7c7e654a267a5013783a79c9ec1db1341d8f38",
+      "symbol": "D9B",
+      "name": "D9B"
+    },
+    {
+      "address": "0xded1c5fb38c262beb9cff1e1116eff3c5bf278cd",
+      "symbol": "WENB",
+      "name": "Wendy's"
+    },
+    {
+      "address": "0xf2ec508422174ee564de98187db9359d318afb6b",
+      "symbol": "DJTB",
+      "name": "Trump Media & Technology Group Corp"
+    },
+    {
+      "address": "0x2e065f65f1699964f4092de1d39a8efe6c8d6f32",
+      "symbol": "STXB",
+      "name": "Seagate"
+    },
+    {
+      "address": "0x25e572b466d152604d9e6c3e53b432b978825342",
+      "symbol": "SQQQB",
+      "name": "ProShares UltraPro Short QQQ"
+    },
+    {
+      "address": "0x5fd86da9b05abe396fe9d02a4a213a7c00556503",
+      "symbol": "MRNAB",
+      "name": "Moderna"
+    },
+    {
+      "address": "0xee6f4bcc88c2c8583d5a65c7d0c877b464100711",
+      "symbol": "HIMSB",
+      "name": "Hims & Hers"
+    },
+    {
+      "address": "0x8c433eca1be0e2a357015602f63751c768f6f643",
+      "symbol": "CRMB",
+      "name": "Salesforce"
+    },
+    {
+      "address": "0x1ecfda023c46ca216b5c620ef357a6d0c03951e6",
+      "symbol": "GPROB",
+      "name": "GoPro"
+    },
+    {
+      "address": "0x4902c5ebc598265ed2212b559b042de8a5eeec3f",
+      "symbol": "BNCB",
+      "name": "CEA Industries"
+    },
+    {
+      "address": "0x0393c28065c54e48b45bdb05eff5c401cf891da1",
+      "symbol": "CYPHB",
+      "name": "Cypherpunk Technologies"
+    },
+    {
+      "address": "0x96e7d606e229448ef817a7f35fd7394c3e15d00c",
+      "symbol": "AMCB",
+      "name": "AMC Entertainment Holdings"
+    },
+    {
+      "address": "0x41622a9125a22767df8c1dc79fc17299bac4bd0b",
+      "symbol": "RDDTB",
+      "name": "Reddit"
+    },
+    {
+      "address": "0xa455ae0f04a2b86eee47adca98985e61d14cbefb",
+      "symbol": "AGPUB",
+      "name": "Axe Compute"
+    },
+    {
+      "address": "0x95b0409679b55c31772daa2fb4bee7b125b77521",
+      "symbol": "PDDB",
+      "name": "PDD Holdings Inc"
+    },
+    {
+      "address": "0x83f1a739fae6517c4672c5e10c8ea918925eb584",
+      "symbol": "FWDIB",
+      "name": "Forward Industries"
+    },
+    {
+      "address": "0x0f31e21b7881f5583ea94ddbcb0bcaf22b1abeab",
+      "symbol": "SHAZB",
+      "name": "SharonAI"
+    },
+    {
+      "address": "0x65c0249d49e3231540fd0db0a1ae9259e6eaaf57",
+      "symbol": "ADBEB",
+      "name": "Adobe"
+    },
+    {
+      "address": "0xd56eb30d2ea7b5866dc0066d33bbaab36f7e8860",
+      "symbol": "HPEB",
+      "name": "Hewlett Packard Enterprise Company"
+    },
+    {
+      "address": "0xf4ddb292fe88e476eddd9869d386705e6bfab7a2",
+      "symbol": "ZMB",
+      "name": "Zoom"
+    },
+    {
+      "address": "0x32c980f38907ace4fac643c3765d9b32842af60f",
+      "symbol": "SECZB",
+      "name": "Securitize Corp"
+    },
+    {
+      "address": "0x1d966c6fa260f5ff1357b448af31760bab42bb21",
+      "symbol": "O14B",
+      "name": "O14B"
+    },
+    {
+      "address": "0xdfd3ba51d4591f243481a6f26059d1a5ee95252f",
+      "symbol": "USDEB",
+      "name": "StablecoinX Inc."
+    },
+    {
+      "address": "0xbd49d695ba2cc46c8c603eb62afcd7fff4698281",
+      "symbol": "JPMB",
+      "name": "JPMorgan Chase"
+    },
+    {
+      "address": "0x5407912f1aa4b9e05cbe6abeb9721547a643ec6b",
+      "symbol": "LLYB",
+      "name": "Eli Lilly"
+    },
+    {
+      "address": "0x2e4127e92ebc1b7909267a820c9cb508373e5a5c",
+      "symbol": "MDBB",
+      "name": "Mongodb Inc"
+    },
+    {
+      "address": "0xcbb733b3dccbb983e49baac52abe7bc3a8e85a4f",
+      "symbol": "BBB",
+      "name": "Blackberry"
+    },
+    {
+      "address": "0x7f732f9d2f2ea3e7e223c2e737e5257007f90e01",
+      "symbol": "PENGB",
+      "name": "Penguin Solutions Inc"
+    },
+    {
+      "address": "0x4560e8219cf67576b09abb26c30a2ab9c309f51f",
+      "symbol": "BWETB",
+      "name": "BW16B"
+    },
+    {
+      "address": "0x63ba610118fff2d6b6052cb681dcfab78cea1aa9",
+      "symbol": "UVXYB",
+      "name": "ProShares Ultra VIX Short-Term Futures ETF"
+    },
+    {
+      "address": "0x5f1668b592cdf695b0c8e643a5a0078bb94cd80c",
+      "symbol": "KSTRB",
+      "name": "KraneShares STAR Market 50 ETF"
+    },
+    {
+      "address": "0xd16c99b3f877b22a5dd42eef2fa77bd403306685",
+      "symbol": "BOTB",
+      "name": "RoboStrategy Inc"
+    },
+    {
+      "address": "0x19568bf80e61e6272ff04403c4d5b09833cc7c54",
+      "symbol": "TMFB",
+      "name": "Direxion Daily 20 Year Treasury Bull 3X ETF"
+    },
+    {
+      "address": "0xc7fb9c23f359b7e072706eb43db8cf489aa8f87f",
+      "symbol": "VSTB",
+      "name": "Vistra Corp"
+    },
+    {
+      "address": "0xd42890342929f9ee362a8de900b638bc10095346",
+      "symbol": "BRKBB",
+      "name": "Berkshire Hathaway"
+    },
+    {
+      "address": "0xc895d166fe59841dc71003f80d7ef2f00f40a4be",
+      "symbol": "BSPB",
+      "name": "Bending Spoons"
+    },
+    {
+      "address": "0xdd7ec5e2184ea0647571cea342bd0a0beb9bf22f",
+      "symbol": "CIENB",
+      "name": "Ciena"
+    },
+    {
+      "address": "0x5043553ce437f3320865214736e5e6c62b14c618",
+      "symbol": "ONDSB",
+      "name": "Ondas"
+    },
+    {
+      "address": "0x515f386fc664980db2ab30c574ec210983232493",
+      "symbol": "SKDDB",
+      "name": "GraniteShares 2x Short SK Hynix Daily ETF"
+    },
+    {
+      "address": "0x97e8cfe35467d7ad6ed672d519e466200fb394d0",
+      "symbol": "SKUUB",
+      "name": "GraniteShares 2x Long SK Hynix Daily ETF"
+    },
+    {
+      "address": "0x5eadd95a428bc66698620c093eddd8a4b3165269",
+      "symbol": "GEVB",
+      "name": "GE Vernova Inc"
+    },
+    {
+      "address": "0x15ec59551096d5ae2df8cde08618035145828548",
+      "symbol": "APPB",
+      "name": "Applovin Corp"
+    },
+    {
+      "address": "0xb17d6ec90fd85315cd1bbcd330c3ebb07dcc822d",
+      "symbol": "EWZB",
+      "name": "iShares MSCI Brazil ETF"
+    },
+    {
+      "address": "0xc5a784b9bc0d9c526a1ef582c107ab2ff1c8fe14",
+      "symbol": "EWZSB",
+      "name": "iShares MSCI Brazil Small-Cap ETF"
+    },
+    {
+      "address": "0x3cf7b2b634bac8c5e977e1576d79ea667e62f31c",
+      "symbol": "NUB",
+      "name": "Nu Holdings"
+    },
+    {
+      "address": "0xe1fc8b12eeda0b7f8ed1330477ba330d3b5afbc9",
+      "symbol": "MELIB",
+      "name": "MercadoLibre"
+    },
+    {
+      "address": "0x24824404bb9577697d11a07a5d88341191de6578",
+      "symbol": "EWTB",
+      "name": "iShares MSCI Taiwan ETF"
+    },
+    {
+      "address": "0x26e32dab9f844d7256db4195b3a43750272a51e9",
+      "symbol": "EWJB",
+      "name": "iShares MSCI Japan ETF"
+    },
+    {
+      "address": "0x5e0ec7c48f2da6d8db1a2c95d71c535bf8a77c41",
+      "symbol": "IWMB",
+      "name": "iShares Russell 2000 Index Fund"
+    },
+    {
+      "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+      "symbol": "ANTB",
+      "name": "Anthropic"
+    },
+    {
+      "address": "0x091d185e0702131a3047beb6460454f43d667e80",
+      "symbol": "FRHCB",
+      "name": "Freedom Holding Corp"
+    },
+    {
+      "address": "0xcd1e9a6d7416674347c44e7a95b1f5954540fffd",
+      "symbol": "SOXXB",
+      "name": "iShares Semiconductor ETF"
+    },
+    {
+      "address": "0x3f9550a5355e11c4c4e24a82e47b53a4a5d1e17d",
+      "symbol": "IGVB",
+      "name": "iShares Expanded Tech-Software Sector ETF"
+    },
+    {
+      "address": "0x4c7ae9c293641cd1530ba3ab1b14ef004193e928",
+      "symbol": "ARTYB",
+      "name": "iShares Future AI and Tech ETF"
+    },
+    {
+      "address": "0x2480a1b8e5f68752fe880fba96e5517369a5f6a1",
+      "symbol": "IBITB",
+      "name": "iShares Bitcoin Trust"
+    },
+    {
+      "address": "0x253905a715d855c99661edc73261134eded405be",
+      "symbol": "TTWOB",
+      "name": "Take-Two Interactive Software, Inc"
+    },
+    {
+      "address": "0x05296f8ede17a56ff900213b5a973f280f94a599",
+      "symbol": "T21B",
+      "name": "T21B"
+    },
+    {
+      "address": "0xe5f1ac04227347fb57542e627c117c1e61b787ea",
+      "symbol": "M21B",
+      "name": "M21B"
+    },
+    {
+      "address": "0xf4cb91b103f688bac64a97c9eb78253ac20b93a9",
+      "symbol": "Z21B",
+      "name": "Z21B"
+    }
+  ]
+}

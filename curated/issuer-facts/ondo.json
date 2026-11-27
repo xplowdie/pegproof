@@ -1,0 +1,441 @@
+{
+  "issuer": "ondo",
+  "read_on": "2026-11-26",
+  "chains": [
+    {
+      "chain_id": 1,
+      "listed": 484,
+      "with_supply": 464,
+      "block": 26497936
+    },
+    {
+      "chain_id": 56,
+      "listed": 484,
+      "with_supply": 484,
+      "block": 135808337
+    }
+  ],
+  "control": "One manager contract can mint, against signed quotes, with rate limits",
+  "minting": {
+    "text": "GMTokenManager holds MINTER_ROLE on TSLAon (0x2c15…5C8c on Ethereum). Per Ondo's docs it mints against a quote signed by Ondo's attestation service, with per-user and per-token rate limits.",
+    "source": "https://docs.ondo.finance/api-reference/smart-contracts"
+  },
+  "daily_cap": null,
+  "multiplier": {
+    "text": "Held by an oracle contract (SyntheticSharesOracle), not by a variable on the token.",
+    "source": "https://docs.ondo.finance/addresses"
+  },
+  "price_feeds": [],
+  "reserves_line": "pegproof sees issuance on-chain, not shares held by a custodian.",
+  "answers": {
+    "create": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0xff2d04f6002c10eba702adafe2f43cac5996c477",
+          "chain_id": 1,
+          "role": "manager ATTESTATION_SIGNER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0xff2d04f6002c10eba702adafe2f43cac5996c477",
+          "chain_id": 56,
+          "role": "manager ATTESTATION_SIGNER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x71a4d411b5f7941dee020417fca30413712f1646",
+          "chain_id": 1,
+          "role": "manager ADMIN_MINT_ROLE",
+          "kind": "multisig",
+          "threshold": 4,
+          "delay_s": null
+        },
+        {
+          "address": "0xa307e57ca7f9712af3557af8c5624bef214aa913",
+          "chain_id": 56,
+          "role": "manager ADMIN_MINT_ROLE",
+          "kind": "multisig",
+          "threshold": 4,
+          "delay_s": null
+        },
+        {
+          "address": "0x7607c08928bdbab77f88872b49667dcb877524db",
+          "chain_id": 1,
+          "role": "token MINTER_ROLE",
+          "kind": "multisig",
+          "threshold": 3,
+          "delay_s": null
+        },
+        {
+          "address": "0x4d25d4790b4ec8b40605da55509479047a3d4728",
+          "chain_id": 56,
+          "role": "token MINTER_ROLE",
+          "kind": "multisig",
+          "threshold": 3,
+          "delay_s": null
+        },
+        {
+          "address": "0xed98d848efe4eb0c903e10ddbcbbced817c9103f",
+          "chain_id": 1,
+          "role": "token MINTER_ROLE",
+          "kind": "unknown",
+          "threshold": null,
+          "delay_s": null
+        }
+      ],
+      "limit": {
+        "text": "per-user and per-token rate limits",
+        "changers": [
+          {
+            "address": "0x5e7cda85a3ce07ff3be580b585e95bba7cfde336",
+            "chain_id": 1,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "multisig",
+            "threshold": 3,
+            "delay_s": null
+          },
+          {
+            "address": "0x682d3d7cb33a9089c19b9b135a5db3d2c5cf20c4",
+            "chain_id": 1,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "multisig",
+            "threshold": 3,
+            "delay_s": null
+          },
+          {
+            "address": "0xd2746617c58b72254785bdb483e04f311c858d5f",
+            "chain_id": 1,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "unknown",
+            "threshold": null,
+            "delay_s": null
+          },
+          {
+            "address": "0x355c78ef949270a32e31174c057562f7469fe831",
+            "chain_id": 1,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "unknown",
+            "threshold": null,
+            "delay_s": null
+          },
+          {
+            "address": "0xa307e57ca7f9712af3557af8c5624bef214aa913",
+            "chain_id": 56,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "multisig",
+            "threshold": 4,
+            "delay_s": null
+          },
+          {
+            "address": "0xa21ed4c3122fc51c6d6db0d668d968c3b3f689cb",
+            "chain_id": 56,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "unknown",
+            "threshold": null,
+            "delay_s": null
+          },
+          {
+            "address": "0x3e8aa5a0da924f6f7471d3dacc420a3dd6999bc5",
+            "chain_id": 56,
+            "role": "rate limiter CONFIGURER_ROLE",
+            "kind": "unknown",
+            "threshold": null,
+            "delay_s": null
+          },
+          {
+            "address": "0x5ae21c99fc5f1584d8cb09a298cffd92b5d178ef",
+            "chain_id": 1,
+            "role": "rate limiter DEFAULT_ADMIN_ROLE",
+            "kind": "multisig",
+            "threshold": 3,
+            "delay_s": null
+          },
+          {
+            "address": "0xa307e57ca7f9712af3557af8c5624bef214aa913",
+            "chain_id": 56,
+            "role": "rate limiter DEFAULT_ADMIN_ROLE",
+            "kind": "multisig",
+            "threshold": 4,
+            "delay_s": null
+          },
+          {
+            "address": "0x3715b2154d2ff4c5b027c7a1f734b53f27bc34f1",
+            "chain_id": 1,
+            "role": "manager DEFAULT_ADMIN_ROLE",
+            "kind": "timelock",
+            "threshold": null,
+            "delay_s": 7200
+          },
+          {
+            "address": "0x8860bbfc7a83e4788a981f4e9f30878331413b26",
+            "chain_id": 56,
+            "role": "manager DEFAULT_ADMIN_ROLE",
+            "kind": "timelock",
+            "threshold": null,
+            "delay_s": 7200
+          }
+        ]
+      },
+      "text": "Through GMTokenManager: against a quote signed by one key (0xff2d…c477), within per-user and per-token rate limits kept in OndoRateLimiter (0x98db…003c on Ethereum, 0xcd6d…2897 on BNB Chain). CONFIGURER_ROLE there can change them: a 3-signature multisig (0x5e7c…e336), a 3-signature multisig (0x682d…20c4), a contract not read yet (0xd274…8d5f), a contract not read yet (0x355c…e831), a 4-signature multisig (0xa307…a913), a contract not read yet (0xa21e…89cb), a contract not read yet (0x3e8a…9bc5). On Ethereum, the contracts among them are token registrars (verified source), which set the limits of each new token as the factory creates it; BNB Chain's are not read yet. The rate limiter's admin can grant that role: a 3-signature multisig (0x5ae2…78ef), a 4-signature multisig (0xa307…a913). The manager's admin can replace the rate limiter: a timelock with a 2 h delay (0x3715…34f1), a timelock with a 2 h delay (0x8860…3b26). Without a quote: a 4-signature multisig (0x71a4…1646), a 4-signature multisig (0xa307…a913). The tokens' MINTER_ROLE is also held by a 3-signature multisig (0x7607…24db), a 3-signature multisig (0x4d25…4728). 948 bridge contracts, one per token (OndoOFT, verified on Ethereum), mint tokens arriving from another chain through Ondo's Messenger (0xff2b…1eb3 on Ethereum, 0x5f7d…2c91 on BNB Chain); their owner (0xbc6d…1c3e on Ethereum, 0x4d4e…9933 on BNB Chain) can name another Messenger, and its admin is a 4-signature multisig (0x71a4…1646), a 4-signature multisig (0xa307…a913). The bridges' message checks (LayerZero's settings and the other chains) are not read yet. 6 other holders of MINTER_ROLE are not read yet. Read on Ethereum (484 tokens) and BNB Chain (484 tokens); Robinhood Chain not read.",
+      "summary": "Quotes signed by one key, within rate limits; the bridge contracts are not fully read",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x2c158BC456e027b2AfFCCadF1BDBD9f5fC4c5C8c",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c",
+          "block": 26499563
+        },
+        {
+          "url": "https://bscscan.com/address/0x91f8Aff3738825e8eB16FC6f6b1A7A4647bDB299",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x91f8aff3738825e8eb16fc6f6b1a7a4647bdb299",
+          "block": 135851797
+        },
+        {
+          "url": "https://eth.blockscout.com/address/0x98db502215da1ad9f626d4a0090a8a2f4971003c",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x98db502215da1ad9f626d4a0090a8a2f4971003c",
+          "block": 26499563
+        },
+        {
+          "url": "https://bscscan.com/address/0xcd6d30a1a585eb67e0d0ef5c1ae601be20862897",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xcd6d30a1a585eb67e0d0ef5c1ae601be20862897",
+          "block": 135851797
+        }
+      ],
+      "uses": [
+        {
+          "text": "On Ethereum, roles on the token manager changed 13 times since 15 July 2025; last on 25 April 2026.",
+          "read_on": "2026-11-19",
+          "block": 26447923
+        },
+        {
+          "text": "On BNB Chain, roles on the token manager changed 13 times since 9 October 2025; last on 30 October 2025.",
+          "read_on": "2026-11-19",
+          "block": 134471689
+        }
+      ]
+    },
+    "change": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x3715b2154d2ff4c5b027c7a1f734b53f27bc34f1",
+          "chain_id": 1,
+          "role": "beacon owner",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        },
+        {
+          "address": "0x3715b2154d2ff4c5b027c7a1f734b53f27bc34f1",
+          "chain_id": 1,
+          "role": "beacon owner",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        },
+        {
+          "address": "0x3715b2154d2ff4c5b027c7a1f734b53f27bc34f1",
+          "chain_id": 1,
+          "role": "token DEFAULT_ADMIN_ROLE",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        },
+        {
+          "address": "0x8860bbfc7a83e4788a981f4e9f30878331413b26",
+          "chain_id": 56,
+          "role": "beacon owner",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        },
+        {
+          "address": "0x8860bbfc7a83e4788a981f4e9f30878331413b26",
+          "chain_id": 56,
+          "role": "beacon owner",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        },
+        {
+          "address": "0x8860bbfc7a83e4788a981f4e9f30878331413b26",
+          "chain_id": 56,
+          "role": "token DEFAULT_ADMIN_ROLE",
+          "kind": "timelock",
+          "threshold": null,
+          "delay_s": 7200
+        }
+      ],
+      "limit": null,
+      "text": "The tokens' beacons and their role admin: a timelock with a 2 h delay (0x3715…34f1), a timelock with a 2 h delay (0x8860…3b26). 1 of 484 tokens on Ethereum and 1 of 484 tokens on BNB Chain are not behind a beacon; how they change is not read yet. Read on Ethereum (484 tokens) and BNB Chain (484 tokens); Robinhood Chain not read.",
+      "summary": "Code and roles sit behind timelocks with a 2-hour delay",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x2c158BC456e027b2AfFCCadF1BDBD9f5fC4c5C8c",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c",
+          "block": 26499563
+        },
+        {
+          "url": "https://bscscan.com/address/0x91f8Aff3738825e8eB16FC6f6b1A7A4647bDB299",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x91f8aff3738825e8eb16fc6f6b1a7a4647bdb299",
+          "block": 135851797
+        }
+      ]
+    },
+    "freeze": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x2e55b738f5969eea10fb67e326bee5e2fa15a2cc",
+          "chain_id": 1,
+          "role": "manager PAUSER_ROLE",
+          "kind": "multisig",
+          "threshold": 1,
+          "delay_s": null
+        },
+        {
+          "address": "0x80120c4d44ffd6f86716fd8dacd5e395d8bbbe97",
+          "chain_id": 56,
+          "role": "manager PAUSER_ROLE",
+          "kind": "multisig",
+          "threshold": 1,
+          "delay_s": null
+        },
+        {
+          "address": "0x71a4d411b5f7941dee020417fca30413712f1646",
+          "chain_id": 1,
+          "role": "token CONFIGURER_ROLE",
+          "kind": "multisig",
+          "threshold": 4,
+          "delay_s": null
+        },
+        {
+          "address": "0xa307e57ca7f9712af3557af8c5624bef214aa913",
+          "chain_id": 56,
+          "role": "token CONFIGURER_ROLE",
+          "kind": "multisig",
+          "threshold": 4,
+          "delay_s": null
+        }
+      ],
+      "limit": null,
+      "text": "Pause minting and redemptions: a 1-signature multisig (0x2e55…a2cc), a 1-signature multisig (0x8012…be97); burn from any account (BURNER_ROLE): no holder; set the compliance contract that can block transfers (CONFIGURER_ROLE): a 4-signature multisig (0x71a4…1646), a 4-signature multisig (0xa307…a913).",
+      "summary": "A multisig needing one signature can pause minting and redemptions",
+      "sources": [
+        {
+          "url": "https://eth.blockscout.com/address/0x2c158BC456e027b2AfFCCadF1BDBD9f5fC4c5C8c",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c",
+          "block": 26499563
+        },
+        {
+          "url": "https://bscscan.com/address/0x91f8Aff3738825e8eB16FC6f6b1A7A4647bDB299",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0x91f8aff3738825e8eb16fc6f6b1a7a4647bdb299",
+          "block": 135851797
+        }
+      ]
+    },
+    "multiplier": {
+      "possible": true,
+      "holders": [
+        {
+          "address": "0x0a55da6d7d11e5abc379ae96860d3dc43ed53f81",
+          "chain_id": 1,
+          "role": "oracle SETTER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x0a55da6d7d11e5abc379ae96860d3dc43ed53f81",
+          "chain_id": 56,
+          "role": "oracle SETTER_ROLE",
+          "kind": "eoa",
+          "threshold": null,
+          "delay_s": null
+        },
+        {
+          "address": "0x71a4d411b5f7941dee020417fca30413712f1646",
+          "chain_id": 1,
+          "role": "oracle DEFAULT_ADMIN_ROLE",
+          "kind": "multisig",
+          "threshold": 4,
+          "delay_s": null
+        },
+        {
+          "address": "0x707d4286d0a56b4bbc6d80f20d5ad91ac9e8dc14",
+          "chain_id": 56,
+          "role": "oracle DEFAULT_ADMIN_ROLE",
+          "kind": "multisig",
+          "threshold": 2,
+          "delay_s": null
+        }
+      ],
+      "limit": {
+        "text": "each update only raises the value, by at most 1% to 5% per 24 hours",
+        "changers": [
+          {
+            "address": "0x71a4d411b5f7941dee020417fca30413712f1646",
+            "chain_id": 1,
+            "role": "oracle DEFAULT_ADMIN_ROLE",
+            "kind": "multisig",
+            "threshold": 4,
+            "delay_s": null
+          },
+          {
+            "address": "0x707d4286d0a56b4bbc6d80f20d5ad91ac9e8dc14",
+            "chain_id": 56,
+            "role": "oracle DEFAULT_ADMIN_ROLE",
+            "kind": "multisig",
+            "threshold": 2,
+            "delay_s": null
+          }
+        ]
+      },
+      "text": "Ondo's token contract (GMToken, verified source) has no multiplier of its own; Ondo publishes each token's multiplier in its SyntheticSharesOracle (0x9bc3…1be6 on Ethereum, 0xf4fd…f15e on BNB Chain), which holds 11 of the 484 tokens on Ethereum and 457 of the 484 tokens on BNB Chain; the others have no multiplier on-chain on that chain. SETTER_ROLE can only raise a token's value, by at most 1% to 5% per 24 hours: one key (0x0a55…3f81). DEFAULT_ADMIN_ROLE sets any value through a corporate-action pause of at least 30 minutes, and sets those limits: a 4-signature multisig (0x71a4…1646), a 2-signature multisig (0x707d…dc14).",
+      "summary": "One key raises it within a daily limit; multisigs set any value and the limits",
+      "sources": [
+        {
+          "url": "https://docs.ondo.finance/addresses",
+          "read_on": "2026-11-26",
+          "chain_id": null,
+          "contract": null,
+          "block": null
+        },
+        {
+          "url": "https://eth.blockscout.com/address/0x9BC39DB6fbB44B91a48b8D5A6C208B82B1741bE6",
+          "read_on": "2026-11-26",
+          "chain_id": 1,
+          "contract": "0x9bc39db6fbb44b91a48b8d5a6c208b82b1741be6",
+          "block": 26499563
+        },
+        {
+          "url": "https://bscscan.com/address/0xF4Fd8a1B412633e10527454137A29Db7Aa35F15e",
+          "read_on": "2026-11-26",
+          "chain_id": 56,
+          "contract": "0xf4fd8a1b412633e10527454137a29db7aa35f15e",
+          "block": 135851797
+        }
+      ]
+    }
+  }
+}

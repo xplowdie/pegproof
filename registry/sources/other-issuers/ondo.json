@@ -1,0 +1,121 @@
+{
+  "issuer": "ondo",
+  "issuer_name": "Ondo Global Markets",
+  "chain_id": 4663,
+  "source": {
+    "url": "https://docs.ondo.finance/addresses",
+    "as_of": "2026-10-28"
+  },
+  "verification": "2026-10-28: every address has contract code on chain 4663 (the same 305-byte proxy) and returns the listed name and symbol from name() and symbol(), read over https://rpc.mainnet.chain.robinhood.com",
+  "tokens": [
+    {
+      "ticker": "MSTRon",
+      "name": "MicroStrategy (Ondo Tokenized)",
+      "underlying": "MSTR",
+      "address": "0x09dedc334fc47ab543e5d70c7fd9d2b1aea175bd"
+    },
+    {
+      "ticker": "QQQon",
+      "name": "Invesco QQQ (Ondo Tokenized)",
+      "underlying": "QQQ",
+      "address": "0x300fe8a40701ce81460503fb886f9ed81a3b5e14"
+    },
+    {
+      "ticker": "CRCLon",
+      "name": "Circle Internet Group (Ondo Tokenized)",
+      "underlying": "CRCL",
+      "address": "0x369c4748e98c153e9b7adebc3e71e9e2a5f60dc0"
+    },
+    {
+      "ticker": "HOODon",
+      "name": "Robinhood Markets (Ondo Tokenized)",
+      "underlying": "HOOD",
+      "address": "0x43cac729218c62210d71d66b7f0ec93990d8d8cc"
+    },
+    {
+      "ticker": "SPYon",
+      "name": "SPDR S&P 500 ETF (Ondo Tokenized)",
+      "underlying": "SPY",
+      "address": "0x533c5571ae586985e1fddfaa24304284d970c62a"
+    },
+    {
+      "ticker": "FXIon",
+      "name": "iShares China Large-Cap ETF (Ondo Tokenized)",
+      "underlying": "FXI",
+      "address": "0x75113389169b154ddac67ca7efa542680d75f072"
+    },
+    {
+      "ticker": "METAon",
+      "name": "Meta Platforms (Ondo Tokenized)",
+      "underlying": "META",
+      "address": "0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2"
+    },
+    {
+      "ticker": "BMNRon",
+      "name": "BitMine Immersion Technologies (Ondo Tokenized)",
+      "underlying": "BMNR",
+      "address": "0x900f8970d2fae8060d06bb29234f629c837c3383"
+    },
+    {
+      "ticker": "SPCXon",
+      "name": "SpaceX (Ondo Tokenized)",
+      "underlying": "SPCX",
+      "address": "0x9b8294f24453379aa87c807ab82bf1d5722153fc"
+    },
+    {
+      "ticker": "AAPLon",
+      "name": "Apple (Ondo Tokenized)",
+      "underlying": "AAPL",
+      "address": "0x9bf86418caf2b7a939603d6c24219a77bf7f9b33"
+    },
+    {
+      "ticker": "CPERon",
+      "name": "US Copper Index Fund (Ondo Tokenized)",
+      "underlying": "CPER",
+      "address": "0xa8f72952653864f7457e0c307fdb415e03c2ece1"
+    },
+    {
+      "ticker": "GMEon",
+      "name": "GameStop (Ondo Tokenized)",
+      "underlying": "GME",
+      "address": "0xb094d0d3221d7f7a9f14b0f78c34cd38d7acf6f2"
+    },
+    {
+      "ticker": "TSLAon",
+      "name": "Tesla (Ondo Tokenized)",
+      "underlying": "TSLA",
+      "address": "0xb197f36c25ba9b66960688882a4dc595c6b04309"
+    },
+    {
+      "ticker": "GOOGLon",
+      "name": "Alphabet Class A (Ondo Tokenized)",
+      "underlying": "GOOGL",
+      "address": "0xe10cc5f0cd0c90322ebeb33e7757b2c9090146dc"
+    },
+    {
+      "ticker": "NVDAon",
+      "name": "NVIDIA (Ondo Tokenized)",
+      "underlying": "NVDA",
+      "address": "0xf1b95ae4e7700b962714702ea53784dc8492a856"
+    }
+  ],
+  "look_alikes": [
+    {
+      "ticker": "BMNRon",
+      "name": "BitMine Immersion Technologies (Ondo Tokenized)",
+      "address": "0x05d8e73787acd02c70a9c43dd6f0443e3b8d3d77",
+      "imitates": "0x900f8970d2fae8060d06bb29234f629c837c3383",
+      "evidence": "2026-10-28: name() and symbol() equal those of the BMNRon address in Ondo's list, but this address is not in that list; 835-byte contract (Ondo's tokens on this chain are one 305-byte proxy); supply 4,998.6 vs 0.096 for the listed BMNRon; PancakeSwap v3 pool against USDG since 2026-09-08 (DexScreener)",
+      "sources": [
+        {
+          "url": "https://docs.ondo.finance/addresses",
+          "as_of": "2026-10-28"
+        },
+        {
+          "url": "DexScreener token-pairs API, robinhood/0x05d8e73787acd02c70a9c43dd6f0443e3b8d3d77",
+          "as_of": "2026-10-28"
+        }
+      ]
+    }
+  ]
+}
