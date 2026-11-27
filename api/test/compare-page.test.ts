@@ -8,6 +8,11 @@ import type { B20View } from '../src/b20-read.js';
 import { stockIndex } from '../src/stocks.js';
 import { controlRows, readComparison } from '../src/comparison.js';
 import { escapeHtml } from '../src/render/layout.js';
+import { QUESTIONS } from '../src/control.js';
+import { TILE_LABELS, tileToken } from '../src/render/control-tiles.js';
+import { NO_LIST } from '../src/render/control-home.js';
+import { money } from '../src/render/home-page.js';
+import { holderLineOf } from '../src/stock-view.js';
 import { applySchema, budgetDb } from './helpers/d1-budget.js';
 
 // /compare: the five issuers' answers, then the issuers' lists side by side, every stock a row; the
@@ -17,6 +22,15 @@ import { applySchema, budgetDb } from './helpers/d1-budget.js';
 const env = { ...rawEnv, PUBLIC_LIMITER: undefined };
 const get = (path: string, e: typeof env = env) => app.fetch(new Request(`https://x${path}`, { redirect: 'manual' }), e);
 const TABLE = listsTable(stockIndex(), null);
+const VERDICT = /suspect|suspicious|official|fraud|scam|fake|malicious|counterfeit|\bsafe\b|recommend/i;
+/** The issuer block, from its section to the section's end. */
+const controlOf = (html: string) => html.slice(html.indexOf('id="control"'), html.indexOf('</section>', html.indexOf('id="control"')));
+/** One issuer's row: from its <li> to the next row or the list's end (the answers fold has its own <li>s). */
+const issuerRow = (control: string, id: string) => {
+  const at = control.indexOf(`<li class="version" data-issuer="${id}">`);
+  const next = control.indexOf('<li class="version"', at + 1);
+  return control.slice(at, next === -1 ? control.indexOf('</ol>', at) : next);
+};
 
 describe('GET /compare', () => {
   beforeEach(async () => {
@@ -24,15 +38,44 @@ describe('GET /compare', () => {
     await applySchema(env.DB);
   });
 
-  it('opens with the five issuers in value order: per question the short answer and its sentence, in plain words', async () => {
+  it('opens with the five issuers in value order: the five tiles, the holder line, the answers one tap away', async () => {
     const html = await (await get('/compare')).text();
     const rows = controlRows(await readComparison(env, new Date()));
-    const control = html.slice(html.indexOf('id="control"'), html.indexOf('</section>', html.indexOf('id="control"')));
-    expect([...control.matchAll(/<tr data-issuer="([a-z]+)">/g)].map((m) => m[1])).toEqual(rows.map((r) => r.id));
-    const heads = [...control.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map((m) => m[1]);
-    expect(heads).toEqual(['Issuer', 'Control', 'Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply adds up']);
-    for (const r of rows) for (const s of (r.slices ?? []).filter((x) => x.question !== 'supply')) expect(control, `${r.id} ${s.question}`).toContain(`<p class="ans-plain">${escapeHtml(s.summary)}</p>`);
+    const control = controlOf(html);
+    expect([...control.matchAll(/<li class="version" data-issuer="([a-z]+)">/g)].map((m) => m[1])).toEqual(rows.map((r) => r.id));
+    const head = control.slice(control.indexOf('<div class="ct-row ct-head"'), control.indexOf('</div>', control.indexOf('<div class="ct-row ct-head"')));
+    expect([...head.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(QUESTIONS.map((q) => TILE_LABELS[q.id]));
+    for (const r of rows) {
+      const row = issuerRow(control, r.id);
+      expect(row, r.id).toContain(`<a href="${r.page}">${escapeHtml(r.name)}</a>`);
+      if (r.slices) {
+        expect([...row.matchAll(/class="ct ct-(\w+)"/g)].map((m) => m[1]), r.id).toEqual(r.slices.map((s) => tileToken(s.mark)));
+        for (const s of r.slices) expect(row, `${r.id} ${s.question}`).toContain(escapeHtml(s.summary));
+      }
+      expect(row, r.id).toContain(`<p class="holder-line">${escapeHtml(holderLineOf(r.id))}</p>`);
+      if (r.value) expect(row, r.id).toContain(escapeHtml(money(r.value.usd)));
+    }
+    expect(control).not.toContain('class="rose"');
+    expect(control).not.toContain('ctl-table');
+    expect(control).not.toContain('ans-plain');
+    expect(control.replace(/<[^>]+>/g, ' ')).not.toMatch(VERDICT);
     expect(html.indexOf('id="control"')).toBeLessThan(html.indexOf('id="lists"'));
+  });
+
+  it('an issuer with no answers: grey tiles, the no-list sentence, its holder line, no fold', () => {
+    const control = controlOf(renderComparePage(TABLE, [{ id: 'bstocks', name: 'bStocks', where: 'Ethereum', page: '/bstocks', value: null, slices: null }]));
+    expect((control.match(/class="ct ct-grey"/g) ?? []).length).toBe(5);
+    expect(control).toContain(escapeHtml(NO_LIST));
+    expect(control).toContain(`<p class="holder-line">${escapeHtml(holderLineOf('bstocks'))}</p>`);
+    expect(control).not.toContain('ct-why');
+  });
+
+  it('escapes the sentences once', async () => {
+    const [r] = controlRows(await readComparison(env, new Date()));
+    const slices = r!.slices!.map((s) => (s.question === 'create' ? { ...s, summary: "S&P's minter" } : s));
+    const control = controlOf(renderComparePage(TABLE, [{ ...r!, slices }]));
+    expect(control).toContain('S&amp;P&#39;s minter');
+    expect(control).not.toContain('&amp;amp;');
   });
 
   it('every stock a row, with its search text, issuers and chains; 1 D1 statement (the comparison)', async () => {

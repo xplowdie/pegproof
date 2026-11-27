@@ -110,8 +110,7 @@ describe('fix pass: layout that only a browser shows', () => {
   it('a scroll box positions its screen-reader text, so it cannot widen the page', () => {
     expect(PAGE_CSS).toMatch(/\.table-scroll \{[^}]*position: relative;/);
   });
-  it('the issuer table sizes its columns to their words, which do not wrap inside a label', () => {
-    expect(PAGE_CSS).toMatch(/\.ctl-table \{[^}]*table-layout: auto;/);
+  it('a short answer never wraps inside its words', () => {
     expect(PAGE_CSS).toMatch(/\.ans-short \{[^}]*white-space: nowrap;/);
   });
   it('a key figure never breaks inside a number; the token figures stack above the chart', () => {

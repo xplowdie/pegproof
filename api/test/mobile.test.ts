@@ -88,8 +88,8 @@ const FIGURES: HomeFigures = {
 };
 
 const PAGES: Record<string, string> = {
-  '/': renderControlHome({ rows: CONTROL_ROWS, figures: FIGURES, now: NOW, events: [{ day: '2026-11-06', issuer: 'robinhood', symbol: 'SGOV', text: '7 mints to a contract not linked to Robinhood; the same amount was burned from it.', plain: 'Robinhood: 7 mints to a contract not linked to Robinhood', state: 'open', txs: [], href: '/t/0x0', question: 'create' }] }),
-  '/events': renderEventsPage([{ day: '2026-11-04', issuer: 'robinhood', symbol: 'SOXX', text: 'The 3-for-1 split took effect a trading day early.', plain: 'Robinhood set SOXX\'s multiplier to ×3 a trading day early', state: 'red', txs: ['0x' + 'ab'.repeat(32)], href: '/t/0x0', question: 'multiplier' }]),
+  '/': renderControlHome({ rows: CONTROL_ROWS, figures: FIGURES, now: NOW, events: [{ day: '2026-11-06', issuer: 'robinhood', symbol: 'SGOV', text: '7 mints to a contract not linked to Robinhood; the same amount was burned from it.', plain: 'Robinhood: 7 mints to a contract not linked to Robinhood', state: 'open', kind: 'open', txs: [], href: '/t/0x0', question: 'create' }] }),
+  '/events': renderEventsPage([{ day: '2026-11-04', issuer: 'robinhood', symbol: 'SOXX', text: 'The 3-for-1 split took effect a trading day early.', plain: 'Robinhood set SOXX\'s multiplier to ×3 a trading day early', state: 'red', kind: 'exception', txs: ['0x' + 'ab'.repeat(32)], href: '/t/0x0', question: 'multiplier' }]),
   '/compare': renderComparePage(listsTable(stockIndex(), null)),
   '/robinhood': renderIndexPage(SNAPSHOT, NOW, EXTRAS),
   '/t/NVDA': renderTokenPage(NVDA, SUMMARY, EVENTS, IMPOSTORS.filter((i) => i.mimics?.toLowerCase() === NVDA.address), NOW, { series: SERIES }),

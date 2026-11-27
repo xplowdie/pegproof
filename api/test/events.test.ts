@@ -77,6 +77,20 @@ describe('eventsOf', () => {
     expect(days).toEqual([...days].sort().reverse());
     expect(days[0]).toBe('2026-11-09');
   });
+
+  // /events shows each event's kind as a chip in words.
+  it('each event says what kind it is: exception, open question, copycats, record of use', () => {
+    const c = cmp(SGOV_OPEN);
+    c.rh.issuer.multiplier = { ...c.rh.issuer.multiplier, red: 1, items: [item({})] };
+    const events = eventsOf(c, [{ first_seen: '2026-11-09', ticker: 'NVDA' }], RECORD);
+    for (const e of events) {
+      if (e.state === 'red') expect(e.kind, e.text).toBe('exception');
+      if (e.state === 'open') expect(e.kind, e.text).toBe('open');
+      if (e.href === '/robinhood#record') expect(e.kind, e.text).toBe('use');
+    }
+    expect(events.find((e) => e.text.includes('look-alike'))!.kind).toBe('copycats');
+    expect(new Set(events.map((e) => e.kind))).toEqual(new Set(['exception', 'open', 'copycats', 'use']));
+  });
 });
 
 describe("controlEvents: Robinhood's uses of its powers, one event per UTC day and kind", () => {

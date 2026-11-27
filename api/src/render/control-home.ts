@@ -2,11 +2,10 @@
  * The home page (spec 2026-11-26-home-first-screen): a first screen for someone new to tokenized
  * stocks. Title and search; how big the market is and each issuer's value; one card per issuer with
  * its answers in plain words; what happened this week. Pure: the route reads (one statement, plus one
- * per switch on) and builds the rows, events and figures. The five-issuer table (renderIssuerTable)
- * is /compare's.
+ * per switch on) and builds the rows, events and figures. /compare's issuer rows are in compare-page.ts.
  */
 import type { ControlRow } from '../comparison.js';
-import { QUESTIONS, markWords, type Mark, type QuestionId } from '../control.js';
+import { markWords, type Mark } from '../control.js';
 import type { SiteEvent } from '../events.js';
 import type { HomeFigures } from '../home-figures.js';
 import { ISSUER_NAMES } from '../lookup.js';
@@ -14,45 +13,17 @@ import type { IssuerId } from '../pill-types.js';
 import { renderControlLegend, renderControlMark, renderRosette, type Slice } from './control.js';
 import { EXPLORER_TX } from './pills.js';
 import { money } from './home-page.js';
-import { escapeHtml, renderLayout } from './layout.js';
+import { escapeHtml, renderLayout, SIDEBAR_ISSUERS } from './layout.js';
 import { renderCheckStamp, renderGlyph } from './status.js';
 import { monoClass } from './theme.js';
 import { matrixTabs, type MostIssuers, type TopStock } from '../top-stocks.js';
 import { renderStockMatrix, renderTopStocks } from './stock-matrix.js';
 
 export const NO_LIST = 'The issuer publishes no list of its token addresses, so none of these can be answered from the chain.';
-const COLUMNS: Record<QuestionId, string> = { create: 'Who mints', change: 'Code change', freeze: 'Freeze', multiplier: 'Multiplier', supply: 'Supply adds up' };
 const MONO: Record<IssuerId, string> = { robinhood: 'R', xstocks: 'x', ondo: 'O', coinbase: 'C', bstocks: 'b' };
 const WEEK_DAYS = 7;
 const WEEK_EVENTS = 5;
 const QUIET_EVENTS = 3;
-
-function renderRow(r: ControlRow): string {
-  const cells = r.slices
-    ? r.slices
-        .map((s) => `<td><div class="ans">${renderControlMark(s.mark)}<span class="ans-short">${escapeHtml(s.short)}</span><span class="sr">: ${escapeHtml(markWords(s.question, s.mark))}</span></div>${s.question === 'supply' ? '' : `<p class="ans-plain">${escapeHtml(s.summary)}</p>`}</td>`)
-        .join('')
-    : `<td colspan="5"><div class="ans">${renderControlMark('grey')}<span>${escapeHtml(NO_LIST)}</span></div></td>`;
-  const rose = renderRosette(r.slices ?? [], 44);
-  const value = r.value ? escapeHtml(money(r.value.usd)) : '—';
-  return `<tr data-issuer="${r.id}"><th scope="row" class="ctl-iss"><a href="${escapeHtml(r.page)}">${escapeHtml(r.name)}</a><small>${escapeHtml(r.where)}</small></th><td>${rose}</td>${cells}<td class="num">${value}</td></tr>`;
-}
-
-/** The five issuers with their rosettes and, per question, the short answer and its sentence (/compare). */
-export function renderIssuerTable(rows: readonly ControlRow[]): string {
-  const head = QUESTIONS.map((q) => `<th scope="col">${escapeHtml(COLUMNS[q.id])}</th>`).join('');
-  const marks: Mark[] = rows.flatMap((r) => (r.slices ? r.slices.map((s) => s.mark) : ['grey' as const]));
-  return `<section id="control" aria-labelledby="control-h">
-<h2 id="control-h">Who controls each issuer's tokens</h2>
-<div class="table-scroll"><table class="ctl-table">
-<thead><tr><th scope="col">Issuer</th><th scope="col">Control</th>${head}<th scope="col" class="num">Value</th></tr></thead>
-<tbody>
-${rows.map(renderRow).join('\n')}
-</tbody></table></div>
-<p class="muted small">Rosette slices clockwise from the top: who mints, code change, freeze, multiplier, supply. ${marketLine(rows)}</p>
-${renderControlLegend(marks)}
-</section>`;
-}
 
 const EVENT_CHAIN: Partial<Record<SiteEvent['issuer'], number>> = { robinhood: 4663, coinbase: 8453 };
 const TX = /^0x[0-9a-f]{64}$/;
@@ -79,11 +50,21 @@ export function renderEventItem(e: SiteEvent, withTxs = false): string {
   return `<li><span class="ctl-day">${escapeHtml(e.day)}</span><b>${escapeHtml(who)}</b><span>${text}${stateTag(e)}${withTxs ? txLinks(e) : ''}</span></li>`;
 }
 
+/** One event as /events shows it: the issuer's monogram, the plain sentence (linked when it has a
+ * page) and its chip in words; the technical text and the transactions folded under Details. */
+export function renderEventRow(e: SiteEvent): string {
+  const mono = SIDEBAR_ISSUERS.find((i) => i.href === `/${e.issuer}`)?.mono ?? ISSUER_NAMES[e.issuer].charAt(0);
+  const sentence = e.href ? `<a href="${escapeHtml(e.href)}">${escapeHtml(e.plain)}</a>` : escapeHtml(e.plain);
+  const chip = e.kind === 'copycats' ? ' <span class="ctl-tag">copycats</span>' : e.kind === 'use' ? ' <span class="ctl-tag">record of use</span>' : stateTag(e);
+  return `<li><span class="${monoClass(e.issuer)}" aria-hidden="true">${escapeHtml(mono)}</span><div><p>${sentence}${chip}</p><details class="ct-why"><summary>Details</summary><p>${escapeHtml(e.text)}</p>${txLinks(e)}</details></div></li>`;
+}
+
 export function renderEventList(events: readonly SiteEvent[], withTxs = false): string {
   return events.length ? `<ul class="ctl-events">${events.map((e) => renderEventItem(e, withTxs)).join('')}</ul>` : '<p class="muted">Nothing seen yet.</p>';
 }
 
-function marketLine(rows: readonly ControlRow[]): string {
+/** Where the value estimates come from (the home's figures and /compare's issuer rows). */
+export function marketLine(rows: readonly ControlRow[]): string {
   const src = rows.find((r) => r.value)?.value;
   return src ? `Market data from ${escapeHtml(src.source)}, ${escapeHtml(src.day)}; not checked by pegproof.` : 'Market values are not available yet.';
 }

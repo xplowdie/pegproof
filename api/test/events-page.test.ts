@@ -8,23 +8,69 @@ import { RECORD } from './helpers/control-record.js';
 
 const TX = '0x' + 'ab'.repeat(32);
 const ev = (over: Partial<SiteEvent>): SiteEvent => ({
-  day: '2026-11-04', issuer: 'robinhood', symbol: 'SOXX', text: 'The 3-for-1 split took effect a trading day early.', plain: 'Robinhood set SOXX\'s multiplier to ×3 a trading day early', state: 'red', txs: [TX], href: '/t/0x0', question: 'multiplier', ...over,
+  day: '2026-11-04', issuer: 'robinhood', symbol: 'SOXX', text: 'The 3-for-1 split took effect a trading day early.', plain: 'Robinhood set SOXX\'s multiplier to ×3 a trading day early', state: 'red', kind: 'exception', txs: [TX], href: '/t/0x0', question: 'multiplier', ...over,
 });
+const SGOV = ev({ day: '2026-11-06', symbol: 'SGOV', state: 'open', kind: 'open', text: '7 mints to a contract not linked to Robinhood.', plain: 'Robinhood: 7 mints to a contract not linked to Robinhood' });
+const TSLAC = ev({ day: '2026-11-06', issuer: 'coinbase', symbol: 'TSLAc', plain: 'Coinbase changed TSLAc\'s multiplier' });
+const LOOK = ev({ day: '2026-11-04', symbol: null, state: null, kind: 'copycats', text: '2 look-alikes of NVDA (2) catalogued', plain: '2 new tokens copying NVDA on Robinhood Chain', txs: [], href: null, question: null });
+const USE = ev({ day: '2026-11-04', symbol: null, state: null, kind: 'use', text: 'Paused every token', plain: 'Robinhood paused every token', href: '/robinhood#record', question: 'freeze' });
+/** The row of the event whose plain sentence is `plain`. */
+const row = (html: string, plain: string) => {
+  const at = html.indexOf(plain.replace(/'/g, '&#39;'));
+  return html.slice(html.lastIndexOf('<li>', at), html.indexOf('</li>', at) + 5);
+};
 
 describe('/events, rendered', () => {
-  it('newest first, with tags in words', () => {
-    const html = renderEventsPage([ev({ day: '2026-11-06', symbol: 'SGOV', state: 'open', text: '7 mints to a contract not linked to Robinhood.' }), ev({})]);
+  it('groups by day, newest first, one heading per day', () => {
+    const html = renderEventsPage([SGOV, TSLAC, ev({})]);
     expect(html).toContain('<h1>What happened</h1>');
     expect(html).toContain('<title>pegproof — what happened</title>');
-    expect(html.indexOf('SGOV (Robinhood)')).toBeLessThan(html.indexOf('SOXX (Robinhood)'));
-    expect(html).toContain('>?</span> open question');
-    expect(html).toContain('>≠</span> exception');
+    expect((html.match(/<h2 class="small-h" id="day-/g) ?? []).length).toBe(2);
+    expect(html.indexOf('id="day-2026-11-06"')).toBeLessThan(html.indexOf('id="day-2026-11-04"'));
+    expect(html).toContain('<h2 class="small-h" id="day-2026-11-06"><time datetime="2026-11-06">6 November 2026</time></h2>');
+    expect(html).toContain('<time datetime="2026-11-04">4 November 2026</time>');
+    // Within a day, the issuers' order (eventsOf sorts them so).
+    expect(html.indexOf('Robinhood: 7 mints')).toBeLessThan(html.indexOf('Coinbase changed'));
+    expect(html.indexOf('Coinbase changed')).toBeLessThan(html.indexOf('id="day-2026-11-04"'));
   });
 
-  it('transactions link to the explorer', () => {
-    const html = renderEventsPage([ev({})]);
-    expect(html).toContain(`href="https://robinhoodchain.blockscout.com/tx/${TX}"`);
-    expect(renderEventsPage([ev({ issuer: 'coinbase', symbol: 'TSLAc' })])).toContain(`href="https://basescan.org/tx/${TX}"`);
+  it('each row: the monogram, the plain sentence linked, the chip in words', () => {
+    const html = renderEventsPage([SGOV, ev({}), LOOK, USE]);
+    const soxx = row(html, ev({}).plain);
+    expect(soxx).toContain('class="mono-badge mono-robinhood"');
+    expect(soxx).toContain('<a href="/t/0x0">Robinhood set SOXX&#39;s multiplier to ×3 a trading day early</a>');
+    expect(soxx).toContain('>≠</span> exception');
+    expect(row(html, SGOV.plain)).toContain('>?</span> open question');
+    expect(row(html, LOOK.plain)).toContain('<span class="ctl-tag">copycats</span>');
+    expect(row(html, USE.plain)).toContain('<span class="ctl-tag">record of use</span>');
+  });
+
+  it('the technical text and the transactions are folded per event', () => {
+    const soxx = row(renderEventsPage([ev({})]), ev({}).plain);
+    const fold = soxx.indexOf('<details class="ct-why"><summary>Details</summary>');
+    expect(fold).toBeGreaterThan(-1);
+    expect(soxx.indexOf('The 3-for-1 split took effect a trading day early.')).toBeGreaterThan(fold);
+    const tx = soxx.indexOf(`href="https://robinhoodchain.blockscout.com/tx/${TX}"`);
+    expect(tx).toBeGreaterThan(fold);
+    expect(tx).toBeLessThan(soxx.indexOf('</details>'));
+    expect(renderEventsPage([TSLAC])).toContain(`href="https://basescan.org/tx/${TX}"`);
+  });
+
+  it('no link, no transaction, no explorer: plain text and a fold with the text only', () => {
+    const look = row(renderEventsPage([LOOK]), LOOK.plain);
+    expect(look.slice(0, look.indexOf('<details')).includes('<a ')).toBe(false);
+    expect(look).toContain('2 look-alikes of NVDA (2) catalogued');
+    expect(look).not.toContain('ctl-txs');
+    const ondo = row(renderEventsPage([ev({ issuer: 'ondo', symbol: 'TSLAon', plain: 'Ondo changed something' })]), 'Ondo changed something');
+    expect(ondo).toContain('class="mono-badge mono-ondo"');
+    expect(ondo).not.toContain('ctl-txs');
+  });
+
+  it('escapes once', () => {
+    const html = renderEventsPage([ev({ plain: "Robinhood: S&P's token", text: "S&P's text" })]);
+    expect(html).toContain('S&amp;P&#39;s token');
+    expect(html).toContain('S&amp;P&#39;s text');
+    expect(html).not.toContain('&amp;amp;');
   });
 
   it('empty list says so', () => {

@@ -10,6 +10,10 @@ import { ISSUER_IDS, type IssuerId, type PillName } from './pill-types.js';
 import type { Pill, PillAsOf, PillItem } from './pills.js';
 import type { ControlRecordJson } from './reads.js';
 
+/** What /events' chip says: an exception the checks confirmed, an open question, look-alikes
+ * catalogued, or one of Robinhood's uses of its powers. */
+export type EventKind = 'exception' | 'open' | 'copycats' | 'use';
+
 export interface SiteEvent {
   day: string;
   issuer: IssuerId;
@@ -18,6 +22,7 @@ export interface SiteEvent {
   /** One sentence in plain words, with the issuer's name or a count first (the home's "This week"). */
   plain: string;
   state: 'red' | 'open' | null;
+  kind: EventKind;
   txs: string[];
   href: string | null;
   question: QuestionId | null;
@@ -75,6 +80,7 @@ function fromPills(issuer: IssuerId, pills: Record<PillName, Pill>): SiteEvent[]
         text: item.text,
         plain: plainOfItem(issuer, item),
         state: item.state,
+        kind: item.state === 'red' ? ('exception' as const) : ('open' as const),
         txs: item.txs,
         href: item.token ? `/t/${item.token}` : ISSUER_PAGE[issuer],
         question: QUESTION_OF[name],
@@ -100,6 +106,7 @@ function fromLookAlikes(lookAlikes: readonly { first_seen: string; ticker: strin
     text: `${tickers.length} look-alike${tickers.length === 1 ? '' : 's'} of ${named(tickers)} catalogued`,
     plain: lookAlikesPlain(tickers),
     state: null,
+    kind: 'copycats' as const,
     txs: [],
     href: null,
     question: null,
@@ -120,7 +127,7 @@ export function controlEvents(record: ControlRecordJson | null | undefined): Sit
   if (!record?.complete) return [];
   const out: SiteEvent[] = [];
   const add = (d: string, text: string, txs: string[], question: QuestionId) =>
-    out.push({ day: d, issuer: 'robinhood', symbol: null, text, plain: recordPlain(text), state: null, txs, href: '/robinhood#record', question });
+    out.push({ day: d, issuer: 'robinhood', symbol: null, text, plain: recordPlain(text), state: null, kind: 'use', txs, href: '/robinhood#record', question });
 
   for (const d of record.blocked.days) {
     const words = [d.blocked ? accounts('Blocked', d.blocked) : '', d.unblocked ? accounts(d.blocked ? 'unblocked' : 'Unblocked', d.unblocked) : ''].filter(Boolean).join(' and ');

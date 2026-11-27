@@ -50,7 +50,7 @@ describe('the small tiles', () => {
   // Preview 3a2654f2 (2026-11-27): on a wide screen the tiles stretched to 120 px each and read as
   // progress bars; and a fold's title showed no sign that it opens.
   it('the tiles stop at 460 px on a wide screen, the head with them', () => {
-    expect(PAGE_CSS).toContain('.stock-top .ct-row { max-width: 460px; }');
+    expect(PAGE_CSS).toContain('.stock-top .ct-row, .iss-tiles .ct-row { max-width: 460px; }');
   });
 
   it("a fold's title shows that it opens, and that it closes", () => {

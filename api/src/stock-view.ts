@@ -62,6 +62,12 @@ const STATE_MARK: Record<PillState, Mark> = { green: 'green', red: 'red', open: 
 
 /** A version's five tiles: the issuer's design answers (grey, not read yet, when it has none), then
  * this token's supply in the words of its card. */
+/** The one-line summary of who holds an issuer's keys (stock rows, /compare), from its compiled facts. */
+export function holderLineOf(id: IssuerId): string {
+  const facts = ISSUER_FACTS.find((f) => f.issuer === id);
+  return facts ? holderLine(holderGroups(facts)) : 'Holders not read yet.';
+}
+
 export function versionTiles(slices: readonly Slice[] | null, state: PillState, line: string): Tile[] {
   const design = QUESTIONS.filter((q) => q.id !== 'supply').map((q): Tile => {
     const s = slices?.find((x) => x.question === q.id);
@@ -113,7 +119,6 @@ export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {
     const supply = strip?.supply ?? null;
     const state: PillState = supply?.state ?? 'grey';
     const line = stateLine(state, supply?.red ?? 0, supply?.asOf ?? null, now);
-    const facts = ISSUER_FACTS.find((f) => f.issuer === issuer);
     return {
       issuer,
       name: ISSUER_NAMES[issuer],
@@ -127,7 +132,7 @@ export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {
       primary: issuer === 'robinhood',
       pills: strip,
       tiles: versionTiles(slicesOf.get(issuer) ?? null, state, line),
-      holders: facts ? holderLine(holderGroups(facts)) : 'Holders not read yet.',
+      holders: holderLineOf(issuer),
     };
   });
 

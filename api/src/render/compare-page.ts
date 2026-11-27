@@ -5,12 +5,45 @@
  * JavaScript, and the script only hides rows.
  */
 import type { ControlRow } from '../comparison.js';
-import { renderIssuerTable } from './control-home.js';
+import type { Mark } from '../control.js';
+import { holderLineOf } from '../stock-view.js';
+import { marketLine, NO_LIST } from './control-home.js';
+import { renderControlLegend } from './control.js';
+import { renderAnswersFold, renderTileHead, renderTiles } from './control-tiles.js';
+import { money } from './home-page.js';
+import { monoClass } from './theme.js';
 import type { ListsCell, ListsRow, ListsTable } from '../stock-lists.js';
-import { escapeHtml, renderLayout } from './layout.js';
+import { escapeHtml, renderLayout, SIDEBAR_ISSUERS } from './layout.js';
 import { CHAIN_NAMES } from './token-page.js';
 
 const n = (x: number) => x.toLocaleString('en-US');
+
+/** One issuer as the stock page shows a version: name, where and value; the five small tiles; who
+ * holds the keys in one line; the five answers one tap away. */
+function renderIssuerRow(r: ControlRow): string {
+  const mono = SIDEBAR_ISSUERS.find((i) => i.href === `/${r.id}`)?.mono ?? r.name.charAt(0);
+  const where = r.value ? `${r.where}, ${money(r.value.usd)} on-chain` : r.where;
+  return `<li class="version" data-issuer="${r.id}">
+<div class="sc-head"><span class="${monoClass(r.id)}" aria-hidden="true">${escapeHtml(mono)}</span><p><b><a href="${escapeHtml(r.page)}">${escapeHtml(r.name)}</a></b><br><span class="sc-chains">${escapeHtml(where)}</span></p></div>
+${renderTiles(r.slices ?? [])}${r.slices ? '' : `\n<p class="muted">${escapeHtml(NO_LIST)}</p>`}
+<p class="holder-line">${escapeHtml(holderLineOf(r.id))}</p>${r.slices ? `\n${renderAnswersFold(r.slices, r.name)}` : ''}
+</li>`;
+}
+
+/** /compare's issuer block (spec 2026-11-27 pages round): the five issuers in value order, each with
+ * the small tiles every page but the home uses, two by two on a wide screen. */
+export function renderIssuerTiles(rows: readonly ControlRow[]): string {
+  const marks: Mark[] = rows.flatMap((r) => (r.slices ? r.slices.map((s) => s.mark) : ['grey' as const]));
+  return `<section id="control" class="iss-tiles" aria-labelledby="control-h">
+<h2 id="control-h">Who controls each issuer's tokens</h2>
+<div class="ct-heads">${renderTileHead()}${renderTileHead()}</div>
+<ol class="versions">
+${rows.map(renderIssuerRow).join('\n')}
+</ol>
+<p class="muted small">${marketLine(rows)}</p>
+${renderControlLegend(marks)}
+</section>`;
+}
 /** Short chain names for the cells (1,357 rows): the legend under the table spells them out. */
 const CHAIN_SHORT: Record<number, string> = { 1: 'ETH', 56: 'BNB', 4663: 'RHC', 8453: 'Base' };
 const chainShort = (id: number) => CHAIN_SHORT[id] ?? `chain ${id}`;
@@ -93,7 +126,7 @@ export function renderComparePage(t: ListsTable, rows: readonly ControlRow[] = [
   const chainChips = chainIds.map((id) => `<button type="button" class="chip" data-chain="${id}" aria-pressed="false">${escapeHtml(CHAIN_NAMES[id] ?? `chain ${id}`)}</button>`).join('');
   const head = t.columns.map((c) => `<th scope="col">${escapeHtml(c.name)}<span class="muted">${n(c.count)}, ${escapeHtml(c.source)}</span></th>`).join('');
   const body = `<h1>Compare the issuers&#39; lists</h1>
-${rows.length ? renderIssuerTable(rows) : ''}
+${rows.length ? renderIssuerTiles(rows) : ''}
 <h2 id="lists-h">Every stock and which issuers list it</h2>
 <p class="muted">${n(t.total)} stocks are tokenized by at least one issuer pegproof reads.</p>
 <div class="chips lists-chips" role="group" aria-label="Which stocks">${chips}</div>

@@ -299,7 +299,7 @@ describe('the issuer control block and the latest events (pages round, plan 2)',
 
   it('the latest five events in plain words, and the link to all of the issuer\'s', async () => {
     const { renderIssuerEvents } = await import('../src/render/issuer-answers.js');
-    const ev = (i: number) => ({ day: `2026-11-${String(20 - i).padStart(2, '0')}`, issuer: 'robinhood' as const, symbol: 'SOXX', text: `t${i}`, plain: `Robinhood did thing ${i}`, state: null, txs: [], href: '/t/SOXX', question: null });
+    const ev = (i: number) => ({ day: `2026-11-${String(20 - i).padStart(2, '0')}`, issuer: 'robinhood' as const, symbol: 'SOXX', text: `t${i}`, plain: `Robinhood did thing ${i}`, state: null, kind: 'use' as const, txs: [], href: '/t/SOXX', question: null });
     const html = renderIssuerEvents('robinhood', 'Robinhood', Array.from({ length: 8 }, (_, i) => ev(i)));
     expect(html).toContain('<section id="happened" aria-labelledby="happened-h">');
     expect(html).toContain('<h2 id="happened-h">What happened</h2>');

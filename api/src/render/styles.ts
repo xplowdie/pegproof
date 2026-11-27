@@ -126,8 +126,8 @@ form.search input:focus-visible, form.search button:focus-visible, .theme-toggle
   main { padding: 36px 40px 64px; }
   footer { padding: 16px 40px 28px; }
   /* The stock page's versions sit two by two, each column under its own head (stock-top.ts). */
-  .stock-top .versions, .stock-top .ct-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .stock-top .ct-heads > .ct-head + .ct-head { display: grid; }
+  .stock-top .versions, .stock-top .ct-heads, .iss-tiles .versions, .iss-tiles .ct-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .stock-top .ct-heads > .ct-head + .ct-head, .iss-tiles .ct-heads > .ct-head + .ct-head { display: grid; }
   /* ul.: outranks the one-column rule that comes later in the sheet. */
   ul.holder-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -467,8 +467,6 @@ const MOBILE_CSS = `@media (max-width: 720px) {
   .mx-table th, .mx-table td { padding: 8px 4px; }
   .mx-table thead th { font-size: 11.5px; }
   .mx-table th[scope="row"] { white-space: normal; }
-  .ctl-table { table-layout: auto; }
-  .ctl-table td:nth-child(n+3):not(:last-child) { min-width: 150px; }
   .ctl-events li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }`;
 
@@ -571,16 +569,6 @@ div.ans .ans-short { text-decoration: none; }
 .ctl-hero h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -0.02em; }
 .ctl-lede { max-width: 820px; margin: 0 0 6px; font-size: 17px; line-height: 1.55; color: var(--fg); }
 #issuers > h2, #events > h2 { margin: 36px 0 10px; }
-.ctl-table { width: 100%; border-collapse: collapse; table-layout: auto; }
-.ctl-table th:first-child { width: 170px; }
-.ctl-table th:nth-child(2) { width: 64px; }
-.ctl-table th:last-child { width: 96px; }
-.ctl-table th { white-space: normal; padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: bottom; font-size: 12.5px; font-weight: 500; color: var(--muted); }
-.ctl-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-.ctl-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ctl-table th[scope="row"] { padding: 12px 10px; color: var(--ink); font-size: 15px; vertical-align: top; }
-.ctl-iss a { font-weight: 600; font-size: 15px; color: var(--ink); }
-.ctl-iss small { display: block; color: var(--muted); font-size: 12.5px; }
 .ctl-events { list-style: none; margin: 0; padding: 0; }
 .ctl-events li { display: grid; grid-template-columns: 110px 190px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
 .ctl-day { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -631,7 +619,8 @@ const HOME_V2_CSS = `.home-hero { padding: 4px 0 8px; }
 .card-answers li, .card-supply { display: flex; align-items: baseline; gap: 8px; margin: 0; }
 .iss-card .proof { margin: 0; }
 .ctl-events.week li { grid-template-columns: 110px minmax(0, 1fr); }
-.ans-plain { margin: 4px 0 0; color: var(--text-2); font-size: 13px; line-height: 1.4; }
+.ctl-events.ev li { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+.ctl-events.ev p { margin: 0; }
 .top-stocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 24px; margin: 4px 0 8px; padding: 0; list-style: none; }
 .top-stocks li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .top-stocks li > a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -656,7 +645,7 @@ const STOCK_CSS = `.crumbs { margin: 0 0 6px; font-size: 14px; }
 .version .proof { margin: 0; }
 .holder-line { color: var(--text-2); font-size: 13.5px; }
 .stock-top .ct-head { margin: 6px 0 0; }
-.stock-top .ct-row { max-width: 460px; }
+.stock-top .ct-row, .iss-tiles .ct-row { max-width: 460px; }
 .ct-heads { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ct-heads > .ct-head + .ct-head { display: none; }
 .fold { margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }

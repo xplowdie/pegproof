@@ -150,7 +150,7 @@ describe('GET / — tokenized stocks, today', () => {
 
 describe('This week', () => {
   const NOW = new Date('2026-11-26T12:00:00Z');
-  const ev = (day: string, plain: string, state: SiteEvent['state'] = null): SiteEvent => ({ day, issuer: 'robinhood', symbol: null, text: `technical ${plain}`, plain, state, txs: [], href: '/events', question: null });
+  const ev = (day: string, plain: string, state: SiteEvent['state'] = null): SiteEvent => ({ day, issuer: 'robinhood', symbol: null, text: `technical ${plain}`, plain, state, kind: state === 'red' ? 'exception' : state === 'open' ? 'open' : 'use', txs: [], href: '/events', question: null });
 
   async function render(events: SiteEvent[]) {
     await seed();

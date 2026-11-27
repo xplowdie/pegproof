@@ -71,8 +71,9 @@ describe('renderStockTop', () => {
     expect(PAGE_CSS).toContain('.ct-heads > .ct-head + .ct-head { display: none; }');
     // Inside the one 1024 px block (the site keeps three width breakpoints).
     const wide = PAGE_CSS.slice(PAGE_CSS.indexOf('@media (min-width: 1024px) {'), PAGE_CSS.indexOf('@media', PAGE_CSS.indexOf('@media (min-width: 1024px) {') + 1));
-    expect(wide).toContain('.stock-top .versions, .stock-top .ct-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }');
-    expect(wide).toContain('.stock-top .ct-heads > .ct-head + .ct-head { display: grid; }');
+    // /compare's issuer rows (.iss-tiles) share the stock page's two columns.
+    expect(wide).toContain('.stock-top .versions, .stock-top .ct-heads, .iss-tiles .versions, .iss-tiles .ct-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }');
+    expect(wide).toContain('.stock-top .ct-heads > .ct-head + .ct-head, .iss-tiles .ct-heads > .ct-head + .ct-head { display: grid; }');
   });
 
   it("one row per version, in the view's order, each the anchor of its issuer", () => {
