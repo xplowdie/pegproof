@@ -88,7 +88,7 @@ describe('the answer disclosure', () => {
   });
 
   it('on a touch screen the summary is a 44 px target', () => {
-    expect(PAGE_CSS).toContain('@media (pointer: coarse) { .ans > summary, .ck > summary, .stock-card details > summary { min-height: 44px; } }');
+    expect(PAGE_CSS).toContain('@media (pointer: coarse) { .ans > summary, .ck > summary, .version details > summary { min-height: 44px; } }');
   });
 });
 
@@ -119,7 +119,7 @@ describe('fix pass: layout that only a browser shows', () => {
     expect(PAGE_CSS).toContain('.token-grid { display: grid; grid-template-columns: minmax(0, 1fr);');
   });
   it('pills and address lists are 44 px targets on touch too', () => {
-    expect(PAGE_CSS).toContain('@media (pointer: coarse) { .ans > summary, .ck > summary, .stock-card details > summary { min-height: 44px; } }');
+    expect(PAGE_CSS).toContain('@media (pointer: coarse) { .ans > summary, .ck > summary, .version details > summary { min-height: 44px; } }');
   });
 });
 

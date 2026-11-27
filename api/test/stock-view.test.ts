@@ -1,15 +1,16 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { env } from 'cloudflare:test';
-import { readComparison, controlRows, pillsForToken, type Comparison } from '../src/comparison.js';
+import { readComparison, controlRows, pillsForToken, withCoinbase, type Comparison } from '../src/comparison.js';
+import type { B20View } from '../src/b20-read.js';
 import { QUESTIONS } from '../src/control.js';
 import { stockByKey } from '../src/stocks.js';
-import { QUESTION_SHORT, stockView } from '../src/stock-view.js';
+import { stockView, versionTiles } from '../src/stock-view.js';
 import type { Pill } from '../src/pills.js';
 import type { SiteSnapshot } from '../src/reads.js';
 import { applySchema } from './helpers/d1-budget.js';
 import { ISSUER_LISTS_AS_OF } from '../src/issuer-lists.gen.js';
 
-// One stock's top block as data: the issuers' cards (Robinhood first), the short control grid and
+// One stock's top block as data: the issuers' cards (Robinhood first) with their five tiles and holder line, and
 // the look-alikes, from the comparison every page already reads.
 
 const TSLA = '0x322f0929c4625ed5bad873c95208d54e1c003b2d';
@@ -92,18 +93,40 @@ describe('stockView', () => {
     expect(v.coinbaseNote).toBe(true);
   });
 
-  it('the grid: five questions, one cell per issuer on the page', () => {
-    const v = stockView(stockByKey('TSLA')!, cmp, NOW);
-    expect(v.grid.map((r) => r.label)).toEqual(QUESTIONS.map((q) => QUESTION_SHORT[q.id]));
-    expect(QUESTIONS.map((q) => QUESTION_SHORT[q.id])).toEqual(['Create tokens', 'Change the contract', 'Freeze or take', 'Set the multiplier', 'Supply = history']);
-    const rows = new Map(controlRows(cmp).map((r) => [r.id, r]));
-    for (const row of v.grid) {
-      expect(row.cells.map((c) => c.issuer)).toEqual(v.cards.map((c) => c.issuer));
-      for (const cell of row.cells) {
-        const want = rows.get(cell.issuer)?.slices?.find((s) => s.question === row.question) ?? null;
-        expect(cell.slice, `${row.question} ${cell.issuer}`).toEqual(want);
+  const TSLAC = '0xb2000000000000000000001e800a7f5189430cd0';
+  const b20On = {
+    summary: { version: 1, built_at: NOW.toISOString(), list: { last_check_day: '2026-11-10', last_ok_at: null, tokens: 1 }, tokens: [{ address: TSLAC, symbol: 'TSLAc', name: 'Tesla Inc.' }] },
+    lastBlock: 38_000_100,
+    cursorTime: null,
+  } as unknown as B20View;
+
+  it("each version's five tiles are its issuer's answers, with its holder line; Coinbase's B20 entry with the switch on", () => {
+    const on = { ...cmp, b20: b20On } as Comparison;
+    const v = stockView(withCoinbase(stockByKey('TSLA')!, b20On), on, NOW);
+    const cb = v.cards.find((c) => c.issuer === 'coinbase')!;
+    expect(cb.holders).toBe('One key holds three powers; another holds two.');
+    expect(v.cards[0]!.holders).toBe('11 holders; no key holds two powers.');
+    expect(cb.tiles.map((t) => t.question)).toEqual(['create', 'change', 'freeze', 'multiplier', 'supply']);
+    expect(v.coinbaseToken?.address).toBe(TSLAC);
+    const rows = new Map(controlRows(on).map((r) => [r.id, r]));
+    for (const card of v.cards)
+      for (const t of card.tiles.filter((x) => x.question !== 'supply')) {
+        const s = rows.get(card.issuer)!.slices!.find((x) => x.question === t.question)!;
+        expect(t, `${card.issuer} ${t.question}`).toEqual({ question: s.question, mark: s.mark, summary: s.summary, short: s.short });
       }
-    }
+    expect(stockView(stockByKey('TSLA')!, cmp, NOW).coinbaseToken).toBeNull();
+  });
+
+  it("the supply tile follows this token's Supply state, in its own words", () => {
+    const card = (c: Comparison) => stockView(stockByKey('TSLA')!, c, NOW).cards[0]!;
+    expect(card(withSupply(cmp, { state: 'green', asOf: null })).tiles[4]).toEqual({ question: 'supply', mark: 'green', summary: 'Supply checked', short: 'Supply checked' });
+    expect(card(withSupply(cmp, { state: 'red', red: 2 })).tiles[4]!.mark).toBe('red');
+  });
+
+  it('an issuer without answers: four grey design tiles, not read yet', () => {
+    const t = versionTiles(null, 'grey', 'Not checked yet');
+    expect(t.map((x) => [x.question, x.mark])).toEqual([['create', 'grey'], ['change', 'grey'], ['freeze', 'grey'], ['multiplier', 'grey'], ['supply', 'grey']]);
+    expect(t[0]).toMatchObject({ summary: 'Not read yet.', short: 'Not read yet' });
   });
 
   it('HOOD: no Robinhood card, nothing primary', () => {

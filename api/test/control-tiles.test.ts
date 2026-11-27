@@ -1,0 +1,61 @@
+import { describe, it, expect } from 'vitest';
+import { renderAnswersFold, renderTileHead, renderTiles, TILE_LABELS, type Tile } from '../src/render/control-tiles.js';
+import { PAGE_CSS } from '../src/render/styles.js';
+
+// The five small control tiles (spec 2026-11-27 pages round, control visual "A"): same order, labels
+// and marks on every page but the home.
+
+const tile = (question: Tile['question'], mark: Tile['mark'], summary = `${question} sentence`, short = `${question} short`): Tile => ({ question, mark, summary, short });
+const FIVE: Tile[] = [tile('create', 'orange'), tile('change', 'green'), tile('freeze', 'orange'), tile('multiplier', 'red'), tile('supply', 'grey')];
+
+describe('the small tiles', () => {
+  it('the head names the five questions once, in order', () => {
+    const head = renderTileHead();
+    expect(head).toContain('<div class="ct-row ct-head" aria-hidden="true">');
+    expect([...head.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(['Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply']);
+    expect(Object.values(TILE_LABELS)).toEqual(['Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply']);
+  });
+
+  it('five tiles in question order, each with its mark class, its sentence as title and its words for screen readers', () => {
+    const html = renderTiles([...FIVE].reverse());
+    expect([...html.matchAll(/class="ct ct-([a-z]+)"/g)].map((m) => m[1])).toEqual(['onekey', 'match', 'onekey', 'differs', 'grey']);
+    expect(html).toContain('<span class="sr">Freeze: one key.</span>');
+    expect(html).toContain('<span class="sr">Multiplier: exception.</span>');
+    expect(html).toContain('<span class="sr">Supply: not checked yet.</span>');
+    expect(renderTiles([tile('create', 'orange', 'a "b" <c>')])).toContain('title="a &quot;b&quot; &lt;c&gt;"');
+  });
+
+  it('a missing question is a grey tile, not read yet', () => {
+    const html = renderTiles(FIVE.filter((t) => t.question !== 'multiplier'));
+    expect([...html.matchAll(/class="ct ct-([a-z]+)"/g)].map((m) => m[1])).toEqual(['onekey', 'match', 'onekey', 'grey', 'grey']);
+    expect(html).toContain('<span class="sr">Multiplier: not read yet.</span>');
+  });
+
+  it('no class contains "red", whatever the marks', () => {
+    expect(renderTiles(FIVE)).not.toMatch(/class="[^"]*red/);
+    expect(renderAnswersFold(FIVE, 'Robinhood')).not.toMatch(/class="[^"]*red/);
+  });
+
+  it('the answers fold lists the five sentences in order, under the issuer name', () => {
+    const html = renderAnswersFold([...FIVE].reverse(), 'Robinhood');
+    expect(html).toContain('<details class="ct-why"><summary>Robinhood&#39;s five answers</summary>');
+    expect([...html.matchAll(/<li><b>([^<]+):<\/b>/g)].map((m) => m[1])).toEqual(['Who mints', 'Code change', 'Freeze', 'Multiplier', 'Supply']);
+    expect(html).toContain('<li><b>Who mints:</b> create short. create sentence</li>');
+  });
+
+  it('the stylesheet lays the five out as one row of equal columns', () => {
+    expect(PAGE_CSS).toContain('.ct-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));');
+  });
+
+  // Preview 3a2654f2 (2026-11-27): on a wide screen the tiles stretched to 120 px each and read as
+  // progress bars; and a fold's title showed no sign that it opens.
+  it('the tiles stop at 460 px on a wide screen, the head with them', () => {
+    expect(PAGE_CSS).toContain('.stock-top .ct-row { max-width: 460px; }');
+  });
+
+  it("a fold's title shows that it opens, and that it closes", () => {
+    expect(PAGE_CSS).toContain(".fold > summary.fold-h::after { content: '▸';");
+    expect(PAGE_CSS).toContain(".fold[open] > summary.fold-h::after { content: '▾';");
+    expect(PAGE_CSS).toContain('.fold > summary.fold-h::-webkit-details-marker { display: none; }');
+  });
+});

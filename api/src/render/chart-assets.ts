@@ -141,6 +141,17 @@ export const CHART_SCRIPT = `document.addEventListener('DOMContentLoaded', funct
       });
     }, 100);
   });
+  /* A chart drawn inside a closed fold measured no width; opening the fold sizes it to its card. */
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      charts.forEach(function (c) {
+        if (!d.contains(c.fig)) return;
+        var w = plotWidth(c.fig);
+        if (c.plot && w !== c.plot.width) c.plot.setSize({ width: w, height: 220 });
+      });
+    });
+  });
   document.addEventListener('pegproof-theme', redrawAll);
   if (window.matchMedia) {
     var scheme = window.matchMedia('(prefers-color-scheme: dark)');

@@ -5,7 +5,11 @@
  * compiled lists. Coinbase appears only when the caller added its token (`withCoinbase`, B20 switch).
  */
 import { controlRows, pillsForToken, type Comparison } from './comparison.js';
-import { QUESTIONS, type QuestionId } from './control.js';
+import { QUESTIONS, type Mark, type QuestionId } from './control.js';
+import { ISSUER_FACTS } from './curated.gen.js';
+import { holderGroups, holderLine } from './holders.js';
+import type { Tile } from './render/control-tiles.js';
+import type { B20PublicToken } from '../../b20/src/core/public-summary.js';
 import { BSTOCKS_FOUND_READ_ON, ISSUER_LISTS_AS_OF } from './issuer-lists.gen.js';
 import { ISSUER_NAMES } from './lookup.js';
 import type { IssuerId, PillName } from './pill-types.js';
@@ -33,6 +37,10 @@ export interface StockCard {
   primary: boolean;
   /** The token's five checks (the comparison's pills); null when the comparison has none for it. */
   pills: Record<PillName, Pill> | null;
+  /** The five control tiles: the issuer's four design answers, then this token's supply. */
+  tiles: Tile[];
+  /** Who holds the issuer's keys, in one line (holders.ts). */
+  holders: string;
 }
 
 export interface StockView {
@@ -43,20 +51,24 @@ export interface StockView {
   issuers: number;
   chains: number;
   cards: StockCard[];
-  grid: { question: QuestionId; label: string; cells: { issuer: IssuerId; slice: Slice | null }[] }[];
   /** True while the B20 switch is off: pegproof does not say whether Coinbase lists the stock. */
   coinbaseNote: boolean;
   lookAlikes: { address: string; name: string; of: string }[];
+  /** The B20 entry of the Coinbase version's first address; null while B20 is off or without one. */
+  coinbaseToken: B20PublicToken | null;
 }
 
-/** The questions in two or three words, for the stock page's grid. */
-export const QUESTION_SHORT: Record<QuestionId, string> = {
-  create: 'Create tokens',
-  change: 'Change the contract',
-  freeze: 'Freeze or take',
-  multiplier: 'Set the multiplier',
-  supply: 'Supply = history',
-};
+const STATE_MARK: Record<PillState, Mark> = { green: 'green', red: 'red', open: 'open', grey: 'grey' };
+
+/** A version's five tiles: the issuer's design answers (grey, not read yet, when it has none), then
+ * this token's supply in the words of its card. */
+export function versionTiles(slices: readonly Slice[] | null, state: PillState, line: string): Tile[] {
+  const design = QUESTIONS.filter((q) => q.id !== 'supply').map((q): Tile => {
+    const s = slices?.find((x) => x.question === q.id);
+    return s ? { question: q.id, mark: s.mark, summary: s.summary, short: s.short } : { question: q.id, mark: 'grey', summary: 'Not read yet.', short: 'Not read yet' };
+  });
+  return [...design, { question: 'supply', mark: STATE_MARK[state], summary: line, short: line }];
+}
 
 /** Supply is the hourly full-history check (a pass waits 55 minutes after the last), so a check
  * is behind only once one has been missed. */
@@ -94,11 +106,14 @@ export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {
   for (const t of stock.tokens) if (t.address) byIssuer.set(t.issuer, [...(byIssuer.get(t.issuer) ?? []), t]);
   const order = (['robinhood', ...homeOrder.filter((id) => id !== 'robinhood')] as IssuerId[]).filter((id) => byIssuer.has(id));
 
+  const slicesOf = new Map(rows.map((r) => [r.id, r.slices]));
   const cards: StockCard[] = order.map((issuer) => {
     const tokens = byIssuer.get(issuer)!;
     const strip = pills(tokens[0]!);
     const supply = strip?.supply ?? null;
     const state: PillState = supply?.state ?? 'grey';
+    const line = stateLine(state, supply?.red ?? 0, supply?.asOf ?? null, now);
+    const facts = ISSUER_FACTS.find((f) => f.issuer === issuer);
     return {
       issuer,
       name: ISSUER_NAMES[issuer],
@@ -106,20 +121,16 @@ export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {
       chain_ids: [...new Set(tokens.flatMap((t) => t.chain_ids))].sort((a, b) => a - b),
       addresses: tokens.map((t) => t.address!.toLowerCase()),
       state,
-      line: stateLine(state, supply?.red ?? 0, supply?.asOf ?? null, now),
+      line,
       stamp: supply?.asOf?.kind === 'cursor' ? { block: supply.asOf.block, time: supply.asOf.time } : null,
       source: sourceOf(issuer, cmp, tokens[0]),
       primary: issuer === 'robinhood',
       pills: strip,
+      tiles: versionTiles(slicesOf.get(issuer) ?? null, state, line),
+      holders: facts ? holderLine(holderGroups(facts)) : 'Holders not read yet.',
     };
   });
 
-  const slicesOf = new Map(rows.map((r) => [r.id, r.slices]));
-  const grid = QUESTIONS.map((q) => ({
-    question: q.id,
-    label: QUESTION_SHORT[q.id],
-    cells: cards.map((c) => ({ issuer: c.issuer, slice: slicesOf.get(c.issuer)?.find((s) => s.question === q.id) ?? null })),
-  }));
 
   return {
     key: stock.key,
@@ -129,8 +140,13 @@ export function stockView(stock: Stock, cmp: Comparison, now: Date): StockView {
     issuers: cards.length,
     chains: new Set(cards.flatMap((c) => c.chain_ids)).size,
     cards,
-    grid,
     coinbaseNote: !cmp.b20?.summary,
     lookAlikes: lookAlikesOf(stock),
+    coinbaseToken: coinbaseTokenOf(cards, cmp),
   };
+}
+
+function coinbaseTokenOf(cards: readonly StockCard[], cmp: Comparison): B20PublicToken | null {
+  const address = cards.find((c) => c.issuer === 'coinbase')?.addresses[0];
+  return (address && cmp.b20?.summary?.tokens.find((t) => t.address.toLowerCase() === address)) || null;
 }

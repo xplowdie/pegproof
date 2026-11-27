@@ -1153,7 +1153,9 @@ describe('GET /t/:param — checklist, figure, chart, citation', () => {
     expect(html.indexOf('class="lk-line"')).toBeGreaterThan(html.indexOf('class="addr"'));
     expect(html.indexOf('class="lk-line"')).toBeLessThan(html.indexOf('class="checklist"'));
     expect(html).not.toMatch(/<span class="check-t">\d+ look-alike/);
-    expect(html).toContain('<section class="card" id="look-alikes"><div class="card-head"><h2>Look-alikes</h2>');
+    // Under the stock block the section is folded; the fold carries the anchor the line links to.
+    expect(html).toContain('<details class="fold" id="look-alikes"><summary class="fold-h">Look-alikes of Robinhood&#39;s NVDA</summary>');
+    expect(html).toContain('<section class="card"><div class="card-head"><h2>Look-alikes</h2>');
     // up to 4 look-alikes are shown; the rest collapse
     if (impostors.length > 4) expect(html).toContain(`<summary>Show ${impostors.length - 4} more look-alike contract${impostors.length === 5 ? '' : 's'}</summary>`);
     else expect(html).not.toContain('<details class="lk-more">');
@@ -1671,10 +1673,10 @@ describe('GET /t/:param — the rich layout', () => {
       `<nav class="hero-actions" aria-label="ADBE links"><a class="btn" href="https://robinhoodchain.blockscout.com/address/${ADBE.address}">Explorer</a><a class="btn" href="/t/ADBE/series.csv">CSV</a></nav>`
     );
     expect(html).toContain(
-      '<nav class="otp" aria-label="On this page"><p class="otp-h">On this page</p><a href="#versions">Versions</a><a href="#control">Who controls each version</a><a href="#monitored">Robinhood ADBE</a><a href="#activity">Activity</a><a href="#verify">Verify it yourself</a><a href="#cite">Cite</a></nav>'
+      '<nav class="otp" aria-label="On this page"><p class="otp-h">On this page</p><a href="#control">Who controls each version</a><a href="#copycats">Copycats</a><a href="#monitored">Robinhood ADBE</a><a href="#activity">Activity</a><a href="#verify">Verify it yourself</a><a href="#cite">Cite</a></nav>'
     );
     expect(html).not.toContain('<nav class="toc"');
-    for (const id of ['versions', 'control', 'monitored', 'activity', 'verify', 'cite']) expect(html).toContain(`id="${id}"`);
+    for (const id of ['versions', 'control', 'copycats', 'monitored', 'activity', 'verify', 'cite']) expect(html).toContain(`id="${id}"`);
     expect(html.indexOf('<section id="control"')).toBeLessThan(html.indexOf('id="monitored"'));
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     expect(ids.length).toBe(new Set(ids).size);
@@ -1913,6 +1915,80 @@ describe('GET /t/:param — the rich layout', () => {
     expect(c).toMatch(/<button class="btn copy-btn" type="button" data-copy="pegproof, &quot;Adobe[^"]*" aria-label="Copy citation" hidden>Copy citation<\/button>/);
     expect(c).not.toContain('series.csv');
     expect(html.match(/href="\/t\/ADBE\/series\.csv"/g)!.length).toBe(1);
+  });
+});
+
+describe("GET /t/:param — Robinhood's detail folded under the stock block", () => {
+  beforeEach(async () => {
+    await applySchema(env.DB);
+  });
+
+  async function nvda(now: number) {
+    await seedTokenRow(env.DB, 1, NVDA);
+    await seedTokenSummary(env.DB, 1, NVDA, now);
+    await setSummaryColumns(env.DB, 1, { price_answer: '18000000000', price_decimals: 8, price_updated_at: 1791206126, price_paused: 0 });
+    await seedTokenSeries(env.DB, 1, THREE_DAYS);
+    await seedHistoryProof(env.DB, 1, { status: 'match', diff: '0', checkedAt: freshIso(now, 20) });
+  }
+
+  it('each section is a closed fold carrying the anchor it had, in order after the comparison', async () => {
+    await nvda(Date.now());
+    const html = await (await app.fetch(new Request('https://x/t/NVDA'), env)).text();
+    const ids = ['monitored', 'supply-chart', 'activity', 'verify', 'cite'];
+    for (const id of ids) {
+      expect(html, id).toMatch(new RegExp(`<details class="fold" id="${id}"><summary`));
+      expect(html, id).not.toMatch(new RegExp(`<details class="fold" id="${id}" open`));
+      expect((html.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, id).toBe(1);
+    }
+    const at = (marker: string) => html.indexOf(marker);
+    const order = ['<section id="control"', '<section id="copycats"', ...ids.map((id) => `<details class="fold" id="${id}">`)].map(at);
+    expect(order.every((x) => x > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('nothing is lost: every heading, the verify script and the CSV are still on the page', async () => {
+    await nvda(Date.now());
+    const html = await (await app.fetch(new Request('https://x/t/NVDA'), env)).text();
+    for (const h of ['<h2>Supply chart</h2>', '<h2>Activity</h2>', 'Check these numbers against the chain', 'Cite this page', 'Robinhood NVDA, monitored by pegproof']) expect(html, h).toContain(h);
+    expect(html).toContain('/t/NVDA/verify.sh');
+    expect(html).toContain('/t/NVDA/series.csv');
+    expect(html).toContain('<summary class="fold-h">Charts: shares and value</summary>');
+    expect(html).toContain('<summary class="fold-h">Robinhood NVDA: supply and full history</summary>');
+  });
+
+  it('a chart opened from a closed fold is redrawn at its width', async () => {
+    await nvda(Date.now());
+    const html = await (await app.fetch(new Request('https://x/t/NVDA'), env)).text();
+    expect(html).toContain("addEventListener('toggle'");
+  });
+
+  it('the contents list: the comparison, the copycats, then the Robinhood detail', async () => {
+    await seedTokenRow(env.DB, 1, ADBE);
+    await seedTokenSummary(env.DB, 1, ADBE, Date.now());
+    const html = await (await app.fetch(new Request('https://x/t/ADBE'), env)).text();
+    expect(html).toContain(
+      '<nav class="otp" aria-label="On this page"><p class="otp-h">On this page</p><a href="#control">Who controls each version</a><a href="#copycats">Copycats</a><a href="#monitored">Robinhood ADBE</a><a href="#activity">Activity</a><a href="#verify">Verify it yourself</a><a href="#cite">Cite</a></nav>'
+    );
+  });
+
+  it("Coinbase's fold sits after the Robinhood detail and before the citation", async () => {
+    await seedTokenRow(env.DB, 1, ADBE);
+    await seedTokenSummary(env.DB, 1, ADBE, Date.now());
+    const summary = (await readTokenPageSummary(env.DB, ADBE.address))!;
+    const entry = REGISTRY.find((e) => e.address.toLowerCase() === ADBE.address.toLowerCase())!;
+    const cb = '<details class="fold" id="coinbase-detail"><summary class="fold-h">Coinbase ADBEc</summary></details>';
+    const html = renderTokenPage(entry, summary, [], [], new Date(), { stockTop: '<section class="stock-top"></section>', coinbaseDetail: cb });
+    expect(html.indexOf('id="activity"')).toBeLessThan(html.indexOf('id="coinbase-detail"'));
+    expect(html.indexOf('id="verify"')).toBeLessThan(html.indexOf('id="coinbase-detail"'));
+    expect(html.indexOf('id="coinbase-detail"')).toBeLessThan(html.indexOf('id="cite"'));
+  });
+
+  it('a token page without a stock block folds nothing', async () => {
+    await seedTokenRow(env.DB, 1, ADBE);
+    await seedTokenSummary(env.DB, 1, ADBE, Date.now());
+    const summary = (await readTokenPageSummary(env.DB, ADBE.address))!;
+    const entry = REGISTRY.find((e) => e.address.toLowerCase() === ADBE.address.toLowerCase())!;
+    expect(renderTokenPage(entry, summary, [], [], new Date())).not.toContain('class="fold"');
   });
 });
 

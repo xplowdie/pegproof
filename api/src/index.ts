@@ -33,7 +33,7 @@ import { stockByKey, stockIndex, stockOfToken } from './stocks.js';
 import { stockView } from './stock-view.js';
 import { renderStockTop, stockContents } from './render/stock-top.js';
 import { stockJson } from './stock-json.js';
-import { renderStockNotFound, renderStockOnlyPage } from './render/stock-page.js';
+import { renderCoinbaseDetail, renderStockNotFound, renderStockOnlyPage } from './render/stock-page.js';
 import { controlRow, controlRows, issuerRows, pillSupply, pillsForToken, readComparison, withCoinbase, withCoinbaseIndex, type ControlRow, type Supply } from './comparison.js';
 import type { Mark } from './control.js';
 import type { IssuerFacts } from './issuer-facts.js';
@@ -498,9 +498,10 @@ function buildApp() {
     const stock = stockOfToken(entry.address);
     const view = stock ? stockView(withCoinbase(stock, cmp.b20), cmp, now) : null;
     const stockTop = view ? renderStockTop(view, now) : '';
+    const coinbaseDetail = view ? renderCoinbaseDetail(view) : '';
     if (!summary) {
       const opts = view ? { contents: stockContents(view), current: '/compare' } : {};
-      return c.html(renderLayout(`pegproof — ${entry.ticker}`, `${stockTop}<p class="muted">This token is not processed yet.</p>`, opts), 200, { 'Cache-Control': 'public, max-age=60' });
+      return c.html(renderLayout(`pegproof — ${entry.ticker}`, `${stockTop}${coinbaseDetail}<p class="muted">This token is not processed yet.</p>`, opts), 200, { 'Cache-Control': 'public, max-age=60' });
     }
     const events = await readEventsPage(c.env.DB, summary.token_id, RECENT_EVENTS, null);
     const series = await readTokenSeries(c.env.DB, summary.token_id);
@@ -508,6 +509,7 @@ function buildApp() {
       series,
       origin: new URL(c.req.url).origin,
       stockTop,
+      coinbaseDetail,
     });
     return c.html(page, 200, { 'Cache-Control': 'public, max-age=60' });
   });

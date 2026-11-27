@@ -145,8 +145,8 @@ function renderHero(entry: RegistryEntry, lookAlikes: number, monitored: boolean
 function tokenContents(entry: RegistryEntry, lookAlikes: number, monitored: boolean): { id: string; label: string }[] {
   const head = monitored
     ? [
-        { id: 'versions', label: 'Versions' },
         { id: 'control', label: 'Who controls each version' },
+        { id: 'copycats', label: 'Copycats' },
         { id: 'monitored', label: `Robinhood ${entry.ticker}` },
       ]
     : [
@@ -784,7 +784,7 @@ export function renderTokenPage(
   events: readonly EventRow[],
   impostors: readonly ImpostorEntry[],
   now: Date = new Date(),
-  extra: { series?: TokenSeriesJson | null; origin?: string; stockTop?: string } = {}
+  extra: { series?: TokenSeriesJson | null; origin?: string; stockTop?: string; coinbaseDetail?: string } = {}
 ): string {
   const origin = extra.origin ?? DEFAULT_ORIGIN;
   const series = extra.series ?? null;
@@ -804,23 +804,31 @@ export function renderTokenPage(
   const citation = `pegproof, "${displayName(entry.name)} (${entry.ticker}) supply", read at block ${block === null ? '—' : formatBlockCount(block)} (${summary.state_as_of_time === null ? 'not measured yet' : formatUtc(summary.state_as_of_time)}), ${origin}/t/${encodeURIComponent(entry.ticker)}, CC-BY-4.0`;
 
   const monitored = Boolean(extra.stockTop);
-  const grid = [
-    '<div class="token-grid">',
-    `<section class="card token-main" aria-label="Checks and figures">${renderVerdict(entry, summary, t, now)}${renderTokenTiles(entry, summary, figures)}</section>`,
-    renderChartCard(entry, summary, figures, series),
-    '</div>',
-  ].join('\n');
-  const body = [
-    extra.stockTop ?? '',
-    monitored
-      ? `<section class="rh-token" id="monitored" aria-labelledby="monitored-h">\n${renderHero(entry, impostors.length, true)}\n${renderSupplyEquation(entry, summary, now)}\n${grid}\n</section>`
-      : `${renderHero(entry, impostors.length, false)}\n${grid}`,
-    renderActivity(entry, summary, events),
-    renderLookAlikes(entry, impostors),
-    renderLabelsSection(),
-    renderVerify(entry, summary, figures, origin),
-    renderCiteCard(citation),
-  ].join('\n');
+  const main = `<section class="card token-main" aria-label="Checks and figures">${renderVerdict(entry, summary, t, now)}${renderTokenTiles(entry, summary, figures)}</section>`;
+  const chart = renderChartCard(entry, summary, figures, series);
+  const lookAlikes = renderLookAlikes(entry, impostors);
+  // Under a stock block (spec 2026-11-27 pages round) Robinhood's detail is folded, each fold
+  // carrying the anchor its section had; a page without one is laid out as before.
+  const body = monitored
+    ? [
+        extra.stockTop,
+        fold('monitored', `Robinhood ${entry.ticker}: supply and full history`, `<section class="rh-token" aria-labelledby="monitored-h">\n${renderHero(entry, impostors.length, true)}\n${renderSupplyEquation(entry, summary, now)}\n<div class="token-grid">\n${main}\n</div>\n</section>`),
+        fold('supply-chart', 'Charts: shares and value', chart),
+        fold('activity', events.length > 0 ? `Activity: the latest ${events.length} events` : 'Activity', renderActivity(entry, summary, events)),
+        lookAlikes ? fold('look-alikes', `Look-alikes of Robinhood's ${entry.ticker}`, lookAlikes) : '',
+        renderLabelsSection(),
+        fold('verify', 'Check these numbers against the chain', renderVerify(entry, summary, figures, origin)),
+        extra.coinbaseDetail ?? '',
+        fold('cite', 'Cite this page', renderCiteCard(citation)),
+      ].join('\n')
+    : [
+        `${renderHero(entry, impostors.length, false)}\n<div class="token-grid">\n${main}\n${chart}\n</div>`,
+        renderActivity(entry, summary, events),
+        lookAlikes,
+        renderLabelsSection(),
+        renderVerify(entry, summary, figures, origin),
+        renderCiteCard(citation),
+      ].join('\n');
 
   return renderLayout(`pegproof — ${entry.ticker}`, body, {
     ...(block === null ? {} : { asOf: { block, time: summary.state_as_of_time } }),
@@ -829,6 +837,12 @@ export function renderTokenPage(
     contents: tokenContents(entry, impostors.length, monitored),
     ...(monitored ? { current: '/compare' } : {}),
   });
+}
+
+/** A closed fold for one section: the fold carries the section's anchor (an old link or citation still
+ * lands on it), the section inside loses its own copy of the id. */
+function fold(id: string, summary: string, section: string): string {
+  return `<details class="fold" id="${id}"><summary class="fold-h">${escapeHtml(summary)}</summary>\n${section.replace(` id="${id}"`, '')}\n</details>`;
 }
 
 /** The registry's `impostor` class is a look-alike on the pages; other classes read as they are. */

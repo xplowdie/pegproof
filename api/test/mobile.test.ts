@@ -99,12 +99,12 @@ const PAGES: Record<string, string> = {
   '/t/HOOD': renderStockOnlyPage({
     key: 'HOOD', ticker: 'HOOD', name: 'Robinhood Markets', isin: 'US7707001027', issuers: 2, chains: 3,
     cards: [
-      { issuer: 'ondo', name: 'Ondo Global Markets', symbol: 'HOODon', chain_ids: [1, 56, 4663], addresses: ['0x998f02a9' + '0'.repeat(32), '0x19601179' + '0'.repeat(32), '0x43cac729' + '0'.repeat(32)], state: 'grey', line: 'Not checked yet', stamp: null, source: "Ondo Global Markets's published list, copied 2026-11-09", primary: false, pills: placeholderPills('ondo', '2026-11-09') },
-      { issuer: 'xstocks', name: 'xStocks', symbol: 'HOODx', chain_ids: [1, 56], addresses: ['0xe1385fdd' + '0'.repeat(32)], state: 'grey', line: 'Not checked yet', stamp: null, source: "xStocks's published list, copied 2026-11-09", primary: false, pills: placeholderPills('xstocks', '2026-11-09') },
+      { issuer: 'ondo', name: 'Ondo Global Markets', symbol: 'HOODon', chain_ids: [1, 56, 4663], addresses: ['0x998f02a9' + '0'.repeat(32), '0x19601179' + '0'.repeat(32), '0x43cac729' + '0'.repeat(32)], state: 'grey', line: 'Not checked yet', stamp: null, source: "Ondo Global Markets's published list, copied 2026-11-09", primary: false, pills: placeholderPills('ondo', '2026-11-09'), tiles: [], holders: 'Holders not read yet.' },
+      { issuer: 'xstocks', name: 'xStocks', symbol: 'HOODx', chain_ids: [1, 56], addresses: ['0xe1385fdd' + '0'.repeat(32)], state: 'grey', line: 'Not checked yet', stamp: null, source: "xStocks's published list, copied 2026-11-09", primary: false, pills: placeholderPills('xstocks', '2026-11-09'), tiles: [], holders: 'Holders not read yet.' },
     ],
-    grid: QUESTIONS.map((q) => ({ question: q.id, label: q.text, cells: [{ issuer: 'ondo' as const, slice: null }, { issuer: 'xstocks' as const, slice: null }] })),
     coinbaseNote: true,
     lookAlikes: [],
+    coinbaseToken: null,
   }, NOW),
   '/docs': renderDocsPage(),
   '/status': renderStatusPage(

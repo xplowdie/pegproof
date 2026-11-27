@@ -135,6 +135,26 @@ describe('the B20 switch', () => {
   });
 });
 
+describe("Coinbase's figures on the stock page", () => {
+  beforeEach(seed);
+
+  it('on: /t/TSLA folds TSLAc\'s B20 figures; off: nothing of Coinbase', async () => {
+    await caches.default.delete('https://x/t/TSLA');
+    const on = await (await app.fetch(new Request('https://x/t/TSLA'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    const fold = on.slice(on.indexOf('<details class="fold" id="coinbase-detail">'), on.indexOf('</details>', on.indexOf('id="coinbase-detail"')));
+    expect(fold).toContain('<summary class="fold-h">Coinbase TSLAc: supply, mint path, multiplier</summary>');
+    expect(fold).toContain('<li><b>Supply:</b> differs by 0.000000000000424242 TSLAc at block 38,000,000.</li>');
+    expect(fold).toContain('<li><b>Mint path:</b> 3 of 3 mints went through Coinbase&#39;s supply manager with their Created event.</li>');
+    expect(fold).toContain('<li><b>Multiplier:</b> ×1.</li>');
+    expect(fold).toContain('<a href="/coinbase">All of Coinbase&#39;s checks</a>');
+    // The Cache API persists across requests in this isolate: evict the page the first request stored.
+    await caches.default.delete('https://x/t/TSLA');
+    const off = await (await app.fetch(new Request('https://x/t/TSLA'), { ...env, B20_DB: env.DB, B20_PUBLIC: '0' } as typeof env)).text();
+    expect(off).not.toContain('coinbase-detail');
+    expect(off).not.toContain('TSLAc');
+  });
+});
+
 describe('/compare with B20 on', () => {
   beforeEach(seed);
 

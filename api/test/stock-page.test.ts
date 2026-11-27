@@ -59,7 +59,7 @@ describe('/t/{TICKER} is the stock page; /stock redirects to it', () => {
     const res = await get('/t/TSLA');
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('<article class="stock-card primary" id="robinhood">');
+    expect(html).toContain('<li class="version primary" id="robinhood">');
     expect(html.indexOf('class="stock-top"')).toBeLessThan(html.indexOf('not processed yet'));
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(uniqueIds(html)).toBe(true);

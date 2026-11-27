@@ -125,6 +125,9 @@ form.search input:focus-visible, form.search button:focus-visible, .theme-toggle
   .theme-toggle:not([hidden]) { display: inline-flex; align-self: flex-start; }
   main { padding: 36px 40px 64px; }
   footer { padding: 16px 40px 28px; }
+  /* The stock page's versions sit two by two, each column under its own head (stock-top.ts). */
+  .stock-top .versions, .stock-top .ct-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .stock-top .ct-heads > .ct-head + .ct-head { display: grid; }
 }
 @media (min-width: 1280px) {
   .page-body.has-otp { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px; max-width: 1460px; }
@@ -559,7 +562,7 @@ div.ans .ans-short { text-decoration: none; }
 .ans-uses .proof { margin: 2px 0 0; }
 .ans-more > summary { color: var(--link); cursor: pointer; }
 .ans-more ul { margin: 4px 0 0; padding-left: 18px; max-height: 18em; overflow-y: auto; }
-@media (pointer: coarse) { .ans > summary, .ck > summary, .stock-card details > summary { min-height: 44px; } }
+@media (pointer: coarse) { .ans > summary, .ck > summary, .version details > summary { min-height: 44px; } }
 .ctl-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .ctl-legend > span { display: inline-flex; gap: 6px; align-items: center; }
 .ctl-hero { padding: 28px 0 0; }
@@ -645,17 +648,31 @@ ${[0, 1, 2, 3, 4].map((i) => `#mx-${i}:checked ~ #mxp-${i} { display: block; }\n
 
 /** The stock page's top block (render/stock-top.ts): issuer cards that stack on a phone, the short grid. */
 const STOCK_CSS = `.crumbs { margin: 0 0 6px; font-size: 14px; }
+.versions { margin: 6px 0 10px; padding: 0; list-style: none; }
+.version { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.version p { margin: 0; }
+.version .proof { margin: 0; }
+.holder-line { color: var(--text-2); font-size: 13.5px; }
+.stock-top .ct-head { margin: 6px 0 0; }
+.stock-top .ct-row { max-width: 460px; }
+.ct-heads { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ct-heads > .ct-head + .ct-head { display: none; }
+.fold { margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.fold > summary.fold-h { display: flex; align-items: center; min-height: 48px; padding: 0 16px; color: var(--ink); font: 600 17px/1.3 ${SERIF_STACK}; cursor: pointer; }
+.fold > summary.fold-h:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.fold[open] > summary.fold-h { border-bottom: 1px solid var(--line); }
+.fold > summary.fold-h::after { content: '▸'; content: '▸' / ''; margin-left: auto; padding-left: 12px; color: var(--muted); font-weight: 400; }
+.fold[open] > summary.fold-h::after { content: '▾'; content: '▾' / ''; }
+.fold > summary.fold-h::-webkit-details-marker { display: none; }
+.fold > .card, .fold > section { margin: 0; border: 0; border-radius: 0 0 12px 12px; }
+.cb-detail { margin: 0 0 8px; padding-left: 18px; }
+.cb-detail li { margin: 4px 0; }
 .crumbs a { color: var(--muted); }
 .stock-top h1 { margin: 0; }
 .stock-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 .stock-id .tk { color: var(--ink); font: 600 18px/1.2 ${SANS_STACK}; }
 .stock-lede { margin: 10px 0 0; color: var(--text-2); font-size: 17px; }
 #versions { margin-top: 28px; }
-.stock-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0 0 8px; }
-.stock-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
-.stock-card.primary { border-color: var(--match); }
-.stock-card p { margin: 0; }
-.stock-card .proof { margin: 0; }
 .sc-head { display: flex; gap: 10px; align-items: flex-start; }
 .sc-head .mono-badge { width: 32px; height: 32px; font-size: 14px; }
 ${Object.keys(ISSUER_MARKS).map((id) => `.mono-badge.mono-${id} { border-color: transparent; background: var(--mono-${id}); color: var(--mono-${id}-ink); }`).join('\n')}
@@ -664,18 +681,7 @@ ${Object.keys(ISSUER_MARKS).map((id) => `.mono-badge.mono-${id} { border-color: 
 .sc-chains { font-size: 13px; }
 .sc-addr { font-size: 12.5px; overflow-wrap: anywhere; word-break: break-all; }
 .sc-list { margin: 4px 0; padding-left: 16px; }
-.stock-card .ck-strip { flex-direction: column; align-items: flex-start; }
 #control { margin-top: 32px; }
-.roses { display: flex; flex-wrap: wrap; gap: 16px 28px; margin: 6px 0 14px; }
-.version-rose { display: flex; gap: 12px; align-items: center; max-width: 340px; margin: 0; }
-.version-rose figcaption { display: flex; flex-direction: column; gap: 2px; color: var(--text-2); font-size: 13.5px; }
-.version-rose figcaption b { color: var(--ink); font-size: 15px; }
-details.answers { padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; }
-details.answers > summary { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
-details.answers > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-details.answers[open] { padding-bottom: 12px; }
-.stock-grid th, .stock-grid td { vertical-align: top; }
-.stock-grid th[scope="row"] { color: var(--muted); font-weight: 500; text-align: left; white-space: nowrap; }
 .sc-lookalikes { margin: 18px 0 0; }
 .rh-token { margin-top: 40px; border-top: 1px solid var(--line); }
 .rh-token h2 { margin: 24px 0 10px; }
@@ -693,4 +699,16 @@ details.answers[open] { padding-bottom: 12px; }
 .lists-tools input { min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--fg); font: inherit; }
 .sc-source { color: var(--muted); font-size: 12.5px; }`;
 
-export const PAGE_CSS = [themeCss(), FONT_CSS, BASE_CSS, FRAME_CSS, COMPONENT_CSS, CHART_CSS, TOKEN_PAGE_CSS, READING_CSS, TOKEN_TABLE_CSS, HOME_CSS, COMPARISON_CSS, HOME_V2_CSS, STATUS_CSS, PILL_CSS, CONTROL_CSS, STOCK_CSS, MOBILE_CSS].join('\n');
+/** The five small control tiles (render/control-tiles.ts): one row of equal columns, a light fill of
+ * the mark's own token, the sign centred; a grey tile has a dashed border. */
+const CONTROL_TILES_CSS = `.ct-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.ct-head span { color: var(--muted); font-size: 11px; line-height: 1.25; text-align: center; }
+.ct { display: flex; align-items: center; justify-content: center; min-height: 28px; border: 1px solid; border-radius: 7px; }
+${(['match', 'onekey', 'open', 'differs'] as const).map((t) => `.ct-${t} { background: color-mix(in srgb, var(--${t}) 18%, var(--bg)); border-color: color-mix(in srgb, var(--${t}) 55%, var(--bg)); }`).join('\n')}
+.ct-grey { background: var(--bg); border-color: var(--line); border-style: dashed; }
+.ct-why { margin: 6px 0 0; font-size: 13px; }
+.ct-why summary { color: var(--link); cursor: pointer; }
+.ct-why ul { margin: 6px 0 0; padding-left: 18px; }
+.ct-why li { margin: 3px 0; }`;
+
+export const PAGE_CSS = [themeCss(), FONT_CSS, BASE_CSS, FRAME_CSS, COMPONENT_CSS, CHART_CSS, TOKEN_PAGE_CSS, READING_CSS, TOKEN_TABLE_CSS, HOME_CSS, COMPARISON_CSS, HOME_V2_CSS, STATUS_CSS, PILL_CSS, CONTROL_CSS, STOCK_CSS, CONTROL_TILES_CSS, MOBILE_CSS].join('\n');
