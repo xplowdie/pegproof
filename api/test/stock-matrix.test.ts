@@ -65,6 +65,8 @@ describe('the dot matrix and the list', () => {
     expect(html.match(/<input type="radio" name="mx"/g)).toHaveLength(2);
     expect(html).toContain('<input type="radio" name="mx" id="mx-0" class="mx-radio" checked>');
     expect(html).not.toContain('<script');
+    // A column links to that issuer's section of the stock's page (/t/{key}#{issuer}).
+    expect(html).toContain("A column leads to that issuer's part of the stock's page.");
     tabs.forEach((s, i) => {
       const panel = html.slice(html.indexOf(`id="mxp-${i}"`), html.indexOf('</table>', html.indexOf(`id="mxp-${i}"`)));
       for (const t of s.tokens) expect(panel, `${s.key} ${t.issuer}`).toContain(`<a href="${t.page}">${escapeHtml(t.symbol)}</a>`);

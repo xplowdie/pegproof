@@ -45,3 +45,13 @@ describe('/privacy', () => {
     expect(sitemapXml()).toContain('<loc>https://pegproof.com/privacy</loc>');
   });
 });
+
+describe('the footer', () => {
+  it('links the source code (open source since 2026-11-27) next to the registry', async () => {
+    // One layout renders every footer; pages without a D1 read keep this test free of fixtures.
+    for (const path of ['/docs', '/privacy', '/methodology']) {
+      const html = await (await get(path)).text();
+      expect(html, path).toContain('<a href="https://github.com/xplowdie/pegproof">Source (GitHub)</a><a href="https://github.com/xplowdie/rwa-registry">Registry (GitHub)</a>');
+    }
+  });
+});

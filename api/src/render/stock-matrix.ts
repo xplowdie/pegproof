@@ -61,7 +61,7 @@ export function renderStockMatrix(tabs: readonly TopStock[], rows: readonly Cont
 <div class="mx">${radios}<div class="mx-tabs">${labels}</div>
 ${tabs.map((s, i) => panel(s, i, rows)).join('\n')}
 </div>
-<p class="muted small">Each mark is the issuer's answer for all its tokens, the same as on its card; hover or tap for the words. A column leads to the stock's page.</p>
+<p class="muted small">Each mark is the issuer's answer for all its tokens, the same as on its card; hover or tap for the words. A column leads to that issuer's part of the stock's page.</p>
 ${renderControlLegend(marks)}
 </section>`;
 }

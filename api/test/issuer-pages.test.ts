@@ -248,3 +248,16 @@ describe('validateIssuerFacts', () => {
     expect(() => validateIssuerFacts([ok(), ok()])).toThrow(/duplicate/);
   });
 });
+
+describe('the Coinbase page points to the kit that re-runs its checks', () => {
+  it('links b20-verify under the checks; the other issuer pages do not', async () => {
+    const { renderIssuerPage } = await import('../src/render/issuer-page.js');
+    const { placeholderPills } = await import('../src/pills/coinbase.js');
+    const facts = (id: 'coinbase' | 'ondo') => ISSUER_FACTS.find((f) => f.issuer === id)!;
+    const cb = renderIssuerPage('coinbase', facts('coinbase'), placeholderPills('coinbase', null), [], 8453);
+    expect(cb).toContain('Re-run these checks yourself: <a href="https://github.com/xplowdie/b20-verify">b20-verify</a>');
+    expect(cb.indexOf('b20-verify')).toBeGreaterThan(cb.indexOf('id="checks-h"'));
+    expect(cb.indexOf('b20-verify')).toBeLessThan(cb.indexOf('id="facts-h"'));
+    expect(renderIssuerPage('ondo', facts('ondo'), placeholderPills('ondo', null), [], 1)).not.toContain('b20-verify');
+  });
+});

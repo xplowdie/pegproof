@@ -292,6 +292,13 @@ describe('the publishable tree as committed', () => {
     expect(text).toContain('Everything is free');
   });
 
+  it('README.md links the two smaller public repositories', () => {
+    const text = readFileSync(join(ROOT, 'README.md'), 'utf8');
+    expect(text).toContain('## Related repositories');
+    expect(text).toContain('https://github.com/xplowdie/rwa-registry');
+    expect(text).toContain('https://github.com/xplowdie/b20-verify');
+  });
+
   it('scripts/d1-read.ts holds no Cloudflare id: it reads them from api/wrangler.jsonc', () => {
     const text = readFileSync(join(ROOT, 'scripts/d1-read.ts'), 'utf8');
     expect(text).not.toMatch(/\b[0-9a-f]{32}\b/);

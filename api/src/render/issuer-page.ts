@@ -38,6 +38,9 @@ function foundOnChain(facts: IssuerFacts): string {
   return `<p><strong>Contracts found on chain, not on an issuer list:</strong> ${f.tokens.toLocaleString('en-US')} tokens on ${escapeHtml(chain)}, read on ${escapeHtml(f.read_on)} at block ${f.block.toLocaleString('en-US')}. ${escapeHtml(f.method)}</p>`;
 }
 
+/** The public kit that rebuilds Coinbase's B20 checks from public data (MIT). */
+const B20_VERIFY_REPO = 'https://github.com/xplowdie/b20-verify';
+
 export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, intro = ''): string {
   const name = ISSUER_NAMES[id];
   const mine = questions.filter((q) => q.issuer === id && q.state !== 'green');
@@ -60,6 +63,7 @@ export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record
 <section aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2>
 ${renderPillStrip(pills, chainId)}
 ${PILL_LEGEND_HTML}
+${id === 'coinbase' ? `<p>Re-run these checks yourself: <a href="${B20_VERIFY_REPO}">b20-verify</a> rebuilds them from Coinbase's published list and Base's logs and state.</p>` : ''}
 </section>
 <section aria-labelledby="facts-h"><h2 id="facts-h">Facts</h2>
 <div class="table-scroll"><table class="facts"><tbody>

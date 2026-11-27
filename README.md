@@ -140,6 +140,13 @@ triggers. Secrets are set with `wrangler secret put` (or `.dev.vars` locally):
 To refresh the registry from Robinhood's official list, run `npm run registry:sync` (add
 `-- --dry-run` to only print the diff), review the changes and run the tests.
 
+## Related repositories
+
+- [xplowdie/rwa-registry](https://github.com/xplowdie/rwa-registry): the token registry on its own, its
+  data (CC-BY-4.0) and the code that builds and validates it (MIT), for anyone who only needs the list.
+- [xplowdie/b20-verify](https://github.com/xplowdie/b20-verify): a small command that rebuilds the
+  checks of Coinbase's B20 tokens on Base from public data (MIT).
+
 ## Licenses
 
 - Code: [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).

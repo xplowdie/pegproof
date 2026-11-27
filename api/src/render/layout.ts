@@ -167,7 +167,7 @@ ${renderSidebar(opts.current)}
 <div class="column"><div class="page-body${contents ? ' has-otp' : ''}"><main id="main"${opts.reading ? ' class="reading"' : ''}>
 ${contents ? withPhoneContents(body, contents) : body}
 </main>${contents ? renderContents(contents, 'rail') : ''}</div>
-<footer><p class="footer-note">pegproof has no token. Any token that uses the name is not ours.</p><nav class="link-row"><a href="/methodology">Methodology</a><a href="/docs">API docs</a><a href="/status">Status</a><a href="/changes">What's new</a><a href="/privacy">Privacy</a><a href="https://github.com/xplowdie/rwa-registry">Registry (GitHub)</a><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></nav>${opts.asOf ? escapeHtml(formatAsOf(opts.asOf)) : ''}</footer></div>
+<footer><p class="footer-note">pegproof has no token. Any token that uses the name is not ours.</p><nav class="link-row"><a href="/methodology">Methodology</a><a href="/docs">API docs</a><a href="/status">Status</a><a href="/changes">What's new</a><a href="/privacy">Privacy</a><a href="https://github.com/xplowdie/pegproof">Source (GitHub)</a><a href="https://github.com/xplowdie/rwa-registry">Registry (GitHub)</a><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></nav>${opts.asOf ? escapeHtml(formatAsOf(opts.asOf)) : ''}</footer></div>
 </div>
 <script>
 /* Progressive enhancement only — every page reads correctly without this. One delegated listener
