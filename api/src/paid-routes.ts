@@ -12,6 +12,7 @@ import {
   readEventsPage,
   readIncidents,
   readLedgerCoverages,
+  historyOf,
   isIncidentScope,
   type IncidentScope,
   readSnapshotAtOrBefore,
@@ -199,6 +200,7 @@ export async function tokenRoute(
   if (!summary) {
     return jsonEnvelope({ ticker: entry.ticker, address: entry.address, name: entry.name, materialized: false, impostors });
   }
+  const proof = historyOf(summary);
   return jsonEnvelope(
     {
       ticker: summary.ticker,
@@ -209,12 +211,9 @@ export async function tokenRoute(
       ui_multiplier: summary.ui_multiplier,
       events_24h: summary.events_24h,
       events_7d: summary.events_7d,
-      // The hourly full-history check, with the block it compared at: without it an assistant read "no
-      // open flags" as "the full history matches" (11-28 connector test). /v1/series keeps its own shape.
-      history:
-        summary.history_status && summary.history_checked_at
-          ? { status: summary.history_status, diff: summary.history_diff ?? null, snap_block: summary.history_snap_block ?? null, checked_at: summary.history_checked_at }
-          : null,
+      // The hourly full-history check, with the block it compared at: without it an assistant reads "no
+      // open flags" as "the full history matches". /v1/series keeps its own shape.
+      history: proof && { ...proof, snap_block: summary.history_snap_block ?? null },
       impostors,
     },
     summaryFields(summary)
@@ -267,18 +266,34 @@ export async function eventsRoute(
   );
 }
 
+/** The incidents feed's envelope fields (the weakest token), read at most once a minute per isolate: one
+ * read of every token's summary per call would reach the rows-read guardian at about 140 calls a minute,
+ * under the MCP limit, and the figures change every 10 minutes. No token summarised: the defaults. */
+const LEDGER_TTL_MS = 60_000;
+let ledgerCache: { at: number; fields: ReturnType<typeof weakestLedger> | Record<string, never> } | null = null;
+async function incidentsLedger(db: D1Database) {
+  const now = Date.now();
+  if (ledgerCache && now - ledgerCache.at < LEDGER_TTL_MS) return ledgerCache.fields;
+  const rows = await readLedgerCoverages(db);
+  ledgerCache = { at: now, fields: rows.length ? weakestLedger(rows) : {} };
+  return ledgerCache.fields;
+}
+export function __resetLedgerCacheForTest(): void {
+  ledgerCache = null;
+}
+
 /** `GET /api/v1/incidents?limit<=100&type=integrity|operational|all`: incidents across every token,
  * newest first; `type` defaults to integrity. The envelope describes the weakest token, as /v1/series
  * does (`state_as_of_*` null: they date one token's balance); with no token summarised yet it keeps
- * the nothing-known defaults. Budget: 2 D1 statements; a 100-row page measured 150 rows_read with
- * half the incidents tied to a token, plus one row per token for the envelope. */
+ * the nothing-known defaults. Budget: 1 D1 statement (2 when the envelope's minute is up); a 100-row page
+ * measured 150 rows_read with half the incidents tied to a token, plus one row per token for the envelope. */
 export async function incidentsRoute(env: Env, url: URL): Promise<Response> {
   const limit = queryLimit(url, DEFAULT_INCIDENTS_LIMIT, INCIDENTS_PAGE_MAX);
   // `limit` is clamped, but an unknown `type` is rejected: a caller charged for the default instead
   // of what they asked for is worse off than with an error, and 400s are never charged.
   const scope = parseIncidentScope(url);
   if (scope instanceof Response) return scope;
-  const [rows, ledgers] = await Promise.all([readIncidents(env.DB, limit, scope), readLedgerCoverages(env.DB)]);
+  const [rows, ledger] = await Promise.all([readIncidents(env.DB, limit, scope), incidentsLedger(env.DB)]);
 
   return jsonEnvelope({
     incidents: rows.map((r) => ({
@@ -290,7 +305,7 @@ export async function incidentsRoute(env: Env, url: URL): Promise<Response> {
       ticker: r.ticker,
       address: r.address,
     })),
-  }, ledgers.length ? weakestLedger(ledgers) : {});
+  }, ledger);
 }
 
 /** `GET /api/v1/snapshot/{...}?block=N`: the newest finalized balance snapshot at or before block N.

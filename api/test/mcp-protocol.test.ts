@@ -178,7 +178,7 @@ describe('MCP endpoint', () => {
   it('a 503 or 429 from the middleware in front of /mcp is readable cross-origin, with Retry-After', async () => {
     const refusals: Array<[string, () => Promise<Response>, number]> = [
       ['kill switch', async () => app.fetch(mcpRequest(), { ...env, PUBLIC_ENABLED: '0' }), 503],
-      ['limiter', async () => app.fetch(mcpRequest(), { ...env, PUBLIC_LIMITER: { limit: async () => ({ success: false }) } } as any), 429],
+      ['limiter', async () => app.fetch(mcpRequest(), { ...env, MCP_LIMITER: { limit: async () => ({ success: false }) } } as any), 429],
       ['guardian', async () => (recordRowsRead(GUARDIAN_ROWS_PER_MINUTE + 1), app.fetch(mcpRequest(), env)), 503],
     ];
     for (const [label, send, status] of refusals) {
@@ -190,6 +190,18 @@ describe('MCP endpoint', () => {
       expect(res.headers.get('Access-Control-Expose-Headers'), label).toBe('Mcp-Session-Id, Retry-After');
     }
     __resetGuardianForTest();
+  });
+
+  // Calls from claude.ai reach /mcp from a few Anthropic addresses, so the site's per-IP budget would be
+  // one budget for every Claude user of the listed connector. /mcp counts
+  // under its own, larger MCP_LIMITER; without that binding it falls back to PUBLIC_LIMITER, never to none.
+  it('/mcp counts under MCP_LIMITER and the site under PUBLIC_LIMITER; without MCP_LIMITER, /mcp falls back to PUBLIC_LIMITER', async () => {
+    const refuse = { limit: async () => ({ success: false }) };
+    const allow = { limit: async () => ({ success: true }) };
+    expect((await app.fetch(mcpRequest(), { ...env, PUBLIC_LIMITER: refuse, MCP_LIMITER: allow } as any)).status).toBe(200);
+    expect((await app.fetch(mcpRequest(), { ...env, PUBLIC_LIMITER: allow, MCP_LIMITER: refuse } as any)).status).toBe(429);
+    expect((await app.fetch(mcpRequest(), { ...env, PUBLIC_LIMITER: refuse, MCP_LIMITER: undefined } as any)).status).toBe(429);
+    expect((await app.fetch(new Request('https://x/docs'), { ...env, PUBLIC_LIMITER: refuse, MCP_LIMITER: allow } as any)).status).toBe(429);
   });
 
   it('a request without a session works', async () => {

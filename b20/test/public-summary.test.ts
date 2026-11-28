@@ -56,6 +56,21 @@ function inputs(over: Partial<PublicSummaryInputs> = {}): PublicSummaryInputs {
 }
 
 describe('buildPublicSummary', () => {
+  // How much each minter can mint now (allowance.ts): a state read, so it is carried for every listed
+  // token, complete or not, sorted by caller; null before the token's first read.
+  it('allowance_now carries each token\'s latest reads, null before the first read', () => {
+    const C1 = '0x06fb2c28169d9f82d32339bc652b66558fababa8';
+    const C2 = '0x80ddf07b2f63c7ec19a1b6a27a8e1ede1f32d1f8';
+    const r2 = { caller: C2, available: '5', max: '10', block: 400, block_time: 1_795_870_000 };
+    const r1 = { caller: C1, available: '1000', max: '1000', block: 400, block_time: 1_795_870_000 };
+    // T2's history is still loading: no check results, but a state read is carried all the same.
+    const s = buildPublicSummary(inputs({ tokens: [token(T1, 'TSLAc'), token(T2, 'AAPLc', false)], allowanceNow: new Map([[T1, [r2, r1]], [T2, []]]) }));
+    const byAddress = new Map(s.tokens.map((t) => [t.address, t]));
+    expect(byAddress.get(T1)?.allowance_now).toEqual([r1, r2]);
+    expect(byAddress.get(T2)?.allowance_now).toBeNull();
+    expect(buildPublicSummary(inputs()).tokens[0]!.allowance_now).toBeNull();
+  });
+
   it('a token off the list appears only through its takes', () => {
     const OFF = '0xb2000000000000000000009b870441031d4d8a41';
     const ADMIN = '0x38467be00970af18076fd08f6b4cf38ba91572b1';

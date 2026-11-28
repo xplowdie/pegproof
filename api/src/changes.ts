@@ -20,6 +20,14 @@ export interface Change {
 export const CHANGES: readonly Change[] = [
   {
     // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-11-28',
+    id: '2026-11-28-claude-directory',
+    title: "pegproof is in Claude's connector directory",
+    text: "pegproof's MCP server is listed in Claude's connector directory, so it can be added to Claude without typing its address. A guide at /docs/mcp shows how to add it to Claude and other assistants, with one example request per tool. The MCP server now has its own limit of 600 requests a minute per client; the rest of the site keeps 100. find_token finds a stock by any issuer's name for it, and get_token_summary carries the result of each token's hourly check against its full mint and burn history.",
+    link: '/docs/mcp',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
     date: '2026-11-27',
     id: '2026-11-27-everything-free',
     title: 'Everything is free',

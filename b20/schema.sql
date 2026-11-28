@@ -76,6 +76,22 @@ CREATE TABLE IF NOT EXISTS b20_state (
   PRIMARY KEY (address, block)
 );
 
+/* How much each active minter can mint now: the supply manager's estimatedAllowance and maxAllowances,
+   read at the finalized block every tick. The latest read only: the figure moves every second while it
+   refills, so its history is not kept. */
+CREATE TABLE IF NOT EXISTS b20_allowance_state (
+  token TEXT NOT NULL,
+  caller TEXT NOT NULL,
+  block INTEGER NOT NULL,
+  block_time INTEGER NOT NULL,
+  available TEXT NOT NULL,
+  max_allowance TEXT NOT NULL,
+  PRIMARY KEY (token, caller)
+);
+/* The active minters are read from these two events every tick: a partial index keeps that read to them
+   instead of every supply manager log. */
+CREATE INDEX IF NOT EXISTS idx_b20_logs_caller_events ON b20_logs (block, log_index) WHERE event IN ('CallerConfigured', 'CallerRemoved');
+
 /* The latest result of each check per token, as JSON facts with their transactions. */
 CREATE TABLE IF NOT EXISTS b20_checks (
   address TEXT NOT NULL,

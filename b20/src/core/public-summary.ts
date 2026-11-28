@@ -15,6 +15,16 @@ export interface B20PublicMultiplierUpdate extends MultiplierUpdate {
   block_time: number | null;
 }
 
+/** One active minter's allowance at a finalized block: how much it can mint now (the supply manager's
+ * estimatedAllowance, refill included) and its maximum per interval (allowance.ts). */
+export interface B20AllowanceNow {
+  caller: string;
+  available: string;
+  max: string;
+  block: number;
+  block_time: number;
+}
+
 export interface B20PublicToken {
   address: string;
   symbol: string;
@@ -32,6 +42,10 @@ export interface B20PublicToken {
   /** The token's MINT_ROLE holders. */
   minters: string[];
   allowance: AllowanceResult | null;
+  /** The latest allowance reads, one per active minter sorted by caller; null before the first read.
+   * A state read, not a check result: carried whether or not the token's checks are complete. Absent in a
+   * summary built before this field existed, which the site serves until the next rebuild. */
+  allowance_now?: B20AllowanceNow[] | null;
   multiplier: { current: string; pending: MultiplierResult['pending']; updates: B20PublicMultiplierUpdate[] } | null;
   admin_events: number;
 }
@@ -89,6 +103,8 @@ export interface PublicSummaryInputs {
   offList?: ReadonlySet<string>;
   /** Coinbase's Seized and BurnedBlocked logs on the tokens it made, listed or not, oldest first, args as stored. */
   takes?: { address: string; symbol: string; event: string; block: number; block_time: number; tx_hash: string; args: string }[];
+  /** The latest allowance reads per token address (b20_allowance_state). */
+  allowanceNow?: ReadonlyMap<string, readonly B20AllowanceNow[]>;
 }
 
 /** One statement: the summary and the cursor, so freshness never waits for a rebuild. */
@@ -131,6 +147,10 @@ function withLogTimes(token: string, updates: readonly MultiplierUpdate[], logs:
   return out;
 }
 
+function allowanceNowOf(reads: readonly B20AllowanceNow[] | undefined): B20AllowanceNow[] | null {
+  return reads && reads.length > 0 ? [...reads].sort((a, b) => (a.caller < b.caller ? -1 : a.caller > b.caller ? 1 : 0)) : null;
+}
+
 export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
   const byToken = new Map<string, Map<CheckName, { as_of_block: number; result: string }>>();
   for (const c of i.checks) {
@@ -150,6 +170,7 @@ export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
       first_mint_date: t.first_mint_date,
       listed_multiplier: t.listed_multiplier,
       total_supply: i.totalSupply.get(t.address) ?? null,
+      allowance_now: allowanceNowOf(i.allowanceNow?.get(t.address)),
     };
     const rows = byToken.get(t.address);
     const complete = t.backfilled_to >= t.backfill_target && rows !== undefined && CHECK_NAMES.every((n) => rows.has(n));

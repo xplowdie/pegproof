@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { TOOLS } from '../src/mcp/tools.js';
 
-// What an assistant cannot work out from the answers alone (the 11-28 claude.ai connector test): it
+// What an assistant cannot work out from the answers alone: tested through claude.ai, it
 // assumed 18 decimals, took three calls to date events from snapshots, and read "no open flags" as
 // "the full history matches". The descriptions say it once.
 const desc = (name: string) => TOOLS.find((t) => t.name === name)!.description;

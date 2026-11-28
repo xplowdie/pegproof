@@ -9,6 +9,8 @@ import { renderLayout } from './layout.js';
 
 /** PUBLIC_LIMITER's limit per 60 s in wrangler.jsonc (test/privacy.test.ts reads it back). */
 export const RATE_LIMIT_PER_MINUTE = 100;
+/** MCP_LIMITER's limit per 60 s in wrangler.jsonc, for POST /mcp alone (test/privacy.test.ts reads it back). */
+export const MCP_RATE_LIMIT_PER_MINUTE = 600;
 
 export function renderPrivacyPage(): string {
   return renderLayout(
@@ -16,7 +18,7 @@ export function renderPrivacyPage(): string {
     `<h1>Privacy</h1>
 <p>pegproof is free to read and needs no account. This page says what is kept when you use the site, the API or the MCP server.</p>
 <p><strong>No account, no cookies, no tracking.</strong> The site sets no cookies and loads no analytics or advertising scripts. The dark-theme switch remembers your choice in your own browser (localStorage); nothing is sent to us.</p>
-<p><strong>Your IP address.</strong> pegproof does not store it. Cloudflare, which runs the site, uses it to apply the rate limit (${RATE_LIMIT_PER_MINUTE} requests a minute) and to deliver the page.</p>
+<p><strong>Your IP address.</strong> pegproof does not store it. Cloudflare, which runs the site, uses it to apply the rate limit (${RATE_LIMIT_PER_MINUTE} requests a minute, ${MCP_RATE_LIMIT_PER_MINUTE} on the MCP server) and to deliver the page.</p>
 <p><strong>API calls.</strong> For each request to /api/v1/ pegproof writes one log line: the HTTP status, the path, your User-Agent, and the country and Cloudflare data centre the request came through. pegproof takes no payments.</p>
 <p><strong>MCP server.</strong> pegproof counts its use per day: the method, the tool, the client name your MCP client declares, the first part of its User-Agent, how the call ended, and, for a call that failed, why (invalid input, unknown token, or an error of ours). No argument you send and no IP address is kept.</p>
 <p><strong>How long.</strong> The daily counts are kept as long as pegproof runs, to show how it is used. Log lines are kept by Cloudflare for its log retention period.</p>

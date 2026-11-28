@@ -6,6 +6,10 @@ import type { TokenFiguresJson } from '../reads.js';
 import { escapeHtml, formatUtc } from './layout.js';
 
 export const DEFAULT_ORIGIN = 'https://pegproof.com';
+
+/** Every registry token has 18 decimals today; test/pages.test.ts fails when one does not. /docs, the MCP
+ * guide and the route descriptions state it from here. */
+export const DOCUMENTED_DECIMALS = 18;
 const MINUS = '−';
 
 /** A token's name for reading: the on-chain name without the " • Robinhood Token" suffix every

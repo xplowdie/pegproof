@@ -8,6 +8,7 @@ import { syncList, syncOffList } from './list.js';
 import { finalizedBlock, RpcRefused } from './rpc.js';
 import { backfillNewTokens, ingestTick, readCursor } from './ingest.js';
 import { stateTick } from './state.js';
+import { allowanceTick } from './allowance.js';
 import { dueTokens, runChecks } from './run-checks.js';
 import { sleepOf, type Deps, type Env } from './env.js';
 import { storePublicSummary } from './public-summary-store.js';
@@ -81,11 +82,22 @@ export async function runTick(env: Env, deps: Deps, nowIso: string): Promise<voi
   // within its subrequests whatever their number.
   const tokens = (await db.prepare('SELECT address, backfilled_to, backfill_target FROM b20_tokens WHERE address NOT IN (SELECT address FROM b20_off_list) ORDER BY address').all<{ address: string; backfilled_to: number; backfill_target: number }>()).results ?? [];
   let readOk = new Set<string>();
+  let allowanceChanged = false;
   if (!rpcRefused) {
     try {
       readOk = await stateTick(db, env.BASE_RPC, tokens.map((t) => t.address), fin, deps.fetchFn, sleep);
     } catch (e) {
+      rpcRefused ||= e instanceof RpcRefused;
       errors.push(`state: ${message(e)}`);
+    }
+  }
+  // After a refusal (a 429 or a challenge, retried once) the tick makes no further RPC call.
+  if (!rpcRefused) {
+    try {
+      allowanceChanged = await allowanceTick(db, env.BASE_RPC, fin, deps.fetchFn, sleep);
+    } catch (e) {
+      rpcRefused ||= e instanceof RpcRefused;
+      errors.push(`allowance: ${message(e)}`);
     }
   }
 
@@ -102,13 +114,20 @@ export async function runTick(env: Env, deps: Deps, nowIso: string): Promise<voi
     }
   }
 
+  // A rebuild that failed is owed to the next tick: the reason it was due (a check run, an allowance read
+  // worth publishing) is spent once this tick ends, and nothing else would bring it back.
+  const owed = (await db.prepare("SELECT 1 AS owed FROM b20_meta WHERE key = 'summary_dirty'").first()) !== null;
+  let summaryFailed = false;
   try {
-    await storePublicSummary(db, checked, nowIso);
+    await storePublicSummary(db, checked, nowIso, allowanceChanged || owed);
+    if (owed) await db.prepare("DELETE FROM b20_meta WHERE key = 'summary_dirty'").run();
   } catch (e) {
+    summaryFailed = true;
     errors.push(`summary: ${message(e)}`);
   }
 
   const meta: Record<string, string | number> = { last_tick_at: nowIso, last_block: cursor, finalized: fin.number, tokens: tokens.length, checks: checked, last_error: redact(errors.join('; '), env) };
+  if (summaryFailed) meta.summary_dirty = 1;
   if (undecoded.size > 0) {
     const prev = await db.prepare("SELECT value FROM b20_meta WHERE key = 'undecoded_logs'").first<{ value: string }>();
     const total = new Map<string, number>(Object.entries(prev ? (JSON.parse(prev.value) as Record<string, number>) : {}));

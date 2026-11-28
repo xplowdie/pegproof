@@ -5,6 +5,7 @@
  * GET /v1/lookup/{address} as a tool: every issuer list that includes an address, on every chain read
  * (0 D1; +1 on the B20 database for Coinbase's list when B20_PUBLIC is on).
  */
+import { stockKey } from '../../../registry/src/stock-key.js';
 import { ADDRESS_PARAM, INVALID_ADDRESS, ROBINHOOD_CHAIN_ID, addressAnswer } from '../address.js';
 import { lookupWithCoinbase } from '../lookup.js';
 import { readListCheckFreshness } from '../reads.js';
@@ -51,11 +52,12 @@ function namesWord(company: string, query: string): boolean {
  * other issuers'; every match (find_token cuts the list). */
 export function findTokens(query: string): FindTokenMatch[] {
   const q = query.trim().toLowerCase();
+  const key = stockKey(query);
   const stocks = new Set([
-    ...REGISTRY.filter((e) => e.ticker.toLowerCase() === q || namesWord(companyOf(e.name), q)).map((e) => e.ticker.toLowerCase()),
-    ...OTHER_ISSUER_TOKENS.filter((t) => t.underlying.toLowerCase() === q || namesWord(companyOf(t.name), q)).map((t) => t.underlying.toLowerCase()),
+    ...REGISTRY.filter((e) => stockKey(e.ticker) === key || namesWord(companyOf(e.name), q)).map((e) => stockKey(e.ticker)),
+    ...OTHER_ISSUER_TOKENS.filter((t) => stockKey(t.underlying) === key || namesWord(companyOf(t.name), q)).map((t) => stockKey(t.underlying)),
   ]);
-  const robinhood = REGISTRY.filter((e) => stocks.has(e.ticker.toLowerCase())).map(
+  const robinhood = REGISTRY.filter((e) => stocks.has(stockKey(e.ticker))).map(
     (e): FindTokenMatch => ({
       issuer: 'robinhood',
       issuer_name: 'Robinhood',
@@ -71,7 +73,7 @@ export function findTokens(query: string): FindTokenMatch[] {
     })
   );
   // Another issuer's own ticker (NVDAon) names that one token, not the stock: it is matched alone.
-  const others = OTHER_ISSUER_TOKENS.filter((t) => t.ticker.toLowerCase() === q || stocks.has(t.underlying.toLowerCase())).map(
+  const others = OTHER_ISSUER_TOKENS.filter((t) => stockKey(t.ticker) === key || stocks.has(stockKey(t.underlying))).map(
     (t): FindTokenMatch => ({
       issuer: t.issuer,
       issuer_name: t.issuer_name,

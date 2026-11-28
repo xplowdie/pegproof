@@ -1,9 +1,15 @@
+/** A Workers rate-limit binding (wrangler.jsonc `ratelimits`). */
+export type RateLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
+
 export interface Env {
   DB: D1Database;
   /** "1" serves the public surface; anything else, unset included, answers 503 on every route. */
   PUBLIC_ENABLED: string;
   /** Optional per-IP rate-limit binding; absent means no per-IP limit. */
-  PUBLIC_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  PUBLIC_LIMITER?: RateLimiter;
+  /** The same, for POST /mcp alone: calls from an assistant's servers share a few addresses, so the
+   * MCP server gets its own, larger budget. Absent: /mcp counts under PUBLIC_LIMITER. */
+  MCP_LIMITER?: RateLimiter;
   /** x402 secrets (this worker has no RPC key): the address paid on Base and on Arbitrum One (an
    * EIP-55 checksummed or all-lowercase address), and the CDP API key the Coinbase facilitator
    * authenticates. Any of them missing or malformed: the paid routes answer 503 (x402-gate.ts). */

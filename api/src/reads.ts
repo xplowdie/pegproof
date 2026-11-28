@@ -94,6 +94,12 @@ export interface HistoryJson {
   loading?: true;
 }
 
+/** A token's full-history check as the API states it, or null before the first check (/v1/series and the
+ * token route; the token route adds the block it compared at). */
+export function historyOf(r: { history_status?: HistoryJson['status'] | null; history_diff?: string | null; history_checked_at?: string | null }): HistoryJson | null {
+  return r.history_status == null || r.history_checked_at == null ? null : { status: r.history_status, diff: r.history_diff ?? null, checked_at: r.history_checked_at };
+}
+
 export interface SiteHistoryJson {
   total: number;
   match: number;
@@ -412,7 +418,7 @@ export async function readSnapshotAtOrBefore(
 }
 
 /** What the token page needs beyond `TokenSummaryRow`: price, history windows, activity, and the
- * token's full-history check. A separate read so the paid routes keep their own, unchanged one. */
+ * token's full-history check. A separate read: the JSON routes need only the summary and that check. */
 export interface TokenPageSummaryRow extends TokenSummaryRow {
   price_answer: string | null;
   price_decimals: number | null;

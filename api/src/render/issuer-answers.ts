@@ -91,18 +91,20 @@ export function renderIssuerHead(row: ControlRow, line: string): string {
 const tileOf = (s: Slice): Tile => ({ question: s.question, mark: s.mark, summary: s.summary, short: s.short });
 
 /** One answer: its sentence, then its long text, record of use and sources behind "How we know". */
-function renderAnswerRow(s: Slice, now: Date): string {
+function renderAnswerRow(s: Slice, now: Date, note?: string): string {
   const sources = s.sources.length ? `<p class="ans-src">${s.sources.map(renderSourceLine).join('; ')}</p>` : '';
   const how =
     s.mark === 'grey' && /^not /i.test(s.text) && !s.uses?.length && !sources
       ? ''
       : `<details class="how"><summary>How we know</summary><div class="ans-body"><p>${escapeHtml(s.text)}</p>${renderUses(s.uses, false, now)}${sources}</div></details>`;
-  return `<div class="ans-row"><p><b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}</p>${how}</div>`;
+  const extra = note ? `<p class="muted">${escapeHtml(note)}</p>` : '';
+  return `<div class="ans-row"><p><b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}</p>${extra}${how}</div>`;
 }
 
-export function renderIssuerControl(row: ControlRow, facts: IssuerFacts, now: Date = new Date()): string {
+/** `notes`: a sentence shown under a question's answer (on /coinbase, how much can be minted now). */
+export function renderIssuerControl(row: ControlRow, facts: IssuerFacts, now: Date = new Date(), notes: Partial<Record<Slice['question'], string>> = {}): string {
   const slices = row.slices;
-  const answers = slices ? slices.map((s) => renderAnswerRow(s, now)).join('\n') : `<p>${escapeHtml(NO_LIST)}</p>`;
+  const answers = slices ? slices.map((s) => renderAnswerRow(s, now, notes[s.question])).join('\n') : `<p>${escapeHtml(NO_LIST)}</p>`;
   const marks: Partial<Record<'create' | 'change' | 'freeze' | 'multiplier', Mark>> = {};
   for (const s of slices ?? []) if (s.question !== 'supply') marks[s.question] = s.mark;
   return `<section id="control" aria-labelledby="control-h">

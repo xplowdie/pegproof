@@ -12,7 +12,7 @@ import { Hono } from 'hono';
 import type { Env } from './env.js';
 import { buildEnvelope, errorJson, summaryFields, weakestLedger, type CitableEnvelope, type Envelope } from './envelope.js';
 import { candidateSummaries, isCanonicalTokenParam, unknownMessage } from './paid-routes.js';
-import { queryLimit, readSeriesManifest, readSnapshotSeries, readTokenPageSummary, type HistoryJson, type SnapshotPointRow } from './reads.js';
+import { historyOf, queryLimit, readSeriesManifest, readSnapshotSeries, readTokenPageSummary, type SnapshotPointRow } from './reads.js';
 import { resolveToken } from './resolve.js';
 import { REGISTRY, type RegistryEntry } from './registry.gen.js';
 
@@ -27,13 +27,6 @@ export function seriesLimit(url: URL): number {
 
 export interface SeriesPoint extends Omit<SnapshotPointRow, 'finalized'> {
   finalized: boolean;
-}
-
-
-function historyOf(r: { history_status: HistoryJson['status'] | null; history_diff: string | null; history_checked_at: string | null }): HistoryJson | null {
-  return r.history_status === null || r.history_checked_at === null
-    ? null
-    : { status: r.history_status, diff: r.history_diff, checked_at: r.history_checked_at };
 }
 
 function citation(url: URL, what: string): CitableEnvelope<unknown>['citation'] {

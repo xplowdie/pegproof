@@ -29,7 +29,11 @@ const token = (over: Partial<B20PublicToken> = {}): B20PublicToken => ({
   supply: { status: 'mismatch', diff: DIFF, at_block: 38_000_000 },
   mint_path: { mints: 3, with_created: 3, without_created: [] },
   minters: [],
-  allowance: { callers: [], history: [] },
+  allowance: {
+    callers: [{ caller: '0x06fb2c28169d9f82d32339bc652b66558fababa8', amount: '1000000000000000000000', interval_s: 86400, max_per_window: '2000000000000000000000', configured_block: 1, configured_tx: '0x', removed: false, observed_max_window: '100000000000000000000', created_count: 3 }],
+    history: [],
+  },
+  allowance_now: [{ caller: '0x06fb2c28169d9f82d32339bc652b66558fababa8', available: '1000000000000000000000', max: '1000000000000000000000', block: 38_000_000, block_time: 1_790_000_000 }],
   multiplier: { current: '1000000000000000000', pending: null, updates: [] },
   admin_events: 0,
   ...over,
@@ -146,6 +150,7 @@ describe("Coinbase's figures on the stock page", () => {
     expect(fold).toContain('<li><b>Supply:</b> differs by 0.000000000000424242 TSLAc at block 38,000,000.</li>');
     expect(fold).toContain('<li><b>Mint path:</b> 3 of 3 mints went through Coinbase&#39;s supply manager with their Created event.</li>');
     expect(fold).toContain('<li><b>Multiplier:</b> ×1.</li>');
+    expect(fold).toContain('<li><b>Mint allowance:</b> 1,000 TSLAc per 24 hours, all of it available now (read at Base block 38,000,000, ');
     expect(fold).toContain('<a href="/coinbase">All of Coinbase&#39;s checks</a>');
     // The Cache API persists across requests in this isolate: evict the page the first request stored.
     await caches.default.delete('https://x/t/TSLA');
@@ -167,6 +172,9 @@ describe('/coinbase with the home blocks', () => {
     expect(html.slice(at('id="checks"'), at('id="facts"'))).toContain('Re-run these checks yourself');
     expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
     expect(html).toContain('<a href="/events/coinbase">');
+    // Under "Who mints": how much can be minted now, across the listed tokens.
+    const control = html.slice(at('<section id="control"'), at('<section id="happened"'));
+    expect(control).toContain('<p class="muted">Across the 1 token, 1 has its full allowance available now; the most minted in any 24 hours so far is 10% of the allowance (TSLAc).</p>');
   });
 
   it("on: its tokens count Base's from the B20 list, not 'not counted here'", async () => {

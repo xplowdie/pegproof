@@ -3,9 +3,9 @@
  * rate-limit and may answer Cloudflare's egress with a challenge: one retry, then RpcRefused, and the
  * tick stops its RPC work.
  */
-import { decodeFunctionResult, encodeFunctionData, numberToHex, parseAbi } from 'viem';
+import { decodeAbiParameters, decodeFunctionResult, encodeFunctionData, numberToHex, parseAbi } from 'viem';
 import type { StateFields } from './core/types.js';
-import { MULTICALL3 } from './config.js';
+import { MULTICALL3, SUPPLY_MANAGER } from './config.js';
 import { realSleep, type Sleep } from './sleep.js';
 
 export class RpcRefused extends Error {
@@ -16,8 +16,6 @@ export class RpcRefused extends Error {
 }
 
 const RETRY_DELAY_MS = 1_000;
-/** Sub-calls per aggregate3: 25 tokens × 4 reads. */
-const MULTICALL_TOKENS = 25;
 
 const CHALLENGE = /challenge-platform|cf-chl|Just a moment/i;
 
@@ -63,27 +61,77 @@ export const STATE_ABI = parseAbi([
 const STATE_FNS = ['totalSupply', 'uiMultiplier', 'newUIMultiplier', 'effectiveAt'] as const;
 export const MC_ABI = parseAbi(['function aggregate3((address target, bool allowFailure, bytes callData)[] calls) view returns ((bool success, bytes returnData)[])']);
 
+/** One aggregate3 eth_call per 100 sub-calls at `block` (every reader's calls fit evenly: 4 or 2 per
+ * item), each sub-call allowed to fail; every result in order. */
+const MAX_SUBCALLS = 100;
+async function aggregate3(
+  rpcUrl: string,
+  calls: readonly { target: `0x${string}`; callData: `0x${string}` }[],
+  block: number,
+  fetchFn: typeof fetch,
+  sleep: Sleep
+): Promise<{ success: boolean; returnData: `0x${string}` }[]> {
+  const out: { success: boolean; returnData: `0x${string}` }[] = [];
+  for (let i = 0; i < calls.length; i += MAX_SUBCALLS) {
+    const chunk = calls.slice(i, i + MAX_SUBCALLS).map((c) => ({ ...c, allowFailure: true }));
+    const data = await call(rpcUrl, 'eth_call', [{ to: MULTICALL3, data: encodeFunctionData({ abi: MC_ABI, functionName: 'aggregate3', args: [chunk] }) }, numberToHex(block)], fetchFn, sleep);
+    out.push(...(decodeFunctionResult({ abi: MC_ABI, functionName: 'aggregate3', data }) as readonly { success: boolean; returnData: `0x${string}` }[]));
+  }
+  return out;
+}
+
+/** A sub-call's uint256, or null when it failed or answered nothing. */
+const uintOf = (r: { success: boolean; returnData: `0x${string}` } | undefined): bigint | null =>
+  !r?.success || r.returnData === '0x' ? null : decodeAbiParameters([{ type: 'uint256' }], r.returnData)[0];
+
 /** The four state reads per token at `block`, through Multicall3; a token with any failed read is an Error. */
 export async function readState(rpcUrl: string, tokens: readonly string[], block: number, fetchFn: typeof fetch, sleep: Sleep = realSleep): Promise<Map<string, StateFields | Error>> {
+  const calls = tokens.flatMap((t) => STATE_FNS.map((fn) => ({ target: t as `0x${string}`, callData: encodeFunctionData({ abi: STATE_ABI, functionName: fn }) })));
+  const results = await aggregate3(rpcUrl, calls, block, fetchFn, sleep);
   const out = new Map<string, StateFields | Error>();
-  for (let i = 0; i < tokens.length; i += MULTICALL_TOKENS) {
-    const chunk = tokens.slice(i, i + MULTICALL_TOKENS);
-    const calls = chunk.flatMap((t) => STATE_FNS.map((fn) => ({ target: t as `0x${string}`, allowFailure: true, callData: encodeFunctionData({ abi: STATE_ABI, functionName: fn }) })));
-    const data = await call(rpcUrl, 'eth_call', [{ to: MULTICALL3, data: encodeFunctionData({ abi: MC_ABI, functionName: 'aggregate3', args: [calls] }) }, numberToHex(block)], fetchFn, sleep);
-    const results = decodeFunctionResult({ abi: MC_ABI, functionName: 'aggregate3', data }) as readonly { success: boolean; returnData: `0x${string}` }[];
-    chunk.forEach((t, j) => {
-      const reads = STATE_FNS.map((fn, k) => {
-        const r = results[j * STATE_FNS.length + k];
-        if (!r?.success || r.returnData === '0x') return null;
-        return decodeFunctionResult({ abi: STATE_ABI, functionName: fn, data: r.returnData }) as bigint;
-      });
-      if (reads.some((v) => v === null)) {
-        out.set(t, new Error(`state read failed for ${t} at block ${block}`));
-        return;
-      }
-      const [supply, ui, next, effective] = reads as bigint[];
-      out.set(t, { total_supply: String(supply), ui_multiplier: String(ui), new_ui_multiplier: String(next), effective_at: Number(effective) });
-    });
-  }
+  tokens.forEach((t, j) => {
+    const reads = STATE_FNS.map((_, k) => uintOf(results[j * STATE_FNS.length + k]));
+    if (reads.some((v) => v === null)) {
+      out.set(t, new Error(`state read failed for ${t} at block ${block}`));
+      return;
+    }
+    const [supply, ui, next, effective] = reads as bigint[];
+    out.set(t, { total_supply: String(supply), ui_multiplier: String(ui), new_ui_multiplier: String(next), effective_at: Number(effective) });
+  });
+  return out;
+}
+
+/** The supply manager's views of a minter's allowance: how much it can mint now (with the refill
+ * since it was last set) and the configured maximum per interval. */
+export const ALLOWANCE_ABI = parseAbi([
+  'function estimatedAllowance(address token, address caller) view returns (uint256)',
+  'function maxAllowances(address token, address caller) view returns (uint256)',
+]);
+const ALLOWANCE_FNS = ['estimatedAllowance', 'maxAllowances'] as const;
+
+/** The one key for a (token, caller) pair, in lowercase: the reads, the stored rows and the tick use it. */
+export const pairKey = (p: { token: string; caller: string }): string => `${p.token.toLowerCase()}|${p.caller.toLowerCase()}`;
+
+/** Each (token, caller) pair's allowance at `block`, keyed by pairKey; a pair whose sub-call failed
+ * maps to an Error, the others still decode. */
+export async function readAllowances(
+  rpcUrl: string,
+  pairs: readonly { token: string; caller: string }[],
+  block: number,
+  fetchFn: typeof fetch,
+  sleep: Sleep = realSleep
+): Promise<Map<string, { available: string; max: string } | Error>> {
+  const calls = pairs.flatMap((p) =>
+    ALLOWANCE_FNS.map((fn) => ({
+      target: SUPPLY_MANAGER as `0x${string}`,
+      callData: encodeFunctionData({ abi: ALLOWANCE_ABI, functionName: fn, args: [p.token as `0x${string}`, p.caller as `0x${string}`] }),
+    }))
+  );
+  const results = await aggregate3(rpcUrl, calls, block, fetchFn, sleep);
+  const out = new Map<string, { available: string; max: string } | Error>();
+  pairs.forEach((p, j) => {
+    const [available, max] = ALLOWANCE_FNS.map((_, k) => uintOf(results[j * ALLOWANCE_FNS.length + k]));
+    out.set(pairKey(p), available == null || max == null ? new Error(`allowance read failed for ${pairKey(p)} at block ${block}`) : { available: String(available), max: String(max) });
+  });
   return out;
 }

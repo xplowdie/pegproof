@@ -4,6 +4,7 @@ import { env } from 'cloudflare:test';
 import wranglerConfig from '../wrangler.jsonc?raw';
 import app from '../src/index.js';
 import { sitemapXml } from '../src/discovery.js';
+import { MCP_RATE_LIMIT_PER_MINUTE } from '../src/render/privacy-page.js';
 
 const get = async (path: string) => app.fetch(new Request(`https://x${path}`), env);
 
@@ -30,7 +31,10 @@ describe('/privacy', () => {
   it('states the rate limit wrangler.jsonc configures', async () => {
     const m = /"name": "PUBLIC_LIMITER"[^}]*"limit": (\d+), "period": (\d+)/.exec(wranglerConfig);
     expect(m![2]).toBe('60');
-    expect(await (await get('/privacy')).text()).toContain(`to apply the rate limit (${m![1]} requests a minute)`);
+    const mcp = /"name": "MCP_LIMITER"[^}]*"limit": (\d+), "period": (\d+)/.exec(wranglerConfig);
+    expect(mcp![2]).toBe('60');
+    expect(Number(mcp![1])).toBe(MCP_RATE_LIMIT_PER_MINUTE);
+    expect(await (await get('/privacy')).text()).toContain(`to apply the rate limit (${m![1]} requests a minute, ${mcp![1]} on the MCP server)`);
   });
 
   it('holds what it says: no cookie set, no script from another origin, on the pages a reader opens first', async () => {

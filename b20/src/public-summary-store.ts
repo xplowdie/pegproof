@@ -3,7 +3,8 @@
  * list check moved to another day, or the row is missing.
  */
 import type { CheckName } from './core/all-checks.js';
-import { buildPublicSummary, type PublicSummaryInputs } from './core/public-summary.js';
+import { buildPublicSummary, type B20AllowanceNow, type PublicSummaryInputs } from './core/public-summary.js';
+import { ALLOWANCE_STATE_SQL, type AllowanceRow } from './allowance.js';
 import { latestStates } from './state.js';
 import { ROLE_IDS } from './core/abi.js';
 
@@ -23,7 +24,7 @@ const TAKES_FROM = `FROM b20_logs l JOIN b20_tokens t ON t.address = l.address
            AND lower(json_extract(g.args, '$.role')) IN ('${ROLE_IDS.DEFAULT_ADMIN_ROLE}', '${ROLE_IDS.SEIZE_ROLE}')))`;
 
 /** Returns whether it wrote the row. */
-export async function storePublicSummary(db: D1Database, checked: number, nowIso: string): Promise<boolean> {
+export async function storePublicSummary(db: D1Database, checked: number, nowIso: string, force = false): Promise<boolean> {
   const head = await db
     .prepare(
       `SELECT (SELECT list_day FROM b20_public_summary WHERE id = 1) AS built_day,
@@ -34,7 +35,8 @@ export async function storePublicSummary(db: D1Database, checked: number, nowIso
     )
     .first<{ built_day: string | null; rows: number; list_day: string | null; built_takes: number | null; takes: number }>();
   // Off-list tokens run no checks and a take changes no check, so a new take must itself start a rebuild.
-  if (checked === 0 && head && head.rows > 0 && head.built_day === head.list_day && (head.built_takes ?? 0) === head.takes) return false;
+  // `force`: an allowance read worth publishing (allowance.ts), or a rebuild a failed tick still owes.
+  if (checked === 0 && !force && head && head.rows > 0 && head.built_day === head.list_day && (head.built_takes ?? 0) === head.takes) return false;
 
   const tokens = (await db
     .prepare(
@@ -56,6 +58,10 @@ export async function storePublicSummary(db: D1Database, checked: number, nowIso
        ${TAKES_FROM} ORDER BY l.block, l.log_index`
     )
     .all<NonNullable<PublicSummaryInputs['takes']>[number]>()).results ?? [];
+  const allowanceNow = new Map<string, B20AllowanceNow[]>();
+  for (const { token, ...read } of (await db.prepare(ALLOWANCE_STATE_SQL).all<AllowanceRow>()).results ?? []) {
+    allowanceNow.set(token, [...(allowanceNow.get(token) ?? []), read]);
+  }
   const summary = buildPublicSummary({
     tokens,
     checks,
@@ -65,6 +71,7 @@ export async function storePublicSummary(db: D1Database, checked: number, nowIso
     builtAt: nowIso,
     offList,
     takes,
+    allowanceNow,
   });
   await db
     .prepare(

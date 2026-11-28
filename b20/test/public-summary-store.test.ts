@@ -74,6 +74,20 @@ describe('storePublicSummary', () => {
     expect(s?.doc.tokens[0].multiplier?.updates[0]).toMatchObject({ log_index: 3, block_time: 1_789_999_000 });
   });
 
+  it('the stored allowance reads reach the summary, max_allowance as max', async () => {
+    await db.prepare("INSERT INTO b20_allowance_state (token, caller, block, block_time, available, max_allowance) VALUES (?, '0x06fb2c28169d9f82d32339bc652b66558fababa8', 400, 1795870000, '900', '1000')").bind(T1).run();
+    await storePublicSummary(db, 0, NOW);
+    expect((await summary())?.doc.tokens[0]!.allowance_now).toEqual([{ caller: '0x06fb2c28169d9f82d32339bc652b66558fababa8', available: '900', max: '1000', block: 400, block_time: 1_795_870_000 }]);
+  });
+
+  it('a changed allowance read rebuilds the summary with no check run', async () => {
+    expect(await storePublicSummary(db, 0, NOW)).toBe(true);
+    // Nothing new: the checks-only rule keeps the row.
+    expect(await storePublicSummary(db, 0, LATER)).toBe(false);
+    expect(await storePublicSummary(db, 0, LATER, true)).toBe(true);
+    expect((await summary())?.built_at).toBe(LATER);
+  });
+
   it('an off-list take reaches the summary, and a new one triggers a rebuild', async () => {
     const OFF = '0xb2000000000000000000009b870441031d4d8a41';
     const take = (tx: string) =>

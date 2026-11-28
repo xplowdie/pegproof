@@ -11,6 +11,7 @@ import { renderStockTop, stockContents } from './stock-top.js';
 import { escapeHtml, renderLayout } from './layout.js';
 import { formatBlockCount, formatUnits } from './format.js';
 import { CHAIN_NAMES } from './token-page.js';
+import { allowanceSentence } from './allowance-now.js';
 
 /** The catalogued look-alikes of a stock's tokens, from the registry's and the other issuers' catalogues. */
 export function lookAlikesOf(stock: Stock): { address: string; name: string; of: string }[] {
@@ -42,6 +43,7 @@ export function renderCoinbaseDetail(v: StockView): string {
     ['Mint path', path],
     ['Multiplier', mult],
     ['Administrative events', String(t.admin_events)],
+    ['Mint allowance', allowanceSentence(t)],
   ];
   return `<details class="fold" id="coinbase-detail"><summary class="fold-h">${escapeHtml(`Coinbase ${t.symbol}: supply, mint path, multiplier`)}</summary>
 <section class="card"><ul class="cb-detail">${items.map(([k, x]) => `<li><b>${k}:</b> ${escapeHtml(x)}.</li>`).join('')}</ul>

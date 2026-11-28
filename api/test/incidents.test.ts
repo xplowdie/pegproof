@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { env as rawEnv } from 'cloudflare:test';
 import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import { __resetGuardianForTest } from '../src/guardian.js';
-import { paidRoutesApp as handlersApp } from '../src/paid-routes.js';
+import { paidRoutesApp as handlersApp, __resetLedgerCacheForTest } from '../src/paid-routes.js';
 import app from '../src/index.js';
 
 const env = { ...rawEnv };
@@ -114,8 +114,8 @@ describe('GET /api/v1/incidents type scope', () => {
 
 // The feed is about every token, so its envelope says what the manifest's does (/v1/series): the
 // WEAKEST token's ledger watermark and coverage, and no state_as_of (that dates one token's balance).
-// Before 11-28 it took the "nothing known about a token" defaults, 0 and gap: Claude, asked about
-// incidents through the connector, read the gap and called the feed "possibly incomplete".
+// The "nothing known about a token" defaults, 0 and gap, would make an assistant call the feed
+// "possibly incomplete".
 describe('GET /api/v1/incidents envelope', () => {
   const freeEnv = { ...rawEnv, PAYMENTS: '0', PUBLIC_LIMITER: undefined } as typeof rawEnv;
 
@@ -138,11 +138,24 @@ describe('GET /api/v1/incidents envelope', () => {
       .run();
   }
 
-  beforeEach(() => __resetGuardianForTest());
+  beforeEach(() => (__resetGuardianForTest(), __resetLedgerCacheForTest()));
   afterEach(() => __resetGuardianForTest());
   beforeEach(async () => {
     await applySchema(env.DB);
     await seedIncidents(env.DB);
+  });
+
+  // One read of every token's summary per call would reach the rows-read guardian at about 140 calls a
+  // minute, under the MCP limit of 600: the figures change every 10 minutes, so a minute's cache is exact enough.
+  it('reads the weakest-token figures at most once a minute per isolate', async () => {
+    for (let i = 1; i <= 5; i++) await seedSummary(env.DB, i, 64000000, 'complete', 'complete');
+    const first = budgetDb(env.DB);
+    await get('/api/v1/incidents?limit=100', first.proxy);
+    expect(first.counts.statements).toBe(2);
+    const second = budgetDb(env.DB);
+    const { body } = await get('/api/v1/incidents?limit=100', second.proxy);
+    expect(second.counts.statements).toBe(1);
+    expect(body.ledger_coverage).toEqual({ h24: 'complete', d7: 'complete' });
   });
 
   it('describes the weakest token: lowest ledger watermark, worst coverage per window, no state_as_of', async () => {

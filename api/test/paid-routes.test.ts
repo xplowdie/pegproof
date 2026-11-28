@@ -3,7 +3,7 @@ import { env as rawEnv } from 'cloudflare:test';
 import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import { __resetGuardianForTest } from '../src/guardian.js';
 import app from '../src/index.js';
-import { paidRoutesApp as handlersApp, tokenRoute } from '../src/paid-routes.js';
+import { __resetLedgerCacheForTest, paidRoutesApp as handlersApp, tokenRoute } from '../src/paid-routes.js';
 import * as paid from '../src/paid-routes.js';
 import { REGISTRY } from '../src/registry.gen.js';
 import { Hono } from 'hono';
@@ -151,7 +151,7 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
   });
 
   // Asked "has this token's supply ever stopped matching?", an assistant read "no open flags" as "the
-  // supply matches its full mint and burn history" (11-28 connector test). The route now says what the
+  // supply matches its full mint and burn history". The route says what the
   // hourly full-history check found, at which block and when, as /v1/series does for each token.
   it('token route carries the full-history check: status, diff, the block compared and when; null before the first check', async () => {
     await seedAdbeSummary(env.DB);
@@ -254,6 +254,7 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
   });
 
   it('incidents route: 2 statements (the feed, and the weakest token for the envelope), resolves ticker/address, respects the limit cap', async () => {
+    __resetLedgerCacheForTest();
     await env.DB.prepare(
       "INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (1, ?, 'ADBE', 18, 'treasury', '[]')"
     )

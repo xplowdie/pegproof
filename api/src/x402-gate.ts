@@ -68,6 +68,7 @@ import { ExactEvmScheme } from '@x402/evm/exact/server';
 import { bazaarResourceServerExtension, declareDiscoveryExtension } from '@x402/extensions/bazaar';
 import { createAuthHeader, createCorrelationHeader, createFacilitatorConfig } from '@coinbase/x402';
 import { isAddress } from 'viem';
+import { DOCUMENTED_DECIMALS } from './render/format.js';
 import type { Env } from './env.js';
 import { errorJson } from './envelope.js';
 import { renderLayout } from './render/layout.js';
@@ -259,7 +260,7 @@ export function paidRoutes(payTo: string, networks: readonly PaymentNetwork[] = 
       payTo,
       networks,
       EVENTS_PRICE,
-      'List the events that created or destroyed a Robinhood stock token\'s supply: every mint, burn, issue and redeem, newest first. Events carry block numbers, not times: Robinhood Chain makes about 9 blocks a second (36,000 blocks, about an hour). Amounts are raw units with 18 decimals. Pass a ticker (NVDA) or a contract address on Robinhood Chain (4663); page through with the opaque cursor (keyset on block and log index). On-chain observations reconstructed from chain event logs, not financial advice.',
+      `List the events that created or destroyed a Robinhood stock token's supply: every mint, burn, issue and redeem, newest first. Events carry block numbers, not times: Robinhood Chain makes about 9 blocks a second (36,000 blocks, about an hour). Amounts are raw units with ${DOCUMENTED_DECIMALS} decimals. Pass a ticker (NVDA) or a contract address on Robinhood Chain (4663); page through with the opaque cursor (keyset on block and log index). On-chain observations reconstructed from chain event logs, not financial advice.`,
       {
         limit: { example: '20', description: LIMIT_PARAM },
         cursor: { description: "Opaque pagination cursor from a previous page's data.next_cursor; omit (or leave empty) for the first page." },
@@ -269,7 +270,7 @@ export function paidRoutes(payTo: string, networks: readonly PaymentNetwork[] = 
       payTo,
       networks,
       TOKEN_PRICE,
-      'Get a Robinhood stock token\'s current on-chain state: total supply, treasury balance, multiplier, ledger coverage, open integrity flags and the look-alikes pegproof knows of. history is the hourly check of its supply against its full mint and burn history: status (match, mismatch or ledger-behind), diff, the block compared and when; null before the first check. events_24h and events_7d count the mints, burns, issues and redeems in the last 24 and 168 buckets of 36,000 blocks; Robinhood Chain makes about 9 blocks a second. Amounts are raw units with 18 decimals. Pass a ticker (NVDA) or a contract address on Robinhood Chain (4663); for a known look-alike address, the answer names the token it imitates. On-chain observations reconstructed from chain event logs, not financial advice.'
+      `Get a Robinhood stock token's current on-chain state: total supply, treasury balance, multiplier, ledger coverage, open integrity flags and the look-alikes pegproof knows of. history is the hourly check of its supply against its full mint and burn history: status (match, mismatch or ledger-behind), diff, the block compared and when; null before the first check. events_24h and events_7d count the mints, burns, issues and redeems in the last 24 and 168 buckets of 36,000 blocks; Robinhood Chain makes about 9 blocks a second. Amounts are raw units with ${DOCUMENTED_DECIMALS} decimals. Pass a ticker (NVDA) or a contract address on Robinhood Chain (4663); for a known look-alike address, the answer names the token it imitates. On-chain observations reconstructed from chain event logs, not financial advice.`
     ),
     '/api/v1/incidents': paidRoute(
       payTo,

@@ -81,8 +81,8 @@ describe('MCP free tools', () => {
   });
 
   // Robinhood names SpaceX by its legal name ("Space Exploration Technologies Corp. Class A Common Stock"),
-  // Ondo by its common one ("SpaceX"). Before 11-28, "SpaceX" found only Ondo's token and an assistant
-  // could say Robinhood has none. A match at any issuer now brings in the same stock at the others.
+  // Ondo by its common one ("SpaceX"). Matching per issuer found only Ondo's token, and an assistant
+  // could say Robinhood has none: a match at any issuer brings in the same stock at the others.
   it("find_token SpaceX finds Robinhood's SPCX first, then Ondo's SPCXon; the legal name finds both too", async () => {
     for (const query of ['SpaceX', 'Space Exploration', 'SPCX']) {
       const { matches } = (await call('find_token', { query })).structuredContent;

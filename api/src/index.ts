@@ -8,6 +8,7 @@ import { renderMethodologyPage } from './render/methodology-page.js';
 import { renderPrivacyPage } from './render/privacy-page.js';
 import { renderMcpGuidePage } from './render/mcp-guide-page.js';
 import { renderB20Page } from './render/b20-page.js';
+import { allowanceAcross } from './render/allowance-now.js';
 import { overBudget } from './guardian.js';
 import { isCanonicalAddress, isCanonicalTokenParam, paidRoutesApp, paidSurfaceGuard } from './paid-routes.js';
 import { CHANGES, changesRss, renderChangesPage } from './changes.js';
@@ -184,8 +185,11 @@ function buildApp() {
   // unpaid /api/v1/ request is not limited (once the gate is warm its 402 costs no facilitator
   // call). With payments off (payments.ts, the deployed state) /api/v1/ is free and counts under the
   // IP like every other route. Optional binding: absent means no limit, not fail-closed.
+  // /mcp has its own, larger budget (MCP_LIMITER): calls from claude.ai arrive from a few Anthropic
+  // addresses, so the site's per-IP budget would be one budget for every Claude user. Without that
+  // binding /mcp falls back to PUBLIC_LIMITER.
   app.use('*', async (c, next) => {
-    const limiter = c.env.PUBLIC_LIMITER;
+    const limiter = (c.req.path === '/mcp' ? c.env.MCP_LIMITER : undefined) ?? c.env.PUBLIC_LIMITER;
     const paidSurface = paymentsOn(c.env) && c.req.path.startsWith('/api/v1/');
     const paying = paidSurface && c.req.header('PAYMENT-SIGNATURE') !== undefined;
     if (limiter && (!paidSurface || paying)) {
@@ -300,7 +304,9 @@ function buildApp() {
     const pills = coinbasePills(view, CORPORATE_ACTIONS, multiplierEnabled(c.env), new Date()).issuer;
     const row = issuerRow('coinbase', facts, pills, pillSupply(pills.supply), { control: null, now: new Date(), b20: view });
     // This route reads only B20's summary: the events section links Coinbase's events page.
-    const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts), events: renderIssuerEvents('coinbase', row.name, null) };
+    // Under "Who mints": how much can be minted now, across the listed tokens (render/allowance-now.ts).
+    const across = view.summary ? allowanceAcross(view.summary.tokens) : null;
+    const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts, new Date(), across ? { create: across } : {}), events: renderIssuerEvents('coinbase', row.name, null) };
     // "Its tokens": Base's count comes from the B20 list read, not from the facts written before it.
     const listed = view.summary?.tokens.length ?? null;
     const shown = listed === null ? facts : { ...facts, chains: facts.chains.map((ch) => (ch.chain_id === 8453 && ch.listed === null ? { ...ch, listed, block: view.lastBlock } : ch)) };

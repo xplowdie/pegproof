@@ -56,13 +56,15 @@ interface World {
   listed: { symbol: string; address: string; total_supply?: string }[];
   hsSpan: number;
   rpcStatus?: number;
+  /** Only eth_call answers this status: the finalized block still reads. */
+  ethCallStatus?: number;
   /** HyperSync answers its logs without their blocks, so no log has a block time. */
   hsDropBlockTimes?: boolean;
   /** Every RPC request throws this message, as a failed fetch does, built from the request URL. */
   throwRpcWith?: (url: string) => string;
   /** Runs inside each HyperSync call, before it answers: something another tick does meanwhile. */
   duringHs?: () => Promise<void>;
-  calls: { hs: number; rpc: number; list: number; getLogs: number };
+  calls: { hs: number; rpc: number; list: number; getLogs: number; ethCall: number };
 }
 
 function world(over: Partial<World> = {}): World {
@@ -72,7 +74,7 @@ function world(over: Partial<World> = {}): World {
     supply: new Map([[T1, 100n], [T2, 50n]]),
     listed: [{ symbol: 'AAPLc', address: T1, total_supply: '0.000001' }, { symbol: 'MSFTc', address: T2, total_supply: '0.0000005' }],
     hsSpan: 1_000_000,
-    calls: { hs: 0, rpc: 0, list: 0, getLogs: 0 },
+    calls: { hs: 0, rpc: 0, list: 0, getLogs: 0, ethCall: 0 },
     ...over,
   };
 }
@@ -112,6 +114,10 @@ function fetchFor(w: World): typeof fetch {
     w.calls.rpc++;
     if (w.throwRpcWith) throw new TypeError(w.throwRpcWith(u));
     if (w.rpcStatus) return new Response('busy', { status: w.rpcStatus });
+    if (!Array.isArray(body) && body.method === 'eth_call') {
+      w.calls.ethCall++;
+      if (w.ethCallStatus) return new Response('busy', { status: w.ethCallStatus });
+    }
     const one = (r: any): any => {
       if (r.method === 'eth_getBlockByNumber') {
         const n = r.params[0] === 'finalized' ? w.finalized : Number(BigInt(r.params[0]));
@@ -300,6 +306,41 @@ describe('the B20 tick', () => {
     expect(err).toMatch(/summary: /);
     expect(await cursor()).toBe(FIN);
     expect(await count('SELECT COUNT(*) AS n FROM b20_public_summary')).toBe(0);
+  });
+
+  // One refusal stops the tick's RPC use: after the state read is refused, the allowance read is not tried.
+  it('a refused state read stops the tick from reading the allowances', async () => {
+    const w = world({ ethCallStatus: 429 });
+    await runTick(ENV, deps(w), nowOn(7));
+    // readState's attempt and its one retry, nothing after.
+    expect(w.calls.ethCall).toBe(2);
+    const err = (await db.prepare("SELECT value FROM b20_meta WHERE key = 'last_error'").first<{ value: string }>())?.value ?? '';
+    expect(err).toMatch(/state: /);
+    expect(err).not.toMatch(/allowance: /);
+  });
+
+  // The reason a rebuild was due (a check run, an allowance read) is spent once the tick ends: a rebuild
+  // that failed is owed to the next tick.
+  it('a summary that failed to store is rebuilt on the next tick, even with nothing new', async () => {
+    const w = world();
+    // All three ticks on one day: a new list day would rebuild the summary by itself.
+    const at = (m: number) => `2026-11-08T00:${String(m).padStart(2, '0')}:00.000Z`;
+    await runTick(ENV, deps(w), at(10));
+    await db.prepare('DELETE FROM b20_checks WHERE address = ?').bind(T1).run();
+    const failingWrites = new Proxy(db, {
+      get(t, prop) {
+        if (prop === 'prepare')
+          return (sql: string) =>
+            /INSERT INTO b20_public_summary/.test(sql) ? ({ bind: () => ({ run: async () => { throw new Error('D1 write failed'); } }) } as unknown as D1PreparedStatement) : t.prepare(sql);
+        const v = (t as any)[prop];
+        return typeof v === 'function' ? v.bind(t) : v;
+      },
+    });
+    await runTick({ ...ENV, DB: failingWrites }, deps(w), at(20));
+    expect((await db.prepare("SELECT value FROM b20_meta WHERE key = 'last_error'").first<{ value: string }>())?.value).toMatch(/summary: D1 write failed/);
+    await runTick(ENV, deps(w), at(30));
+    expect((await db.prepare('SELECT built_at FROM b20_public_summary WHERE id = 1').first<{ built_at: string }>())?.built_at).toBe(at(30));
+    expect(await count("SELECT COUNT(*) AS n FROM b20_meta WHERE key = 'summary_dirty'")).toBe(0);
   });
 
   it('a tick keeps the public summary', async () => {

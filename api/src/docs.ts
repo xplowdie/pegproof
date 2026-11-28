@@ -5,7 +5,7 @@
  * it equal. test/pages.test.ts checks DOCUMENTED_DECIMALS against the registry and the
  * Cache-Control table against the real headers.
  */
-import { formatBlockCount } from './render/format.js';
+import { DOCUMENTED_DECIMALS, formatBlockCount } from './render/format.js';
 import { renderLayout } from './render/layout.js';
 import { KIND_LABEL } from './render/token-page.js';
 import { escapeHtml } from './render/layout.js';
@@ -13,12 +13,12 @@ import { addressAnswer } from './address.js';
 import { REGISTRY_AS_OF } from './registry.gen.js';
 import { otherIssuerNames } from './issuers.js';
 import { TOOLS } from './mcp/tools.js';
+import { MCP_RATE_LIMIT_PER_MINUTE } from './render/privacy-page.js';
 
 /** collector/src/materialize.ts's PARTIAL_SLACK_BLOCKS, restated (see above). */
 export const PARTIAL_SLACK_BLOCKS = 36_000;
 
-/** Every registry token has 18 decimals today; test/pages.test.ts fails when one does not. */
-export const DOCUMENTED_DECIMALS = 18;
+export { DOCUMENTED_DECIMALS };
 
 /** PUBLIC_LIMITER's limit per key and minute (wrangler.jsonc `ratelimits`), as /docs states it.
  * test/pages.test.ts checks the two agree. */
@@ -207,7 +207,7 @@ function addressExample(address: string): string {
 function mcpSection(): string {
   const rows = TOOLS.map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td></tr>`).join('\n');
   return `<h2 id="mcp">MCP server</h2>
-<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>. To add it to Claude or another assistant, with example requests and what to do when a call is refused: <a href="/docs/mcp">the MCP server guide</a>.</p>
+<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>. To add it to Claude or another assistant, with example requests and what to do when a call is refused: <a href="/docs/mcp">the MCP server guide</a>. It has its own limit of ${MCP_RATE_LIMIT_PER_MINUTE} requests a minute per client IP.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>

@@ -12,6 +12,7 @@ const TABLES: Record<string, string[]> = {
   b20_logs: ['id', 'block', 'block_time', 'tx_hash', 'log_index', 'address', 'event', 'args', 'tx_from', 'tx_to', 'subject'],
   b20_cursor: ['id', 'start_block', 'last_block', 'updated_at'],
   b20_state: ['address', 'block', 'block_time', 'total_supply', 'ui_multiplier', 'new_ui_multiplier', 'effective_at'],
+  b20_allowance_state: ['token', 'caller', 'block', 'block_time', 'available', 'max_allowance'],
   b20_checks: ['address', 'check_name', 'as_of_block', 'result', 'updated_at'],
   b20_list_check: ['id', 'last_check_day', 'last_ok_at', 'consecutive_failures', 'tokens'],
   b20_meta: ['key', 'value'],

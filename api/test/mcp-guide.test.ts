@@ -3,7 +3,7 @@ import { env } from 'cloudflare:test';
 import app from '../src/index.js';
 import { llmsTxt, sitemapXml } from '../src/discovery.js';
 import { TOOLS } from '../src/mcp/tools.js';
-import { RATE_LIMIT_PER_MINUTE } from '../src/render/privacy-page.js';
+import { MCP_RATE_LIMIT_PER_MINUTE } from '../src/render/privacy-page.js';
 
 const get = async (path: string) => app.fetch(new Request(`https://x${path}`), env);
 const VERDICT = /suspect|suspicious|official|fraud|scam|fake|malicious|counterfeit|\bsafe\b|recommend|risky|trust/i;
@@ -29,7 +29,7 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
   it('says how to add it in Claude, in Claude Code and in any other client', async () => {
     const main = mainOf(await (await get('/docs/mcp')).text());
     expect(main).toContain('<code>https://pegproof.com/mcp</code>');
-    // claude.ai's own wording (claude.com/docs/connectors/custom/add-unlisted, read 2026-11-28).
+    // claude.ai's own wording (claude.com/docs/connectors/custom/add-unlisted).
     for (const step of ['<strong>Add</strong>', '<strong>Add custom connector</strong>', '<strong>Continue</strong>', '<strong>No sign-in</strong>'])
       expect(main).toContain(step);
     expect(main).toContain('<code>claude mcp add --transport http pegproof https://pegproof.com/mcp</code>');
@@ -53,7 +53,7 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
 
   it('says what to do when a call is refused, with the limit wrangler.jsonc sets', async () => {
     const main = mainOf(await (await get('/docs/mcp')).text());
-    expect(main).toContain(`${RATE_LIMIT_PER_MINUTE} requests a minute`);
+    expect(main).toContain(`Above ${MCP_RATE_LIMIT_PER_MINUTE} requests a minute from one address`);
     expect(main).toContain('<code>429</code>');
     expect(main).toContain('<code>Retry-After</code>');
     expect(main).toContain('<code>503</code>');
@@ -61,9 +61,8 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
   });
 
   it('claims an as-of block only for the answers that carry one; the two list lookups carry when the list was read', async () => {
-    // check_address and list_address_issuers carry no state_as_of_block or ledger_as_of_block (the
-    // connector test of 11-28), find_token carries neither a block nor a list date, and the incidents
-    // feed has no state_as_of_block.
+    // check_address and list_address_issuers carry no state_as_of_block or ledger_as_of_block,
+    // find_token carries neither a block nor a list date, and the incidents feed has no state_as_of_block.
     const main = mainOf(await (await get('/docs/mcp')).text());
     expect(main).toContain(
       '<strong>How recent.</strong> The supply, event, incident and snapshot answers say the block they are as of (<code>ledger_as_of_block</code>, and <code>state_as_of_block</code> for one token&#39;s figures); <code>check_address</code> and <code>list_address_issuers</code> say when each list was read. The assistant can quote both.'
@@ -77,6 +76,21 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
     const row = main.slice(at, main.indexOf('</tr>', at));
     expect(row).toContain('<code>history</code>: the hourly check of its supply against its full mint and burn history');
     expect(row).toContain('<code>snap_block</code>');
+  });
+
+  it("names Claude's connector directory, where pegproof is listed (published 2026-11-28)", async () => {
+    const main = mainOf(await (await get('/docs/mcp')).text());
+    expect(main).toContain('<a href="https://claude.ai/directory/connectors/pegproof">');
+  });
+
+  it('/docs states the MCP server\'s own limit', async () => {
+    const main = mainOf(await (await get('/docs')).text());
+    expect(main).toContain(`It has its own limit of ${MCP_RATE_LIMIT_PER_MINUTE} requests a minute per client IP.`);
+  });
+
+  it("/changes dates the directory listing", async () => {
+    const main = mainOf(await (await get('/changes')).text());
+    expect(main).toContain("Claude&#39;s connector directory");
   });
 
   it("describes find_token's answer as it now is: other issuers' tokens of the same stock, not of the same name", async () => {
