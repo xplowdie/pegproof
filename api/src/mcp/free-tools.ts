@@ -43,16 +43,24 @@ function namesWord(company: string, query: string): boolean {
   return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(query)}(?![\\p{L}\\p{N}])`, 'iu').test(company);
 }
 
-/** Case-insensitive: equal to a ticker (or another issuer's underlying), or a whole word of the
- * company name. Robinhood's tokens first, then other issuers'; every match (find_token cuts the list). */
+/** Case-insensitive: the stocks the query names at any issuer (equal to a ticker, or another issuer's
+ * underlying, or a whole word of the company name), then every token of those stocks, so a name one
+ * issuer uses finds the others' token too ("SpaceX" is Ondo's name, Robinhood's is "Space Exploration
+ * Technologies Corp."); another issuer's own ticker (NVDAon) finds that token alone. A Robinhood Stock
+ * Token's ticker is the stock's. Robinhood's tokens first, then
+ * other issuers'; every match (find_token cuts the list). */
 export function findTokens(query: string): FindTokenMatch[] {
   const q = query.trim().toLowerCase();
-  const robinhood = REGISTRY.filter((e) => e.ticker.toLowerCase() === q || namesWord(companyOf(e.name), q)).map(
+  const stocks = new Set([
+    ...REGISTRY.filter((e) => e.ticker.toLowerCase() === q || namesWord(companyOf(e.name), q)).map((e) => e.ticker.toLowerCase()),
+    ...OTHER_ISSUER_TOKENS.filter((t) => t.underlying.toLowerCase() === q || namesWord(companyOf(t.name), q)).map((t) => t.underlying.toLowerCase()),
+  ]);
+  const robinhood = REGISTRY.filter((e) => stocks.has(e.ticker.toLowerCase())).map(
     (e): FindTokenMatch => ({
       issuer: 'robinhood',
       issuer_name: 'Robinhood',
       ticker: e.ticker,
-      underlying: null,
+      underlying: e.ticker,
       name: e.name,
       address: e.address,
       chain_id: ROBINHOOD_CHAIN_ID,
@@ -62,9 +70,8 @@ export function findTokens(query: string): FindTokenMatch[] {
         .map((i) => ({ address: i.address, name: i.name })),
     })
   );
-  const others = OTHER_ISSUER_TOKENS.filter(
-    (t) => t.ticker.toLowerCase() === q || t.underlying.toLowerCase() === q || namesWord(companyOf(t.name), q)
-  ).map(
+  // Another issuer's own ticker (NVDAon) names that one token, not the stock: it is matched alone.
+  const others = OTHER_ISSUER_TOKENS.filter((t) => t.ticker.toLowerCase() === q || stocks.has(t.underlying.toLowerCase())).map(
     (t): FindTokenMatch => ({
       issuer: t.issuer,
       issuer_name: t.issuer_name,

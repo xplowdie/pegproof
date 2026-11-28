@@ -311,7 +311,7 @@ describe('files crawlers ask for', () => {
     expect(res.headers.get('Content-Type')).toBe('application/xml; charset=utf-8');
     const xml = await res.text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const pages = ['/', '/robinhood', '/coinbase', '/ondo', '/xstocks', '/bstocks', '/compare', '/status', '/docs', '/methodology', '/reports', '/changes', '/privacy'];
+    const pages = ['/', '/robinhood', '/coinbase', '/ondo', '/xstocks', '/bstocks', '/compare', '/status', '/docs', '/docs/mcp', '/methodology', '/reports', '/changes', '/privacy'];
     for (const p of pages) expect(locs).toContain(`https://pegproof.com${p}`);
     expect(locs).not.toContain('https://pegproof.com/b20');
     for (const e of REGISTRY) expect(locs).toContain(`https://pegproof.com/t/${encodeURIComponent(e.ticker)}`);

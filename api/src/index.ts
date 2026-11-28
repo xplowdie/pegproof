@@ -6,6 +6,7 @@ import type { Env } from './env.js';
 import { renderDocsPage } from './docs.js';
 import { renderMethodologyPage } from './render/methodology-page.js';
 import { renderPrivacyPage } from './render/privacy-page.js';
+import { renderMcpGuidePage } from './render/mcp-guide-page.js';
 import { renderB20Page } from './render/b20-page.js';
 import { overBudget } from './guardian.js';
 import { isCanonicalAddress, isCanonicalTokenParam, paidRoutesApp, paidSurfaceGuard } from './paid-routes.js';
@@ -269,6 +270,9 @@ function buildApp() {
 
   /** GET /docs: the static API contract page. */
   app.get('/docs', (c) => c.html(renderDocsPage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
+
+  /** GET /docs/mcp: adding the MCP server to an assistant (the guide a connector directory links to). */
+  app.get('/docs/mcp', (c) => c.html(renderMcpGuidePage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
 
   /** GET /methodology — METHODOLOGY.md as a page. Static content, no D1 read. */
   app.get('/changes', (c) => c.html(renderChangesPage(), 200, { 'Cache-Control': 'public, max-age=3600' }));

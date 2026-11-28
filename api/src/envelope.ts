@@ -47,6 +47,23 @@ export function buildEnvelope<T>(data: T, fields: Partial<Omit<Envelope<T>, 'dat
   };
 }
 
+const COVERAGE_RANK: Record<Coverage, number> = { complete: 0, partial: 1, gap: 2 };
+const worstOf = (a: Coverage, b: Coverage): Coverage => (COVERAGE_RANK[a] >= COVERAGE_RANK[b] ? a : b);
+
+/** The ledger fields of an envelope about many tokens (/v1/series, the incidents feed): the WEAKEST
+ * token's, lowest watermark and worst coverage per window, so the envelope never claims more than
+ * every token supports. With no rows: watermark 0, coverage complete (the manifest's long-standing
+ * answer; the incidents feed keeps buildEnvelope's defaults instead). */
+export function weakestLedger(rows: readonly { ledger_as_of_block: number; ledger_coverage_24h: Coverage; ledger_coverage_7d: Coverage }[]) {
+  return {
+    ledger_as_of_block: rows.length ? Math.min(...rows.map((r) => r.ledger_as_of_block)) : 0,
+    ledger_coverage: rows.reduce(
+      (acc, r) => ({ h24: worstOf(acc.h24, r.ledger_coverage_24h), d7: worstOf(acc.d7, r.ledger_coverage_7d) }),
+      { h24: 'complete' as Coverage, d7: 'complete' as Coverage }
+    ),
+  };
+}
+
 /** The envelope fields a token's summary row supplies. */
 export function summaryFields(s: TokenSummaryRow) {
   return {

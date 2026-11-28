@@ -220,6 +220,7 @@ ${api}
 ## MCP server
 
 - [MCP endpoint](${o}/mcp): Streamable HTTP, every tool free: check_address, list_address_issuers (every issuer list that includes an address, Coinbase's on Base included), find_token, and the JSON API above as get_token_summary, list_token_events, list_incidents and get_token_snapshot
+- [MCP server guide](${o}/docs/mcp): adding it to Claude or another assistant, example requests, limits
 - [Server card](${o}/.well-known/mcp.json): the endpoint and tools as JSON
 - [Server Card (SEP-2127)](${o}/mcp/server-card): the server's identity and endpoint
 
@@ -308,7 +309,7 @@ export function sitemapXml(): string {
   // Every stock's page is /t/{key}: the registry tickers first, then the stocks Robinhood does not list.
   const tickers = new Set(REGISTRY.map((e) => e.ticker));
   const stocks = [...stockIndex().keys()].filter((k) => k !== '' && !tickers.has(k)).map((k) => `/t/${encodeURIComponent(k)}`);
-  const paths = ['/', ...issuers, '/compare', '/status', '/docs', '/methodology', '/reports', '/changes', '/privacy', ...REGISTRY.map((e) => `/t/${encodeURIComponent(e.ticker)}`), ...stocks];
+  const paths = ['/', ...issuers, '/compare', '/status', '/docs', '/docs/mcp', '/methodology', '/reports', '/changes', '/privacy', ...REGISTRY.map((e) => `/t/${encodeURIComponent(e.ticker)}`), ...stocks];
   const urls = paths.map((p) => `  <url><loc>${DEFAULT_ORIGIN}${p}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

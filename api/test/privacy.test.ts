@@ -15,8 +15,11 @@ describe('/privacy', () => {
     const html = await res.text();
     expect(html).toContain('<title>pegproof — privacy</title>');
     expect(html).toContain('<h1>Privacy</h1>');
-    for (const heading of ['No account, no cookies, no tracking.', 'Your IP address.', 'API calls.', 'MCP server.', 'How long.', 'Data about tokens.', 'Contact.'])
+    for (const heading of ['No account, no cookies, no tracking.', 'Your IP address.', 'API calls.', 'MCP server.', 'How long.', 'Shared with no one.', 'Data about tokens.', 'Contact.'])
       expect(html).toContain(`<strong>${heading}</strong>`);
+    // A connector directory rejects a policy that does not say who else gets the data.
+    // Totals may be published (usage numbers): the sentence promises only what holds.
+    expect(html).toContain('pegproof sells nothing and gives no log line and no per-client count to anyone. It may publish totals of its use, such as calls per tool.');
     expect(html).toContain('<a href="mailto:hello@pegproof.com">hello@pegproof.com</a>');
     // Everything is free since 2026-11-27: no payment wording.
     expect(html).toContain('pegproof takes no payments.');

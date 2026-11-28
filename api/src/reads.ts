@@ -171,6 +171,12 @@ export interface TokenSummaryRow {
   events_7d: number;
   flags: string;
   updated_at: string;
+  /** The hourly full-history check (token_history_proof), null before the first one: read by
+   * readTokenSummary, absent from rows built elsewhere. */
+  history_status?: HistoryJson['status'] | null;
+  history_diff?: string | null;
+  history_snap_block?: number | null;
+  history_checked_at?: string | null;
 }
 
 /** Budget: 1 statement, a few rows. By address: the join goes through tokens.address's UNIQUE
@@ -182,8 +188,11 @@ export async function readTokenSummary(db: D1Database, address: string): Promise
         `SELECT ps.token_id, ps.ticker, ps.address, ps.state_as_of_block, ps.state_as_of_time,
                 ps.total_supply, ps.treasury_balance, ps.ui_multiplier, ps.ledger_as_of_block,
                 ps.ledger_coverage_24h, ps.ledger_coverage_7d, ps.events_24h, ps.events_7d,
-                ps.flags, ps.updated_at
+                ps.flags, ps.updated_at,
+                hp.status AS history_status, hp.diff AS history_diff, hp.snap_block AS history_snap_block,
+                hp.checked_at AS history_checked_at
          FROM public_token_summary ps JOIN tokens t ON t.id = ps.token_id
+         LEFT JOIN token_history_proof hp ON hp.token_id = ps.token_id
          WHERE t.address = ?`
       )
       .bind(address)
@@ -535,6 +544,14 @@ export async function readSeriesManifest(db: D1Database): Promise<ManifestRow[]>
        FROM public_token_summary ps LEFT JOIN token_history_proof hp ON hp.token_id = ps.token_id`
     )
   );
+}
+
+/** Every token's ledger watermark and coverage, for an envelope about many tokens (the incidents
+ * feed): 1 statement, one row read per token. */
+export async function readLedgerCoverages(
+  db: D1Database
+): Promise<Pick<ManifestRow, 'ledger_as_of_block' | 'ledger_coverage_24h' | 'ledger_coverage_7d'>[]> {
+  return all(db.prepare('SELECT ledger_as_of_block, ledger_coverage_24h, ledger_coverage_7d FROM public_token_summary'));
 }
 
 export interface SnapshotPointRow {

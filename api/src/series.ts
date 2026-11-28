@@ -10,7 +10,7 @@
  */
 import { Hono } from 'hono';
 import type { Env } from './env.js';
-import { buildEnvelope, errorJson, summaryFields, type CitableEnvelope, type Coverage, type Envelope } from './envelope.js';
+import { buildEnvelope, errorJson, summaryFields, weakestLedger, type CitableEnvelope, type Envelope } from './envelope.js';
 import { candidateSummaries, isCanonicalTokenParam, unknownMessage } from './paid-routes.js';
 import { queryLimit, readSeriesManifest, readSnapshotSeries, readTokenPageSummary, type HistoryJson, type SnapshotPointRow } from './reads.js';
 import { resolveToken } from './resolve.js';
@@ -29,8 +29,6 @@ export interface SeriesPoint extends Omit<SnapshotPointRow, 'finalized'> {
   finalized: boolean;
 }
 
-const COVERAGE_RANK: Record<Coverage, number> = { complete: 0, partial: 1, gap: 2 };
-const worstOf = (a: Coverage, b: Coverage): Coverage => (COVERAGE_RANK[a] >= COVERAGE_RANK[b] ? a : b);
 
 function historyOf(r: { history_status: HistoryJson['status'] | null; history_diff: string | null; history_checked_at: string | null }): HistoryJson | null {
   return r.history_status === null || r.history_checked_at === null
@@ -79,13 +77,7 @@ export async function manifestRoute(env: Env, url: URL): Promise<Response> {
     history: historyOf(r),
   }));
   return citable(
-    buildEnvelope(data, {
-      ledger_as_of_block: rows.length ? Math.min(...rows.map((r) => r.ledger_as_of_block)) : 0,
-      ledger_coverage: rows.reduce(
-        (acc, r) => ({ h24: worstOf(acc.h24, r.ledger_coverage_24h), d7: worstOf(acc.d7, r.ledger_coverage_7d) }),
-        { h24: 'complete' as Coverage, d7: 'complete' as Coverage }
-      ),
-    }),
+    buildEnvelope(data, weakestLedger(rows)),
     url,
     'Index of tracked tokenized-stock supply series'
   );

@@ -90,9 +90,9 @@ function versioningAndErrorsSection(): string {
 <li>JSON data routes (<code>/health</code>, <code>/v1/series*</code>, <code>/v1/address/{address}</code> and the <code>/api/v1/*</code> routes) answer any error with JSON of the form <code>{ "error": "..." }</code> and the correct status code.</li>
 <li>HTML pages (<code>/</code>, <code>/t/{ticker|address}</code>) answer an error with a readable HTML page, never with JSON — for example a <code>404</code> with suggestions for an unknown ticker: someone who mistyped a ticker deserves a readable page, not a JSON blob.</li>
 </ul>
-<p>In both cases the status code is meaningful and can be checked by a script regardless of the body shape: <code>200</code> success, <code>404</code> does not exist, <code>503</code> public surface temporarily stopped, <code>402</code> payment required (paid routes).</p>
+<p>In both cases the status code is meaningful and can be checked by a script regardless of the body shape: <code>200</code> success, <code>404</code> does not exist, <code>503</code> public surface temporarily stopped.</p>
 <h2>Token resolution</h2>
-<p>A token is identified by ticker or by its exact address — never by an internal numeric id, which is not a stable public identifier. An ambiguous ticker (used by several tokens) returns <code>200</code> with candidates; an unknown ticker returns <code>404</code> with suggestions. On the paid routes, a parameter that is not exactly a ticker or a <code>0x</code> address of 40 hex digits (surrounding whitespace or control characters included) returns <code>400</code> and is never trimmed into a match. A known look-alike is never resolved by ticker; its classification is visible for free only at its exact address. <code>impostor</code> in the API is a look-alike on the pages; <code>unknown</code> means the contract&#39;s identity is not resolved.</p>`;
+<p>A token is identified by ticker or by its exact address — never by an internal numeric id, which is not a stable public identifier. An ambiguous ticker (used by several tokens) returns <code>200</code> with candidates; an unknown ticker returns <code>404</code> with suggestions. On the <code>/api/v1/</code> routes, a parameter that is not exactly a ticker or a <code>0x</code> address of 40 hex digits (surrounding whitespace or control characters included) returns <code>400</code> and is never trimmed into a match. A known look-alike is never resolved by ticker; its classification is visible for free only at its exact address. <code>impostor</code> in the API is a look-alike on the pages; <code>unknown</code> means the contract&#39;s identity is not resolved.</p>`;
 }
 
 function corsCacheEtagSection(): string {
@@ -148,9 +148,9 @@ function dataRoutesSection(): string {
 <table>
 <thead><tr><th>Route</th><th>Content</th></tr></thead>
 <tbody>
-<tr><td><code>GET /api/v1/token/{address|ticker}</code></td><td>the summary row, and the look-alike classification if the address is one</td></tr>
+<tr><td><code>GET /api/v1/token/{address|ticker}</code></td><td>the summary row, with <code>history</code>: the hourly check of its supply against its full mint and burn history (<code>status</code> <code>match</code> / <code>mismatch</code> / <code>ledger-behind</code>, <code>diff</code>, <code>snap_block</code> the block compared, <code>checked_at</code>; <code>null</code> before the first check); and the look-alike classification if the address is one</td></tr>
 <tr><td><code>GET /api/v1/token/{...}/events?limit≤100&amp;cursor=</code></td><td>events keyset-paginated on (block, log_index), opaque cursor</td></tr>
-<tr><td><code>GET /api/v1/incidents?limit≤100&amp;type=</code></td><td>factual feed of integrity incidents; <code>type=integrity</code> (default: R0 divergences and rebaselines), <code>operational</code> (collector errors) or <code>all</code>; an unknown value gets <code>400</code>, not the default</td></tr>
+<tr><td><code>GET /api/v1/incidents?limit≤100&amp;type=</code></td><td>factual feed of integrity incidents; <code>type=integrity</code> (default: R0 divergences and rebaselines), <code>operational</code> (collector errors) or <code>all</code>; an unknown value gets <code>400</code>, not the default. In the envelope, <code>ledger_as_of_block</code> and <code>ledger_coverage</code> describe the weakest token; <code>state_as_of_*</code> are <code>null</code>.</td></tr>
 <tr><td><code>GET /api/v1/snapshot/{...}?block=N</code></td><td>snapshot ≤ block N</td></tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@ function seriesSection(): string {
 <thead><tr><th>Route</th><th>Content</th><th><code>Cache-Control</code></th></tr></thead>
 <tbody>
 <tr><td><code>GET /v1/series</code></td><td>manifest: every tracked token — <code>ticker</code>, <code>address</code>, <code>state_as_of_block</code>, <code>state_as_of_time</code>, <code>ledger_coverage</code>, <code>events_24h</code>, <code>events_7d</code>, <code>flags</code>, <code>history</code> (the token's full-history check: <code>status</code> <code>match</code> / <code>mismatch</code> / <code>ledger-behind</code>, <code>diff</code>, <code>checked_at</code>, or <code>null</code> before the first check). Built from the per-token summaries; the response grows with the number of tokens. In the envelope, <code>ledger_as_of_block</code> and <code>ledger_coverage</code> describe the weakest token; <code>state_as_of_*</code> are <code>null</code>.</td><td>3600s</td></tr>
-<tr><td><code>GET /v1/series/{ticker|address}?limit=N</code></td><td>a token's snapshot history, newest first: <code>ts</code>, <code>block</code>, <code>total_supply</code>, <code>treasury_balance</code>, <code>ui_multiplier</code>, <code>finalized</code>, plus the token's <code>history</code>. <code>limit</code>: default 400, maximum 400 — above the maximum it is cut to 400, not rejected; a non-numeric value or one &lt;1 becomes 1, as on the paid routes.</td><td>3600s</td></tr>
+<tr><td><code>GET /v1/series/{ticker|address}?limit=N</code></td><td>a token's snapshot history, newest first: <code>ts</code>, <code>block</code>, <code>total_supply</code>, <code>treasury_balance</code>, <code>ui_multiplier</code>, <code>finalized</code>, plus the token's <code>history</code>. <code>limit</code>: default 400, maximum 400 — above the maximum it is cut to 400, not rejected; a non-numeric value or one &lt;1 becomes 1, as on the <code>/api/v1/</code> routes.</td><td>3600s</td></tr>
 </tbody>
 </table>
 </div>
@@ -207,7 +207,7 @@ function addressExample(address: string): string {
 function mcpSection(): string {
   const rows = TOOLS.map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td></tr>`).join('\n');
   return `<h2 id="mcp">MCP server</h2>
-<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>.</p>
+<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>. To add it to Claude or another assistant, with example requests and what to do when a call is refused: <a href="/docs/mcp">the MCP server guide</a>.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>
@@ -272,7 +272,7 @@ function healthHonestySection(): string {
 export function renderDocsPage(): string {
   const body = [
     '<h1>API docs</h1>',
-    '<p>pegproof reconstructs, from the chain logs, the issuance ledger of the tokenized Robinhood tokens and publishes what it found — including its limits. This page is the contract: what each field means, what it does not promise, and what each route costs.</p>',
+    '<p>pegproof reconstructs, from the chain logs, the issuance ledger of the tokenized Robinhood tokens and publishes what it found — including its limits. This page is the contract: what each field means and what it does not promise.</p>',
     versioningAndErrorsSection(),
     envelopeSection(),
     kindSection(),

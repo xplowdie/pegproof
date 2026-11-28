@@ -3,6 +3,7 @@ import { env as rawEnv } from 'cloudflare:test';
 import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import { __resetGuardianForTest } from '../src/guardian.js';
 import { paidRoutesApp as handlersApp } from '../src/paid-routes.js';
+import app from '../src/index.js';
 
 const env = { ...rawEnv };
 
@@ -108,5 +109,91 @@ describe('GET /api/v1/incidents type scope', () => {
     expect(body.data.incidents.length).toBe(5);
     console.log(`incidents all feed rows_read at limit=5: ${counts.rowsRead} (table rows=${OPERATIONAL_ROWS + 3})`);
     expect(counts.rowsRead).toBeLessThan(40);
+  });
+});
+
+// The feed is about every token, so its envelope says what the manifest's does (/v1/series): the
+// WEAKEST token's ledger watermark and coverage, and no state_as_of (that dates one token's balance).
+// Before 11-28 it took the "nothing known about a token" defaults, 0 and gap: Claude, asked about
+// incidents through the connector, read the gap and called the feed "possibly incomplete".
+describe('GET /api/v1/incidents envelope', () => {
+  const freeEnv = { ...rawEnv, PAYMENTS: '0', PUBLIC_LIMITER: undefined } as typeof rawEnv;
+
+  async function seedSummary(db: D1Database, id: number, ledger: number, h24: string, d7: string): Promise<void> {
+    const address = '0x' + String(id).padStart(40, '0');
+    await db
+      .prepare("INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (?, ?, ?, 18, 'treasury', '[]')")
+      .bind(id, address, `T${id}`)
+      .run();
+    await db
+      .prepare(
+        `INSERT INTO public_token_summary
+           (token_id, ticker, address, state_as_of_block, state_as_of_time, total_supply, treasury_balance,
+            ui_multiplier, ledger_as_of_block, ledger_coverage_24h, ledger_coverage_7d, events_24h, events_7d,
+            flags, updated_at)
+         VALUES (?, ?, ?, 64000000, '2026-09-20T00:00:00.000Z', '1000', '0', '1000000000000000000',
+                 ?, ?, ?, 3, 10, '[]', '2026-09-20T00:00:00.000Z')`
+      )
+      .bind(id, `T${id}`, address, ledger, h24, d7)
+      .run();
+  }
+
+  beforeEach(() => __resetGuardianForTest());
+  afterEach(() => __resetGuardianForTest());
+  beforeEach(async () => {
+    await applySchema(env.DB);
+    await seedIncidents(env.DB);
+  });
+
+  it('describes the weakest token: lowest ledger watermark, worst coverage per window, no state_as_of', async () => {
+    await seedSummary(env.DB, 1, 64000000, 'complete', 'complete');
+    await seedSummary(env.DB, 2, 63990000, 'partial', 'complete');
+    await seedSummary(env.DB, 3, 64010000, 'complete', 'gap');
+    const { body } = await get('/api/v1/incidents');
+    expect(body.ledger_as_of_block).toBe(63990000);
+    expect(body.ledger_coverage).toEqual({ h24: 'partial', d7: 'gap' });
+    expect(body.state_as_of_block).toBeNull();
+    expect(body.state_as_of_time).toBeNull();
+  });
+
+  it('every token complete reads complete, through the MCP tool too', async () => {
+    await seedSummary(env.DB, 1, 64000000, 'complete', 'complete');
+    await seedSummary(env.DB, 2, 63990000, 'complete', 'complete');
+    const { body } = await get('/api/v1/incidents');
+    expect(body.ledger_as_of_block).toBe(63990000);
+    expect(body.ledger_coverage).toEqual({ h24: 'complete', d7: 'complete' });
+    const res = await app.fetch(
+      new Request('https://x/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_incidents', arguments: { type: 'integrity' } } }),
+      }),
+      freeEnv
+    );
+    const out = ((await res.json()) as any).result.structuredContent;
+    expect(out.ledger_as_of_block).toBe(63990000);
+    expect(out.ledger_coverage).toEqual({ h24: 'complete', d7: 'complete' });
+  });
+
+  it('with no token summarised yet, keeps the nothing-known default (0, gap)', async () => {
+    const { body } = await get('/api/v1/incidents');
+    expect(body.ledger_as_of_block).toBe(0);
+    expect(body.ledger_coverage).toEqual({ h24: 'gap', d7: 'gap' });
+  });
+
+  it('/docs says so, in the words it uses for the /v1/series manifest', async () => {
+    const html = await (await app.fetch(new Request('https://x/docs'), freeEnv)).text();
+    const row = html.slice(html.indexOf('<tr><td><code>GET /api/v1/incidents'), html.indexOf('</tr>', html.indexOf('<tr><td><code>GET /api/v1/incidents')));
+    expect(row).toContain('In the envelope, <code>ledger_as_of_block</code> and <code>ledger_coverage</code> describe the weakest token; <code>state_as_of_*</code> are <code>null</code>.');
+  });
+
+  it('costs one more statement, reading one summary row per token', async () => {
+    for (let i = 1; i <= 5; i++) await seedSummary(env.DB, i, 64000000, 'complete', 'complete');
+    const { proxy, counts } = budgetDb(env.DB);
+    const { res } = await get('/api/v1/incidents?limit=100', proxy);
+    expect(res.status).toBe(200);
+    console.log(`incidents feed with 5 summaries: ${counts.statements} statements, rows_read ${counts.rowsRead}`);
+    expect(counts.statements).toBe(2);
+    expect(counts.rowsRead).toBeLessThan(40 + 5);
   });
 });

@@ -136,7 +136,7 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
     await applySchema(env.DB);
   });
 
-  it('token route: 1 statement, <=2 rows, full envelope', async () => {
+  it('token route: 1 statement, <=3 rows (the summary, the tokens join, the full-history check), full envelope', async () => {
     await seedAdbeSummary(env.DB);
     const { proxy, counts } = budgetDb(env.DB);
     const res = await handlersApp.fetch(new Request('https://x/api/v1/token/ADBE'), { ...env, DB: proxy });
@@ -146,7 +146,25 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
     expect(b.ledger_coverage).toEqual({ h24: 'complete', d7: 'complete' });
     expect(Array.isArray(b.flags)).toBe(true);
     expect(counts.statements).toBe(1);
-    expect(counts.rowsRead).toBeLessThanOrEqual(2);
+    // The LEFT JOIN on token_history_proof probes its primary key: one row even before the first check.
+    expect(counts.rowsRead).toBeLessThanOrEqual(3);
+  });
+
+  // Asked "has this token's supply ever stopped matching?", an assistant read "no open flags" as "the
+  // supply matches its full mint and burn history" (11-28 connector test). The route now says what the
+  // hourly full-history check found, at which block and when, as /v1/series does for each token.
+  it('token route carries the full-history check: status, diff, the block compared and when; null before the first check', async () => {
+    await seedAdbeSummary(env.DB);
+    const before = await (await handlersApp.fetch(new Request('https://x/api/v1/token/ADBE'), env)).json<any>();
+    expect(before.data.history).toBeNull();
+    await env.DB.prepare(
+      "INSERT INTO token_history_proof (token_id, snap_block, net, total_supply, diff, status, checked_at) VALUES (1, 63990000, '1000', '1000', '0', 'match', '2026-09-20T00:05:00.000Z')"
+    ).run();
+    const { proxy, counts } = budgetDb(env.DB);
+    const b = await (await handlersApp.fetch(new Request('https://x/api/v1/token/ADBE'), { ...env, DB: proxy })).json<any>();
+    expect(b.data.history).toEqual({ status: 'match', diff: '0', snap_block: 63990000, checked_at: '2026-09-20T00:05:00.000Z' });
+    expect(counts.statements).toBe(1);
+    expect(counts.rowsRead).toBeLessThanOrEqual(3);
   });
 
   it('events route: keyset cursor round-trips and never repeats a row', async () => {
@@ -235,7 +253,7 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
     expect((await res.json<any>()).error).toMatch(/ZZZZ/);
   });
 
-  it('incidents route: 1 statement, resolves ticker/address, respects the limit cap', async () => {
+  it('incidents route: 2 statements (the feed, and the weakest token for the envelope), resolves ticker/address, respects the limit cap', async () => {
     await env.DB.prepare(
       "INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (1, ?, 'ADBE', 18, 'treasury', '[]')"
     )
@@ -254,7 +272,8 @@ describe('paid route behaviour (payment gate bypassed via a bare Hono app with n
     const b = await res.json<any>();
     expect(b.data.incidents.length).toBe(2);
     expect(b.data.incidents[0].ticker).toBe('ADBE');
-    expect(counts.statements).toBe(1);
+    // The second statement reads the envelope's ledger fields, one row per summarised token (none here).
+    expect(counts.statements).toBe(2);
     // Each incident costs its type-index entry, its row and the tokens join: 3 incidents measured 12.
     expect(counts.rowsRead).toBeLessThanOrEqual(15);
   });

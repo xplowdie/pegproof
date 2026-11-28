@@ -72,11 +72,41 @@ describe('MCP free tools', () => {
       ['ondo', 'NVDAon'],
     ]);
     const rh = matches[0];
-    expect(rh).toMatchObject({ issuer_name: 'Robinhood', address: NVDA, chain_id: 4663, supply_checked: true, underlying: null });
+    // A Robinhood Stock Token's ticker is the stock's: underlying says so, as list_address_issuers does.
+    expect(rh).toMatchObject({ issuer_name: 'Robinhood', address: NVDA, chain_id: 4663, supply_checked: true, underlying: 'NVDA' });
     const expected = IMPOSTORS.filter((i) => i.classification === 'impostor' && i.mimics?.toLowerCase() === NVDA).map((i) => i.address);
     expect(rh.look_alikes.map((l: any) => l.address)).toEqual(expected);
     expect(rh.look_alikes.map((l: any) => l.address)).toContain(NVDA_LOOK_ALIKE);
     expect(matches[1]).toMatchObject({ issuer: 'ondo', underlying: 'NVDA', address: ONDO_NVDA, supply_checked: false, look_alikes: [] });
+  });
+
+  // Robinhood names SpaceX by its legal name ("Space Exploration Technologies Corp. Class A Common Stock"),
+  // Ondo by its common one ("SpaceX"). Before 11-28, "SpaceX" found only Ondo's token and an assistant
+  // could say Robinhood has none. A match at any issuer now brings in the same stock at the others.
+  it("find_token SpaceX finds Robinhood's SPCX first, then Ondo's SPCXon; the legal name finds both too", async () => {
+    for (const query of ['SpaceX', 'Space Exploration', 'SPCX']) {
+      const { matches } = (await call('find_token', { query })).structuredContent;
+      expect(matches.map((m: any) => [m.issuer, m.ticker]), query).toEqual([
+        ['robinhood', 'SPCX'],
+        ['ondo', 'SPCXon'],
+      ]);
+      expect(matches[0]).toMatchObject({ underlying: 'SPCX', address: '0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea', supply_checked: true });
+    }
+  });
+
+  // Another issuer's own ticker names that one token, not the stock: it brings in no other issuer's token.
+  it("find_token NVDAon returns Ondo's NVDAon only", async () => {
+    const { matches } = (await call('find_token', { query: 'NVDAon' })).structuredContent;
+    expect(matches.map((m: any) => [m.issuer, m.ticker])).toEqual([['ondo', 'NVDAon']]);
+  });
+
+  // The same for the other stock whose names differ: Ondo's "MicroStrategy" is Robinhood's "Strategy Inc.".
+  it("find_token MicroStrategy finds Robinhood's MSTR first", async () => {
+    const { matches } = (await call('find_token', { query: 'MicroStrategy' })).structuredContent;
+    expect(matches.map((m: any) => [m.issuer, m.ticker])).toEqual([
+      ['robinhood', 'MSTR'],
+      ['ondo', 'MSTRon'],
+    ]);
   });
 
   it("find_token HOOD returns Ondo's HOODon only, with the note that its supply is not checked", async () => {
