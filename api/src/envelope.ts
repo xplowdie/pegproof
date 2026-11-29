@@ -83,16 +83,31 @@ export function errorJson(message: string, status: number): Response {
   });
 }
 
-/** Opaque events cursor: base64url JSON {b, l}. decodeCursor returns null (a 400) on any malformed input. */
-export function encodeCursor(block: number, logIndex: number): string {
-  return btoa(JSON.stringify({ b: block, l: logIndex })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-export function decodeCursor(raw: string): { block: number; logIndex: number } | null {
+/** Cursors are base64url JSON, opaque to the caller; a malformed one decodes to null (a 400). */
+const encodeOpaque = (value: unknown): string => btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function decodeOpaque(raw: string): Record<string, unknown> | null {
   try {
-    const json = JSON.parse(atob(raw.replace(/-/g, '+').replace(/_/g, '/')));
-    if (typeof json?.b !== 'number' || typeof json?.l !== 'number') return null;
-    return { block: json.b, logIndex: json.l };
+    const json: unknown = JSON.parse(atob(raw.replace(/-/g, '+').replace(/_/g, '/')));
+    return json && typeof json === 'object' ? (json as Record<string, unknown>) : null;
   } catch {
     return null;
   }
+}
+
+/** The events cursor: {b, l}, the last event's block and log index. */
+export function encodeCursor(block: number, logIndex: number): string {
+  return encodeOpaque({ b: block, l: logIndex });
+}
+export function decodeCursor(raw: string): { block: number; logIndex: number } | null {
+  const json = decodeOpaque(raw);
+  return typeof json?.b === 'number' && typeof json?.l === 'number' ? { block: json.b, logIndex: json.l } : null;
+}
+
+/** The incidents cursor: {i}, the last incident's id. */
+export function encodeIdCursor(id: number): string {
+  return encodeOpaque({ i: id });
+}
+export function decodeIdCursor(raw: string): number | null {
+  const i = decodeOpaque(raw)?.i;
+  return typeof i === 'number' && Number.isSafeInteger(i) && i > 0 ? i : null;
 }

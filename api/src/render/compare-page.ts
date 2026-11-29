@@ -52,7 +52,6 @@ function renderCell(row: ListsRow, issuer: string, cell: ListsCell | undefined):
   // An empty cell stays empty in the HTML (1,357 rows); the stylesheet draws its dash.
   if (!cell) return '<td></td>';
   const chains = escapeHtml(cell.chain_ids.map(chainShort).join(' '));
-  if (!row.linked) return `<td title="${escapeHtml(cell.symbol)}">${chains}</td>`;
   return `<td><a href="/t/${escapeHtml(row.key)}#${escapeHtml(issuer)}" title="${escapeHtml(cell.symbol)}">${chains}</a></td>`;
 }
 
@@ -62,7 +61,7 @@ function renderRow(t: ListsTable, r: ListsRow): string {
   // The row shows its ticker and name; the filter reads them from the cell (LISTS_SCRIPT), so the
   // attribute carries only the ISIN. Halves the attribute on 1,387 rows: /compare stays under 500,000.
   const search = (r.isin ?? '').toLowerCase();
-  return `<tr data-key="${escapeHtml(r.key)}" data-search="${escapeHtml(search)}" data-issuers="${issuers.join(' ')}" data-chains="${chains.join(' ')}"><th scope="row">${r.linked ? `<a href="/t/${escapeHtml(r.key)}">${escapeHtml(r.ticker)}</a>` : escapeHtml(r.ticker)} <span>${escapeHtml(r.name)}</span></th>${t.columns.map((c) => renderCell(r, c.issuer, r.cells[c.issuer])).join('')}</tr>`;
+  return `<tr data-key="${escapeHtml(r.key)}" data-search="${escapeHtml(search)}" data-issuers="${issuers.join(' ')}" data-chains="${chains.join(' ')}"><th scope="row"><a href="/t/${escapeHtml(r.key)}">${escapeHtml(r.ticker)}</a> <span>${escapeHtml(r.name)}</span></th>${t.columns.map((c) => renderCell(r, c.issuer, r.cells[c.issuer])).join('')}</tr>`;
 }
 
 /** Filters the rows by the search text, the active overlap chip and the active chain chip. */

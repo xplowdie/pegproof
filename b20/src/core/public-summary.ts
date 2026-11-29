@@ -4,6 +4,7 @@
  * results; it computes no check of its own.
  */
 import type { CheckName } from './all-checks.js';
+import type { B20Use } from './uses.js';
 import type { AllowanceResult, MintPathResult, MultiplierResult, MultiplierUpdate, RolesResult, SupplyResult } from './checks.js';
 
 export const PUBLIC_SUMMARY_VERSION = 1;
@@ -77,6 +78,11 @@ export interface B20PublicSummary {
   off_list_takes: B20OffListTake[];
   /** Every take on a token Coinbase made, oldest first, so a take stays when its token is listed. */
   takes: B20Take[];
+  /** Coinbase's uses of its powers on its listed tokens, newest day first (core/uses.ts). Absent in a
+   * summary built before this field existed. */
+  uses?: B20Use[];
+  /** The highest control log id read into `uses`: a newer one rebuilds the summary. */
+  uses_through_id?: number | null;
 }
 
 export interface PublicSummaryInputs {
@@ -105,6 +111,8 @@ export interface PublicSummaryInputs {
   takes?: { address: string; symbol: string; event: string; block: number; block_time: number; tx_hash: string; args: string }[];
   /** The latest allowance reads per token address (b20_allowance_state). */
   allowanceNow?: ReadonlyMap<string, readonly B20AllowanceNow[]>;
+  uses?: B20Use[];
+  usesThroughId?: number | null;
 }
 
 /** One statement: the summary and the cursor, so freshness never waits for a rebuild. */
@@ -207,5 +215,7 @@ export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
     tokens: tokens.sort((a, b) => a.symbol.localeCompare(b.symbol)),
     off_list_takes: takes.filter((t) => !t.listed).map(({ listed: _listed, ...t }) => t),
     takes,
+    uses: i.uses ?? [],
+    uses_through_id: i.usesThroughId ?? null,
   };
 }

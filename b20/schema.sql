@@ -91,6 +91,10 @@ CREATE TABLE IF NOT EXISTS b20_allowance_state (
 /* The active minters are read from these two events every tick: a partial index keeps that read to them
    instead of every supply manager log. */
 CREATE INDEX IF NOT EXISTS idx_b20_logs_caller_events ON b20_logs (block, log_index) WHERE event IN ('CallerConfigured', 'CallerRemoved');
+/* The control logs the public summary's record of use reads (core/uses.ts USE_EVENTS, the same names),
+   with their subject: the rebuild check's MAX(id), which leaves out tokens off the list, reads this index
+   alone. */
+CREATE INDEX IF NOT EXISTS idx_b20_logs_control_subject ON b20_logs (id, subject) WHERE event IN ('TokenRegistered', 'RoleGranted', 'RoleRevoked', 'CallerConfigured', 'CallerRemoved', 'RedeemPauserGranted', 'RedeemPauserRevoked', 'RedeemPaused', 'RedeemUnpaused', 'Paused', 'Unpaused', 'Upgraded', 'PolicyUpdated', 'BlocklistUpdated', 'PolicyAdminStaged', 'PolicyAdminUpdated');
 
 /* The latest result of each check per token, as JSON facts with their transactions. */
 CREATE TABLE IF NOT EXISTS b20_checks (
@@ -124,4 +128,15 @@ CREATE TABLE IF NOT EXISTS b20_public_summary (
   json TEXT NOT NULL,
   list_day TEXT,
   built_at TEXT NOT NULL
+);
+
+/* What b20_public_summary was built from: the takes counted, the highest control log read and the list
+   day of the listed set. The tick's check compares these with the logs instead of parsing the summary's
+   JSON, and a rebuild with no new control log on the same list day keeps `uses` from here. */
+CREATE TABLE IF NOT EXISTS b20_public_summary_inputs (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  takes INTEGER NOT NULL,
+  control_id INTEGER,
+  list_day TEXT,
+  uses TEXT NOT NULL
 );

@@ -93,9 +93,9 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
     expect(main).toContain("Claude&#39;s connector directory");
   });
 
-  it("describes find_token's answer as it now is: other issuers' tokens of the same stock, not of the same name", async () => {
+  it("describes find_token's answer as it now is: every issuer's token of the same stock, chain by chain", async () => {
     const main = mainOf(await (await get('/docs/mcp')).text());
-    expect(main).toContain('then other issuers&#39; listed tokens of the same stock');
+    expect(main).toContain('then every other issuer&#39;s token of the same stock, chain by chain (Coinbase on Base, Ondo, xStocks and bStocks)');
     expect(main).not.toContain('listed tokens with that name');
   });
 

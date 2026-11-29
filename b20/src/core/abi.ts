@@ -73,6 +73,32 @@ export const EVENT_BY_TOPIC: ReadonlyMap<string, AbiEvent> = new Map<string, Abi
   [CREATED_V1_TOPIC, CREATED_V1_EVENT],
 ]);
 
+/** The policy scopes a B20 token binds a policy to (docs.base.org, b20 policies §3.2), by their id: keccak256 of the name. */
+const POLICY_SCOPES = ['TRANSFER_SENDER_POLICY', 'TRANSFER_RECEIVER_POLICY', 'TRANSFER_EXECUTOR_POLICY', 'MINT_RECEIVER_POLICY', 'SEIZE_EXEMPT_POLICY', 'SEIZE_RECEIVER_POLICY'] as const;
+
+export type PolicyScope = (typeof POLICY_SCOPES)[number];
+export const POLICY_SCOPE_IDS: Readonly<Record<PolicyScope, string>> = Object.fromEntries(POLICY_SCOPES.map((n) => [n, keccak256(toBytes(n))])) as Record<PolicyScope, string>;
+export const POLICY_SCOPE_NAMES: Readonly<Record<string, PolicyScope>> = Object.fromEntries(POLICY_SCOPES.map((n) => [POLICY_SCOPE_IDS[n], n]));
+/** The scopes a transfer or a mint checks: a blocklist bound to all four keeps an address from sending,
+ * receiving or being minted to. */
+export const TRANSFER_GATE_SCOPES: readonly PolicyScope[] = ['TRANSFER_SENDER_POLICY', 'TRANSFER_RECEIVER_POLICY', 'TRANSFER_EXECUTOR_POLICY', 'MINT_RECEIVER_POLICY'];
+/** PausableFeature, by ordinal (B20 roles and pause, §3.1). */
+export const PAUSABLE_FEATURES = ['TRANSFER', 'MINT', 'BURN', 'SEIZE'] as const;
+
+/** The policy each token binds to each scope now: the latest PolicyUpdated per token and scope, then per
+ * scope id the tokens on each policy id (tokens sorted). */
+export function policiesInUse(events: readonly { token: string; scope: string; newPolicyId: string; block: number; logIndex: number }[]): Map<string, Map<string, string[]>> {
+  const latest = new Map<string, { scope: string; token: string; id: string }>();
+  for (const e of [...events].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) latest.set(`${e.token}|${e.scope}`, { scope: e.scope, token: e.token, id: e.newPolicyId });
+  const out = new Map<string, Map<string, string[]>>();
+  for (const { scope, token, id } of latest.values()) {
+    const byId = out.get(scope) ?? new Map<string, string[]>();
+    byId.set(id, [...(byId.get(id) ?? []), token].sort());
+    out.set(scope, byId);
+  }
+  return out;
+}
+
 /** Role ids are keccak256 of the role name (base-std constants), except the default admin's. */
 const ROLE_NAMES = ['MINT_ROLE', 'BURN_ROLE', 'BURN_BLOCKED_ROLE', 'SEIZE_ROLE', 'PAUSE_ROLE', 'UNPAUSE_ROLE', 'METADATA_ROLE', 'OPERATOR_ROLE'] as const;
 

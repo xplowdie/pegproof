@@ -15,7 +15,10 @@ import { renderHolderCards } from './holder-cards.js';
 import { cardGroups, holderGroups } from '../holders.js';
 import type { IssuerId } from '../pill-types.js';
 import type { Mark } from '../control.js';
-import { escapeHtml, possessive } from './layout.js';
+import { escapeHtml, possessive, renderLayout } from './layout.js';
+import { renderReadAtLine } from './format.js';
+import { blockedSummary, renderBlockedList } from '../record-of-use.js';
+import type { ControlRecordJson } from '../reads.js';
 import { EXPLORER_TX } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
 
@@ -83,6 +86,28 @@ ${happened}
 
 // The issuer pages with the home's blocks (spec 2026-11-27 pages round, plan 2).
 
+/** Every issuer page's sections in page order: /robinhood has the value, movers and tokens, the others
+ * the checks, facts and questions; both end with what happened. */
+const ISSUER_SECTIONS: readonly { id: string; label: string }[] = [
+  { id: 'its-tokens', label: 'Its tokens' },
+  { id: 'control', label: 'Who controls' },
+  { id: 'power-h', label: 'Who holds the keys' },
+  { id: 'how-we-know', label: 'How we know' },
+  { id: 'total-value', label: 'Total value' },
+  { id: 'movers', label: 'Who grew, who shrank' },
+  { id: 'all-tokens', label: 'Largest tokens' },
+  { id: 'checks', label: 'Checks' },
+  { id: 'facts', label: 'Facts and sources' },
+  { id: 'questions', label: 'Open questions' },
+  { id: 'happened', label: 'What happened' },
+  { id: 'cite', label: 'Cite this page' },
+];
+
+/** The "On this page" list of an issuer page: the sections its body has. */
+export function issuerContents(body: string): { id: string; label: string }[] {
+  return ISSUER_SECTIONS.filter((c) => body.includes(` id="${c.id}"`));
+}
+
 /** The rosette, the issuer's name as the one title, and one line. */
 export function renderIssuerHead(row: ControlRow, line: string): string {
   return `<div class="ctl-ihead">${renderRosette(row.slices ?? [], 60)}<div><h1>${escapeHtml(row.name)}</h1><p class="muted">${escapeHtml(line)}</p></div></div>`;
@@ -90,21 +115,35 @@ export function renderIssuerHead(row: ControlRow, line: string): string {
 
 const tileOf = (s: Slice): Tile => ({ question: s.question, mark: s.mark, summary: s.summary, short: s.short });
 
-/** One answer: its sentence, then its long text, record of use and sources behind "How we know". */
-function renderAnswerRow(s: Slice, now: Date, note?: string): string {
-  const sources = s.sources.length ? `<p class="ans-src">${s.sources.map(renderSourceLine).join('; ')}</p>` : '';
-  const how =
-    s.mark === 'grey' && /^not /i.test(s.text) && !s.uses?.length && !sources
-      ? ''
-      : `<details class="how"><summary>How we know</summary><div class="ans-body"><p>${escapeHtml(s.text)}</p>${renderUses(s.uses, false, now)}${sources}</div></details>`;
+/** An answer not read yet, with nothing behind it, has no evidence to show. */
+const hasEvidence = (s: Slice) => !(s.mark === 'grey' && /^not /i.test(s.text) && !s.uses?.length && !s.sources.length);
+
+/** One answer: its sentence, linked to its evidence in How we know below; a note; and the pages its
+ * record points to (the blocked addresses), which a reader looks for next to the answer. */
+function renderAnswerRow(s: Slice, note?: string): string {
+  const said = `<b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}`;
   const extra = note ? `<p class="muted">${escapeHtml(note)}</p>` : '';
-  return `<div class="ans-row"><p><b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}</p>${extra}${how}</div>`;
+  const pages = (s.uses ?? []).flatMap((u) => (u.page ? [`<p class="ans-page"><a href="${escapeHtml(u.page.href)}">${escapeHtml(u.page.text)}</a></p>`] : []));
+  return `<div class="ans-row"><p>${hasEvidence(s) ? `<a class="ans-link" href="#how-${s.question}">${said}</a>` : said}</p>${extra}${pages.join('')}</div>`;
+}
+
+/** The evidence of the answers, one fold each, across the page's width: inside a fifth of the width it read
+ * as a long thin strip. An answer not read yet, with nothing behind it, has no fold. */
+function renderHowWeKnow(slices: readonly Slice[], now: Date): string {
+  const folds = slices
+    .map((s) => {
+      if (!hasEvidence(s)) return '';
+      const sources = s.sources.length ? `<p class="ans-src">${s.sources.map(renderSourceLine).join('; ')}</p>` : '';
+      return `<details class="how-full" id="how-${s.question}"><summary>${escapeHtml(TILE_LABELS[s.question])}</summary><div class="ans-body"><p>${escapeHtml(s.text)}</p>${renderUses(s.uses, false, now)}${sources}</div></details>`;
+    })
+    .join('');
+  return folds ? `<section id="how-we-know" aria-labelledby="how-h"><h3 id="how-h">How we know</h3>${folds}</section>` : '';
 }
 
 /** `notes`: a sentence shown under a question's answer (on /coinbase, how much can be minted now). */
 export function renderIssuerControl(row: ControlRow, facts: IssuerFacts, now: Date = new Date(), notes: Partial<Record<Slice['question'], string>> = {}): string {
   const slices = row.slices;
-  const answers = slices ? slices.map((s) => renderAnswerRow(s, now, notes[s.question])).join('\n') : `<p>${escapeHtml(NO_LIST)}</p>`;
+  const answers = slices ? slices.map((s) => renderAnswerRow(s, notes[s.question])).join('\n') : `<p>${escapeHtml(NO_LIST)}</p>`;
   const marks: Partial<Record<'create' | 'change' | 'freeze' | 'multiplier', Mark>> = {};
   for (const s of slices ?? []) if (s.question !== 'supply') marks[s.question] = s.mark;
   return `<section id="control" aria-labelledby="control-h">
@@ -115,7 +154,20 @@ ${answers}
 </div>
 <h3 id="power-h">Who holds the keys</h3>
 ${renderHolderCards(cardGroups(holderGroups(facts)), marks)}
+${renderHowWeKnow(slices ?? [], now)}
 </section>`;
+}
+
+/** /robinhood/blocked: the addresses still blocked on Robinhood's tokens, as the record read them. */
+export function renderBlockedPage(r: ControlRecordJson | null, now: Date): string {
+  const body = r
+    ? `<h1>${blockedSummary(r)}</h1>
+<p class="lead">Addresses blocked from moving Robinhood&#39;s Stock Tokens and not unblocked since, newest first. How this is read: <a href="/robinhood#how-freeze">Robinhood&#39;s page</a>.</p>
+${renderReadAtLine(r.read_through_block, r.read_at, now)}
+${renderBlockedList(r)}`
+    : `<h1>Blocked addresses</h1>
+<p class="muted">The record of use is not read yet. <a href="/robinhood">Robinhood&#39;s page</a></p>`;
+  return renderLayout('pegproof — addresses blocked on Robinhood’s tokens', body, {});
 }
 
 /** The issuer's latest five events in plain words, and the link to all of them. `null`: the page reads

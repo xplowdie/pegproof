@@ -31,7 +31,7 @@ import { addressApp } from './address.js';
 import { lookupAddress, lookupApp } from './lookup.js';
 import { errorJson } from './envelope.js';
 import { searchTarget } from './search.js';
-import { stockByKey, stockIndex, stockOfToken } from './stocks.js';
+import { findStock, stockIndex, stockOfToken, type Stock } from './stocks.js';
 import { stockView } from './stock-view.js';
 import { renderStockTop, stockContents } from './render/stock-top.js';
 import { stockJson } from './stock-json.js';
@@ -42,10 +42,10 @@ import type { IssuerFacts } from './issuer-facts.js';
 import { ISSUER_NAMES } from './lookup.js';
 import { ISSUER_IDS, type IssuerId, type PillName } from './pill-types.js';
 import type { Pill } from './pills.js';
-import { renderIssuerAnswers, renderIssuerControl, renderIssuerEvents, renderIssuerHead } from './render/issuer-answers.js';
+import { renderBlockedPage, renderIssuerAnswers, renderIssuerControl, renderIssuerEvents, renderIssuerHead } from './render/issuer-answers.js';
 import { CHAIN_NAMES as ISSUER_CHAIN_NAMES } from './render/token-page.js';
 import { REGISTRY as RH_REGISTRY } from './registry.gen.js';
-import { eventsOf } from './events.js';
+import { coinbaseEvents, eventsOf } from './events.js';
 import { renderControlHome } from './render/control-home.js';
 import { exampleStocks, mostIssuers } from './top-stocks.js';
 import { homeFigures } from './home-figures.js';
@@ -56,9 +56,9 @@ import { renderPillStrip } from './render/pills.js';
 import { renderIssuerPage } from './render/issuer-page.js';
 import { catalogueLookAlikes, thisWeek } from './this-week.js';
 import { issuersJson } from './issuers-json.js';
-import { readB20 } from './b20-read.js';
+import { b20Enabled, readB20, type B20View } from './b20-read.js';
 import { multiplierEnabled } from './mult-read.js';
-import { coinbasePills, placeholderPills } from './pills/coinbase.js';
+import { coinbasePills, coinbaseStockKey, placeholderPills } from './pills/coinbase.js';
 import { CORPORATE_ACTIONS, ISSUER_FACTS, OPEN_QUESTIONS } from './curated.gen.js';
 
 /** A ticker as typed in a URL: letters, digits, dots and dashes, at most 16. */
@@ -66,7 +66,7 @@ const STOCK_PARAM = /^[A-Za-z0-9.\-]{1,16}$/;
 import { discoveryApp } from './discovery.js';
 import { mcpApp, mcpCors } from './mcp/app.js';
 import { csvResponse, seriesCsv, tokensCsv } from './render/csv.js';
-import { renderIndexPage } from './render/index-page.js';
+import { renderIndexPage, renderTokensPage } from './render/index-page.js';
 import { renderStatusPage } from './render/status-page.js';
 import { isReportKey, notPublishedReason, renderReportNotPublished, renderReportPage, renderReportsList } from './render/reports-page.js';
 import { escapeHtml, renderLayout } from './render/layout.js';
@@ -85,12 +85,30 @@ import { feedForToken } from '../../collector/src/price-feeds.js';
 /** Events shown on a token page. */
 const RECENT_EVENTS = 50;
 
-/** A 200 page saying `what` has no summary row yet (a new deploy or a new token). */
+/** The stock a param names (findStock): the static index first, with no read; else, while B20 is on, the
+ * index with Coinbase's tokens and the stocks only it lists, after one read of the B20 summary, returned
+ * so the page does not read it again. */
+async function lookupStock(env: Env, param: string, names: boolean): Promise<{ stock: Stock; byName: boolean; b20?: B20View | null } | undefined> {
+  const local = findStock(param, stockIndex(), names);
+  if (local || !b20Enabled(env)) return local;
+  const b20 = await readB20(env);
+  const found = findStock(param, withCoinbaseIndex(stockIndex(), b20), names);
+  return found && { ...found, b20 };
+}
+
+/** The stock key of a Coinbase token on Base, by its address in the B20 summary (one read while B20 is on). */
+async function coinbaseTokenKey(env: Env, address: string): Promise<string | undefined> {
+  if (!b20Enabled(env)) return undefined;
+  const t = (await readB20(env))?.summary?.tokens.find((x) => x.address.toLowerCase() === address.toLowerCase());
+  return t ? coinbaseStockKey(t.symbol) : undefined;
+}
+
 /** An issuer's row of the five questions for its own page, without the market data the home shows. */
 function issuerRow(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, supply: Supply, record?: Parameters<typeof controlRow>[4]): ControlRow {
   return { name: ISSUER_NAMES[id], where: '', page: `/${id}`, value: null, ...controlRow(id, facts, pills, supply, record) };
 }
 
+/** A 200 page saying `what` has no summary row yet (a new deploy or a new token). */
 function notMaterialized(c: Context, title: string, what: string) {
   return c.html(renderLayout(title, `<p class="muted">${what} is not processed yet.</p>`, {}), 200, { 'Cache-Control': 'public, max-age=60' });
 }
@@ -303,10 +321,10 @@ function buildApp() {
     }
     const pills = coinbasePills(view, CORPORATE_ACTIONS, multiplierEnabled(c.env), new Date()).issuer;
     const row = issuerRow('coinbase', facts, pills, pillSupply(pills.supply), { control: null, now: new Date(), b20: view });
-    // This route reads only B20's summary: the events section links Coinbase's events page.
+    // This route reads only B20's summary: its events are the pills' items and the record of use in it.
     // Under "Who mints": how much can be minted now, across the listed tokens (render/allowance-now.ts).
     const across = view.summary ? allowanceAcross(view.summary.tokens) : null;
-    const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts, new Date(), across ? { create: across } : {}), events: renderIssuerEvents('coinbase', row.name, null) };
+    const parts = { head: renderIssuerHead(row, 'Base, checked every 10 minutes'), control: renderIssuerControl(row, facts, new Date(), across ? { create: across } : {}), events: renderIssuerEvents('coinbase', row.name, view.summary ? coinbaseEvents(pills, view.summary.uses) : null) };
     // "Its tokens": Base's count comes from the B20 list read, not from the facts written before it.
     const listed = view.summary?.tokens.length ?? null;
     const shown = listed === null ? facts : { ...facts, chains: facts.chains.map((ch) => (ch.chain_id === 8453 && ch.listed === null ? { ...ch, listed, block: view.lastBlock } : ch)) };
@@ -336,22 +354,23 @@ function buildApp() {
   });
 
   /** GET /stock/:ticker — the stock's page is /t/{key}: a 301 for any spelling of a known stock, the
-   * 404 page otherwise. 0 D1. */
-  app.get('/stock/:ticker', (c) => {
+   * 404 page otherwise. 0 D1 for a stock in the static index; else one read of the B20 summary while B20
+   * is on (a stock only Coinbase lists). */
+  app.get('/stock/:ticker', async (c) => {
     const param = c.req.param('ticker');
-    const stock = STOCK_PARAM.test(param) ? stockByKey(param) : undefined;
-    if (!stock) return c.html(renderStockNotFound(param), 404);
-    return c.redirect(`/t/${stock.key}`, 301);
+    const found = STOCK_PARAM.test(param) ? await lookupStock(c.env, param, false) : undefined;
+    if (!found) return c.html(renderStockNotFound(param), 404);
+    return c.redirect(`/t/${found.stock.key}`, 301);
   });
 
   /** GET /v1/stock/:ticker — one stock across issuers as JSON, any spelling of the ticker. Budget:
    * 1 statement (readComparison), +1 per enabled producer. */
   app.get('/v1/stock/:ticker', async (c) => {
     const param = c.req.param('ticker');
-    const stock = STOCK_PARAM.test(param) ? stockByKey(param) : undefined;
-    if (!stock) return errorJson(`No stock ${param.slice(0, 32)} in the issuer lists pegproof reads.`, 404);
-    const cmp = await readComparison(c.env, new Date());
-    const body = stockJson(withCoinbase(stock, cmp.b20), { pillsFor: pillsForToken(cmp), coinbaseListDay: cmp.b20?.summary?.list.last_check_day ?? null });
+    const found = STOCK_PARAM.test(param) ? await lookupStock(c.env, param, false) : undefined;
+    if (!found) return errorJson(`No stock ${param.slice(0, 32)} in the issuer lists pegproof reads.`, 404);
+    const cmp = await readComparison(c.env, new Date(), found.b20);
+    const body = stockJson(withCoinbase(found.stock, cmp.b20), { pillsFor: pillsForToken(cmp), coinbaseListDay: cmp.b20?.summary?.list.last_check_day ?? null });
     return c.json(body, 200, { 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': '*' });
   });
 
@@ -371,7 +390,7 @@ function buildApp() {
   /** GET /events — everything pegproof saw, newest first. Budget as / . */
   app.get('/events', async (c) => {
     const cmp = await readComparison(c.env, new Date());
-    return c.html(renderEventsPage(eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control)), 200, { 'Cache-Control': 'public, max-age=60' });
+    return c.html(renderEventsPage(eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control, cmp.b20?.summary?.uses)), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /events/{issuer} — one issuer's events (the issuer pages link here). A path, not a query: the
@@ -380,7 +399,7 @@ function buildApp() {
     const id = c.req.param('issuer') as IssuerId;
     if (!ISSUER_IDS.includes(id)) return c.html(renderEventsNotFound(), 404);
     const cmp = await readComparison(c.env, new Date());
-    const events = eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control).filter((e) => e.issuer === id);
+    const events = eventsOf(cmp, catalogueLookAlikes(), cmp.data.snapshot?.control, cmp.b20?.summary?.uses).filter((e) => e.issuer === id);
     const note = id === 'coinbase' && !cmp.b20?.summary ? "Coinbase's results are shown with the first B20 report." : null;
     return c.html(renderEventsPage(events, { id, name: ISSUER_NAMES[id], note }), 200, { 'Cache-Control': 'public, max-age=60' });
   });
@@ -424,6 +443,22 @@ function buildApp() {
     const events = eventsOf(cmp, catalogueLookAlikes(), snapshot.control).filter((e) => e.issuer === 'robinhood');
     const parts = { head: renderIssuerHead(row, `Robinhood Chain, ${RH_REGISTRY.length} stock tokens, checked every 10 minutes`), control: renderIssuerControl(row, facts), events: renderIssuerEvents('robinhood', row.name, events) };
     return c.html(renderIndexPage(snapshot, now, extras, new URL(c.req.url).origin, parts), 200, { 'Cache-Control': 'public, max-age=60' });
+  });
+
+  /** GET /robinhood/tokens — every token's row, the table /robinhood cuts to its largest. Budget: 2
+   * statements, as /robinhood's figures: the site snapshot row, then `readHomeExtras`. */
+  app.get('/robinhood/tokens', async (c) => {
+    const snapshot = await readSiteSnapshot(c.env.DB);
+    if (!snapshot) return notMaterialized(c, 'pegproof — Robinhood’s tokens', 'The index');
+    const extras = await readHomeExtras(c.env.DB);
+    return c.html(renderTokensPage(snapshot, new Date(), extras), 200, { 'Cache-Control': 'public, max-age=60' });
+  });
+
+  /** GET /robinhood/blocked — the addresses still blocked on Robinhood's tokens, from the record of
+   * use in the site snapshot. Budget: 1 statement, the snapshot row. */
+  app.get('/robinhood/blocked', async (c) => {
+    const snapshot = await readSiteSnapshot(c.env.DB);
+    return c.html(renderBlockedPage(snapshot?.control ?? null, new Date()), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /status — how the collector has run (public_status_daily), the full-history counts and the
@@ -480,7 +515,9 @@ function buildApp() {
    * not list by its key. Budget for a Robinhood token: 4 statements (summary, readComparison for the
    * stock block, events, series), ≤117 rows (112 measured at the event cap), +1 on the B20 and the
    * multiplier databases when their switches are on. A stock-only page: 1 statement (readComparison).
-   * The other branches read no D1, nor does a non-canonical param (404 before resolution:
+   * A param the static index does not name, and an address no static list holds, read the B20 summary
+   * once when B20 is on (a stock only Coinbase lists, by key or name; a Coinbase token's address, a 301
+   * to its stock); the other branches read no D1, nor does a non-canonical param (404 before resolution:
    * resolveToken trims, so `ADBE%0A` would otherwise be a cache key of its own that reads D1). */
   app.get('/t/:param', async (c) => {
     const param = c.req.param('param');
@@ -501,16 +538,20 @@ function buildApp() {
       // On another issuer's published list on a chain this page does not read (Ethereum, BNB Chain).
       const listed = lookupAddress(param);
       if (listed.matches.length > 0) return c.html(renderListedElsewherePage(listed), 200, { 'Cache-Control': 'public, max-age=60' });
+      // A Coinbase token on Base: its stock's page, as for its ticker.
+      const coinbaseKey = await coinbaseTokenKey(c.env, param);
+      if (coinbaseKey) return c.redirect(`/t/${coinbaseKey}`, 301);
     }
 
-    // A stock Robinhood does not list (HOOD): the stock-only page, at the stock key's spelling.
+    // A stock Robinhood does not list (HOOD), or one only Coinbase lists: the stock-only page, at the
+    // stock key's spelling.
     if (resolution.kind === 'unknown' && !isCanonicalAddress(param)) {
-      const stock = stockByKey(param);
-      if (stock) {
-        if (param !== stock.key) return c.redirect(`/t/${stock.key}`, 301);
+      const found = await lookupStock(c.env, param, true);
+      if (found) {
+        if (param !== found.stock.key) return c.redirect(`/t/${found.stock.key}`, 301);
         const now = new Date();
-        const cmp = await readComparison(c.env, now);
-        return c.html(renderStockOnlyPage(stockView(withCoinbase(stock, cmp.b20), cmp, now), now), 200, { 'Cache-Control': 'public, max-age=60' });
+        const cmp = await readComparison(c.env, now, found.b20);
+        return c.html(renderStockOnlyPage(stockView(withCoinbase(found.stock, cmp.b20), cmp, now), now), 200, { 'Cache-Control': 'public, max-age=60' });
       }
     }
 

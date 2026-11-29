@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { VERIFY_SCRIPT } from '../api/src/render/token-page.js';
+import { CONTENTS_SCRIPT, FOLD_LINK_SCRIPT } from '../api/src/render/layout.js';
 import { CHART_RANGES_JS, TABLE_SCRIPT, TICK_LABELS_JS } from '../api/src/render/chart-assets.js';
 
 /**
@@ -15,6 +16,7 @@ interface FakeEl {
   listeners: Map<string, (e: unknown) => void>;
   getAttribute: (k: string) => string | null;
   setAttribute: (k: string, v: string) => void;
+  removeAttribute: (k: string) => void;
   classList: { toggle: (c: string, on?: boolean) => void; contains: (c: string) => boolean };
   addEventListener: (t: string, f: (e: unknown) => void) => void;
   querySelector: (s: string) => FakeEl | null;
@@ -31,6 +33,7 @@ function el(attrs: Record<string, string> = {}, children: Record<string, FakeEl>
     listeners: new Map(),
     getAttribute: (k) => e.attrs.get(k) ?? null,
     setAttribute: (k, v) => void e.attrs.set(k, v),
+    removeAttribute: (k) => void e.attrs.delete(k),
     classList: {
       toggle: (c, on) => void ((on ?? !e.classes.has(c)) ? e.classes.add(c) : e.classes.delete(c)),
       contains: (c) => e.classes.has(c),
@@ -141,5 +144,90 @@ describe('chart range buttons', () => {
     expect(rangeChoices(days(10))).toEqual([['7d', 7], ['All', 0]]);
     expect(rangeChoices(days(45))).toEqual([['7d', 7], ['30d', 30], ['All', 0]]);
     expect(rangeChoices(days(120))).toEqual([['7d', 7], ['30d', 30], ['90d', 90], ['All', 0]]);
+  });
+});
+
+describe('On this page: the rail marks the section being read', () => {
+  // Sections by id with their top edge relative to the viewport; the Control block holds How we
+  // know and the keys, as on the issuer pages.
+  function rail(tops: Record<string, number>, opts: { scrollY?: number; scrollHeight?: number; hash?: string } = {}) {
+    const ids = Object.keys(tops);
+    const links = ids.map((id) => el({ href: `#${id}` }));
+    const targets = Object.fromEntries(ids.map((id) => [id, { getBoundingClientRect: () => ({ top: tops[id]! }) }]));
+    const nav = Object.assign(el(), { querySelectorAll: () => links });
+    let onScroll: (() => void) | null = null;
+    const win = {
+      innerHeight: 1000,
+      scrollY: opts.scrollY ?? 2000,
+      addEventListener: (t: string, f: () => void) => void (t === 'scroll' && (onScroll = f)),
+      requestAnimationFrame: (f: () => void) => f(),
+      location: { hash: opts.hash ?? '' },
+    };
+    const doc = {
+      querySelector: (s: string) => (s === '.otp' ? nav : null),
+      getElementById: (id: string) => targets[id] ?? null,
+      documentElement: { scrollHeight: opts.scrollHeight ?? 10_000 },
+    };
+    new Function('window', 'document', CONTENTS_SCRIPT)(win, doc);
+    const current = () => ids.filter((_, i) => links[i]!.getAttribute('aria-current') === 'true');
+    const scroll = (next: Record<string, number>) => {
+      Object.assign(tops, next);
+      onScroll?.();
+    };
+    return { current, scroll };
+  }
+
+  it('inside a section that holds others, the inner one being read is marked, not its container', () => {
+    const r = rail({ control: -2000, 'how-we-know': -500, 'power-h': 100, 'total-value': 1500 });
+    expect(r.current()).toEqual(['power-h']);
+    // Past the keys' heading, reading the cards: still the keys.
+    r.scroll({ control: -2600, 'how-we-know': -1100, 'power-h': -500, 'total-value': 900 });
+    expect(r.current()).toEqual(['power-h']);
+  });
+
+  it('nothing is marked above the first section', () => {
+    expect(rail({ control: 600, 'total-value': 1800 }, { scrollY: 0 }).current()).toEqual([]);
+  });
+
+  it('at the bottom, a section picked in the rail and on screen stays marked, not the last one', () => {
+    const r = rail({ control: -3000, happened: 100, cite: 700 }, { scrollY: 9000, scrollHeight: 10_000, hash: '#happened' });
+    expect(r.current()).toEqual(['happened']);
+  });
+
+  it('at the bottom of the page the last section shown is marked, even when short', () => {
+    const r = rail({ control: -3000, happened: 200, cite: 700 }, { scrollY: 9000, scrollHeight: 10_000 });
+    expect(r.current()).toEqual(['cite']);
+  });
+});
+
+describe('a link to a fold opens it', () => {
+  function page(hash: string) {
+    const folds: Record<string, { tagName: string; open: boolean }> = {
+      'how-freeze': { tagName: 'DETAILS', open: false },
+      'how-create': { tagName: 'DETAILS', open: false },
+      control: { tagName: 'SECTION', open: false },
+    };
+    let onClick: ((e: unknown) => void) | null = null;
+    const doc = {
+      getElementById: (id: string) => folds[id] ?? null,
+      addEventListener: (t: string, f: (e: unknown) => void) => void (t === 'click' && (onClick = f)),
+    };
+    new Function('document', 'location', FOLD_LINK_SCRIPT)(doc, { hash });
+    const click = (href: string | null) => onClick?.({ target: { closest: () => (href === null ? null : { getAttribute: () => href }) } });
+    return { folds, click };
+  }
+
+  it('arriving with the fold in the address opens it', () => {
+    expect(page('#how-freeze').folds['how-freeze']!.open).toBe(true);
+  });
+
+  it('a click on a link to a fold opens that fold only; other links and clicks change nothing', () => {
+    const p = page('');
+    p.click('#how-create');
+    expect(p.folds['how-create']!.open).toBe(true);
+    expect(p.folds['how-freeze']!.open).toBe(false);
+    p.click('#control');
+    p.click(null);
+    expect(p.folds.control!.open).toBe(false);
   });
 });

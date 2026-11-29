@@ -36,6 +36,9 @@ describe('the comparison in What\'s new', () => {
     expect(CHANGES.find((c) => c.id === '2026-11-26-control-reads')!.link).toBe('/coinbase');
     expect(CHANGES.find((c) => c.id === '2026-11-09-coinbase-base')!.link).toBe('/coinbase');
     expect(CHANGES.some((c) => c.link === '/b20')).toBe(false);
+    expect(CHANGES.find((c) => c.id.endsWith('-coinbase-record'))!.link).toBe('/events/coinbase');
+    expect(CHANGES.find((c) => c.id.endsWith('-incidents-token'))!.link).toBe('/docs');
+    expect(CHANGES.find((c) => c.id.endsWith('-find-token-issuers'))!.link).toBe('/docs/mcp');
   });
 });
 

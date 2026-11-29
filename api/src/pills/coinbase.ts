@@ -4,6 +4,7 @@
  * list and Issuer actions stay grey at launch (spec, "my calls").
  */
 import { multiplierVerdict, type MultiplierEvent } from '../../../registry/src/multiplier-verdict.js';
+import { stockKey } from '../../../registry/src/stock-key.js';
 import type { CorporateActionsFile } from '../../../registry/src/corporate-actions.js';
 import type { B20View } from '../b20-read.js';
 import { COINBASE_LIST_URL } from '../../../b20/src/config.js';
@@ -32,7 +33,9 @@ export function placeholderPills(issuer: IssuerId, factsDay: string | null): Pil
   return Object.fromEntries(PILL_NAMES.map((n) => [n, greyPill(n, note, asOf)])) as Pills;
 }
 
-const underlyingOf = (symbol: string) => symbol.replace(/c$/, '');
+export const underlyingOf = (symbol: string) => symbol.replace(/c$/, '');
+/** The stock a Coinbase token belongs to: its symbol without Coinbase's "c", as a stock key. */
+export const coinbaseStockKey = (symbol: string) => stockKey(underlyingOf(symbol));
 
 function tokenPill(name: PillName, items: PillItem[], asOf: PillAsOf, checked: boolean): Pill {
   const base: Pill = { name, state: checked ? 'green' : 'grey', red: 0, open: 0, checked: checked ? 1 : 0, total: 1, basis: BASIS[name], items: [], asOf, note: null };

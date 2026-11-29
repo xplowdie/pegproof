@@ -107,10 +107,11 @@ describe('On this page', () => {
     expect(plain).not.toContain(CONTENTS_SCRIPT);
   });
 
-  it('the highlight script marks one rail link and does nothing without IntersectionObserver', () => {
-    expect(CONTENTS_SCRIPT).toContain('IntersectionObserver');
+  // Which link it marks is run in plain Node: test/api-page-scripts.test.ts (Workers refuse code from strings).
+  it('the highlight script marks one rail link, on scroll, and does nothing without a rail', () => {
     expect(CONTENTS_SCRIPT).toContain("setAttribute('aria-current', 'true')");
-    expect(CONTENTS_SCRIPT).toMatch(/if \(!rail \|\| !\('IntersectionObserver' in window\)\) return;/);
+    expect(CONTENTS_SCRIPT).toContain("window.addEventListener('scroll'");
+    expect(CONTENTS_SCRIPT).toMatch(/if \(!rail\) return;/);
   });
 
   it('labels and ids are escaped', () => {

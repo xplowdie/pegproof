@@ -1268,6 +1268,36 @@
           "read_on": "2026-11-23"
         }
       ]
+    },
+    {
+      "id": "hii-div-2026-12-11",
+      "underlying": "HII",
+      "kind": "cash_dividend",
+      "declared": "2026-10-21",
+      "pay": "2026-12-11",
+      "sources": [
+        {
+          "url": "https://www.hii.com/news/hii-increases-quarterly-dividend-to-141-per-share",
+          "publisher": "HII, release (2026-10-21): dividend $1.41 per share, record 2026-11-27, payable 2026-12-11",
+          "kind": "primary",
+          "read_on": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "cake-div-2026-11-24",
+      "underlying": "CAKE",
+      "kind": "cash_dividend",
+      "declared": "2026-10-27",
+      "pay": "2026-11-24",
+      "sources": [
+        {
+          "url": "https://s29.q4cdn.com/187116270/files/doc_financials/2026/q3/CAKE-3Q26-Earnings-Release-vFinal.pdf",
+          "publisher": "The Cheesecake Factory Incorporated, third-quarter release (2026-10-27): dividend $0.30 per share, record 2026-11-10, payable 2026-11-24",
+          "kind": "primary",
+          "read_on": "2026-11-29"
+        }
+      ]
     }
   ],
   "reviews": []

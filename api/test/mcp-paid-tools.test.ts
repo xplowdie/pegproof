@@ -106,6 +106,8 @@ describe('MCP paid tools', () => {
       ['list_token_events', { token: 'ADBE', cursor: '!!' }, () => eventsRoute(env, 'ADBE', url({ cursor: '!!' }))],
       ['list_token_events', { token: NVDA_LOOK_ALIKE }, () => eventsRoute(env, NVDA_LOOK_ALIKE, url({}))],
       ['list_incidents', { type: 'bogus' }, () => incidentsRoute(env, url({ type: 'bogus' }))],
+      ['list_incidents', { cursor: '!!' }, () => incidentsRoute(env, url({ cursor: '!!' }))],
+      ['list_incidents', { token: NVDA_LOOK_ALIKE }, () => incidentsRoute(env, url({ token: NVDA_LOOK_ALIKE }))],
       ['get_token_snapshot', { token: 'ADBE' }, () => snapshotRoute(env, 'ADBE', url({}))],
       ['get_token_snapshot', { token: 'ADBE', block: -1 }, () => snapshotRoute(env, 'ADBE', url({ block: '-1' }))],
     ];

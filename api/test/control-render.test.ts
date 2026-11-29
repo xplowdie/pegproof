@@ -141,6 +141,12 @@ describe('an answer carries its record of use', () => {
     expect(html).not.toMatch(/class="[^"]*red/);
   });
 
+  it("a line's own page is linked under it, outside a table cell", () => {
+    const paged = [{ status: 'adds' as const, text: 'Blocked 178 addresses since 21 May 2026, 175 still blocked.', stamp: null, detail: null, page: { href: '/robinhood/blocked', text: 'The 175 blocked addresses' } }];
+    expect(control.renderSliceCell({ ...base, uses: paged }, false, NOW)).toContain('<p class="ans-more"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>');
+    expect(control.renderSliceCell({ ...base, uses: paged }, true, NOW)).not.toContain('/robinhood/blocked');
+  });
+
   it('a table cell keeps the lines but not the long list of addresses', () => {
     const html = control.renderSliceCell({ ...base, uses }, true, NOW);
     expect(html).toContain('<ul class="ans-uses">');

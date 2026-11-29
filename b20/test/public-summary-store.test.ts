@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { env } from 'cloudflare:test';
 import { applySchema } from './helpers/schema.js';
-import { storePublicSummary } from '../src/public-summary-store.js';
+import { storePublicSummary, USES_SQL } from '../src/public-summary-store.js';
 import { PUBLIC_SUMMARY_READ_SQL, type B20PublicSummary, type PublicSummaryReadRow } from '../src/core/public-summary.js';
 
 const db = (env as { DB: D1Database }).DB;
@@ -165,6 +165,80 @@ describe('storePublicSummary', () => {
     await seized(T1, '0x' + '4'.repeat(64)).run();
     expect(await storePublicSummary(db, 0, LATER)).toBe(true);
     expect((await summary())!.doc.takes.map((t) => t.symbol)).toEqual(['TSLAc']);
+  });
+
+  it('a role grant on a listed token reaches uses, and a new control log rebuilds with no check run', async () => {
+    const PAUSE_ROLE = '0x139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d';
+    const control = (tx: string, event: string) =>
+      db
+        .prepare('INSERT INTO b20_logs (block, block_time, tx_hash, log_index, address, event, args, subject, tx_from) VALUES (260, 1790000500, ?, 0, ?, ?, ?, ?, ?)')
+        .bind(tx, T1, event, JSON.stringify({ role: PAUSE_ROLE, account: '0x2fb501c548aa3fe46811855c69be64ce72aebcdd', sender: '0x38467be00970af18076fd08f6b4cf38ba91572b1' }), T1, '0x38467be00970af18076fd08f6b4cf38ba91572b1');
+    await control('0x' + '5'.repeat(64), 'RoleGranted').run();
+    expect(await storePublicSummary(db, 0, NOW)).toBe(true);
+    const first = await summary();
+    expect(first?.doc.uses?.map((u) => [u.kind, u.tokens])).toEqual([['role_granted', ['TSLAc']]]);
+    const last = await db.prepare("SELECT MAX(id) AS id FROM b20_logs WHERE event = 'RoleGranted'").first<{ id: number }>();
+    expect(first?.doc.uses_through_id).toBe(last!.id);
+    expect(await storePublicSummary(db, 0, LATER)).toBe(false);
+    await control('0x' + '6'.repeat(64), 'RoleRevoked').run();
+    expect(await storePublicSummary(db, 0, LATER)).toBe(true);
+    expect((await summary())?.doc.uses?.map((u) => u.kind)).toEqual(['role_granted', 'role_revoked']);
+  });
+
+  it("an off-list token's control log neither enters uses nor rebuilds the summary", async () => {
+    const OFF = '0xb2000000000000000000009b870441031d4d8a41';
+    await db.batch([
+      db.prepare("INSERT INTO b20_tokens (address, symbol, name, decimals, paused_features, backfilled_to, backfill_target, first_seen_at, last_listed_at) VALUES (?, 'tDUMMY2', 'test', 8, '[]', 300, 300, ?, '')").bind(OFF, NOW),
+      db.prepare("INSERT INTO b20_off_list (address, creator, created_block, found_at) VALUES (?, '0xe090ecbee12d4b6aee5e73ff60945f2545ef5c6f', 51791139, ?)").bind(OFF, NOW),
+    ]);
+    expect(await storePublicSummary(db, 0, NOW)).toBe(true);
+    await db
+      .prepare("INSERT INTO b20_logs (block, block_time, tx_hash, log_index, address, event, args, subject) VALUES (270, 1790000600, ?, 0, ?, 'RoleGranted', '{}', ?)")
+      .bind('0x' + '7'.repeat(64), OFF, OFF)
+      .run();
+    expect(await storePublicSummary(db, 0, LATER)).toBe(false);
+    expect((await summary())?.doc.uses).toEqual([]);
+  });
+
+  const grant = (tx: string) =>
+    db
+      .prepare("INSERT INTO b20_logs (block, block_time, tx_hash, log_index, address, event, args, subject, tx_from) VALUES (260, 1790000500, ?, 0, ?, 'RoleGranted', ?, ?, ?)")
+      .bind(tx, T1, JSON.stringify({ role: '0x139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d', account: '0x2fb501c548aa3fe46811855c69be64ce72aebcdd', sender: ADMIN }), T1, ADMIN);
+  const spying = (sqls: string[]): D1Database =>
+    new Proxy(db, {
+      get(target, prop) {
+        if (prop === 'prepare') return (sql: string) => (sqls.push(sql), target.prepare(sql));
+        const v = (target as any)[prop];
+        return typeof v === 'function' ? v.bind(target) : v;
+      },
+    });
+
+  it('a rebuild with no new control log on the same list day keeps the stored uses without reading the control logs', async () => {
+    await grant('0x' + '5'.repeat(64)).run();
+    expect(await storePublicSummary(db, 0, NOW)).toBe(true);
+    const sqls: string[] = [];
+    // Checks ran: a rebuild, but nothing the record reads has changed.
+    expect(await storePublicSummary(spying(sqls), 2, LATER)).toBe(true);
+    expect(sqls).not.toContain(USES_SQL);
+    expect((await summary())?.doc.uses?.map((u) => u.kind)).toEqual(['role_granted']);
+    // A new control log is read again.
+    await grant('0x' + '6'.repeat(64)).run();
+    const again: string[] = [];
+    expect(await storePublicSummary(spying(again), 0, LATER)).toBe(true);
+    expect(again).toContain(USES_SQL);
+  });
+
+  it('records what the summary was built from, and the tick check reads those, not the JSON', async () => {
+    await grant('0x' + '5'.repeat(64)).run();
+    await storePublicSummary(db, 0, NOW);
+    const inputs = await db.prepare('SELECT takes, control_id, list_day FROM b20_public_summary_inputs WHERE id = 1').first<{ takes: number; control_id: number; list_day: string }>();
+    const last = await db.prepare("SELECT MAX(id) AS id FROM b20_logs WHERE event = 'RoleGranted'").first<{ id: number }>();
+    expect(inputs).toEqual({ takes: 0, control_id: last!.id, list_day: '2026-11-09' });
+    const sqls: string[] = [];
+    expect(await storePublicSummary(spying(sqls), 0, LATER)).toBe(false);
+    expect(sqls).toHaveLength(1);
+    // No parse of the summary's own JSON column (the takes rule reads each log's args, a different column).
+    expect(sqls[0]).not.toMatch(/json_(extract|array_length)\(json\b/);
   });
 
   it('skips when nothing was checked and the list day is unchanged: one read, no write', async () => {

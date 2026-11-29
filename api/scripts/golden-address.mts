@@ -28,7 +28,7 @@ for (const a of [...new Set(addresses)].sort()) answers[a] = JSON.stringify(addr
 
 const find: Record<string, string> = {};
 for (const q of FIND_QUERIES) {
-  const result = await findTokenTool.run({ query: q }, {} as never);
+  const result = await findTokenTool.run({ query: q }, { env: {} } as never);
   find[q] = JSON.stringify(result.structuredContent);
 }
 

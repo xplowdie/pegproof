@@ -20,6 +20,38 @@ export interface Change {
 export const CHANGES: readonly Change[] = [
   {
     // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-11-29',
+    id: '2026-11-29-robinhood-page',
+    title: "Robinhood's page, reordered and lighter",
+    text: "Robinhood's page opens with the address check and its largest tokens, shows the evidence behind each answer at full width under the answers, keeps the total value and the week's movers open, and lists the 20 largest tokens. Every token's row, with filter, sort and heatmap, is at /robinhood/tokens; the addresses still blocked are at /robinhood/blocked.",
+    link: '/robinhood',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-11-29',
+    id: '2026-11-29-find-token-issuers',
+    title: 'find_token answers for the five issuers',
+    text: "find_token, the MCP tool that turns a ticker or a company name into contract addresses, now answers for the five issuers pegproof compares: Coinbase's tokens on Base and Ondo's, xStocks' and bStocks' on Ethereum, BNB Chain and Robinhood Chain, next to Robinhood's, one match per token and chain. Stocks that only Coinbase lists now have their own page, for example /t/CAKE.",
+    link: '/docs/mcp',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-11-29',
+    id: '2026-11-29-incidents-token',
+    title: 'Incidents for one token, page by page',
+    text: "The incidents feed (GET /api/v1/incidents and the MCP tool list_incidents) takes a token, ticker or address, to list only that token's incidents, and a cursor to reach older ones page by page. Before, it gave only the newest 100 across every token.",
+    link: '/docs',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-11-29',
+    id: '2026-11-29-coinbase-record',
+    title: "Coinbase's record of use",
+    text: "pegproof now lists, day by day, what Coinbase's keys did on its tokens on Base: tokens registered, mint allowances changed, roles granted and revoked, redemptions paused and resumed, the supply manager's code replaced, and accounts blocked on the blocklist its tokens check, each with its transactions. The freeze answer on /coinbase now names the key that keeps that blocklist, which is not the tokens' admin.",
+    link: '/events/coinbase',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
     date: '2026-11-28',
     id: '2026-11-28-claude-directory',
     title: "pegproof is in Claude's connector directory",

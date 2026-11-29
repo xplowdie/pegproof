@@ -562,7 +562,15 @@ div.ans .ans-short { text-decoration: none; }
 .ans-uses li { margin: 0 0 6px; }
 .ans-uses .proof { margin: 2px 0 0; }
 .ans-more > summary { color: var(--link); cursor: pointer; }
+p.ans-more, p.ans-page { margin: 4px 0 0; }
+/* An answer's sentence opens its evidence: the label reads as the link, the sentence stays text-coloured. */
+.ans-link { color: inherit; text-decoration: none; }
+.ans-link b { color: var(--link); }
+.ans-link:hover, .ans-link:focus-visible { text-decoration: underline; }
 .ans-more ul { margin: 4px 0 0; padding-left: 18px; max-height: 18em; overflow-y: auto; }
+.blocked-list { padding-left: 18px; }
+.blocked-list li { margin: 6px 0; }
+.blocked-list .mono { overflow-wrap: anywhere; }
 @media (pointer: coarse) { .ans > summary, .ck > summary, .version details > summary { min-height: 44px; } }
 .ctl-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .ctl-legend > span { display: inline-flex; gap: 6px; align-items: center; }
@@ -583,6 +591,12 @@ div.ans .ans-short { text-decoration: none; }
 .ctl-ihead h1 { margin: 0; font-size: 28px; }
 .ctl-ihead p { margin: 2px 0 0; }
 .ctl-qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; margin-top: 14px; }
+#how-we-know { margin-top: 18px; }
+#how-we-know h3 { margin-bottom: 6px; }
+details.how-full { border-top: 1px solid var(--line); padding: 8px 0; }
+details.how-full:last-of-type { border-bottom: 1px solid var(--line); }
+details.how-full > summary { cursor: pointer; font-weight: 600; }
+details.how-full .ans-body { max-width: 72em; }
 .ctl-q { padding: 10px 0; border-bottom: 1px solid var(--border); }
 .ctl-q h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .ctl-issuer > h2 { margin: 22px 0 8px; font-size: 18px; }

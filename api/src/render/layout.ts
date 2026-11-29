@@ -60,6 +60,8 @@ export interface LayoutOptions {
   script?: string;
   /** The page's sections, for "On this page": a rail on wide screens, a disclosure under the title. */
   contents?: readonly { id: string; label: string }[];
+  /** false: the list only as the wide-screen rail, no folded copy under the title on phones. */
+  phoneContents?: boolean;
   /** The sidebar link to mark as the current section (its href). */
   current?: string;
 }
@@ -119,27 +121,49 @@ export function renderContents(items: readonly { id: string; label: string }[], 
     : `<details class="otp-phone"><summary>On this page</summary>${links}</details>`;
 }
 
-/** Marks the rail link of the first section in the upper part of the screen. Enhancement only:
- * without IntersectionObserver the rail is a plain list of links. */
+/** A link to a fold opens it, on a click or on arrival with the fold in the address (an answer's
+ * sentence and its evidence in How we know; /robinhood#how-freeze from the blocked page). A closed
+ * fold would otherwise scroll into view and show nothing. Enhancement only. */
+export const FOLD_LINK_SCRIPT = `(function () {
+  function open(id) {
+    var t = id ? document.getElementById(id) : null;
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
+  open(location.hash.slice(1));
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) open(a.getAttribute('href').slice(1));
+  });
+})();`;
+
+/** Marks the rail link of the section being read: the last one whose top has passed 40% of the
+ * screen, so a section inside another (How we know inside Who controls) wins over its container; at
+ * the bottom, the one picked in the rail if on screen, else the last one on screen, however short. Enhancement only: without it the rail is a plain
+ * list of links. */
 export const CONTENTS_SCRIPT = `(function () {
   var rail = document.querySelector('.otp');
-  if (!rail || !('IntersectionObserver' in window)) return;
+  if (!rail) return;
   var links = Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]'));
-  var shown = {};
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { shown[e.target.id] = e.isIntersecting; });
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var queued = false;
+  function mark() {
+    queued = false;
+    var h = window.innerHeight;
+    var bottom = window.scrollY + h >= document.documentElement.scrollHeight - 2;
+    var line = bottom ? h : h * 0.4;
     var current = null;
-    for (var i = 0; i < links.length && !current; i++) if (shown[links[i].getAttribute('href').slice(1)]) current = links[i];
-    if (!current) return;
+    for (var i = 0; i < links.length; i++) if (targets[i] && targets[i].getBoundingClientRect().top <= line) current = links[i];
+    // At the bottom several short sections share the screen: the one picked in the rail wins.
+    if (bottom) for (var j = 0; j < links.length; j++) if (links[j].getAttribute('href') === window.location.hash && targets[j] && targets[j].getBoundingClientRect().top < h) current = links[j];
     links.forEach(function (a) {
       if (a === current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-  }, { rootMargin: '0px 0px -60% 0px' });
-  links.forEach(function (a) {
-    var el = document.getElementById(a.getAttribute('href').slice(1));
-    if (el) io.observe(el);
-  });
+  }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; window.requestAnimationFrame(mark); }
+  }, { passive: true });
+  mark();
 })();`;
 
 /** The phone disclosure goes right after the page's title, or opens the page without one. */
@@ -170,7 +194,7 @@ ${PAGE_CSS}
 <div class="frame">
 ${renderSidebar(opts.current)}
 <div class="column"><div class="page-body${contents ? ' has-otp' : ''}"><main id="main"${opts.reading ? ' class="reading"' : ''}>
-${contents ? withPhoneContents(body, contents) : body}
+${contents && opts.phoneContents !== false ? withPhoneContents(body, contents) : body}
 </main>${contents ? renderContents(contents, 'rail') : ''}</div>
 <footer><p class="footer-note">pegproof has no token. Any token that uses the name is not ours.</p><nav class="link-row"><a href="/methodology">Methodology</a><a href="/docs">API docs</a><a href="/status">Status</a><a href="/changes">What's new</a><a href="/privacy">Privacy</a><a href="https://github.com/xplowdie/pegproof">Source (GitHub)</a><a href="https://github.com/xplowdie/rwa-registry">Registry (GitHub)</a><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></nav>${opts.asOf ? escapeHtml(formatAsOf(opts.asOf)) : ''}</footer></div>
 </div>
@@ -183,6 +207,7 @@ ${contents ? withPhoneContents(body, contents) : body}
    decode before a script parses, so that combination is the shape of script injection even when
    today's inputs (checksummed on-chain addresses) happen to be safe. A copy button rendered
    hidden is shown only where a clipboard exists: without one it could do nothing. */
+${FOLD_LINK_SCRIPT}
 if (navigator.clipboard) document.querySelectorAll('.copy-btn[hidden]').forEach(function (b) { b.hidden = false; });
 document.addEventListener('click', function (e) {
   var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;

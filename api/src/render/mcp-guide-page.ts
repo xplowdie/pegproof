@@ -23,7 +23,7 @@ const ASKS: readonly { ask: string; tool: string; back?: string }[] = [
   {
     ask: "What is the contract address of Robinhood's Tesla token?",
     tool: 'find_token',
-    back: "Robinhood's TSLA on Robinhood Chain, the look-alikes pegproof knows of, then other issuers' listed tokens of the same stock",
+    back: "Robinhood's TSLA on Robinhood Chain, the look-alikes pegproof knows of, then every other issuer's token of the same stock, chain by chain (Coinbase on Base, Ondo, xStocks and bStocks)",
   },
   {
     ask: 'Which issuers list the address 0x322f0929c4625ed5bad873c95208d54e1c003b2d?',

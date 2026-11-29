@@ -77,9 +77,13 @@ export interface HolderCard {
 const CAPITAL = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const capital = (n: number) => CAPITAL[n] ?? String(n);
 
-/** A card's subject for one holder; an address whose type was not read is never called a key. */
-function cardSubject(g: HolderGroup): string {
-  if (g.kind === 'unknown') return 'An address, type not read';
+/** Who can replace a proxy holder's code, by that upgrader's kind. */
+export const REPLACED_BY: Record<Holder['kind'], string> = { eoa: 'one key', multisig: 'a multisig', timelock: 'a timelock', unknown: 'a contract not read yet' };
+
+/** A card's subject for one holder; an address whose type was not read is never called a key, but a proxy
+ * whose upgrader was read is a contract, and the title says who can replace its code. */
+export function cardSubject(g: HolderGroup): string {
+  if (g.kind === 'unknown') return g.upgrader ? `A contract whose code ${REPLACED_BY[g.upgrader.kind]} can replace` : 'An address, type not read';
   return subject(g);
 }
 
@@ -94,7 +98,8 @@ function plural(g: HolderGroup, n: number): string {
 export function cardGroups(groups: readonly HolderGroup[]): HolderCard[] {
   const multi = groups
     .filter((g) => g.questions.length >= 2)
-    .map((g): HolderCard => ({ title: `${cardSubject(g)}${g.kind === 'unknown' ? ',' : ''} holds ${inWords(g.questions.length)} powers`, questions: [...g.questions], holders: [g] }));
+    // The chips name the powers: the title says only who holds them.
+    .map((g): HolderCard => ({ title: cardSubject(g), questions: [...g.questions], holders: [g] }));
   const singles = new Map<string, HolderGroup[]>();
   for (const q of DESIGN_QUESTIONS)
     for (const g of groups.filter((x) => x.questions.length === 1 && x.questions[0] === q)) {

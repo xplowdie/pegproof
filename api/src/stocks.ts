@@ -150,11 +150,21 @@ export function stockOfToken(address: string): Stock | undefined {
 const words = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 /** Stocks whose company name has a word starting with each word of the query. */
-export function stocksByName(query: string): Stock[] {
+export function stocksByName(query: string, index: ReadonlyMap<string, Stock> = stockIndex()): Stock[] {
   const q = words(query);
   if (q.length === 0) return [];
-  return [...stockIndex().values()].filter((s) => {
+  return [...index.values()].filter((s) => {
     const w = words(s.name);
     return q.every((x) => w.some((y) => y.startsWith(x)));
   });
+}
+
+/** The stock a param names in `index`: its key in any spelling, else, with `names`, the one stock whose
+ * name the param names (stocksByName, the site search's rule). */
+export function findStock(param: string, index: ReadonlyMap<string, Stock> = stockIndex(), names = true): { stock: Stock; byName: boolean } | undefined {
+  const byKey = index.get(stockKey(param));
+  if (byKey) return { stock: byKey, byName: false };
+  if (!names) return undefined;
+  const named = stocksByName(param, index);
+  return named.length === 1 ? { stock: named[0]!, byName: true } : undefined;
 }

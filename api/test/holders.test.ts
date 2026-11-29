@@ -12,7 +12,8 @@ describe('holderGroups', () => {
     const g = holderGroups(facts('coinbase'));
     expect(g[0]!.address.startsWith('0x3846')).toBe(true);
     expect(g[0]!.questions).toEqual(['create', 'change', 'freeze']);
-    expect(g.length).toBe(5);
+    // Six: the pauser and the key that keeps the blocklist the tokens check are two freeze keys.
+    expect(g.length).toBe(6);
     const ondo = holderGroups(facts('ondo'));
     expect(ondo[0]!.address.startsWith('0x71a4')).toBe(true);
     expect(ondo[0]!.questions).toEqual(['create', 'freeze', 'multiplier']);
@@ -46,15 +47,17 @@ describe('holderLine', () => {
 describe('cardGroups', () => {
   it('Coinbase: a key with several powers is its own card, first; single powers follow in question order', () => {
     const cards = cardGroups(holderGroups(facts('coinbase')));
-    expect(cards.map((c) => c.title)).toEqual(['One key holds three powers', 'One key holds two powers', 'One key', 'One key', 'One key']);
+    // The chips name the powers: the title says only who holds them.
+    expect(cards.map((c) => c.title)).toEqual(['One key', 'One key', 'One key', 'Two single keys', 'One key']);
     expect(cards.map((c) => c.questions)).toEqual([['create', 'change', 'freeze'], ['create', 'change'], ['create'], ['freeze'], ['multiplier']]);
   });
 
   it('Robinhood: the two mint/burn addresses, then single keys of one power merged', () => {
     const cards = cardGroups(holderGroups(facts('robinhood')));
     expect(cards.map((c) => c.title)).toEqual([
-      'An address, type not read, holds two powers',
-      'An address, type not read, holds two powers',
+      // Proxy contracts whose type was not read, but whose upgrader was: the title says so, once.
+      'A contract whose code one key can replace',
+      'A contract whose code one key can replace',
       'One key',
       'Two single keys',
       'Five single keys',
@@ -66,7 +69,7 @@ describe('cardGroups', () => {
 
   it('Ondo: multisigs and timelocks merge by kind, threshold and delay', () => {
     const titles = cardGroups(holderGroups(facts('ondo'))).map((c) => c.title);
-    expect(titles[0]).toBe('A multisig needing 4 signatures holds three powers');
+    expect(titles[0]).toBe('A multisig needing 4 signatures');
     expect(titles).toContain('Two timelocks with a 2-hour delay');
     expect(titles).toContain('Two multisigs needing 1 signature');
   });

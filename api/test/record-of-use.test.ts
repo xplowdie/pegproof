@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { coinbaseUseLines, datedUseLines, useLines, type UseLine } from '../src/record-of-use.js';
+import { coinbaseUseLines, datedUseLines, renderBlockedList, useLines, type UseLine } from '../src/record-of-use.js';
 import type { B20View } from '../src/b20-read.js';
+import { renderBlockedPage } from '../src/render/issuer-answers.js';
 import { RECORD, NEW_CONTRACT, acct, ref } from './helpers/control-record.js';
 
 const NOW = new Date('2026-11-18T20:00:00.000Z');
@@ -61,20 +62,35 @@ describe("Robinhood's record of use, line by line", () => {
     expect(text(useLines('change', replaced, NOW))).toEqual(['Code replaced: once since 21 May 2026; last on 17 November 2026.']);
   });
 
-  it('the blocked line carries the still-blocked addresses whole, each with its explorer link', () => {
-    const detail = useLines('freeze', RECORD, NOW)[1]!.detail!;
-    expect(detail).toContain('<details class="ans-more"><summary>The 175 blocked addresses</summary>');
-    expect(detail.match(/<li>/g)).toHaveLength(175);
-    expect(detail).toContain(`https://robinhoodchain.blockscout.com/address/${acct(4)}`);
-    expect(detail).toContain(`>${acct(4)}</a>`);
-    expect(detail).not.toContain('·');
+  it('the blocked line points to the page listing the still-blocked addresses, and lists none itself', () => {
+    const blocks = useLines('freeze', RECORD, NOW)[1]!;
+    expect(blocks.page).toEqual({ href: '/robinhood/blocked', text: 'The 175 blocked addresses' });
+    expect(blocks.detail).toBeNull();
+  });
+
+  it('the blocked page lists every still-blocked address whole, each with its explorer link', () => {
+    const list = renderBlockedList(RECORD);
+    expect(list.match(/<li>/g)).toHaveLength(175);
+    expect(list).toContain(`https://robinhoodchain.blockscout.com/address/${acct(4)}`);
+    expect(list).toContain(`>${acct(4)}</a>`);
+    expect(list).not.toContain('·');
+  });
+
+  it('/robinhood/blocked: the count as its title, every listed address, the block it was read at, the way back to the evidence', () => {
+    const page = renderBlockedPage(RECORD, NOW);
+    expect(page).toContain('<h1>The 175 blocked addresses</h1>');
+    expect(page.match(/<li>/g)).toHaveLength(175);
+    expect(page).toContain('Read at block 117,602,293, 10 min ago');
+    expect(page).toContain('<a href="/robinhood#how-freeze">');
+    expect(renderBlockedPage(null, NOW)).toContain('The record of use is not read yet.');
   });
 
   it('a capped list says how many it shows, and the count stays exact', () => {
     const capped = { ...RECORD, blocked: { ...RECORD.blocked, still_blocked: RECORD.blocked.still_blocked.slice(0, 100), still_blocked_count: 600, addresses: 610 } };
     const [, blocks] = useLines('freeze', capped, NOW);
     expect(blocks!.text).toBe('Blocked 610 addresses since 21 May 2026, 600 still blocked; last on 2 November 2026.');
-    expect(blocks!.detail).toContain('<summary>The latest 100 of 600 blocked addresses</summary>');
+    expect(blocks!.page!.text).toBe('The latest 100 of 600 blocked addresses');
+    expect(renderBlockedList(capped).match(/<li>/g)).toHaveLength(100);
   });
 });
 

@@ -327,11 +327,17 @@ describe('the B20 tick', () => {
     const at = (m: number) => `2026-11-08T00:${String(m).padStart(2, '0')}:00.000Z`;
     await runTick(ENV, deps(w), at(10));
     await db.prepare('DELETE FROM b20_checks WHERE address = ?').bind(T1).run();
+    // The summary is written in a batch with its inputs: a batch holding that write fails as one.
+    const failing = { run: async () => { throw new Error('D1 write failed'); } };
     const failingWrites = new Proxy(db, {
       get(t, prop) {
         if (prop === 'prepare')
-          return (sql: string) =>
-            /INSERT INTO b20_public_summary/.test(sql) ? ({ bind: () => ({ run: async () => { throw new Error('D1 write failed'); } }) } as unknown as D1PreparedStatement) : t.prepare(sql);
+          return (sql: string) => (/INSERT INTO b20_public_summary/.test(sql) ? ({ bind: () => failing } as unknown as D1PreparedStatement) : t.prepare(sql));
+        if (prop === 'batch')
+          return async (stmts: D1PreparedStatement[]) => {
+            if (stmts.some((st) => (st as unknown) === failing)) throw new Error('D1 write failed');
+            return t.batch(stmts);
+          };
         const v = (t as any)[prop];
         return typeof v === 'function' ? v.bind(t) : v;
       },

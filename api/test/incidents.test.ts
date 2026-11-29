@@ -4,6 +4,7 @@ import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import { __resetGuardianForTest } from '../src/guardian.js';
 import { paidRoutesApp as handlersApp, __resetLedgerCacheForTest } from '../src/paid-routes.js';
 import app from '../src/index.js';
+import { REGISTRY } from '../src/registry.gen.js';
 
 const env = { ...rawEnv };
 
@@ -197,7 +198,8 @@ describe('GET /api/v1/incidents envelope', () => {
   it('/docs says so, in the words it uses for the /v1/series manifest', async () => {
     const html = await (await app.fetch(new Request('https://x/docs'), freeEnv)).text();
     const row = html.slice(html.indexOf('<tr><td><code>GET /api/v1/incidents'), html.indexOf('</tr>', html.indexOf('<tr><td><code>GET /api/v1/incidents')));
-    expect(row).toContain('In the envelope, <code>ledger_as_of_block</code> and <code>ledger_coverage</code> describe the weakest token; <code>state_as_of_*</code> are <code>null</code>.');
+    expect(row).toContain('Across every token, <code>ledger_as_of_block</code> and <code>ledger_coverage</code> in the envelope describe the weakest token; <code>state_as_of_*</code> are <code>null</code>.');
+    expect(row).toContain('With <code>token</code> (ticker or address), only that token&#39;s incidents, and the envelope is that token&#39;s, as on its other routes. <code>cursor</code> takes the previous page&#39;s <code>next_cursor</code>, set only on a full page.');
   });
 
   it('costs one more statement, reading one summary row per token', async () => {
@@ -208,5 +210,99 @@ describe('GET /api/v1/incidents envelope', () => {
     console.log(`incidents feed with 5 summaries: ${counts.statements} statements, rows_read ${counts.rowsRead}`);
     expect(counts.statements).toBe(2);
     expect(counts.rowsRead).toBeLessThan(40 + 5);
+  });
+});
+
+describe('GET /api/v1/incidents by token, page by page', () => {
+  const A = REGISTRY.find((e) => e.ticker === 'ADBE')!;
+  const B = REGISTRY.find((e) => e.ticker === 'TSLA')!;
+  const LOOK_ALIKE = '0xDeCF74e4AA6fF30b1612e65665AAF650BEdecbA3';
+
+  async function seedToken(db: D1Database, id: number, entry: { address: string; ticker: string }, ledger: number | null): Promise<void> {
+    await db.prepare("INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (?, ?, ?, 18, 'treasury', '[]')").bind(id, entry.address, entry.ticker).run();
+    if (ledger === null) return;
+    await db
+      .prepare(
+        `INSERT INTO public_token_summary
+           (token_id, ticker, address, state_as_of_block, state_as_of_time, total_supply, treasury_balance,
+            ui_multiplier, ledger_as_of_block, ledger_coverage_24h, ledger_coverage_7d, events_24h, events_7d,
+            flags, updated_at)
+         VALUES (?, ?, ?, ?, '2026-09-20T00:00:00.000Z', '1000', '0', '1000000000000000000', ?, 'complete', 'complete', 3, 10, '[]', '2026-09-20T00:00:00.000Z')`
+      )
+      .bind(id, entry.ticker, entry.address, ledger, ledger)
+      .run();
+  }
+  let n = 0;
+  const incident = (db: D1Database, tokenId: number) =>
+    db.prepare("INSERT INTO integrity_incidents (token_id, opened_at, type, details, resolved) VALUES (?, ?, 'rebaseline', 'd', 0)").bind(tokenId, `2026-10-01T00:00:${String(++n).padStart(2, '0')}.000Z`);
+
+  beforeEach(() => (__resetGuardianForTest(), __resetLedgerCacheForTest()));
+  afterEach(() => __resetGuardianForTest());
+  beforeEach(async () => {
+    n = 0;
+    await applySchema(env.DB);
+  });
+
+  async function seedBoth(): Promise<void> {
+    await seedToken(env.DB, 1, A, 64_000_000);
+    await seedToken(env.DB, 2, B, 63_000_000);
+    // B's two are the oldest, then A's three.
+    await env.DB.batch([incident(env.DB, 2), incident(env.DB, 2), incident(env.DB, 1), incident(env.DB, 1), incident(env.DB, 1)]);
+  }
+
+  it("token keeps only that token's incidents and its envelope describes it", async () => {
+    await seedBoth();
+    const { res, body } = await get(`/api/v1/incidents?token=${A.ticker}&type=all`);
+    expect(res.status).toBe(200);
+    expect(body.data.incidents.map((r: any) => r.ticker)).toEqual(['ADBE', 'ADBE', 'ADBE']);
+    expect(body.ledger_as_of_block).toBe(64_000_000);
+    expect(body.state_as_of_block).toBe(64_000_000);
+  });
+
+  it('a full page carries next_cursor; the next page continues below it and ends with null', async () => {
+    await seedBoth();
+    const one = (await get(`/api/v1/incidents?token=${A.ticker}&limit=2`)).body.data;
+    expect(one.incidents).toHaveLength(2);
+    expect(typeof one.next_cursor).toBe('string');
+    const two = (await get(`/api/v1/incidents?token=${A.ticker}&limit=2&cursor=${one.next_cursor}`)).body.data;
+    expect(two.incidents).toHaveLength(1);
+    expect(two.next_cursor).toBeNull();
+    expect(two.incidents[0].opened_at < one.incidents[1].opened_at).toBe(true);
+    // The feed across every token pages the same way.
+    const all1 = (await get('/api/v1/incidents?limit=3')).body.data;
+    const all2 = (await get(`/api/v1/incidents?limit=3&cursor=${all1.next_cursor}`)).body.data;
+    expect([...all1.incidents, ...all2.incidents].map((r: any) => r.ticker)).toEqual(['ADBE', 'ADBE', 'ADBE', 'TSLA', 'TSLA']);
+    expect(all2.next_cursor).toBeNull();
+  });
+
+  it('a malformed cursor is a 400 before any read', async () => {
+    const b = budgetDb(env.DB);
+    const { res } = await get('/api/v1/incidents?cursor=not-a-cursor', b.proxy);
+    expect(res.status).toBe(400);
+    expect(b.counts.statements).toBe(0);
+  });
+
+  it('a look-alike token gets the known-impostor 404, and nothing is read', async () => {
+    const b = budgetDb(env.DB);
+    const { res, body } = await get(`/api/v1/incidents?token=${LOOK_ALIKE}`, b.proxy);
+    expect(res.status).toBe(404);
+    expect(JSON.stringify(body)).toContain('known impostor');
+    expect(b.counts.statements).toBe(0);
+  });
+
+  it('a token with no summary yet: no incidents, no cursor', async () => {
+    await seedToken(env.DB, 1, A, null);
+    await incident(env.DB, 1).run();
+    const { res, body } = await get(`/api/v1/incidents?token=${A.ticker}`);
+    expect(res.status).toBe(200);
+    expect(body.data).toMatchObject({ ticker: 'ADBE', incidents: [], next_cursor: null });
+  });
+
+  it('a cursor works without the token it came from', async () => {
+    await seedBoth();
+    const one = (await get(`/api/v1/incidents?token=${A.ticker}&limit=2`)).body.data;
+    const { res, body } = await get(`/api/v1/incidents?limit=10&cursor=${one.next_cursor}`);
+    expect(res.status).toBe(200);
+    expect(body.data.incidents.map((r: any) => r.ticker)).toEqual(['ADBE', 'TSLA', 'TSLA']);
   });
 });

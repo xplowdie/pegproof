@@ -928,10 +928,10 @@ export function renderUnknownToken(param: string, suggestions: readonly string[]
   const body = notInRegistry
     ? `<h1>Not in the registry</h1>
 <p><code class="addr-cmp">${escapeHtml(param.toLowerCase())}</code> is not one of Robinhood&#39;s ${REGISTRY.length} Stock Tokens in the pegproof registry, and it is not in pegproof&#39;s list of known look-alikes. That says nothing else about the contract.</p>
-<p>Check another address on the <a href="/#check">home page</a>, or see <a href="/robinhood#all-tokens">all ${REGISTRY.length} tokens</a> on Robinhood&#39;s page.</p>`
+<p>Check another address on the <a href="/#check">home page</a>, or see <a href="/robinhood/tokens">all ${REGISTRY.length} of Robinhood&#39;s tokens</a>.</p>`
     : `<h1>Token not found</h1>
 <p>No tracked token has the ticker or address &quot;${escapeHtml(param)}&quot;.</p>
 ${did}
-<p>Search by ticker or contract address above, or see <a href="/robinhood#all-tokens">all ${REGISTRY.length} tokens</a> on Robinhood&#39;s page.</p>`;
+<p>Search by ticker or contract address above, or see <a href="/robinhood/tokens">all ${REGISTRY.length} of Robinhood&#39;s tokens</a>.</p>`;
   return renderLayout('pegproof — unknown token', body, {});
 }

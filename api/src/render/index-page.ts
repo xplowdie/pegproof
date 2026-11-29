@@ -3,11 +3,11 @@
  * the movers, then every token. Rendered from the public_site_snapshot row plus readHomeExtras;
  * token names come from the registry bundle (D1 has no name column), links use the ticker.
  */
-import { fold } from './fold.js';
 import type { HomeExtras, SiteAggregatesJson, SiteHistoryJson, SiteSnapshot, SiteSnapshotToken, TokenFiguresJson } from '../reads.js';
 import { DEGRADED_SNAPSHOT_AGE_MS, NO_HOME_EXTRAS } from '../reads.js';
 import { entryForAddress } from '../resolve.js';
 import { renderLayout, escapeHtml, formatUtc, tokenHref } from './layout.js';
+import { issuerContents } from './issuer-answers.js';
 import { chartDataIsland, renderLineChart, renderSparkline, toIsland } from './chart.js';
 import { renderTile, renderTiles } from './components.js';
 import {
@@ -199,7 +199,8 @@ function renderMoverLists(variant: string, moves: readonly Move[], mode: MoverMo
  * pre-rendered variants (by %, by % among priced tokens, by value moved). Two radios and a
  * checkbox placed before the lists pick the variant with `:checked ~` rules, so the switch works
  * without JavaScript; the default is by %, all tokens. */
-export function renderHomeMovers(tokens: readonly SiteSnapshotToken[]): string {
+/** `all` is where every token's row is: the table below, or /robinhood/tokens when the page shows only the largest. */
+export function renderHomeMovers(tokens: readonly SiteSnapshotToken[], all: 'below' | 'page' = 'below'): string {
   const head = (controls: string) =>
     `<div class="card-head"><div><p class="label">Last 7 days</p><h2>Who grew, who shrank</h2></div>${controls}</div>`;
   const moves = movesOf(tokens);
@@ -217,7 +218,7 @@ ${renderDistribution(moves, tokens)}
 ${renderMoverLists('pct-all', moves, 'pct')}
 ${renderMoverLists('pct-priced', moves.filter((m) => m.usd !== null), 'pct')}
 ${renderMoverLists('usd', moves, 'usd')}
-<p class="mv-foot"><span class="mv-note mv-note-pct-all">Largest relative moves; tokens with little supply can swing far.</span><span class="mv-note mv-note-pct-priced">Largest relative moves among priced tokens.</span><span class="mv-note mv-note-usd">Estimated dollars minted or burned over 7 days, priced tokens only.</span> <a href="#all-tokens">See all ${tokens.length} in the table below</a></p>
+<p class="mv-foot"><span class="mv-note mv-note-pct-all">Largest relative moves; tokens with little supply can swing far.</span><span class="mv-note mv-note-pct-priced">Largest relative moves among priced tokens.</span><span class="mv-note mv-note-usd">Estimated dollars minted or burned over 7 days, priced tokens only.</span> ${all === 'below' ? `<a href="#all-tokens">See all ${tokens.length} in the table below</a>` : `<a href="/robinhood/tokens">See all ${tokens.length} in the full table</a>`}</p>
 </section>`;
 }
 
@@ -436,18 +437,43 @@ function renderTokensTable(tokens: readonly SiteSnapshotToken[], extras: HomeExt
 <div class="card-head"><div><p class="label">${n} tokens on Robinhood Chain</p><h2>All tokens</h2></div><div class="range"><label for="tv-table" class="seg-btn">Table</label><label for="tv-heat" class="seg-btn">Heatmap</label></div></div>
 <div class="tv-panel tv-table">
 <div class="toolbar"><label class="sr" for="token-filter">Filter tokens</label><input id="token-filter" type="search" placeholder="Filter by ticker or name" hidden>${renderChips(tokens, now)}</div>
-<div class="table-scroll"><table id="tokens"><thead><tr>
-${sortHead('ticker')}<th class="col-name">Name</th>${sortHead('shares')}${sortHead('usd')}${sortHead('change')}<th class="col-spark">30 days</th><th class="col-note">Note</th><th class="col-more"><span class="sr">Details</span></th>
-</tr></thead><tbody>
-${tokens.map((t, i) => renderRow(t, i, extras, now)).join('\n')}
-</tbody></table></div>
+${tokensTable(tokens, extras, now, sortHead)}
 <p class="tk-foot"><span id="tokens-shown">Showing ${n} of ${n}, sorted by value estimate</span> <span class="tk-act"><button type="button" class="btn" id="tokens-more" hidden>Show all</button> <a href="/tokens.csv">Download CSV</a></span></p>
 </div>
 ${renderHeatmap(tokens)}
 </section>`;
 }
 
-/** The eight largest by value estimate, linked to their pages (the full table is folded below). */
+/** The table's rows, under headers made by `head` (sortable buttons, or plain labels where no script sorts them). */
+function tokensTable(tokens: readonly SiteSnapshotToken[], extras: HomeExtras, now: Date, head: (key: string) => string): string {
+  return `<div class="table-scroll"><table id="tokens"><thead><tr>
+${head('ticker')}<th class="col-name">Name</th>${head('shares')}${head('usd')}${head('change')}<th class="col-spark">30 days</th><th class="col-note">Note</th><th class="col-more"><span class="sr">Details</span></th>
+</tr></thead><tbody>
+${tokens.map((t, i) => renderRow(t, i, extras, now)).join('\n')}
+</tbody></table></div>`;
+}
+
+/** How many rows /robinhood's table shows; every token is at /robinhood/tokens. */
+export const TOP_TOKENS = 20;
+
+function plainHead(key: string): string {
+  const h = SORT_HEADS.find((x) => x.key === key)!;
+  return `<th${h.cls ? ` class="${h.cls}"` : ''}>${escapeHtml(h.label)}</th>`;
+}
+
+/** /robinhood's table: the largest by value estimate, then a link to every token. With no more
+ * tokens than that it is the whole table, filter and heatmap included. */
+function renderTopTokens(sorted: readonly SiteSnapshotToken[], extras: HomeExtras, now: Date): string {
+  const total = sorted.length;
+  if (total <= TOP_TOKENS) return renderTokensTable(sorted, extras, now);
+  return `<section class="card all-tokens" id="all-tokens">
+<div class="card-head"><div><p class="label">The ${TOP_TOKENS} largest of ${total} tokens on Robinhood Chain</p><h2>Largest tokens</h2></div></div>
+${tokensTable(sorted.slice(0, TOP_TOKENS), extras, now, plainHead)}
+<p class="tk-foot"><span>Showing ${TOP_TOKENS} of ${total}, sorted by value estimate</span> <span class="tk-act"><a href="/robinhood/tokens">All ${total} tokens: value, shares, 7 days</a> <a href="/tokens.csv">Download CSV</a></span></p>
+</section>`;
+}
+
+/** The eight largest by value estimate, linked to their pages, next to the address check. */
 function renderLargest(sorted: readonly SiteSnapshotToken[]): string {
   const priced = sorted.filter((t) => t.figures?.usd).slice(0, 8);
   if (priced.length === 0) return '';
@@ -494,6 +520,7 @@ export function renderIndexPage(
   const sentence = snapshot.sentence ?? 'Not enough history yet to compare supply week over week.';
   const sorted = sortTokens(snapshot.tokens);
   const cite = renderHomeCite(extras.latestWeek, origin);
+  const cut = sorted.length > TOP_TOKENS;
   const body = [
     banner,
     parts.head,
@@ -501,23 +528,37 @@ export function renderIndexPage(
     `<p class="lead">${escapeHtml(sentence)}</p>`,
     renderHomeTiles(snapshot, now, stale),
     renderReadAtLine(snapshot.as_of_block, snapshot.as_of_time, now),
-    parts.control,
-    parts.events,
     `<section id="its-tokens" aria-labelledby="its-tokens-h"><h2 id="its-tokens-h">Its tokens</h2>
 ${renderAddressCheck()}
-<p class="muted small">pegproof also reads Coinbase&#39;s stock tokens on Base. <a href="/coinbase">What is checked there</a></p>
 ${renderLargest(sorted)}
 </section>`,
-    fold('total-value', 'Total value estimate', `<section class="card">${renderTotalValue(snapshot, extras)}</section>`),
-    fold('movers', 'Who grew, who shrank this week', renderHomeMovers(snapshot.tokens)),
-    fold('all-tokens', `All ${sorted.length} tokens: value, shares, 7 days`, renderTokensTable(sorted, extras, now)),
-    cite ? fold('cite', 'Cite this page', cite) : '',
+    parts.control,
+    `<section class="card" id="total-value">${renderTotalValue(snapshot, extras)}</section>`,
+    renderHomeMovers(snapshot.tokens, cut ? 'page' : 'below'),
+    renderTopTokens(sorted, extras, now),
+    parts.events,
+    cite ? `<div id="cite">${cite}</div>` : '',
   ]
     .filter(Boolean)
     .join('\n');
   return renderLayout('pegproof — tokenized stock supply on Robinhood Chain', body, {
     asOf: { block: snapshot.as_of_block, time: snapshot.as_of_time },
     charts: true,
+    tableTools: !cut,
+    contents: issuerContents(body),
+    phoneContents: false,
+  });
+}
+
+/** /robinhood/tokens: every token's row, filter, sort and heatmap, the table /robinhood cuts to its largest. */
+export function renderTokensPage(snapshot: SiteSnapshot, now: Date, extras: HomeExtras): string {
+  const sorted = sortTokens(snapshot.tokens);
+  const body = `<h1>Robinhood&#39;s tokens</h1>
+<p class="lead">Every Stock Token on Robinhood Chain with its shares, value estimate and last 7 days. Who controls them and what happened is on <a href="/robinhood">Robinhood&#39;s page</a>.</p>
+${renderReadAtLine(snapshot.as_of_block, snapshot.as_of_time, now)}
+${renderTokensTable(sorted, extras, now)}`;
+  return renderLayout('pegproof — Robinhood’s tokens', body, {
+    asOf: { block: snapshot.as_of_block, time: snapshot.as_of_time },
     tableTools: true,
   });
 }

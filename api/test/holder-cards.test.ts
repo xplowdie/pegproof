@@ -19,7 +19,7 @@ describe('renderHolderCards', () => {
     expect((html.match(/<li class="hcard/g) ?? []).length).toBe(5);
     const first = html.slice(html.indexOf('<li class="hcard'), html.indexOf('</li>', html.indexOf('<li class="hcard')));
     expect(first).toContain('<li class="hcard hcard-multi">');
-    expect(first).toContain('<p class="hcard-t">One key holds three powers</p>');
+    expect(first).toContain('<p class="hcard-t">One key</p>');
     expect([...first.matchAll(/<span class="hchip ct-([a-z]+)">([^<]+)<\/span>/g)].map((m) => [m[1], m[2]])).toEqual([['onekey', 'Who mints'], ['onekey', 'Code change'], ['onekey', 'Freeze']]);
     expect(first).toContain(`<a href="https://basescan.org/address/${admin}">${admin.slice(0, 6)}…${admin.slice(-4)}</a>`);
     expect(first).toContain('Base');
@@ -32,7 +32,10 @@ describe('renderHolderCards', () => {
     const five = html.slice(html.indexOf('Five single keys'), html.indexOf('</li>\n<li', html.indexOf('Five single keys')));
     expect(five).toContain('<details><summary>5 addresses</summary>');
     expect((five.match(/robinhoodchain\.blockscout\.com\/address\//g) ?? []).length).toBe(5);
-    expect(html).toContain('contract, code replaceable by');
+    // The title says who can replace the contract's code; its line does not say it again.
+    const contract = html.slice(html.indexOf('<li class="hcard'), html.indexOf('</li>', html.indexOf('<li class="hcard')));
+    expect(contract).toContain('<p class="hcard-t">A contract whose code one key can replace</p>');
+    expect(contract).not.toContain('code replaceable by');
   });
 
   it('nothing read: one line', () => {

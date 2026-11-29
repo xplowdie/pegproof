@@ -1,16 +1,23 @@
 /**
  * The free tools. check_address is GET /v1/address/{address} as a tool (1 D1 read). find_token turns
- * a ticker or a company name into the tokens pegproof knows, from memory (0 D1): Robinhood's
- * registry first, then the tokens other issuers list on the same chain. list_address_issuers is
+ * a ticker or a company name into the tokens of the five issuers pegproof compares, from memory and,
+ * while B20_PUBLIC is on, Coinbase's list in the B20 summary (+1 on the B20 database). list_address_issuers is
  * GET /v1/lookup/{address} as a tool: every issuer list that includes an address, on every chain read
  * (0 D1; +1 on the B20 database for Coinbase's list when B20_PUBLIC is on).
  */
 import { stockKey } from '../../../registry/src/stock-key.js';
-import { ADDRESS_PARAM, INVALID_ADDRESS, ROBINHOOD_CHAIN_ID, addressAnswer } from '../address.js';
-import { lookupWithCoinbase } from '../lookup.js';
+import { ADDRESS_PARAM, INVALID_ADDRESS, addressAnswer } from '../address.js';
+import { ISSUER_NAMES, lookupWithCoinbase } from '../lookup.js';
+import { readB20 } from '../b20-read.js';
+import { withCoinbaseIndex } from '../comparison.js';
+import { listedByAddress, listedTokens } from '../issuer-lists.js';
+import { ISSUER_IDS } from '../pill-types.js';
+import { coinbaseStockKey } from '../pills/coinbase.js';
+import { CHAIN_NAMES } from '../render/token-page.js';
+import { stockIndex, type Stock } from '../stocks.js';
 import { readListCheckFreshness } from '../reads.js';
-import { impostorsOf } from '../resolve.js';
-import { OTHER_ISSUER_TOKENS, REGISTRY } from '../registry.gen.js';
+import { entryForAddress, impostorsOf } from '../resolve.js';
+import { REGISTRY } from '../registry.gen.js';
 import { errorResult, jsonResult, type ToolDef } from './protocol.js';
 
 export interface FindTokenMatch {
@@ -20,16 +27,18 @@ export interface FindTokenMatch {
   underlying: string | null;
   name: string;
   address: string;
-  chain_id: typeof ROBINHOOD_CHAIN_ID;
+  chain_id: number;
+  chain: string;
   supply_checked: boolean;
   look_alikes: { address: string; name: string }[];
 }
 
 const MAX_MATCHES = 10;
 
-/** Said once per answer that holds another issuer's token. */
+/** Said once per answer that holds a token whose supply pegproof does not check. */
 export const OTHER_ISSUER_NOTE =
-  "a match whose issuer is not robinhood comes from that issuer's own published contract list, of which pegproof keeps a dated copy checked on-chain; pegproof does not check that token's supply.";
+  "supply_checked is true where pegproof checks the token's supply against its mint and burn history: Robinhood's tokens, and Coinbase's from the list Coinbase publishes, read daily. The other matches come from Ondo's and xStocks' published lists (a dated copy, checked on-chain) and from bStocks tokens found on chain; pegproof does not check their supply.";
+
 const QUERY_MAX = 64;
 
 /** The company part of a listed name: "NVIDIA • Robinhood Token" → "NVIDIA", "NVIDIA (Ondo Tokenized)" →
@@ -40,53 +49,89 @@ function companyOf(name: string): string {
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function namesWord(company: string, query: string): boolean {
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(query)}(?![\\p{L}\\p{N}])`, 'iu').test(company);
+/** Whether a company name has the query as a whole word; the pattern is built once per query. */
+function wordIn(query: string): (company: string) => boolean {
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(query)}(?![\\p{L}\\p{N}])`, 'iu');
+  return (company) => re.test(company);
 }
 
-/** Case-insensitive: the stocks the query names at any issuer (equal to a ticker, or another issuer's
- * underlying, or a whole word of the company name), then every token of those stocks, so a name one
- * issuer uses finds the others' token too ("SpaceX" is Ondo's name, Robinhood's is "Space Exploration
- * Technologies Corp."); another issuer's own ticker (NVDAon) finds that token alone. A Robinhood Stock
- * Token's ticker is the stock's. Robinhood's tokens first, then
- * other issuers'; every match (find_token cuts the list). */
-export function findTokens(query: string): FindTokenMatch[] {
-  const q = query.trim().toLowerCase();
+/** Built once per isolate: every static company name (Robinhood's registry, the issuers' lists, the stock
+ * index) with the stock it names, and the stocks each other issuer's own symbol (NVDAon) names. */
+let statics: { names: { company: string; key: string }[]; ownSymbols: Map<string, Set<string>> } | null = null;
+function staticLookups(): NonNullable<typeof statics> {
+  if (statics) return statics;
+  const names = [
+    ...REGISTRY.map((e) => ({ company: companyOf(e.name), key: stockKey(e.ticker) })),
+    ...listedTokens().flatMap((t) => (t.underlying ? [{ company: companyOf(t.name), key: stockKey(t.underlying) }] : [])),
+    ...[...stockIndex().values()].map((s) => ({ company: companyOf(s.name), key: s.key })),
+  ];
+  const ownSymbols = new Map<string, Set<string>>();
+  for (const s of stockIndex().values())
+    for (const t of s.tokens) if (t.issuer !== 'robinhood') ownSymbols.set(stockKey(t.symbol), (ownSymbols.get(stockKey(t.symbol)) ?? new Set()).add(s.key));
+  return (statics = { names, ownSymbols });
+}
+
+/** Case-insensitive: the stocks the query names at any issuer (equal to a stock's ticker, or a whole word
+ * of a company name as any issuer writes it), then every token of those stocks at every issuer and
+ * chain, so a name one issuer uses finds the others' token too ("SpaceX" is Ondo's name, Robinhood's is
+ * "Space Exploration Technologies Corp."); an issuer's own symbol (NVDAon, CAKEc) also finds that token
+ * alone. One match per token and chain, by ISSUER_IDS (Robinhood and Coinbase, whose supply pegproof checks, first), then the stocks' order, then chain; every
+ * match (find_token cuts the list). `index` carries Coinbase's tokens while B20 is on. */
+export function findTokens(
+  query: string,
+  index: ReadonlyMap<string, Stock>,
+  coinbase: readonly { symbol: string; name: string; address: string }[] = [],
+  limit = Infinity
+): { matches: FindTokenMatch[]; total: number } {
   const key = stockKey(query);
-  const stocks = new Set([
-    ...REGISTRY.filter((e) => stockKey(e.ticker) === key || namesWord(companyOf(e.name), q)).map((e) => stockKey(e.ticker)),
-    ...OTHER_ISSUER_TOKENS.filter((t) => stockKey(t.underlying) === key || namesWord(companyOf(t.name), q)).map((t) => stockKey(t.underlying)),
-  ]);
-  const robinhood = REGISTRY.filter((e) => stocks.has(stockKey(e.ticker))).map(
-    (e): FindTokenMatch => ({
-      issuer: 'robinhood',
-      issuer_name: 'Robinhood',
-      ticker: e.ticker,
-      underlying: e.ticker,
-      name: e.name,
-      address: e.address,
-      chain_id: ROBINHOOD_CHAIN_ID,
-      supply_checked: true,
-      look_alikes: impostorsOf(e.address)
-        .filter((i) => i.classification === 'impostor')
-        .map((i) => ({ address: i.address, name: i.name })),
-    })
-  );
-  // Another issuer's own ticker (NVDAon) names that one token, not the stock: it is matched alone.
-  const others = OTHER_ISSUER_TOKENS.filter((t) => stockKey(t.ticker) === key || stocks.has(stockKey(t.underlying))).map(
-    (t): FindTokenMatch => ({
-      issuer: t.issuer,
-      issuer_name: t.issuer_name,
-      ticker: t.ticker,
-      underlying: t.underlying,
-      name: t.name,
-      address: t.address,
-      chain_id: ROBINHOOD_CHAIN_ID,
-      supply_checked: false,
-      look_alikes: [],
-    })
-  );
-  return [...robinhood, ...others];
+  const word = wordIn(query.trim().toLowerCase());
+  const { names, ownSymbols } = staticLookups();
+  const keys = new Set<string>();
+  // A ticker names its stock alone: "NVDA" is also a word in leveraged funds' names (NVDLx).
+  if (index.has(key)) keys.add(key);
+  else {
+    for (const n of names) if (word(n.company)) keys.add(n.key);
+    for (const t of coinbase) if (word(companyOf(t.name))) keys.add(coinbaseStockKey(t.symbol));
+  }
+  // Another issuer's own symbol names that token, not its stock.
+  const own = new Set(ownSymbols.get(key));
+  for (const t of coinbase) if (stockKey(t.symbol) === key) own.add(coinbaseStockKey(t.symbol));
+
+  const rows: { stock: Stock; token: Stock['tokens'][number]; chain_id: number; o: number }[] = [];
+  let order = 0;
+  for (const s of index.values()) {
+    const whole = keys.has(s.key);
+    if (!whole && !own.has(s.key)) continue;
+    for (const t of s.tokens) {
+      if (!t.address || !(whole || (t.issuer !== 'robinhood' && stockKey(t.symbol) === key))) continue;
+      const o = order++;
+      for (const chain_id of [...t.chain_ids].sort((a, b) => a - b)) rows.push({ stock: s, token: t, chain_id, o });
+    }
+  }
+  rows.sort((a, b) => ISSUER_IDS.indexOf(a.token.issuer) - ISSUER_IDS.indexOf(b.token.issuer) || a.o - b.o || a.chain_id - b.chain_id);
+
+  const coinbaseName = new Map(coinbase.map((t) => [t.address.toLowerCase(), t.name]));
+  const nameOf = (s: Stock, t: Stock['tokens'][number]): string =>
+    (t.issuer === 'robinhood' ? entryForAddress(t.address!)?.name : t.issuer === 'coinbase' ? coinbaseName.get(t.address!) : listedByAddress(t.address!)?.name) ?? s.name;
+  // Names and look-alikes only for the matches returned.
+  const matches = rows.slice(0, limit).map(({ stock, token, chain_id }): FindTokenMatch => ({
+    issuer: token.issuer,
+    issuer_name: ISSUER_NAMES[token.issuer],
+    ticker: token.symbol,
+    underlying: stock.ticker,
+    name: nameOf(stock, token),
+    address: token.address!,
+    chain_id,
+    chain: CHAIN_NAMES[chain_id] ?? `chain ${chain_id}`,
+    supply_checked: token.issuer === 'robinhood' || token.issuer === 'coinbase',
+    look_alikes:
+      token.issuer === 'robinhood'
+        ? impostorsOf(token.address!)
+            .filter((i) => i.classification === 'impostor')
+            .map((i) => ({ address: i.address, name: i.name }))
+        : [],
+  }));
+  return { matches, total: rows.length };
 }
 
 export const checkAddressTool: ToolDef = {
@@ -131,7 +176,7 @@ export const findTokenTool: ToolDef = {
   name: 'find_token',
   title: 'Find a stock token by ticker or name',
   description:
-    "Find the contract address of a stock token on Robinhood Chain by ticker or company name, before an agent buys it. Free. Use it when you have a name, not an address; to check an address you already have, use check_address. Returns Robinhood's tokens with the look-alikes pegproof knows of, then other issuers' listed tokens (pegproof does not check their supply). At most 10 matches: total counts them all and truncated says when the list was cut.",
+    "Find a stock token's contract address by ticker or company name, at the five issuers pegproof compares. Free. Use it when you have a name, not an address; to check an address you already have, use check_address (Robinhood Chain) or list_address_issuers (every chain). One match per token and chain: Robinhood's on Robinhood Chain first, with the look-alikes pegproof knows of, then Coinbase's on Base, then Ondo's, xStocks' and bStocks' on Ethereum, BNB Chain and Robinhood Chain. supply_checked says whose supply pegproof checks. At most 10 matches: total counts them all and truncated says when the list was cut.",
   inputSchema: {
     type: 'object',
     properties: { query: { type: 'string', minLength: 1, maxLength: QUERY_MAX, description: 'A ticker (NVDA) or a company name (Nvidia).' } },
@@ -139,12 +184,12 @@ export const findTokenTool: ToolDef = {
     additionalProperties: false,
   },
   paid: false,
-  async run(args) {
+  async run(args, { env }) {
     const query = typeof args.query === 'string' ? args.query.trim() : '';
     if (query === '' || query.length > QUERY_MAX) return errorResult(`query must be a ticker or a company name of 1-${QUERY_MAX} characters.`, 'invalid_input');
-    const all = findTokens(query);
-    const matches = all.slice(0, MAX_MATCHES);
+    const b20 = await readB20(env);
+    const { matches, total } = findTokens(query, withCoinbaseIndex(stockIndex(), b20), b20?.summary?.tokens ?? [], MAX_MATCHES);
     const note = matches.some((m) => !m.supply_checked) ? { note: OTHER_ISSUER_NOTE } : {};
-    return jsonResult({ query, matches, total: all.length, truncated: all.length > MAX_MATCHES, ...note }, 'free');
+    return jsonResult({ query, matches, total, truncated: total > MAX_MATCHES, ...note }, 'free');
   },
 };

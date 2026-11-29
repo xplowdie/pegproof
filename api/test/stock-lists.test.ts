@@ -82,10 +82,10 @@ describe('listsTable', () => {
 
 describe('a Coinbase token with no stock in the index', () => {
   const withZz = { ...B20_ON, summary: { ...B20_ON.summary!, tokens: [...B20_ON.summary!.tokens, { address: '0xB3' + '0'.repeat(38), symbol: 'ZZQQc', name: 'Zz Qq Inc.', isin: null }] } } as unknown as B20View;
-  it('is a row, but not linked: no stock page exists for it', () => {
+  // Its page is served from B20's summary (withCoinbaseIndex), so its row links it like any other.
+  it('is a row, linked to the page B20 gives it', () => {
     const t = listsTable(INDEX, withZz);
-    expect(t.rows.find((r) => r.key === 'ZZQQ')).toMatchObject({ linked: false, name: 'Zz Qq Inc.' });
-    expect(t.rows.find((r) => r.key === 'TSLA')!.linked).toBe(true);
+    expect(t.rows.find((r) => r.key === 'ZZQQ')).toMatchObject({ key: 'ZZQQ', name: 'Zz Qq Inc.' });
   });
 });
 

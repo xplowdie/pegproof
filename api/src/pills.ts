@@ -21,6 +21,8 @@ export interface PillItem {
   source: string | null;
   /** The same in plain words, without the issuer's name (the home's "This week"; events.ts plainOfItem). */
   plain?: string;
+  /** The day it happened, when the item has one (a multiplier change): /events dates an item without `since` by it, not by the read. */
+  day?: string;
 }
 
 /** What the pill is as of: a monitor's cursor, a list check day, or facts read on a day. */

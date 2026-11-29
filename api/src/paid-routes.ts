@@ -6,7 +6,7 @@
  */
 import { Hono, type MiddlewareHandler } from 'hono';
 import type { Env } from './env.js';
-import { buildEnvelope, summaryFields, errorJson, encodeCursor, decodeCursor, weakestLedger, type Envelope } from './envelope.js';
+import { buildEnvelope, summaryFields, errorJson, encodeCursor, decodeCursor, decodeIdCursor, encodeIdCursor, weakestLedger, type Envelope } from './envelope.js';
 import {
   readTokenSummary,
   readEventsPage,
@@ -14,6 +14,7 @@ import {
   readLedgerCoverages,
   historyOf,
   isIncidentScope,
+  type IncidentRow,
   type IncidentScope,
   readSnapshotAtOrBefore,
   queryLimit,
@@ -126,11 +127,16 @@ function resolveOrRespond(
 
 /** `?cursor=`: null for the first page (absent or empty), the decoded keyset, or the 400 for a
  * malformed one. */
-function parseCursor(url: URL): { block: number; logIndex: number } | null | Response {
+function parseCursorWith<T>(url: URL, decode: (raw: string) => T | null): T | null | Response {
   const cursorParam = url.searchParams.get('cursor');
   if (cursorParam === null || cursorParam === '') return null;
-  return decodeCursor(cursorParam) ?? errorJson(`Invalid cursor: "${cursorParam}".`, 400);
+  return decode(cursorParam) ?? errorJson(`Invalid cursor: "${cursorParam}".`, 400);
 }
+const parseCursor = (url: URL) => parseCursorWith(url, decodeCursor);
+const parseIdCursor = (url: URL) => parseCursorWith(url, decodeIdCursor);
+
+/** `?token=`: absent or empty is every token. */
+const tokenParamOf = (url: URL): string | null => url.searchParams.get('token') || null;
 
 /** `?type=`: integrity by default; an unknown type is a 400, never replaced by the default (a caller
  * charged for the default instead of what they asked for is worse off than with an error). */
@@ -149,17 +155,12 @@ function parseBlock(url: URL): number | Response {
   return Number.isSafeInteger(maxBlock) ? maxBlock : errorJson(`Invalid block: "${blockParam}".`, 400);
 }
 
-const eventsImpostor = (param: string, impostor: ImpostorEntry) =>
-  errorJson(
-    `"${param}" is a known impostor with no event ledger tracked by this project. Its classification is available at GET /api/v1/token/${impostor.address}.`,
-    404
-  );
-
-const snapshotImpostor = (param: string, impostor: ImpostorEntry) =>
-  errorJson(
-    `"${param}" is a known impostor with no balance history tracked by this project. Its classification is available at GET /api/v1/token/${impostor.address}.`,
-    404
-  );
+/** The 404 a token route gives a known impostor: it has no `what` here, and its classification is one call away. */
+const impostorRefusal = (what: string) => (param: string, impostor: ImpostorEntry) =>
+  errorJson(`"${param}" is a known impostor with no ${what} tracked by this project. Its classification is available at GET /api/v1/token/${impostor.address}.`, 404);
+const eventsImpostor = impostorRefusal('event ledger');
+const incidentsImpostor = impostorRefusal('incidents');
+const snapshotImpostor = impostorRefusal('balance history');
 
 /** The refusal a paid route answers before any D1 read, or null when the input would be served
  * (an ambiguous ticker's candidates and /token's impostor answer are served, and billed). The MCP
@@ -177,8 +178,13 @@ export function eventsInputError(param: string, url: URL, entries: readonly Regi
   return refused(parseCursor(url)) ?? refused(resolveOrRespond(param, entries, (impostor) => eventsImpostor(param, impostor)));
 }
 
-export function incidentsInputError(url: URL): Response | null {
-  return refused(parseIncidentScope(url));
+export function incidentsInputError(url: URL, entries: readonly RegistryEntry[] = REGISTRY): Response | null {
+  const token = tokenParamOf(url);
+  return (
+    refused(parseIncidentScope(url)) ??
+    refused(parseIdCursor(url)) ??
+    (token === null ? null : refused(resolveOrRespond(token, entries, (impostor) => incidentsImpostor(token, impostor))))
+  );
 }
 
 export function snapshotInputError(param: string, url: URL, entries: readonly RegistryEntry[] = REGISTRY): Response | null {
@@ -287,15 +293,17 @@ export function __resetLedgerCacheForTest(): void {
  * does (`state_as_of_*` null: they date one token's balance); with no token summarised yet it keeps
  * the nothing-known defaults. Budget: 1 D1 statement (2 when the envelope's minute is up); a 100-row page
  * measured 150 rows_read with half the incidents tied to a token, plus one row per token for the envelope. */
-export async function incidentsRoute(env: Env, url: URL): Promise<Response> {
+export async function incidentsRoute(env: Env, url: URL, entries: readonly RegistryEntry[] = REGISTRY): Promise<Response> {
   const limit = queryLimit(url, DEFAULT_INCIDENTS_LIMIT, INCIDENTS_PAGE_MAX);
   // `limit` is clamped, but an unknown `type` is rejected: a caller charged for the default instead
   // of what they asked for is worse off than with an error, and 400s are never charged.
   const scope = parseIncidentScope(url);
   if (scope instanceof Response) return scope;
-  const [rows, ledger] = await Promise.all([readIncidents(env.DB, limit, scope), incidentsLedger(env.DB)]);
-
-  return jsonEnvelope({
+  const cursor = parseIdCursor(url);
+  if (cursor instanceof Response) return cursor;
+  const beforeId = cursor ?? undefined;
+  // Only a full page can have a next one.
+  const page = (rows: IncidentRow[]) => ({
     incidents: rows.map((r) => ({
       opened_at: r.opened_at,
       type: r.type,
@@ -305,7 +313,22 @@ export async function incidentsRoute(env: Env, url: URL): Promise<Response> {
       ticker: r.ticker,
       address: r.address,
     })),
-  }, ledger);
+    next_cursor: rows.length === limit ? encodeIdCursor(rows[rows.length - 1]!.id) : null,
+  });
+
+  const token = tokenParamOf(url);
+  if (token !== null) {
+    const entry = resolveOrRespond(token, entries, (impostor) => incidentsImpostor(token, impostor));
+    if (entry instanceof Response) return entry;
+    // One token's incidents are described by that token's own figures, as on its other routes.
+    const summary = await readTokenSummary(env.DB, entry.address);
+    if (!summary) return jsonEnvelope({ ticker: entry.ticker, address: entry.address, incidents: [], next_cursor: null });
+    const rows = await readIncidents(env.DB, limit, scope, { tokenId: summary.token_id, beforeId });
+    return jsonEnvelope({ ticker: summary.ticker, address: summary.address, ...page(rows) }, summaryFields(summary));
+  }
+
+  const [rows, ledger] = await Promise.all([readIncidents(env.DB, limit, scope, { beforeId }), incidentsLedger(env.DB)]);
+  return jsonEnvelope(page(rows), ledger);
 }
 
 /** `GET /api/v1/snapshot/{...}?block=N`: the newest finalized balance snapshot at or before block N.

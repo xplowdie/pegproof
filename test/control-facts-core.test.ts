@@ -18,7 +18,9 @@ import {
   roleEventOf,
   roleHolders,
   slotAddress,
+  policiesInUse,
 } from '../scripts/control-facts-core.js';
+import { POLICY_SCOPE_NAMES } from '../b20/src/core/abi.js';
 
 const A = '0x' + 'a'.repeat(40);
 const B = '0x' + 'b'.repeat(40);
@@ -169,5 +171,23 @@ describe('control reads, the pure part', () => {
   it('fix pass: a multicall answers every call, or the pass stops and says how many did not', () => {
     expect(allAnswered('bStocks symbol', [{ status: 'success', result: 'TSLAB' }, { status: 'success', result: 'NVDAB' }])).toEqual(['TSLAB', 'NVDAB']);
     expect(() => allAnswered('bStocks symbol', [{ status: 'success', result: 'TSLAB' }, { status: 'failure' }])).toThrow(/bStocks symbol: 1 of 2 calls did not answer/);
+  });
+});
+
+describe('the policies Coinbase\'s tokens check', () => {
+  it('the six policy scopes by their keccak ids', () => {
+    expect(Object.keys(POLICY_SCOPE_NAMES)).toHaveLength(6);
+    expect(POLICY_SCOPE_NAMES['0xb81736c875ab819dd97f59f2a6542cfb731ad52b4ae15a6f24df2fb02b0327f5']).toBe('TRANSFER_SENDER_POLICY');
+    expect(POLICY_SCOPE_NAMES['0xedb5da348cfb67af08746d3afd1be81034b50d5c8576f31aff688f39dfd540ed']).toBe('SEIZE_EXEMPT_POLICY');
+  });
+
+  it('policies in use: the latest PolicyUpdated per token and scope wins', () => {
+    const S = '0xb81736c875ab819dd97f59f2a6542cfb731ad52b4ae15a6f24df2fb02b0327f5';
+    const inUse = policiesInUse([
+      { token: B, scope: S, newPolicyId: '5', block: 1, logIndex: 0 },
+      { token: A, scope: S, newPolicyId: '5', block: 2, logIndex: 0 },
+      { token: A, scope: S, newPolicyId: '129', block: 1, logIndex: 0 },
+    ]);
+    expect([...inUse.get(S)!]).toEqual([['5', [A, B]]]);
   });
 });

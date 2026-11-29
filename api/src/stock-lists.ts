@@ -6,7 +6,7 @@
 import { stockKey } from '../../registry/src/stock-key.js';
 import type { B20View } from './b20-read.js';
 import { ISSUER_LISTS_AS_OF } from './issuer-lists.gen.js';
-import { BASE_CHAIN_ID } from './pills/coinbase.js';
+import { BASE_CHAIN_ID, coinbaseStockKey } from './pills/coinbase.js';
 import { toCsv } from './render/csv.js';
 import { CHAIN_NAMES } from './render/token-page.js';
 import type { Stock } from './stocks.js';
@@ -14,8 +14,8 @@ import type { Stock } from './stocks.js';
 export type ListIssuer = 'robinhood' | 'ondo' | 'xstocks' | 'coinbase';
 export interface ListsColumn { issuer: ListIssuer; name: string; count: number; source: string }
 export interface ListsCell { symbol: string; chain_ids: number[]; addresses: string[] }
-/** `linked` is false for a stock only Coinbase lists: no stock page exists for it, so nothing links to one. */
-export interface ListsRow { key: string; ticker: string; name: string; isin: string | null; linked: boolean; cells: Partial<Record<ListIssuer, ListsCell>> }
+/** Every row links its stock page: a stock only Coinbase lists has one too, from B20's summary. */
+export interface ListsRow { key: string; ticker: string; name: string; isin: string | null; cells: Partial<Record<ListIssuer, ListsCell>> }
 export interface Overlap { id: string; label: string; count: number; issuers: ListIssuer[]; mode: 'any' | 'every' | 'both' | 'only' }
 export interface ListsTable { total: number; columns: ListsColumn[]; rows: ListsRow[]; overlaps: Overlap[]; withoutList: string[] }
 
@@ -35,7 +35,7 @@ export function listsTable(index: ReadonlyMap<string, Stock>, b20: B20View | nul
   const byKey = new Map<string, ListsRow>();
   for (const s of index.values()) {
     if (s.key === '') continue;
-    const row: ListsRow = { key: s.key, ticker: s.ticker, name: s.name, isin: s.isin, linked: true, cells: {} };
+    const row: ListsRow = { key: s.key, ticker: s.ticker, name: s.name, isin: s.isin, cells: {} };
     for (const t of s.tokens) {
       if (!t.address || !(shown as string[]).includes(t.issuer)) continue;
       addToCell(row, t.issuer as ListIssuer, t.symbol, t.chain_ids, t.address);
@@ -43,10 +43,10 @@ export function listsTable(index: ReadonlyMap<string, Stock>, b20: B20View | nul
     if (Object.keys(row.cells).length > 0) byKey.set(s.key, row);
   }
   for (const t of summary?.tokens ?? []) {
-    const key = stockKey(t.symbol.replace(/c$/, ''));
+    const key = coinbaseStockKey(t.symbol);
     if (key === '') continue;
     let row = byKey.get(key);
-    if (!row) byKey.set(key, (row = { key, ticker: key, name: t.name ?? t.symbol, isin: t.isin ?? null, linked: index.has(key), cells: {} }));
+    if (!row) byKey.set(key, (row = { key, ticker: key, name: t.name || t.symbol, isin: t.isin ?? null, cells: {} }));
     addToCell(row, 'coinbase', t.symbol, [BASE_CHAIN_ID], t.address);
   }
   const rows = [...byKey.values()].sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0));

@@ -9,6 +9,7 @@ import type { OpenQuestion } from '../open-questions.js';
 import type { IssuerId, PillName } from '../pill-types.js';
 import type { Pill } from '../pills.js';
 import { escapeHtml, renderLayout } from './layout.js';
+import { issuerContents } from './issuer-answers.js';
 import { PILL_LEGEND_HTML, renderPillStrip } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
 import { fold } from './fold.js';
@@ -42,8 +43,8 @@ function foundOnChain(facts: IssuerFacts): string {
 const B20_VERIFY_REPO = 'https://github.com/xplowdie/b20-verify';
 
 /** The issuer page with the home's blocks (spec 2026-11-27 pages round): `parts` carries the head
- * (the one h1), the control block and the events section (render/issuer-answers.ts); then the issuer's
- * tokens, and the checks, facts and open questions folded. */
+ * (the one h1), the control block and the events section (render/issuer-answers.ts). Its tokens come
+ * first, then control, the checks, facts and open questions folded, and what happened last. */
 export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, parts: { head: string; control: string; events: string }): string {
   const name = ISSUER_NAMES[id];
   const mine = questions.filter((q) => q.issuer === id && q.state !== 'green');
@@ -63,12 +64,11 @@ export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record
     .join('\n');
   const tokens = facts.chains.map((c) => `<li>${chainLine(c)}</li>`).join('');
   const body = `${parts.head}
-${parts.control}
-${parts.events}
 <section id="its-tokens" aria-labelledby="its-tokens-h"><h2 id="its-tokens-h">Its tokens</h2>
 <ul class="tok-chains">${tokens}</ul>
 <p><a href="/compare">Every stock and which issuers list it</a></p>
 </section>
+${parts.control}
 ${fold('checks', 'Checks', `<section aria-label="Checks">
 ${renderPillStrip(pills, chainId)}
 ${PILL_LEGEND_HTML}
@@ -85,6 +85,7 @@ ${foundOnChain(facts)}
 ${fold('questions', `Open questions (${mine.length})`, `<section aria-label="Open questions">
 ${mine.length ? `<ul class="iq-list">${mine.map(renderQuestion).join('\n')}</ul>` : '<p class="muted">None.</p>'}
 </section>`)}
+${parts.events}
 <p class="muted">The comparison with the other issuers is on the <a href="/#issuers">home page</a>.</p>`;
-  return renderLayout(`pegproof — ${name}`, body, {});
+  return renderLayout(`pegproof — ${name}`, body, { contents: issuerContents(body), phoneContents: false });
 }

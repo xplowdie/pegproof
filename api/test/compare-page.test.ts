@@ -172,9 +172,10 @@ describe('renderComparePage with the B20 switch on', () => {
     expect(on).toMatch(/RHC Robinhood Chain, Base\./);
   });
 
-  it('a stock only Coinbase lists is a row without links (no stock page exists for it)', () => {
+  // Its page is served from B20's summary (withCoinbaseIndex), so its row links it like any other.
+  it('a stock only Coinbase lists is a row that links its page', () => {
     const row = on.slice(on.indexOf('<tr data-key="ZZQQ"'), on.indexOf('</tr>', on.indexOf('<tr data-key="ZZQQ"')));
     expect(row).toContain('ZZQQ');
-    expect(row).not.toContain('href="/t/ZZQQ');
+    expect(row).toContain('href="/t/ZZQQ');
   });
 });

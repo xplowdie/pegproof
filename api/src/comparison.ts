@@ -16,7 +16,7 @@ import { ISSUER_NAMES } from './lookup.js';
 import { multiplierEnabled, readMultiplierEvents } from './mult-read.js';
 import type { IssuerId, PillName } from './pill-types.js';
 import type { Pill, PillAsOf, PillEvaluator } from './pills.js';
-import { BASE_CHAIN_ID, coinbasePills, placeholderPills } from './pills/coinbase.js';
+import { BASE_CHAIN_ID, coinbasePills, coinbaseStockKey, placeholderPills } from './pills/coinbase.js';
 import { robinhoodMultiplierVerdicts } from './pills/multiplier.js';
 import { robinhoodPills } from './pills/robinhood.js';
 import { readComparisonData, type ComparisonData } from './reads.js';
@@ -35,10 +35,12 @@ export interface Comparison {
   cb: ReturnType<PillEvaluator>;
 }
 
-/** Budget: 1 statement, +1 on the B20 database when B20_PUBLIC is on, +1 on the multiplier database when MULTIPLIER_PILL is on. */
-export async function readComparison(env: Env, now: Date): Promise<Comparison> {
+/** Budget: 1 statement, +1 on the B20 database when B20_PUBLIC is on (none when the caller passes
+ * `b20Read`, a view it already read for a stock only Coinbase lists), +1 on the multiplier database when
+ * MULTIPLIER_PILL is on. */
+export async function readComparison(env: Env, now: Date, b20Read?: B20View | null): Promise<Comparison> {
   const data = await readComparisonData(env.DB);
-  const b20 = await readB20(env);
+  const b20 = b20Read !== undefined ? b20Read : await readB20(env);
   const mult = robinhoodMultiplierVerdicts(await readMultiplierEvents(env), now);
   return {
     data,
@@ -63,22 +65,30 @@ export function pillsForToken(c: Comparison): (t: StockToken) => Record<PillName
 /** The stock with Coinbase's token for it added, when the B20 switch is on and Coinbase lists one. */
 export function withCoinbase(stock: Stock, b20: B20View | null): Stock {
   if (!b20?.summary) return stock;
+  const has = new Set(stock.tokens.map((t) => t.address));
+  // A stock from the merged index already carries its Coinbase token.
   const extra: StockToken[] = b20.summary.tokens
-    .filter((t) => stockKey(t.symbol.replace(/c$/, '')) === stock.key)
+    .filter((t) => coinbaseStockKey(t.symbol) === stock.key && !has.has(t.address.toLowerCase()))
     .map((t) => ({ issuer: 'coinbase', symbol: t.symbol, chain_ids: [BASE_CHAIN_ID], address: t.address.toLowerCase(), basis: 'published-list', page: null }));
   return extra.length > 0 ? { ...stock, tokens: [...stock.tokens, ...extra] } : stock;
 }
 
 /** withCoinbase over the whole index in one pass: Coinbase's tokens grouped by stock key once, so a
- * request does not compare every stock with every token. The index itself while B20 is off. */
+ * request does not compare every stock with every token; a key only Coinbase lists becomes a stock of
+ * its own, named as Coinbase names it. The index itself while B20 is off. */
 export function withCoinbaseIndex(index: ReadonlyMap<string, Stock>, b20: B20View | null): ReadonlyMap<string, Stock> {
   if (!b20?.summary) return index;
-  const byKey = new Map<string, StockToken[]>();
+  const byKey = new Map<string, { tokens: StockToken[]; name: string; isin: string | null }>();
   for (const t of b20.summary.tokens) {
-    const key = stockKey(t.symbol.replace(/c$/, ''));
-    byKey.set(key, [...(byKey.get(key) ?? []), { issuer: 'coinbase', symbol: t.symbol, chain_ids: [BASE_CHAIN_ID], address: t.address.toLowerCase(), basis: 'published-list', page: null }]);
+    const key = coinbaseStockKey(t.symbol);
+    if (key === '') continue;
+    const g = byKey.get(key) ?? { tokens: [], name: t.name || t.symbol, isin: t.isin ?? null };
+    g.tokens.push({ issuer: 'coinbase', symbol: t.symbol, chain_ids: [BASE_CHAIN_ID], address: t.address.toLowerCase(), basis: 'published-list', page: null });
+    byKey.set(key, g);
   }
-  return new Map([...index].map(([k, s]) => [k, byKey.has(k) ? { ...s, tokens: [...s.tokens, ...byKey.get(k)!] } : s]));
+  const merged = new Map([...index].map(([k, s]) => [k, byKey.has(k) ? { ...s, tokens: [...s.tokens, ...byKey.get(k)!.tokens] } : s]));
+  for (const [key, g] of byKey) if (!merged.has(key)) merged.set(key, { key, ticker: key, name: g.name, isin: g.isin, tokens: g.tokens });
+  return merged;
 }
 
 function chainsOf(issuer: 'ondo' | 'xstocks'): { where: string; count: number } {

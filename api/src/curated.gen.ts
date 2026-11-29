@@ -1277,6 +1277,36 @@ export const CORPORATE_ACTIONS: CorporateActionsFile = {
       "ratio_den": "1",
       "ex_date": "2026-11-20",
       "exchange": "NASDAQ"
+    },
+    {
+      "id": "hii-div-2026-12-11",
+      "underlying": "HII",
+      "sources": [
+        {
+          "url": "https://www.hii.com/news/hii-increases-quarterly-dividend-to-141-per-share",
+          "publisher": "HII, release (2026-10-21): dividend $1.41 per share, record 2026-11-27, payable 2026-12-11",
+          "kind": "primary",
+          "read_on": "2026-11-29"
+        }
+      ],
+      "kind": "cash_dividend",
+      "declared": "2026-10-21",
+      "pay": "2026-12-11"
+    },
+    {
+      "id": "cake-div-2026-11-24",
+      "underlying": "CAKE",
+      "sources": [
+        {
+          "url": "https://s29.q4cdn.com/187116270/files/doc_financials/2026/q3/CAKE-3Q26-Earnings-Release-vFinal.pdf",
+          "publisher": "The Cheesecake Factory Incorporated, third-quarter release (2026-10-27): dividend $0.30 per share, record 2026-11-10, payable 2026-11-24",
+          "kind": "primary",
+          "read_on": "2026-11-29"
+        }
+      ],
+      "kind": "cash_dividend",
+      "declared": "2026-10-27",
+      "pay": "2026-11-24"
     }
   ],
   "reviews": []
@@ -1910,28 +1940,28 @@ export const ISSUER_FACTS: IssuerFacts[] = [
         "sources": [
           {
             "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xb200000000000000000000000d3176ee4af1102d",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://base.blockscout.com/address/0x3f27d252526470a04d6222252e37b84580a4c6e3",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0x3f27d252526470a04d6222252e37b84580a4c6e3",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null
@@ -1964,21 +1994,21 @@ export const ISSUER_FACTS: IssuerFacts[] = [
         "sources": [
           {
             "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://base.blockscout.com/address/0x3f27d252526470a04d6222252e37b84580a4c6e3",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0x3f27d252526470a04d6222252e37b84580a4c6e3",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://docs.base.org/base-chain/specs/upgrades/beryl/b20.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null
@@ -2003,36 +2033,51 @@ export const ISSUER_FACTS: IssuerFacts[] = [
             "kind": "eoa",
             "threshold": null,
             "delay_s": null
+          },
+          {
+            "address": "0xec0f05c174e54fbf0fe16ad930a8afebce612812",
+            "chain_id": 8453,
+            "role": "policy 5 admin (blocklist)",
+            "kind": "eoa",
+            "threshold": null,
+            "delay_s": null
           }
         ],
         "limit": null,
-        "text": "PAUSE_ROLE pauses transfers, mints, burns or seizures, each on its own: one key (0x2fb5…bcdd); UNPAUSE_ROLE: one key (0x2fb5…bcdd). SEIZE_ROLE, which takes tokens from an account, and BURN_BLOCKED_ROLE, which burns the tokens of a blocked account, are held by no account on any of the 138 tokens now. Each token's admin, one key (0x3846…72b1), can grant both, and sets the token's policies, which can block addresses and decide which accounts can be seized. Each seizure pegproof reads is listed under this answer.",
+        "text": "PAUSE_ROLE pauses transfers, mints, burns or seizures, each on its own: one key (0x2fb5…bcdd); UNPAUSE_ROLE: one key (0x2fb5…bcdd). SEIZE_ROLE, which takes tokens from an account, and BURN_BLOCKED_ROLE, which burns the tokens of a blocked account, are held by no account on any of the 138 tokens now. Each token's admin, one key (0x3846…72b1), can grant both, and sets the token's policies, which can block addresses and decide which accounts can be seized. Transfers and mints of all 138 tokens check one blocklist (policy 5), kept by one key (0xec0f…2812), which can add any address at once. Each seizure pegproof reads is listed under this answer.",
         "summary": "One key pauses; nobody holds the seize role now, and one admin key can grant it",
         "sources": [
           {
             "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xb200000000000000000000000d3176ee4af1102d",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://base.blockscout.com/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xd1ca4dacdf3231011d175351f1f02d15c7c5664c",
-            "block": 62519872
+            "block": 63761913
+          },
+          {
+            "url": "https://base.blockscout.com/address/0x8453000000000000000000000000000000000002",
+            "read_on": "2026-11-29",
+            "chain_id": 8453,
+            "contract": "0x8453000000000000000000000000000000000002",
+            "block": 63761913
           },
           {
             "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null
           },
           {
             "url": "https://docs.base.org/specifications/b20/concepts/policies.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null
@@ -2057,21 +2102,21 @@ export const ISSUER_FACTS: IssuerFacts[] = [
         "sources": [
           {
             "url": "https://base.blockscout.com/address/0xb200000000000000000000000d3176ee4af1102d",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": 8453,
             "contract": "0xb200000000000000000000000d3176ee4af1102d",
-            "block": 62519872
+            "block": 63761913
           },
           {
             "url": "https://docs.base.org/specifications/b20/concepts/multipliers.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null
           },
           {
             "url": "https://docs.base.org/specifications/b20/concepts/roles-and-pause.md",
-            "read_on": "2026-11-26",
+            "read_on": "2026-11-29",
             "chain_id": null,
             "contract": null,
             "block": null

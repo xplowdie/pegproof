@@ -8,6 +8,7 @@ import { CORPORATE_ACTIONS, MINTERS_HISTORY, OPEN_QUESTIONS } from '../src/curat
 import type { ComparisonData } from '../src/reads.js';
 import type { PillItem } from '../src/pills.js';
 import { SGOV_HISTORY } from './helpers/sgov-history.js';
+import { changeItem } from '../src/pills/multiplier.js';
 
 const NOW = new Date('2026-11-10T12:00:00Z');
 const DATA: ComparisonData = {
@@ -44,6 +45,47 @@ describe('eventsOf', () => {
     const on = cmp();
     on.rh.issuer.multiplier = { ...on.rh.issuer.multiplier, red: 1, items: [item({})] };
     expect(eventsOf(on, []).find((e) => e.question === 'multiplier')).toMatchObject({ issuer: 'robinhood', state: 'red', day: '2026-11-04', symbol: 'SOXX' });
+  });
+
+  it("a red multiplier change is dated by the day it happened, not by the day it was read", () => {
+    const at = (iso: string) => Date.parse(iso) / 1000;
+    const E18 = 10n ** 18n;
+    const red = changeItem({
+      token: '0x' + '5'.repeat(40), underlying: 'SOXX', from: E18.toString(), to: (3n * E18).toString(), effective_at: at('2026-11-04T14:30:00Z'),
+      txs: [{ tx_hash: '0x' + '9'.repeat(64), log_index: 1, block_time: at('2026-11-04T14:30:00Z') }], state: 'red', reason: 'split_date_differs', action_id: null, reverted_at: at('2026-11-04T17:32:00Z'),
+    }, 'SOXX')!;
+    const c = cmp();
+    c.rh.issuer.multiplier = { ...c.rh.issuer.multiplier, red: 1, items: [red], asOf: { kind: 'cursor', block: 1, time: '2026-11-10T11:50:00Z' } };
+    expect(eventsOf(c, []).find((e) => e.question === 'multiplier')).toMatchObject({ state: 'red', day: '2026-11-04' });
+    // An exception is not open: the pill says no "Open since" for it.
+    expect(red.since).toBeNull();
+  });
+
+  it("a curated open question keeps its own date, not the day of the change it covers", () => {
+    const c = cmp();
+    c.rh.issuer.multiplier = { ...c.rh.issuer.multiplier, open: 1, items: [item({ symbol: 'MOD', state: 'open', since: '2026-11-23', day: '2026-11-18' })] };
+    expect(eventsOf(c, []).find((e) => e.question === 'multiplier')).toMatchObject({ state: 'open', day: '2026-11-23' });
+  });
+
+  it("a Coinbase token's event links to its stock's page, which exists for a stock only Coinbase lists too; a Robinhood token's to its address", () => {
+    const c = cmp();
+    const base = (symbol: string) => item({ token: '0xb2' + '0'.repeat(38), symbol, state: 'open', since: '2026-11-16' });
+    c.cb.issuer.multiplier = { ...c.cb.issuer.multiplier, open: 2, items: [base('MRVLc'), base('INFYc')] };
+    c.rh.issuer.multiplier = { ...c.rh.issuer.multiplier, red: 1, items: [item({})] };
+    const href = (symbol: string) => eventsOf(c, []).find((e) => e.symbol === symbol)!.href;
+    expect(href('MRVLc')).toBe('/t/MRVL');
+    expect(href('INFYc')).toBe('/t/INFY');
+    expect(href('SOXX')).toBe('/t/0x' + 'c'.repeat(40));
+  });
+
+  it("Coinbase's uses reach eventsOf only when passed, newest first with the other events", () => {
+    const u = { day: '2026-11-19', kind: 'redeem_paused' as const, tokens: ['SNDKc'], token_count: 1, on_manager: false, role: null, account: null, policy: null, scopes: [], features: [], entries: 0, senders: [], txs: ['0x' + 'e'.repeat(64)], more: 0, logs: 1 };
+    const c = cmp();
+    c.rh.issuer.multiplier = { ...c.rh.issuer.multiplier, red: 1, items: [item({ since: '2026-11-04' })] };
+    expect(eventsOf(c, []).filter((e) => e.issuer === 'coinbase')).toEqual([]);
+    const all = eventsOf(c, [], null, [u]);
+    expect(all.find((e) => e.issuer === 'coinbase')).toMatchObject({ kind: 'use', day: '2026-11-19', plain: 'Coinbase paused redemptions of SNDKc' });
+    expect(all.map((e) => e.day)).toEqual([...all.map((e) => e.day)].sort().reverse());
   });
 
   it("today's data: SGOV's closed question is no event", () => {

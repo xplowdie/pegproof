@@ -5,6 +5,8 @@ import { ISSUER_FACTS } from '../src/curated.gen.js';
 import { validateIssuerFacts } from '../src/issuer-facts.js';
 import { applySchema, budgetDb } from './helpers/d1-budget.js';
 import { REGISTRY } from '../src/registry.gen.js';
+import type { ControlRecordJson } from '../src/reads.js';
+import { RECORD } from './helpers/control-record.js';
 
 const get = async (path: string, e: Record<string, unknown> = env) => app.fetch(new Request(`https://x${path}`), e as typeof env);
 
@@ -77,11 +79,11 @@ describe('issuer pages', () => {
   });
 });
 
-async function seedSnapshot() {
+async function seedSnapshot(control?: ControlRecordJson) {
   const time = new Date(Date.now() - 5 * 60_000).toISOString();
-  const snap = { as_of_time: time, as_of_block: 110_200_000, last_event_block: 110_200_000, tokens: [], history: { total: 203, match: 203, mismatch: 0, ledger_behind: 0, checked_at: time } };
-  await env.DB.prepare('INSERT INTO public_site_snapshot (id, json, as_of_time, as_of_block) VALUES (1, ?, ?, ?)').bind(JSON.stringify(snap), time, snap.as_of_block).run();
-  await env.DB.prepare("INSERT INTO robinhood_list_check (id, last_check_day, open_findings) VALUES (1, ?, '[]')").bind(time.slice(0, 10)).run();
+  const snap = { as_of_time: time, as_of_block: 110_200_000, last_event_block: 110_200_000, tokens: [], history: { total: 203, match: 203, mismatch: 0, ledger_behind: 0, checked_at: time }, ...(control ? { control: { ...control, read_at: time, burns: { ...control.burns, counted_at: time } } } : {}) };
+  await env.DB.prepare('INSERT OR REPLACE INTO public_site_snapshot (id, json, as_of_time, as_of_block) VALUES (1, ?, ?, ?)').bind(JSON.stringify(snap), time, snap.as_of_block).run();
+  await env.DB.prepare("INSERT OR REPLACE INTO robinhood_list_check (id, last_check_day, open_findings) VALUES (1, ?, '[]')").bind(time.slice(0, 10)).run();
 }
 
 describe('every issuer page opens with its five answers', () => {
@@ -107,13 +109,66 @@ describe('every issuer page opens with its five answers', () => {
     });
   }
 
-  it("/robinhood keeps today's content below the answers", async () => {
+  it("/robinhood keeps today's content, the address check above the answers", async () => {
     const html = await (await get('/robinhood')).text();
     const block = html.indexOf('<section id="control"');
     expect(block).toBeGreaterThan(-1);
-    expect(html.indexOf('id="check"')).toBeGreaterThan(block);
+    expect(html.indexOf('id="check"')).toBeGreaterThan(-1);
+    expect(html.indexOf('id="check"')).toBeLessThan(block);
     expect(html).toContain('203 of 203 tokens match every mint and burn, checked every 10 minutes');
     expect(html).toContain(`Robinhood Chain, ${REGISTRY.length} stock tokens, checked every 10 minutes`);
+  });
+
+  it('/robinhood: check an address, who controls and how we know, the keys, value and movers open, the largest tokens, what happened; On this page links them', async () => {
+    const html = await (await get('/robinhood')).text();
+    const at = (s: string) => html.indexOf(s);
+    const order = ['id="check"', '<section id="control"', 'id="power-h"', 'id="how-we-know"', 'id="total-value"', 'id="movers"', 'id="all-tokens"', 'id="happened"'].map(at);
+    expect(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1]!)), order.join(',')).toBe(true);
+    for (const id of ['total-value', 'movers', 'all-tokens']) expect(html, id).not.toContain(`<details class="fold" id="${id}">`);
+    const toc = html.slice(at('<nav class="otp"'), html.indexOf('</nav>', at('<nav class="otp"')));
+    expect(toc).toContain('On this page');
+    const links = [...toc.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1]);
+    expect(links.slice(0, 8)).toEqual(['#its-tokens', '#control', '#power-h', '#how-we-know', '#total-value', '#movers', '#all-tokens', '#happened']);
+    expect(html, 'Coinbase has its own page in the menu').not.toContain('also reads Coinbase');
+    expect(html, 'the list is for wide screens only').not.toContain('<details class="otp-phone"');
+  });
+
+  for (const id of ['robinhood', 'ondo', 'xstocks']) {
+    it(`/${id}: each answer with evidence links its fold in How we know, and only those`, async () => {
+      const html = await (await get(`/${id}`)).text();
+      const record = html.slice(html.indexOf('id="record"'), html.indexOf('id="power-h"'));
+      const linked = [...record.matchAll(/<a class="ans-link" href="#(how-[a-z]+)">/g)].map((m) => m[1]!);
+      const folds = [...html.matchAll(/<details class="how-full" id="(how-[a-z]+)">/g)].map((m) => m[1]!);
+      expect(folds.length).toBeGreaterThan(0);
+      expect(linked).toEqual(folds);
+    });
+  }
+
+  it('/robinhood: the Freeze answer itself links the blocked addresses, as its evidence does', async () => {
+    await seedSnapshot(RECORD);
+    const html = await (await get('/robinhood')).text();
+    const record = html.slice(html.indexOf('id="record"'), html.indexOf('id="power-h"'));
+    expect(record).toContain('<p class="ans-page"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>');
+    const freeze = html.slice(html.indexOf('id="how-freeze"'), html.indexOf('</details>', html.indexOf('id="how-freeze"')));
+    expect(freeze).toContain('<a href="/robinhood/blocked">The 175 blocked addresses</a>');
+  });
+
+  it('/robinhood/tokens: every token in the table, under its own heading', async () => {
+    const res = await get('/robinhood/tokens');
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<h1>Robinhood&#39;s tokens</h1>');
+    expect(html).toContain('<table id="tokens">');
+    expect(html).toContain('id="token-filter"');
+    expect(html).toContain('<a href="/robinhood">');
+  });
+
+  it('/robinhood/blocked answers before the record of use is read, and says so', async () => {
+    const res = await get('/robinhood/blocked');
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<h1>Blocked addresses</h1>');
+    expect(html).toContain('The record of use is not read yet.');
   });
 
   it('the facts table no longer repeats who can mint or the multiplier once the five answers are there', async () => {
@@ -140,7 +195,7 @@ describe('every issuer page opens with its five answers', () => {
 
   it('an answer shows its source: the contract read, its chain and block', async () => {
     const html = await (await get('/ondo')).text();
-    const block = html.slice(html.indexOf('<section id="control"'), html.indexOf('id="power-h"'));
+    const block = html.slice(html.indexOf('id="how-we-know"'), html.indexOf('</section>', html.indexOf('id="how-we-know"')));
     expect(block.toLowerCase()).toContain('href="https://eth.blockscout.com/address/0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c"');
     expect(block).toMatch(/contract 0x2c15…5c8c on Ethereum at block [\d,]+<\/a>, read \d{4}-\d{2}-\d{2}/);
   });
@@ -268,7 +323,7 @@ describe('the Coinbase page points to the kit that re-runs its checks', () => {
 describe('the issuer control block and the latest events (pages round, plan 2)', () => {
   beforeEach(async () => applySchema(env.DB));
 
-  it("who controls Coinbase's tokens: five large tiles, a sentence per answer with How we know, the holder cards", async () => {
+  it("who controls Coinbase's tokens: five large tiles, a sentence per answer, the holder cards, How we know below them at full width", async () => {
     const { controlRows, readComparison } = await import('../src/comparison.js');
     const { renderIssuerControl } = await import('../src/render/issuer-answers.js');
     const row = controlRows(await readComparison(env, new Date())).find((r) => r.id === 'coinbase')!;
@@ -278,12 +333,17 @@ describe('the issuer control block and the latest events (pages round, plan 2)',
     expect((html.match(/class="ctg ct-/g) ?? []).length).toBe(5);
     expect((html.match(/<div class="ans-row">/g) ?? []).length).toBe(5);
     for (const s of row.slices!) expect(html, s.question).toContain(s.summary.replace(/'/g, '&#39;').replace(/&(?!#39;)/g, '&amp;'));
-    expect((html.match(/<details class="how"><summary>How we know<\/summary>/g) ?? []).length).toBeGreaterThanOrEqual(4);
-    expect(html).toContain('id="record"');
+    // The evidence is no longer inside the five narrow answer columns: one block under them, a fold per answer.
+    const answers = html.slice(html.indexOf('id="record"'), html.indexOf('id="power-h"'));
+    expect(answers).not.toContain('<details');
+    expect(html).toContain('<section id="how-we-know" aria-labelledby="how-h"><h3 id="how-h">How we know</h3>');
+    expect((html.match(/<details class="how-full" id="how-[a-z]+"><summary>/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    expect(html).toContain('<details class="how-full" id="how-create"><summary>Who mints</summary>');
     expect(html).toContain('<h3 id="power-h">Who holds the keys</h3>');
-    expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
+    expect(html).toContain('<p class="hcard-t">One key</p>');
     expect(html.indexOf('class="ct-large"')).toBeLessThan(html.indexOf('id="record"'));
     expect(html.indexOf('id="record"')).toBeLessThan(html.indexOf('id="power-h"'));
+    expect(html.indexOf('id="power-h"')).toBeLessThan(html.indexOf('id="how-we-know"'));
   });
 
   it('an issuer without answers: five grey tiles, the no-list sentence once, holders not read yet', async () => {
@@ -315,12 +375,15 @@ describe('Ondo, xStocks and bStocks with the home blocks (pages round, plan 2)',
   beforeEach(async () => applySchema(env.DB));
 
   for (const id of ['ondo', 'xstocks', 'bstocks'] as const) {
-    it(`/${id}: control, events, its tokens, then the checks, facts and open questions folded; nothing lost`, async () => {
+    it(`/${id}: its tokens, control, the checks, facts and open questions folded, then events; On this page links them; nothing lost`, async () => {
       const res = await get(`/${id}`);
       expect(res.status).toBe(200);
       const html = await res.text();
       const at = (m: string) => html.indexOf(m);
-      const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">'].map(at);
+      const order = ['<section id="its-tokens"', '<section id="control"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">', '<section id="happened"'].map(at);
+      const rail = html.slice(at('<nav class="otp"'), html.indexOf('</nav>', at('<nav class="otp"')));
+      for (const a of ['#its-tokens', '#control', '#checks', '#facts', '#questions', '#happened']) expect(rail, a).toContain(`href="${a}"`);
+      expect(html).not.toContain('<details class="otp-phone"');
       expect(order.every((x) => x > 0), order.join(',')).toBe(true);
       expect([...order].sort((a, b) => a - b)).toEqual(order);
       expect(html).not.toMatch(/<details class="fold"[^>]* open/);
@@ -346,10 +409,10 @@ describe('/robinhood with the home blocks (pages round, plan 2)', () => {
     await seedSnapshot();
   });
 
-  it('control, events, its tokens (the address check), then the folds; the anchors others link to, once each', async () => {
+  it('its tokens (the address check), control, the largest tokens, then events; the anchors others link to, once each', async () => {
     const html = await (await get('/robinhood')).text();
     const at = (m: string) => html.indexOf(m);
-    const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', 'id="check"', '<details class="fold" id="all-tokens">'].map(at);
+    const order = ['<section id="its-tokens"', 'id="check"', '<section id="control"', 'id="all-tokens"', '<section id="happened"'].map(at);
     expect(order.every((x) => x > 0), order.join(',')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     for (const id of ['record', 'all-tokens', 'check']) expect((html.match(new RegExp(` id="${id}"`, 'g')) ?? []).length, id).toBe(1);

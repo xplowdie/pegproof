@@ -305,7 +305,7 @@ const GLAMA_CLAIM = { $schema: 'https://glama.ai/mcp/schemas/connector.json', ma
 
 /** The site's pages, /compare and one /t/ page per stock, for search and AI crawlers. */
 export function sitemapXml(): string {
-  const issuers = ['/robinhood', '/coinbase', '/ondo', '/xstocks', '/bstocks'];
+  const issuers = ['/robinhood', '/robinhood/tokens', '/robinhood/blocked', '/coinbase', '/ondo', '/xstocks', '/bstocks'];
   // Every stock's page is /t/{key}: the registry tickers first, then the stocks Robinhood does not list.
   const tickers = new Set(REGISTRY.map((e) => e.ticker));
   const stocks = [...stockIndex().keys()].filter((k) => k !== '' && !tickers.has(k)).map((k) => `/t/${encodeURIComponent(k)}`);

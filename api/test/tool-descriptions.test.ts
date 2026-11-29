@@ -22,4 +22,13 @@ describe('tool descriptions', () => {
     expect(d).toContain('Events carry block numbers, not times: Robinhood Chain makes about 9 blocks a second');
     expect(d).toContain('Amounts are raw units with 18 decimals');
   });
+
+  it('list_incidents: one token with token, older pages with cursor', () => {
+    const d = desc('list_incidents');
+    expect(d).toContain('token narrows it to one token (ticker or address)');
+    expect(d).toContain("cursor takes the previous page's next_cursor");
+    expect(d).not.toContain("For one token's open integrity flags, use get_token_summary");
+    const props = (TOOLS.find((t) => t.name === 'list_incidents')!.inputSchema as { properties: Record<string, unknown> }).properties;
+    expect(Object.keys(props).sort()).toEqual(['cursor', 'limit', 'token', 'type']);
+  });
 });

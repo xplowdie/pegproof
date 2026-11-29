@@ -9,6 +9,9 @@ import type { QuestionId } from './control.js';
 import { ISSUER_IDS, type IssuerId, type PillName } from './pill-types.js';
 import type { Pill, PillAsOf, PillItem } from './pills.js';
 import type { ControlRecordJson } from './reads.js';
+import { coinbaseStockKey } from './pills/coinbase.js';
+import type { B20Use } from '../../b20/src/core/uses.js';
+import { coinbaseUseEvents } from './coinbase-uses.js';
 
 /** What /events' chip says: an exception the checks confirmed, an open question, look-alikes
  * catalogued, or one of Robinhood's uses of its powers. */
@@ -68,10 +71,19 @@ function asOfDay(a: PillAsOf): string | null {
   return a.kind === 'cursor' ? a.time.slice(0, 10) : a.day;
 }
 
+/** Where an item links: a Robinhood token's page by its address; a Coinbase token's stock page by key (/t/
+ * resolves no Base address; every Coinbase stock has a page while B20's summary does); the issuer page
+ * without a token. */
+function hrefOf(issuer: IssuerId, item: PillItem): string {
+  if (!item.token) return ISSUER_PAGE[issuer];
+  if (issuer !== 'coinbase') return `/t/${item.token}`;
+  return item.symbol ? `/t/${coinbaseStockKey(item.symbol)}` : ISSUER_PAGE.coinbase;
+}
+
 function fromPills(issuer: IssuerId, pills: Record<PillName, Pill>): SiteEvent[] {
   return (Object.keys(pills) as PillName[]).flatMap((name) =>
     pills[name].items.flatMap((item): SiteEvent[] => {
-      const day = item.since ?? asOfDay(pills[name].asOf);
+      const day = item.since ?? item.day ?? asOfDay(pills[name].asOf);
       if (!day) return [];
       return [{
         day: day.slice(0, 10),
@@ -82,7 +94,7 @@ function fromPills(issuer: IssuerId, pills: Record<PillName, Pill>): SiteEvent[]
         state: item.state,
         kind: item.state === 'red' ? ('exception' as const) : ('open' as const),
         txs: item.txs,
-        href: item.token ? `/t/${item.token}` : ISSUER_PAGE[issuer],
+        href: hrefOf(issuer, item),
         question: QUESTION_OF[name],
       }];
     })
@@ -166,12 +178,21 @@ export function controlEvents(record: ControlRecordJson | null | undefined): Sit
   return out.map((e, i) => ({ e, i })).sort((a, b) => b.e.day.localeCompare(a.e.day) || a.i - b.i).map(({ e }) => e);
 }
 
-/** Newest first; on the same day, in the issuers' order. `control`: Robinhood's record of use, on the
- * issuer page and /events only. */
-export function eventsOf(cmp: Comparison, lookAlikes: readonly { first_seen: string; ticker: string }[], control?: ControlRecordJson | null): SiteEvent[] {
-  const all = [...fromPills('robinhood', cmp.rh.issuer), ...fromPills('coinbase', cmp.cb.issuer), ...fromLookAlikes(lookAlikes), ...controlEvents(control)];
+/** Newest first; on the same day, in the issuers' order. */
+function newestFirst(all: readonly SiteEvent[]): SiteEvent[] {
   return all
     .map((e, i) => ({ e, i }))
     .sort((a, b) => b.e.day.localeCompare(a.e.day) || ISSUER_IDS.indexOf(a.e.issuer) - ISSUER_IDS.indexOf(b.e.issuer) || a.i - b.i)
     .map(({ e }) => e);
+}
+
+/** `control` and `coinbaseUses`: Robinhood's and Coinbase's records of use, on the issuer pages and /events
+ * only (not the home's "This week"). */
+export function eventsOf(cmp: Comparison, lookAlikes: readonly { first_seen: string; ticker: string }[], control?: ControlRecordJson | null, coinbaseUses?: readonly B20Use[] | null): SiteEvent[] {
+  return newestFirst([...fromPills('robinhood', cmp.rh.issuer), ...fromPills('coinbase', cmp.cb.issuer), ...fromLookAlikes(lookAlikes), ...controlEvents(control), ...coinbaseUseEvents(coinbaseUses)]);
+}
+
+/** /coinbase's events: its pills' items and its record of use, from the B20 summary alone. */
+export function coinbaseEvents(pills: Record<PillName, Pill>, uses: readonly B20Use[] | null | undefined): SiteEvent[] {
+  return newestFirst([...fromPills('coinbase', pills), ...coinbaseUseEvents(uses)]);
 }

@@ -113,12 +113,17 @@ export const PAID_TOOLS: readonly ToolDef[] = [
     'list_incidents',
     'List integrity incidents',
     '/api/v1/incidents',
-    "For one token's open integrity flags, use get_token_summary.",
+    "For a token's current figures, use get_token_summary.",
     INCIDENTS_PRICE,
-    { limit: LIMIT_PROP, type: { type: 'string', enum: ['integrity', 'operational', 'all'], description: 'integrity (default), operational or all.' } },
+    {
+      token: { ...TOKEN_PROP, description: `Optional: one token. ${TOKEN_PROP.description}` },
+      limit: LIMIT_PROP,
+      type: { type: 'string', enum: ['integrity', 'operational', 'all'], description: 'integrity (default), operational or all.' },
+      cursor: { type: 'string', description: "The previous page's data.next_cursor; omit for the first page." },
+    },
     [],
-    (args) => incidentsInputError(queryOf(args, ['type'])),
-    (env, args) => incidentsRoute(env, queryOf(args, ['limit', 'type']))
+    (args) => incidentsInputError(queryOf(args, ['type', 'cursor', 'token'])),
+    (env, args) => incidentsRoute(env, queryOf(args, ['limit', 'type', 'cursor', 'token']))
   ),
   paidTool(
     'get_token_snapshot',

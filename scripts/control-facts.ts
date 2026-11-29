@@ -18,13 +18,13 @@ import { listedTokens } from '../api/src/issuer-lists.js';
 import { REGISTRY } from '../api/src/registry.gen.js';
 import { fetchLogs, HYPERSYNC_PACING_MS } from '../b20/src/hypersync.js';
 import { fetchCoinbaseList, isMinted } from '../b20/src/coinbase.js';
-import { B20_START_BLOCK, SUPPLY_MANAGER } from '../b20/src/config.js';
-import { TOPIC } from '../b20/src/core/abi.js';
+import { B20_START_BLOCK, POLICY_REGISTRY, SUPPLY_MANAGER } from '../b20/src/config.js';
+import { POLICY_SCOPE_IDS, TOPIC, TRANSFER_GATE_SCOPES, type PolicyScope } from '../b20/src/core/abi.js';
 import { allowanceCheck, rolesCheck } from '../b20/src/core/checks.js';
 import { decodeAll } from '../b20/src/core/decode.js';
 import type { DecodedLog } from '../b20/src/core/types.js';
 import { RH_RPC } from '../registry/src/chains.js';
-import { allAnswered, answerFrom, assertReachedHead, bstocksToken, codeReplacements, EIP1967, freezeFunctions, groupByImplementation, holderKind, holderWords, proxyUpgrader, ROLE_GRANTED as RG, ROLE_REVOKED as RR, roleEventOf, roleHolders, slotAddress, usedSince, type RoleEvent } from './control-facts-core.js';
+import { allAnswered, policiesInUse, answerFrom, assertReachedHead, bstocksToken, codeReplacements, EIP1967, freezeFunctions, groupByImplementation, holderKind, holderWords, proxyUpgrader, ROLE_GRANTED as RG, ROLE_REVOKED as RR, roleEventOf, roleHolders, slotAddress, usedSince, type RoleEvent } from './control-facts-core.js';
 
 const DRY = process.argv.includes('--dry-run');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -56,6 +56,7 @@ const ABI = parseAbi([
   'function tokenId() view returns (bytes32)',
   'function operator() view returns (address)',
   'function minimumPauseDuration() view returns (uint256)',
+  'function policyAdmin(uint64) view returns (address)',
   'function assetData(address) view returns (uint128 sValue, uint128 pendingSValue, uint256 lastUpdate, uint256 pauseStartTime, uint16 allowedDriftBps, uint48 driftCooldown)',
 ]);
 
@@ -602,8 +603,9 @@ async function coinbase(): Promise<Record<DesignQuestion, ControlAnswer>> {
   const block = Number(await once('base block', () => client(8453).getBlockNumber()));
   const roleTopics = [TOPIC.RoleGranted, TOPIC.RoleRevoked, TOPIC.RoleAdminChanged];
   const filters = [
-    { address: tokens, topics: [roleTopics] },
+    { address: tokens, topics: [[...roleTopics, TOPIC.PolicyUpdated]] },
     { address: [SUPPLY_MANAGER], topics: [[...roleTopics, TOPIC.CallerConfigured, TOPIC.CallerRemoved]] },
+    { address: [POLICY_REGISTRY], topics: [[TOPIC.PolicyAdminUpdated]] },
   ];
   const logs: DecodedLog[] = [];
   let next = B20_START_BLOCK;
@@ -638,6 +640,27 @@ async function coinbase(): Promise<Record<DesignQuestion, ControlAnswer>> {
   if (!impl) throw new Error('Coinbase: the supply manager has no ERC-1967 implementation');
 
   const of = async (addrs: readonly string[] | undefined, role: string) => Promise.all((addrs ?? []).map((a) => holder(8453, a, role)));
+  // The policies the tokens check: every listed token must bind the same policy to each scope, as for the roles.
+  const n = tokens.length;
+  const inUse = policiesInUse(
+    logs.filter((l) => l.event === 'PolicyUpdated' && tokens.includes(l.address)).map((l) => ({ token: l.address, scope: String(l.args.policyScope).toLowerCase(), newPolicyId: String(l.args.newPolicyId), block: l.block, logIndex: l.logIndex }))
+  );
+  const policyOf = (scope: PolicyScope): string => {
+    const byId = inUse.get(POLICY_SCOPE_IDS[scope]);
+    if (!byId || byId.size !== 1 || [...byId.values()][0]!.length !== n) throw new Error(`Coinbase: the ${n} tokens do not all bind one policy to ${scope}`);
+    return [...byId.keys()][0]!;
+  };
+  // The admin a policy's last PolicyAdminUpdated names must be the one the registry returns now.
+  const policyAdmin = async (id: string): Promise<string> => {
+    const logged = logs.filter((l) => l.address === POLICY_REGISTRY && l.event === 'PolicyAdminUpdated' && String(l.args.policyId) === id).sort((a, b) => a.block - b.block || a.logIndex - b.logIndex).at(-1);
+    const now = String(await once(`policy ${id} admin`, () => client(8453).readContract({ address: POLICY_REGISTRY as Address, abi: ABI, functionName: 'policyAdmin', args: [BigInt(id)], blockNumber: BigInt(block) }))).toLowerCase();
+    if (!logged || String(logged.args.newAdmin).toLowerCase() !== now) throw new Error(`Coinbase: policy ${id}'s admin is ${now} on chain, not the last PolicyAdminUpdated (${logged ? String(logged.args.newAdmin) : 'none'})`);
+    return now;
+  };
+  const gate = TRANSFER_GATE_SCOPES.map(policyOf);
+  if (new Set(gate).size !== 1) throw new Error(`Coinbase: transfers and mints check ${new Set(gate).size} different policies`);
+  const blocklist = gate[0]!;
+  const seizable = policyOf('SEIZE_EXEMPT_POLICY');
   const minters = roles.MINT_ROLE ?? [];
   if (!minters.includes(SUPPLY_MANAGER)) throw new Error('Coinbase: the supply manager does not hold MINT_ROLE');
   const admin = await of(roles.DEFAULT_ADMIN_ROLE, 'DEFAULT_ADMIN_ROLE');
@@ -649,9 +672,16 @@ async function coinbase(): Promise<Record<DesignQuestion, ControlAnswer>> {
   const seize = await of(roles.SEIZE_ROLE, 'SEIZE_ROLE'), burnBlocked = await of(roles.BURN_BLOCKED_ROLE, 'BURN_BLOCKED_ROLE');
   const operator = await of(roles.OPERATOR_ROLE, 'OPERATOR_ROLE');
   if (admin.length === 0 || mgrAdmin.length === 0 || mgrUpgrader.length === 0 || operator.length === 0) throw new Error('Coinbase: a token admin, a manager admin, a manager upgrader and an operator were expected');
-  const n = tokens.length;
+  const blockAdminAddress = await policyAdmin(blocklist);
+  const seizeAdmin = await policyAdmin(seizable);
+  if (!admin.some((h) => h.address === seizeAdmin)) throw new Error(`Coinbase: policy ${seizable} (SEIZE_EXEMPT_POLICY) is not kept by the token admin`);
+  const ownBlocklist = admin.some((h) => h.address === blockAdminAddress);
+  const blockAdmin = ownBlocklist ? [] : await of([blockAdminAddress], `policy ${blocklist} admin (blocklist)`);
+  const blocklistLine = ownBlocklist
+    ? ` The blocklist they check on transfers and mints (policy ${blocklist}) is kept by the same admin.`
+    : ` Transfers and mints of all ${n} tokens check one blocklist (policy ${blocklist}), kept by ${list(blockAdmin)}, which can add any address at once.`;
   const sameAdmin = asText({ a: admin.map((h) => h.address).sort() }) === asText({ a: mgrAdmin.map((h) => h.address).sort() });
-  console.log(`coinbase: ${n} tokens through block ${block}, ${logs.length} role and caller logs; supply manager implementation ${impl}; ${Object.entries(roles).map(([r, h]) => `${r} ${h.length}`).join(', ')}; manager admin ${mgrAdmin.length}, upgrader ${mgrUpgrader.length}; callers ${callers.length} (${hours} h)`);
+  console.log(`coinbase: ${n} tokens through block ${block}, ${logs.length} role, caller and policy logs; supply manager implementation ${impl}; ${Object.entries(roles).map(([r, h]) => `${r} ${h.length}`).join(', ')}; manager admin ${mgrAdmin.length}, upgrader ${mgrUpgrader.length}; callers ${callers.length} (${hours} h)`);
 
   const sm = src(8453, SUPPLY_MANAGER, block), smCode = src(8453, impl, block), token = src(8453, tokens[0]!, block);
   const managerWords = `Coinbase's token supply manager (${short(SUPPLY_MANAGER)})`;
@@ -669,9 +699,9 @@ async function coinbase(): Promise<Record<DesignQuestion, ControlAnswer>> {
     change: answerFrom({ possible: true, holders: [...mgrUpgrader, ...admin], limit: null, sources: [sm, smCode, { url: 'https://docs.base.org/base-chain/specs/upgrades/beryl/b20.md', read_on: TODAY, chain_id: null, contract: null, block: null }],
       summary: "The tokens change with Base upgrades; one key can replace the supply manager's code at once",
       text: `B20 tokens are Rust precompiles, not contracts with an upgrade key: their behaviour changes with Base network upgrades (the specification names Everest and Cobalt). How Base itself is upgraded is not read yet. ${managerWords}, which holds MINT_ROLE and BURN_ROLE on every token, is an upgradeable proxy whose code UPGRADER_ROLE can replace at once: ${list(mgrUpgrader)}. Each token's admin, ${list(admin)}, can grant any role.` }),
-    freeze: answerFrom({ possible: true, holders: [...pause, ...seize, ...burnBlocked, ...admin], limit: null, sources: [token, sm, specSrc('roles-and-pause'), specSrc('policies')],
+    freeze: answerFrom({ possible: true, holders: [...pause, ...seize, ...burnBlocked, ...admin, ...blockAdmin], limit: null, sources: [token, sm, src(8453, POLICY_REGISTRY, block), specSrc('roles-and-pause'), specSrc('policies')],
       summary: seize.length ? 'One key pauses; an account holds the seize role' : 'One key pauses; nobody holds the seize role now, and one admin key can grant it',
-      text: `PAUSE_ROLE pauses transfers, mints, burns or seizures, each on its own: ${list(pause)}; UNPAUSE_ROLE: ${list(unpause) || 'no holder'}. ${takeLine} Each token's admin, ${list(admin)}, can grant both, and sets the token's policies, which can block addresses and decide which accounts can be seized. Each seizure pegproof reads is listed under this answer.` }),
+      text: `PAUSE_ROLE pauses transfers, mints, burns or seizures, each on its own: ${list(pause)}; UNPAUSE_ROLE: ${list(unpause) || 'no holder'}. ${takeLine} Each token's admin, ${list(admin)}, can grant both, and sets the token's policies, which can block addresses and decide which accounts can be seized.${blocklistLine} Each seizure pegproof reads is listed under this answer.` }),
     multiplier: answerFrom({ possible: true, holders: operator, limit: null, sources: [token, specSrc('multipliers'), specSrc('roles-and-pause')],
       summary: 'One key announces and schedules each change, and can apply one at once',
       text: `OPERATOR_ROLE announces and schedules each change, and can also apply a value at once with the older updateMultiplier: ${list(operator)}. pegproof checks that every change sits inside Coinbase's on-chain announcement.` }),

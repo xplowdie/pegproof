@@ -78,8 +78,8 @@ const list = (variant: string, col: 'grow' | 'shrink') =>
 const tickers = (s: string) => [...s.matchAll(/<span class="mv-tk">([^<]+)<\/span>/g)].map((m) => m[1]);
 
 describe('homepage links', () => {
-  it('points to the Coinbase-on-Base page (/coinbase; /b20 answers 301 to it)', () => {
-    expect(html).toContain('<a href="/coinbase">What is checked there</a>');
+  it("Robinhood's tokens say nothing about Coinbase's: the menu has Coinbase's page", () => {
+    expect(html).not.toContain('What is checked there');
   });
 });
 
@@ -140,8 +140,8 @@ describe('homepage movers', () => {
   });
 });
 
-// The table sits in the "All tokens" fold, which carries the #all-tokens anchor.
-const tokensCard = between(html, '<section class="card all-tokens">', '</section>');
+// With no more than 20 tokens /robinhood shows the whole table, under the #all-tokens anchor.
+const tokensCard = between(html, '<section class="card all-tokens" id="all-tokens">', '</section>');
 const tbody = between(tokensCard, '<tbody>', '</tbody>');
 const rowOf = (t: string) => between(tbody, `<tr data-search="${t.toLowerCase()} `, '</tr>');
 

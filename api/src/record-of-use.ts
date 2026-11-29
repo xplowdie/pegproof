@@ -13,16 +13,18 @@ export interface UseLine {
   status: 'adds' | 'unchecked';
   text: string;
   stamp: { block: number; time: string } | null;
-  /** HTML: the still-blocked addresses on Robinhood's blocks line; the seizures on Coinbase's. */
+  /** HTML: the seizures on Coinbase's seize line. */
   detail: string | null;
+  /** The page listing what the line counts (Robinhood's still-blocked addresses), linked under the line and its answer. */
+  page?: { href: string; text: string };
 }
 
 const ADDRESS_URL = 'https://robinhoodchain.blockscout.com/address/';
 const TX_URL = 'https://robinhoodchain.blockscout.com/tx/';
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const n = (v: number) => v.toLocaleString('en-US');
-const times = (count: number) => (count === 1 ? 'once' : `${n(count)} times`);
+export const n = (v: number) => v.toLocaleString('en-US');
+export const times = (count: number) => (count === 1 ? 'once' : `${n(count)} times`);
 const plural = (count: number, one: string, many: string) => `${n(count)} ${count === 1 ? one : many}`;
 
 function duration(a: string, b: string): string {
@@ -40,17 +42,22 @@ function since(r: ControlRecordJson): string {
 /** The exact number still blocked; the list itself is capped by the collector. */
 const stillBlocked = (r: ControlRecordJson) => r.blocked.still_blocked_count ?? r.blocked.still_blocked.length;
 
-function blockedDetail(r: ControlRecordJson): string {
+/** "The 175 blocked addresses", or "The latest 100 of 600 …" when the collector's list is capped. */
+export function blockedSummary(r: ControlRecordJson): string {
+  const listed = r.blocked.still_blocked.length;
+  const all = stillBlocked(r);
+  return listed < all ? `The latest ${n(listed)} of ${n(all)} blocked addresses` : `The ${n(all)} blocked addresses`;
+}
+
+/** Every still-blocked address the record lists, whole, each with its explorer and transaction links. */
+export function renderBlockedList(r: ControlRecordJson): string {
   const items = r.blocked.still_blocked
     .map(
       (b) =>
         `<li><a class="mono" href="${ADDRESS_URL}${escapeHtml(b.account)}">${escapeHtml(b.account)}</a> since ${escapeHtml(day(b.at.time))} (<a href="${TX_URL}${escapeHtml(b.at.tx)}">transaction</a>)</li>`
     )
     .join('');
-  const listed = r.blocked.still_blocked.length;
-  const all = stillBlocked(r);
-  const summary = listed < all ? `The latest ${n(listed)} of ${n(all)} blocked addresses` : `The ${n(all)} blocked addresses`;
-  return `<details class="ans-more"><summary>${summary}</summary><ul>${items}</ul></details>`;
+  return `<ul class="blocked-list">${items}</ul>`;
 }
 
 /** The last day's role changes to one account, joined: "MINTER_ROLE and BURNER_ROLE to 0x…". */
@@ -94,7 +101,9 @@ function lines(question: QuestionId, r: ControlRecordJson, nowMs: number): UseLi
           : { status: 'adds', text: `${none}.`, stamp: burnStamp, detail: null };
     // The registry does not carry these: their events are not read yet (spec, builder check).
     const notRead = (text: string): UseLine => ({ status: 'unchecked', text, stamp: null, detail: null });
-    return [line(pauseText), line(blockText, b.still_blocked.length ? blockedDetail(r) : null), burnLine, notRead('Pause one token: not read yet.'), notRead('Price-oracle pause: not read yet.')];
+    // The list lives on /robinhood/blocked: inline it made the Freeze evidence a page long.
+    const blockLine = b.still_blocked.length ? { ...line(blockText), page: { href: '/robinhood/blocked', text: blockedSummary(r) } } : line(blockText);
+    return [line(pauseText), blockLine, burnLine, notRead('Pause one token: not read yet.'), notRead('Price-oracle pause: not read yet.')];
   }
   if (question === 'change') {
     const c = r.code;

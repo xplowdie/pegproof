@@ -170,3 +170,5 @@ export function answerFrom(parts: ControlEvidence & { text: string; summary: str
   if (parts.summary.length > 110) throw new Error(`control answer summary over 110 characters: "${parts.summary}"`);
   return { possible: parts.possible, holders: parts.holders, limit: parts.limit, text: parts.text, summary: parts.summary, sources: parts.sources };
 }
+
+export { policiesInUse } from '../b20/src/core/abi.js';

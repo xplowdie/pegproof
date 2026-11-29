@@ -276,7 +276,7 @@ export function paidRoutes(payTo: string, networks: readonly PaymentNetwork[] = 
       payTo,
       networks,
       INCIDENTS_PRICE,
-      'List integrity incidents across all of Robinhood\'s stock tokens, newest first: one call to monitor them all. An incident is a token whose supply or treasury balance diverged from its full mint/burn ledger, or a ledger rebaseline, with its type, status and block window. type=integrity (default), operational (collector errors) or all. On-chain observations and reconciliation findings, not financial advice.',
+      'List integrity incidents across all of Robinhood\'s stock tokens, newest first: one call to monitor them all. An incident is a token whose supply or treasury balance diverged from its full mint/burn ledger, or a ledger rebaseline, with its type, status and block window. type=integrity (default), operational (collector errors) or all. token narrows it to one token (ticker or address); cursor takes the previous page\'s next_cursor, set only when the page is full. On-chain observations and reconciliation findings, not financial advice.',
       {
         limit: { example: '20', description: LIMIT_PARAM },
         type: {
@@ -284,6 +284,8 @@ export function paidRoutes(payTo: string, networks: readonly PaymentNetwork[] = 
           description:
             "Optional. 'integrity' (default: r0a_divergence, r0b_divergence, rebaseline), 'operational' (collector_error) or 'all'. Any other value is rejected with 400, never replaced by the default.",
         },
+        token: { example: 'TSLA', description: 'Optional. One token: a ticker or a contract address.' },
+        cursor: { example: '', description: "Optional. The previous page's next_cursor; omit for the first page." },
       }
     ),
     '/api/v1/snapshot/:param': paidRoute(

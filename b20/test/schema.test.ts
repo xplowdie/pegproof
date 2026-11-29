@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { env } from 'cloudflare:test';
 import { applySchema } from './helpers/schema.js';
+import { USE_EVENTS } from '../src/core/uses.js';
+import { CONTROL_ID_SQL, USES_SQL } from '../src/public-summary-store.js';
 
 const db = (env as { DB: D1Database }).DB;
 
@@ -17,6 +19,7 @@ const TABLES: Record<string, string[]> = {
   b20_list_check: ['id', 'last_check_day', 'last_ok_at', 'consecutive_failures', 'tokens'],
   b20_meta: ['key', 'value'],
   b20_public_summary: ['id', 'json', 'list_day', 'built_at'],
+  b20_public_summary_inputs: ['id', 'takes', 'control_id', 'list_day', 'uses'],
   b20_off_list: ['address', 'creator', 'created_block', 'found_at'],
 };
 
@@ -57,5 +60,14 @@ describe('b20 schema', () => {
     const cols = await Promise.all(idx.map(async (i) => ((await db.prepare(`PRAGMA index_info(${i.name})`).all<{ name: string }>()).results ?? []).map((c) => c.name)));
     expect(cols.some((c) => c.join(',') === 'address,block')).toBe(true);
     expect(cols.some((c) => c.join(',') === 'subject,block')).toBe(true);
+  });
+  it('the control-log index lists exactly the events the record reads, and both its reads use it', async () => {
+    const sql = (await db.prepare("SELECT sql FROM sqlite_master WHERE name = 'idx_b20_logs_control_subject'").first<{ sql: string }>())!.sql;
+    expect(sql).toMatch(/\(id, subject\)/);
+    expect([...sql.matchAll(/'(\w+)'/g)].map((m) => m[1]).sort()).toEqual([...USE_EVENTS].sort());
+    for (const q of [USES_SQL, CONTROL_ID_SQL]) {
+      const plan = (await db.prepare(`EXPLAIN QUERY PLAN ${q}`).all<{ detail: string }>()).results ?? [];
+      expect(plan.map((r) => r.detail).join(' ')).toContain('idx_b20_logs_control_subject');
+    }
   });
 });

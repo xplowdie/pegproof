@@ -324,6 +324,8 @@ export async function readEventsPage(
 /** One row of the paid incidents feed, with ticker/address joined in (null for an incident with no
  * token). `details` is deliberately not selected: it is collector debugging text, not public. */
 export interface IncidentRow {
+  /** The keyset of the next page; not published. */
+  id: number;
   opened_at: string;
   type: string;
   resolved: number;
@@ -354,7 +356,8 @@ export function isIncidentScope(v: string): v is IncidentScope {
 export async function readIncidents(
   db: D1Database,
   limit: number,
-  scope: IncidentScope = 'integrity'
+  scope: IncidentScope = 'integrity',
+  page: { tokenId?: number; beforeId?: number } = {}
 ): Promise<IncidentRow[]> {
   const capped = clampLimit(limit, INCIDENTS_PAGE_MAX);
   const types = INCIDENT_SCOPE_TYPES[scope];
@@ -369,21 +372,20 @@ export async function readIncidents(
   // `all` deliberately has NO WHERE clause rather than an IN-list of every type: every row matches,
   // so the newest-first primary-key walk stops after `capped` rows on any planner, whereas an
   // all-types IN-list routed through the index would sort the whole table to find the newest few.
-  const select = `SELECT i.opened_at, i.type, i.resolved, i.window_from_block, i.window_to_block,
-              t.ticker, t.address`;
-  const stmt =
-    scope === 'all'
-      ? db
-          .prepare(`${select}
-       FROM integrity_incidents i LEFT JOIN tokens t ON t.id = i.token_id
+  // One token: its incidents through (token_id, type, resolved), at most about a hundred, then sorted.
+  const index = page.tokenId !== undefined ? 'INDEXED BY idx_incidents_token_type_resolved' : scope === 'all' ? '' : 'INDEXED BY idx_incidents_type_id';
+  const where: string[] = [];
+  const binds: (string | number)[] = [];
+  if (page.tokenId !== undefined) where.push('i.token_id = ?'), binds.push(page.tokenId);
+  if (scope !== 'all') where.push(`i.type IN (${types.map(() => '?').join(', ')})`), binds.push(...types);
+  if (page.beforeId !== undefined) where.push('i.id < ?'), binds.push(page.beforeId);
+  const stmt = db
+    .prepare(`SELECT i.id, i.opened_at, i.type, i.resolved, i.window_from_block, i.window_to_block,
+              t.ticker, t.address
+       FROM integrity_incidents i ${index} LEFT JOIN tokens t ON t.id = i.token_id
+       ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
        ORDER BY i.id DESC LIMIT ?`)
-          .bind(capped)
-      : db
-          .prepare(`${select}
-       FROM integrity_incidents i INDEXED BY idx_incidents_type_id LEFT JOIN tokens t ON t.id = i.token_id
-       WHERE i.type IN (${types.map(() => '?').join(', ')})
-       ORDER BY i.id DESC LIMIT ?`)
-          .bind(...types, capped);
+    .bind(...binds, capped);
   return all<IncidentRow>(stmt);
 }
 

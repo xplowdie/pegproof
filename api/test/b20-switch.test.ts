@@ -163,18 +163,28 @@ describe("Coinbase's figures on the stock page", () => {
 describe('/coinbase with the home blocks', () => {
   beforeEach(seed);
 
-  it('on: control, events link, its tokens, then checks (with b20-verify), facts and open questions folded', async () => {
+  it('on: its tokens, control, then checks (with b20-verify), facts and open questions folded, events last', async () => {
     const html = await (await app.fetch(new Request('https://x/coinbase'), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
     const at = (m: string) => html.indexOf(m);
-    const order = ['<section id="control"', '<section id="happened"', '<section id="its-tokens"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">'].map(at);
+    const order = ['<section id="its-tokens"', '<section id="control"', '<details class="fold" id="checks">', '<details class="fold" id="facts">', '<details class="fold" id="questions">', '<section id="happened"'].map(at);
     expect(order.every((x) => x > 0), order.join(',')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(html.slice(at('id="checks"'), at('id="facts"'))).toContain('Re-run these checks yourself');
-    expect(html).toContain('<p class="hcard-t">One key holds three powers</p>');
+    expect(html).toContain('<p class="hcard-t">One key</p>');
     expect(html).toContain('<a href="/events/coinbase">');
     // Under "Who mints": how much can be minted now, across the listed tokens.
-    const control = html.slice(at('<section id="control"'), at('<section id="happened"'));
+    const control = html.slice(at('<section id="control"'), at('<details class="fold" id="checks">'));
     expect(control).toContain('<p class="muted">Across the 1 token, 1 has its full allowance available now; the most minted in any 24 hours so far is 10% of the allowance (TSLAc).</p>');
+  });
+
+  it("on: Coinbase's uses reach /events/coinbase, /events and /coinbase's 'What happened', not the home", async () => {
+    const USE = { day: '2026-11-19', kind: 'redeem_paused', tokens: ['TSLAc'], token_count: 1, on_manager: false, role: null, account: null, policy: null, scopes: [], features: [], entries: 0, senders: ['0x2fb501c548aa3fe46811855c69be64ce72aebcdd'], txs: ['0x' + '9'.repeat(64)], more: 0, logs: 1 };
+    await env.DB.prepare("UPDATE b20_public_summary SET json = json_set(json, '$.uses', json(?)) WHERE id = 1").bind(JSON.stringify([USE])).run();
+    // Another host: the Worker caches pages by URL, and other tests here fetch these paths.
+    const get = async (p: string) => (await app.fetch(new Request(`https://uses.test${p}`), { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env)).text();
+    const SENT = 'Coinbase paused redemptions of TSLAc';
+    for (const p of ['/events/coinbase', '/events', '/coinbase']) expect(await get(p), p).toContain(SENT);
+    expect(await get('/')).not.toContain(SENT);
   });
 
   it("on: its tokens count Base's from the B20 list, not 'not counted here'", async () => {
@@ -217,5 +227,58 @@ describe("Coinbase's takes behind the switch", () => {
     const freeze = html.slice(html.indexOf('Can tokens be frozen or taken?'));
     expect(freeze).toContain('Seized tokens not on its list 2 times; last on 5 October 2026 (DKNGc).');
     expect(html).toContain(`https://basescan.org/tx/0x${'7'.repeat(64)}`);
+  });
+});
+
+describe('a stock only Coinbase lists', () => {
+  beforeEach(seed);
+  const CAKEC = '0xb200000000000000000000f215e4c890cfb7176b';
+  const on = { ...env, B20_DB: env.DB, B20_PUBLIC: '1' } as typeof env;
+  // Another host: the Worker caches pages by URL, and other tests here fetch these paths.
+  const get = (p: string, e: typeof env = on) => app.fetch(new Request(`https://cake.test${p}`, { redirect: 'manual' }), e);
+  const addCake = () =>
+    env.DB.prepare("UPDATE b20_public_summary SET json = json_insert(json, '$.tokens[#]', json(?)) WHERE id = 1")
+      .bind(JSON.stringify(token({ address: CAKEC, symbol: 'CAKEc', name: 'Cheesecake Factory Inc', isin: 'US1630721017', aave: false })))
+      .run();
+
+  it('has a page at its key, a JSON stock, and a page by its name that redirects to the key', async () => {
+    await addCake();
+    const page = await get('/t/CAKE');
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain(CAKEC);
+    const byName = await get('/t/cheesecake');
+    expect(byName.status).toBe(301);
+    expect(byName.headers.get('location')).toBe('/t/CAKE');
+    const json = await get('/v1/stock/CAKE');
+    expect(json.status).toBe(200);
+    expect(JSON.stringify(await json.json())).toContain(CAKEC);
+  });
+
+  it('/compare links its row', async () => {
+    await addCake();
+    expect(await (await get('/compare')).text()).toContain('href="/t/CAKE"');
+  });
+
+  it('is not found while B20 is off', async () => {
+    await addCake();
+    expect((await get('/t/CAKE', env)).status).toBe(404);
+    expect((await get('/stock/CAKE', env)).status).toBe(404);
+    expect((await get(`/t/${CAKEC}`, env)).status).toBe(404);
+  });
+
+  it('/stock/{key} and /t/{Base address} lead to its page, as for any stock', async () => {
+    await addCake();
+    const stock = await get('/stock/cake');
+    expect([stock.status, stock.headers.get('location')]).toEqual([301, '/t/CAKE']);
+    const byAddress = await get(`/t/${CAKEC}`);
+    expect([byAddress.status, byAddress.headers.get('location')]).toEqual([301, '/t/CAKE']);
+    // A Coinbase token of a stock other issuers list too: its stock's page.
+    const tslac = await get(`/t/${TSLAC}`);
+    expect([tslac.status, tslac.headers.get('location')]).toEqual([301, '/t/TSLA']);
+  });
+
+  it("a company name under /t/ leads to its stock's page when it names one stock, as the site search does", async () => {
+    const tesla = await get('/t/tesla', env);
+    expect([tesla.status, tesla.headers.get('location')]).toEqual([301, '/t/TSLA']);
   });
 });

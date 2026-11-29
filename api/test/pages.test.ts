@@ -3,9 +3,9 @@ import { env } from 'cloudflare:test';
 import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import app from '../src/index.js';
 import type { SiteSnapshot, SiteSnapshotToken, TokenSummaryRow } from '../src/reads.js';
-import { readTokenPageSummary } from '../src/reads.js';
+import { NO_HOME_EXTRAS, readTokenPageSummary } from '../src/reads.js';
 import { renderTokenPage, verdictLine } from '../src/render/token-page.js';
-import { renderIndexPage } from '../src/render/index-page.js';
+import { renderIndexPage, renderTokensPage } from '../src/render/index-page.js';
 import { IMPOSTORS, OTHER_ISSUER_LOOK_ALIKES, OTHER_ISSUER_TOKENS, REGISTRY } from '../src/registry.gen.js';
 import { escapeHtml } from '../src/render/layout.js';
 import { DOCUMENTED_DECIMALS } from '../src/docs.js';
@@ -1227,7 +1227,7 @@ describe('GET / — the report layout', () => {
     expect(html).not.toContain('class="tile warn"');
     expect(html).toContain('<p class="read-at mono muted">Read at block 64,000,000, 5 min ago</p>');
     expect(html).toMatch(/<\/nav>as of block 64,000,000 at \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC<\/footer>/);
-    const order = ['<p class="lead">', '<div class="tiles">', 'class="read-at mono', '<h2>Total value estimate</h2>', 'Who grew, who shrank', 'id="tokens"'].map((s) => html.indexOf(s));
+    const order = ['<p class="lead">', '<div class="tiles">', 'class="read-at mono', '<h2>Total value estimate</h2>', '<h2>Who grew, who shrank</h2>', 'id="tokens"'].map((s) => html.indexOf(s));
     expect(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1]))).toBe(true);
     expect(html).not.toContain('Figures read at block');
     expect(html).toContain('≈ $1.23M');
@@ -1401,12 +1401,27 @@ describe('GET / — budget at full size', () => {
   it('/robinhood lists the largest eight by value, linked, in value order, above the folded table', () => {
     const now = Date.now();
     const tokens = REGISTRY.slice(0, 10).map((e, i) =>
-      tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker, figures: { ticker: e.ticker, supply: 1000, price_usd: 1, price_updated_at: 1, price_paused: false, usd: (i + 1) * 1000, change_7d_pct: null, change_30d_pct: null } }, now)
+      tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker, figures: { ticker: e.ticker, supply: 1000, price_usd: 1, price_updated_at: 1, price_paused: false, usd: (i + 1) * 1000, change_7d_pct: i + 1, change_30d_pct: null } }, now)
     );
     const html = renderIndexPage({ as_of_time: freshIso(now), as_of_block: 64_000_000, last_event_block: 64_000_000, tokens }, new Date(now), undefined, undefined, { head: '<h1>Robinhood</h1>', control: '', events: '' });
     const list = html.slice(html.indexOf('<ol class="largest">'), html.indexOf('</ol>', html.indexOf('<ol class="largest">')));
     expect([...list.matchAll(/<a href="\/t\/([^"]+)">/g)].map((m) => m[1])).toEqual(REGISTRY.slice(2, 10).map((e) => e.ticker).reverse());
-    expect(html.indexOf('<ol class="largest">')).toBeLessThan(html.indexOf('<details class="fold" id="all-tokens">'));
+    expect(html.indexOf('<ol class="largest">')).toBeLessThan(html.indexOf('id="all-tokens"'));
+  });
+
+  it('/robinhood shows the 20 largest in its table and links all of them at /robinhood/tokens', () => {
+    const now = Date.now();
+    const tokens = REGISTRY.slice(0, 25).map((e, i) =>
+      tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker, figures: { ticker: e.ticker, supply: 1000, price_usd: 1, price_updated_at: 1, price_paused: false, usd: (i + 1) * 1000, change_7d_pct: i + 1, change_30d_pct: null } }, now)
+    );
+    const html = renderIndexPage({ as_of_time: freshIso(now), as_of_block: 64_000_000, last_event_block: 64_000_000, tokens }, new Date(now), undefined, undefined, { head: '<h1>Robinhood</h1>', control: '', events: '' });
+    expect((html.match(/<tr data-search=/g) ?? []).length).toBe(20);
+    expect(html).toContain('<a href="/robinhood/tokens">All 25 tokens: value, shares, 7 days</a>');
+    expect(html).toContain('<a href="/robinhood/tokens">See all 25 in the full table</a>');
+    expect(html).not.toContain('id="token-filter"');
+    const page = renderTokensPage({ as_of_time: freshIso(now), as_of_block: 64_000_000, last_event_block: 64_000_000, tokens }, new Date(now), NO_HOME_EXTRAS);
+    expect((page.match(/<tr data-search=/g) ?? []).length).toBe(25);
+    expect(page).toContain('id="token-filter"');
   });
 
   // Pages round, plan 2: /robinhood was 505,885 bytes on 2026-11-27, most of it its events.
@@ -2026,7 +2041,7 @@ describe('GET /t/:param for an unknown token', () => {
     const main = html.slice(html.indexOf('<main id="main">'), html.indexOf('</main>'));
     expect(main).toContain('<h1>Token not found</h1>');
     expect(main).toContain('<p>No tracked token has the ticker or address &quot;ZZZZNOTATICKER&quot;.</p>');
-    expect(main).toContain(`<p>Search by ticker or contract address above, or see <a href="/robinhood#all-tokens">all ${REGISTRY.length} tokens</a> on Robinhood&#39;s page.</p>`);
+    expect(main).toContain(`<p>Search by ticker or contract address above, or see <a href="/robinhood/tokens">all ${REGISTRY.length} of Robinhood&#39;s tokens</a>.</p>`);
     expect(main).not.toContain('<script');
   });
 

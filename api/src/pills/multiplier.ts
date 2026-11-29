@@ -97,6 +97,7 @@ export function changeItem(c: ChangeVerdict, symbol: string): PillItem | null {
         : `changed ${symbol}'s multiplier (${multiplierFactor(c.from, c.to)}) on ${day}; ${REASON_PLAIN[c.reason] ?? c.reason}`,
     txs: c.txs.map((t) => t.tx_hash),
     since: c.state === 'open' ? day : null,
+    day,
     actions: [],
     source: sourceOf(c.action_id),
   };
