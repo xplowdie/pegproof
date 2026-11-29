@@ -23,10 +23,17 @@ describe('the frame', () => {
     expect(SIDEBAR_ISSUERS.map((i) => [i.name, i.href, i.mono])).toEqual([
       ['Robinhood', '/robinhood', 'R'], ['xStocks', '/xstocks', 'x'], ['Ondo', '/ondo', 'O'], ['Coinbase', '/coinbase', 'C'], ['bStocks', '/bstocks', 'b'],
     ]);
-    expect(sidebar).toContain('<a href="/robinhood"><span class="mono-badge mono-robinhood" aria-hidden="true">R</span>Robinhood</a>');
+    expect(sidebar).toContain('<a href="/robinhood"><span class="mono-badge mono-robinhood" aria-hidden="true">R</span>Robinhood</a><a class="side-sub" href="/robinhood/tokens">All tokens</a><a class="side-sub" href="/robinhood/blocked">Blocked addresses</a><a href="/xstocks">');
     expect(sidebar).toContain('<a href="/coinbase"><span class="mono-badge mono-coinbase" aria-hidden="true">C</span>Coinbase</a>');
     expect(sidebar).toContain('<a href="/bstocks"><span class="mono-badge" aria-hidden="true">b</span>bStocks</a>');
     expect(sidebar).toContain('<button id="theme-toggle" class="theme-toggle" type="button" hidden aria-pressed="false">Dark theme</button>');
+  });
+
+  it("marks an issuer's page and its sub-pages as current", () => {
+    const side = (current: string) => { const h = page('<h1>x</h1>', { current }); return h.slice(h.indexOf('<aside class="sidebar">'), h.indexOf('</aside>')); };
+    expect(side('/robinhood/blocked')).toContain('<a class="side-sub" href="/robinhood/blocked" aria-current="page">Blocked addresses</a>');
+    expect(side('/robinhood/blocked').match(/aria-current="page"/g)).toHaveLength(1);
+    expect(side('/ondo')).toContain('<a href="/ondo" aria-current="page">');
   });
 
   it('marks the current section only', () => {

@@ -77,8 +77,17 @@ export const SITE_NAV: readonly { href: string; label: string }[] = [
   { href: '/docs', label: 'API and MCP' },
 ];
 
-export const SIDEBAR_ISSUERS: readonly { href: string; name: string; mono: string }[] = [
-  { href: '/robinhood', name: 'Robinhood', mono: 'R' },
+/** `sub`: an issuer's own sub-pages, listed under it. */
+export const SIDEBAR_ISSUERS: readonly { href: string; name: string; mono: string; sub?: readonly { href: string; label: string }[] }[] = [
+  {
+    href: '/robinhood',
+    name: 'Robinhood',
+    mono: 'R',
+    sub: [
+      { href: '/robinhood/tokens', label: 'All tokens' },
+      { href: '/robinhood/blocked', label: 'Blocked addresses' },
+    ],
+  },
   { href: '/xstocks', name: 'xStocks', mono: 'x' },
   { href: '/ondo', name: 'Ondo', mono: 'O' },
   { href: '/coinbase', name: 'Coinbase', mono: 'C' },
@@ -98,7 +107,9 @@ export function renderSidebar(current?: string): string {
   const mark = (href: string) => (href === current ? ' aria-current="page"' : '');
   const nav = SITE_NAV.map((l) => `<a href="${escapeHtml(l.href)}"${mark(l.href)}>${escapeHtml(l.label)}</a>`).join('');
   const issuers = SIDEBAR_ISSUERS.map(
-    (i) => `<a href="${escapeHtml(i.href)}"${mark(i.href)}><span class="${monoClass(i.href.slice(1))}" aria-hidden="true">${escapeHtml(i.mono)}</span>${escapeHtml(i.name)}</a>`
+    (i) =>
+      `<a href="${escapeHtml(i.href)}"${mark(i.href)}><span class="${monoClass(i.href.slice(1))}" aria-hidden="true">${escapeHtml(i.mono)}</span>${escapeHtml(i.name)}</a>` +
+      (i.sub ?? []).map((s) => `<a class="side-sub" href="${escapeHtml(s.href)}"${mark(s.href)}>${escapeHtml(s.label)}</a>`).join('')
   ).join('');
   return `<aside class="sidebar">
 <a class="brand" href="/"><span class="brand-name">pegproof</span>${BRAND_MARK}</a>

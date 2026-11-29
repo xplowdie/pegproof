@@ -95,7 +95,7 @@ const ISSUER_SECTIONS: readonly { id: string; label: string }[] = [
   { id: 'how-we-know', label: 'How we know' },
   { id: 'total-value', label: 'Total value' },
   { id: 'movers', label: 'Who grew, who shrank' },
-  { id: 'all-tokens', label: 'Largest tokens' },
+  { id: 'all-tokens', label: 'Largest and movers' },
   { id: 'checks', label: 'Checks' },
   { id: 'facts', label: 'Facts and sources' },
   { id: 'questions', label: 'Open questions' },
@@ -118,13 +118,12 @@ const tileOf = (s: Slice): Tile => ({ question: s.question, mark: s.mark, summar
 /** An answer not read yet, with nothing behind it, has no evidence to show. */
 const hasEvidence = (s: Slice) => !(s.mark === 'grey' && /^not /i.test(s.text) && !s.uses?.length && !s.sources.length);
 
-/** One answer: its sentence, linked to its evidence in How we know below; a note; and the pages its
- * record points to (the blocked addresses), which a reader looks for next to the answer. */
+/** One answer: its sentence, linked to its evidence in How we know below, and a note. The pages its
+ * record points to (the blocked addresses) are linked from that evidence and under the address check. */
 function renderAnswerRow(s: Slice, note?: string): string {
   const said = `<b>${escapeHtml(TILE_LABELS[s.question])}:</b> ${escapeHtml(s.summary)}`;
   const extra = note ? `<p class="muted">${escapeHtml(note)}</p>` : '';
-  const pages = (s.uses ?? []).flatMap((u) => (u.page ? [`<p class="ans-page"><a href="${escapeHtml(u.page.href)}">${escapeHtml(u.page.text)}</a></p>`] : []));
-  return `<div class="ans-row"><p>${hasEvidence(s) ? `<a class="ans-link" href="#how-${s.question}">${said}</a>` : said}</p>${extra}${pages.join('')}</div>`;
+  return `<div class="ans-row"><p>${hasEvidence(s) ? `<a class="ans-link" href="#how-${s.question}">${said}</a>` : said}</p>${extra}</div>`;
 }
 
 /** The evidence of the answers, one fold each, across the page's width: inside a fifth of the width it read
@@ -167,7 +166,7 @@ ${renderReadAtLine(r.read_through_block, r.read_at, now)}
 ${renderBlockedList(r)}`
     : `<h1>Blocked addresses</h1>
 <p class="muted">The record of use is not read yet. <a href="/robinhood">Robinhood&#39;s page</a></p>`;
-  return renderLayout('pegproof — addresses blocked on Robinhood’s tokens', body, {});
+  return renderLayout('pegproof — addresses blocked on Robinhood’s tokens', body, { current: '/robinhood/blocked' });
 }
 
 /** The issuer's latest five events in plain words, and the link to all of them. `null`: the page reads

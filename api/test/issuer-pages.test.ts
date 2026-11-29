@@ -144,11 +144,16 @@ describe('every issuer page opens with its five answers', () => {
     });
   }
 
-  it('/robinhood: the Freeze answer itself links the blocked addresses, as its evidence does', async () => {
+  it('/robinhood: the blocked addresses are linked once in view, under the address check, and in the Freeze evidence', async () => {
     await seedSnapshot(RECORD);
     const html = await (await get('/robinhood')).text();
     const record = html.slice(html.indexOf('id="record"'), html.indexOf('id="power-h"'));
-    expect(record).toContain('<p class="ans-page"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>');
+    expect(record).not.toContain('/robinhood/blocked');
+    expect(html.slice(html.indexOf('<section id="its-tokens"'), html.indexOf('<section id="control"'))).toContain('<a class="tok-link" href="/robinhood/blocked"><b>The 175 blocked addresses</b>');
+    for (const [path, current] of [['/robinhood', '/robinhood'], ['/robinhood/tokens', '/robinhood/tokens'], ['/robinhood/blocked', '/robinhood/blocked'], ['/ondo', '/ondo']]) {
+      const page = await (await get(path!)).text();
+      expect(page.slice(page.indexOf('<aside class="sidebar">'), page.indexOf('</aside>')), path).toContain(`href="${current}" aria-current="page"`);
+    }
     const freeze = html.slice(html.indexOf('id="how-freeze"'), html.indexOf('</details>', html.indexOf('id="how-freeze"')));
     expect(freeze).toContain('<a href="/robinhood/blocked">The 175 blocked addresses</a>');
   });

@@ -87,5 +87,5 @@ ${mine.length ? `<ul class="iq-list">${mine.map(renderQuestion).join('\n')}</ul>
 </section>`)}
 ${parts.events}
 <p class="muted">The comparison with the other issuers is on the <a href="/#issuers">home page</a>.</p>`;
-  return renderLayout(`pegproof — ${name}`, body, { contents: issuerContents(body), phoneContents: false });
+  return renderLayout(`pegproof — ${name}`, body, { contents: issuerContents(body), phoneContents: false, current: `/${id}` });
 }
