@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTENTS_SCRIPT, renderLayout, SIDEBAR_ISSUERS, SITE_NAV } from '../src/render/layout.js';
+import { CONTENTS_SCRIPT, headingContents, renderLayout, SIDEBAR_ISSUERS, SITE_NAV, withHeadingIds } from '../src/render/layout.js';
 import { slugify } from '../src/render/markdown.js';
 import { PAGE_CSS } from '../src/render/styles.js';
 
@@ -90,6 +90,20 @@ describe('the frame', () => {
 
   it('smooth scrolling only without a reduced-motion preference', () => {
     expect(PAGE_CSS).toContain('@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }');
+  });
+});
+
+describe('contents from headings', () => {
+  it('lists every h2 with an id, in order, by its text without markup', () => {
+    expect(headingContents('<h1>x</h1><h2 id="a">The <code>kind</code> enum</h2><p>t</p><h2 id="b">B &amp; C</h2><h3 id="c">C</h3>')).toEqual([
+      { id: 'a', label: 'The kind enum' },
+      { id: 'b', label: 'B & C' },
+    ]);
+  });
+
+  it('gives an h2 without an id one from its text, unique on the page, and keeps the ids already there', () => {
+    const html = withHeadingIds('<h2>Units</h2><h2>Units</h2><h2 id="mcp">MCP server</h2><h2>The <code>kind</code> enum</h2>');
+    expect(html).toBe('<h2 id="units">Units</h2><h2 id="units-2">Units</h2><h2 id="mcp">MCP server</h2><h2 id="the-kind-enum">The <code>kind</code> enum</h2>');
   });
 });
 

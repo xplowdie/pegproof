@@ -86,7 +86,7 @@ describe('GET /reports and /reports/{week}', () => {
       '<p class="muted">No weekly report has been published yet. Reports are not changed once published; a correction is published as a new report.</p>'
     );
     expect(html).not.toContain('about an hour');
-    expect(html).toContain('<a href="/reports">Reports</a>'); // the nav link stays
+    expect(html).toContain('<a href="/reports" aria-current="page">Reports</a>'); // the nav link stays
     expect(counts.statements).toBe(1);
   });
 

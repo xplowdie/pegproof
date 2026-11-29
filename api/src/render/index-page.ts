@@ -104,7 +104,7 @@ export function renderUsdCompact(f: TokenFiguresJson | undefined): string {
 }
 
 export function renderMovers(a: SiteAggregatesJson | undefined): string {
-  const head = '<h2>Growing / shrinking (7 days)</h2>';
+  const head = '<h2>Who grew, who shrank</h2>';
   if (!a || a.measured_7d === 0) return `${head}<p class="muted">Not enough history yet to compare supply week over week.</p>`;
   const list = (ms: readonly { ticker: string; change_7d_pct: number }[]) =>
     ms.length === 0

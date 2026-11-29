@@ -7,6 +7,7 @@
 import { CHART_SCRIPT, TABLE_SCRIPT, chartHeadTags } from './chart-assets.js';
 import { PAGE_CSS, PRELOAD_FONTS } from './styles.js';
 import { monoClass, THEME_HEAD_SCRIPT, THEME_TOGGLE_SCRIPT } from './theme.js';
+import { slugify } from './markdown.js';
 
 export function escapeHtml(s: string): string {
   return s
@@ -122,6 +123,29 @@ export function renderSidebar(current?: string): string {
 <nav class="issuer-nav" aria-label="Issuers"><p class="side-h">Issuers</p>${issuers}</nav>
 <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-pressed="false">Dark theme</button>
 </aside>`;
+}
+
+const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+/** Rendered heading HTML as plain text: tags dropped, the entities escapeHtml writes decoded. */
+const headingText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (e) => ENTITIES[e]!);
+
+/** A page's "On this page" items from its rendered h2 headings with ids, in order; built from the page
+ * itself so the list stays right when the text changes. */
+export function headingContents(body: string): { id: string; label: string }[] {
+  return [...body.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1]!, label: headingText(m[2]!) }));
+}
+
+/** Gives every h2 without an id one from its text (slugify, as the markdown pages do), unique on the page:
+ * a repeated slug gets -2, -3. Headings that have an id keep it, so links into the page still land. */
+export function withHeadingIds(body: string): string {
+  const used = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]!));
+  return body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
+    const base = slugify(headingText(inner));
+    let id = base;
+    for (let i = 2; used.has(id); i++) id = `${base}-${i}`;
+    used.add(id);
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
 }
 
 /** "On this page": a rail (wide screens) or a disclosure (narrower); CSS shows one at a time. */

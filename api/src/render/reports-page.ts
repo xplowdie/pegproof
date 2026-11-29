@@ -45,7 +45,7 @@ export function renderReportsList(rows: readonly ReportListRow[]): string {
     return renderLayout(
       'pegproof — weekly reports',
       `${intro}<p class="muted">No weekly report has been published yet. Reports are not changed once published; a correction is published as a new report.</p>`,
-      { reading: true }
+      { reading: true, current: '/reports' }
     );
   }
   const body = rows
@@ -61,7 +61,7 @@ export function renderReportsList(rows: readonly ReportListRow[]): string {
 <div class="table-scroll"><table><thead><tr><th>Report</th><th>Frozen</th><th>Ledger</th><th>Note</th></tr></thead><tbody>
 ${body}
 </tbody></table></div>`,
-    { reading: true }
+    { reading: true, current: '/reports' }
   );
 }
 
@@ -120,7 +120,7 @@ ${rows}
 </tbody></table></div>
 ${renderReadAt(r.read_at_block, r.read_at_time)}
 ${renderCite(`pegproof, "Weekly report ${row.week}: market week ending ${ending}", frozen ${formatUtc(row.frozen_at)}, ${origin}/reports/${row.week}, CC-BY-4.0`, `/reports/${row.week}.csv`)}`;
-  return renderLayout(`pegproof — weekly report ${row.week}`, body, { asOf: { block: r.read_at_block, time: r.read_at_time }, reading: true });
+  return renderLayout(`pegproof — weekly report ${row.week}`, body, { asOf: { block: r.read_at_block, time: r.read_at_time }, reading: true, current: '/reports' });
 }
 
 export function renderReportNotPublished(key: string, reason: string): string {
@@ -129,6 +129,6 @@ export function renderReportNotPublished(key: string, reason: string): string {
     `<h1>Weekly report ${escapeHtml(key)}</h1>
 ${renderVerdictBox({ lineText: 'Not published.', bodyHtml: `<p>${escapeHtml(reason)}</p>` })}
 <p><a href="/reports">All weekly reports</a></p>`,
-    { reading: true }
+    { reading: true, current: '/reports' }
   );
 }

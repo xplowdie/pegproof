@@ -59,6 +59,22 @@ describe('/changes page', () => {
     expect(html.indexOf(`id="${CHANGES[0]!.id}"`)).toBeLessThan(html.indexOf(`id="${CHANGES[CHANGES.length - 1]!.id}"`));
   });
 
+  it('groups the entries by month, newest first, each month a section in On this page; entries keep their anchors', () => {
+    const html = renderChangesPage([
+      { date: '2026-11-29', id: '2026-11-29-b', title: 'B', text: 'b' },
+      { date: '2026-11-02', id: '2026-11-02-a', title: 'A', text: 'a' },
+      { date: '2026-10-05', id: '2026-10-05-launch', title: 'Live', text: 'l' },
+    ]);
+    const at = (s: string) => html.indexOf(s);
+    expect(at('<h2 id="2026-11">November 2026</h2>')).toBeGreaterThan(-1);
+    expect(at('<h2 id="2026-11">November 2026</h2>')).toBeLessThan(at('<li id="2026-11-29-b">'));
+    expect(at('<li id="2026-11-02-a">')).toBeLessThan(at('<h2 id="2026-10">October 2026</h2>'));
+    expect(at('<h2 id="2026-10">October 2026</h2>')).toBeLessThan(at('<li id="2026-10-05-launch">'));
+    expect(html).toContain('<li id="2026-11-29-b"><h3><time datetime="2026-11-29">2026-11-29</time>: B</h3>');
+    const rail = html.slice(at('<nav class="otp"'), html.indexOf('</nav>', at('<nav class="otp"')));
+    expect([...rail.matchAll(/href="#([^"]+)">([^<]+)</g)].map((m) => [m[1], m[2]])).toEqual([['2026-11', 'November 2026'], ['2026-10', 'October 2026']]);
+  });
+
   it('is a plain dated list, not a numbered one', () => {
     expect(PAGE_CSS).toContain('.changes { list-style: none; padding-left: 0; }');
     expect(PAGE_CSS).toContain('.changes time { color: var(--muted); font-variant-numeric: tabular-nums; }');

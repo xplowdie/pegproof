@@ -6,7 +6,7 @@
  * Cache-Control table against the real headers.
  */
 import { DOCUMENTED_DECIMALS, formatBlockCount } from './render/format.js';
-import { renderLayout } from './render/layout.js';
+import { headingContents, renderLayout, withHeadingIds } from './render/layout.js';
 import { KIND_LABEL } from './render/token-page.js';
 import { escapeHtml } from './render/layout.js';
 import { addressAnswer } from './address.js';
@@ -269,10 +269,15 @@ function healthHonestySection(): string {
 <p><code>/health</code> reports <code>live</code> / <code>degraded</code> / <code>paused</code> from the age of the data, not from how often collection succeeds. It is also <code>degraded</code> while a declared ledger gap overlaps the last seven days of blocks; <code>open_gaps</code> counts those gaps.</p>`;
 }
 
+/** The page in four sentences, each a statement of the section it links. */
+const IN_SHORT =
+  '<p class="in-short">The JSON data routes are under <code>/api/v1</code> and the citable series under <code>/v1</code>; <code>/api/v1</code> is never changed retroactively (<a href="#versioning">Versioning</a>). Every data route answers in the same envelope, with the block its state was read at (<a href="#common-envelope">Common envelope</a>). Every free GET route can be called from a browser, from any origin (<a href="#cors-cache-etag">CORS, cache, ETag</a>). <code>POST /mcp</code> gives AI assistants the same answers, every tool free (<a href="#mcp">MCP server</a>).</p>';
+
 export function renderDocsPage(): string {
-  const body = [
+  const body = withHeadingIds([
     '<h1>API docs</h1>',
     '<p>pegproof reconstructs, from the chain logs, the issuance ledger of the tokenized Robinhood tokens and publishes what it found — including its limits. This page is the contract: what each field means and what it does not promise.</p>',
+    IN_SHORT,
     versioningAndErrorsSection(),
     envelopeSection(),
     kindSection(),
@@ -286,6 +291,6 @@ export function renderDocsPage(): string {
     dataRoutesSection(),
     mcpSection(),
     healthHonestySection(),
-  ].join('\n');
-  return renderLayout('pegproof — docs', body, { reading: true });
+  ].join('\n'));
+  return renderLayout('pegproof — docs', body, { reading: true, contents: headingContents(body), current: '/docs' });
 }

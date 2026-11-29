@@ -67,6 +67,7 @@ import { discoveryApp } from './discovery.js';
 import { mcpApp, mcpCors } from './mcp/app.js';
 import { csvResponse, seriesCsv, tokensCsv } from './render/csv.js';
 import { renderIndexPage, renderTokensPage } from './render/index-page.js';
+import { isProgramPath, renderNotFoundPage } from './render/not-found-page.js';
 import { renderStatusPage } from './render/status-page.js';
 import { isReportKey, notPublishedReason, renderReportNotPublished, renderReportPage, renderReportsList } from './render/reports-page.js';
 import { escapeHtml, renderLayout } from './render/layout.js';
@@ -623,6 +624,13 @@ function buildApp() {
     if (script === null) return c.text('A check script cannot be built for this token.', 500);
     return c.body(script, 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
   });
+
+  // Any address no route answers: a page with the menu and search for people, JSON for programs.
+  app.notFound((c) =>
+    isProgramPath(c.req.path)
+      ? c.json({ error: 'Not found.' }, 404, { 'Cache-Control': 'no-store' })
+      : c.html(renderNotFoundPage(), 404, { 'Cache-Control': 'no-store' })
+  );
 
   return app;
 }

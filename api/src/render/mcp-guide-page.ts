@@ -5,7 +5,7 @@
  * (claude.com/docs/connectors/custom/add-unlisted). test/mcp-guide.test.ts keeps the tool list and the
  * examples equal to TOOLS and the limit equal to wrangler.jsonc's.
  */
-import { escapeHtml, renderLayout } from './layout.js';
+import { escapeHtml, headingContents, renderLayout } from './layout.js';
 import { DEFAULT_ORIGIN, DOCUMENTED_DECIMALS } from './format.js';
 import { MCP_RATE_LIMIT_PER_MINUTE } from './privacy-page.js';
 import { REGISTRY } from '../registry.gen.js';
@@ -56,9 +56,7 @@ export function renderMcpGuidePage(): string {
   const asks = ASKS.map(
     (a) => `<li class="ask"><q>${escapeHtml(a.ask)}</q> uses <code>${a.tool}</code>${a.back ? `: ${escapeHtml(a.back)}` : ''}.</li>`
   ).join('\n');
-  return renderLayout(
-    'pegproof — MCP server guide',
-    `<h1>Use pegproof from an AI assistant</h1>
+  const body = `<h1>Use pegproof from an AI assistant</h1>
 <p>pegproof&#39;s MCP server lets an assistant such as Claude check stock tokens on-chain: whether a contract address is in an issuer&#39;s published list or is a known look-alike, the contract address for a ticker or company name, and the supply, supply events and past state of Robinhood&#39;s ${REGISTRY.length} Stock Tokens on Robinhood Chain. Every tool only reads: none signs, sends or moves anything, and none asks for a wallet. It is free, with no account and no key. It states what the chain shows; it is not advice.</p>
 
 <h2 id="add">Add it</h2>
@@ -107,7 +105,6 @@ ${tools}
 </ul>
 
 <h2 id="privacy">Privacy and support</h2>
-<p>pegproof counts tool use per day and keeps nothing you send to the tools: <a href="/privacy">what is kept</a>. Questions and problems: <a href="mailto:hello@pegproof.com">hello@pegproof.com</a>. The code is open: <a href="https://github.com/xplowdie/pegproof">github.com/xplowdie/pegproof</a>.</p>`,
-    { reading: true }
-  );
+<p>pegproof counts tool use per day and keeps nothing you send to the tools: <a href="/privacy">what is kept</a>. Questions and problems: <a href="mailto:hello@pegproof.com">hello@pegproof.com</a>. The code is open: <a href="https://github.com/xplowdie/pegproof">github.com/xplowdie/pegproof</a>.</p>`;
+  return renderLayout('pegproof — MCP server guide', body, { reading: true, contents: headingContents(body), current: '/docs' });
 }

@@ -3,7 +3,7 @@
  * feed. Outside readers count each entry as an update with its source, so an entry's id never
  * changes once published, and a new entry goes on top.
  */
-import { renderLayout, escapeHtml } from './render/layout.js';
+import { escapeHtml, headingContents, renderLayout } from './render/layout.js';
 import { DEFAULT_ORIGIN } from './render/format.js';
 
 export interface Change {
@@ -222,22 +222,27 @@ export const CHANGES: readonly Change[] = [
 const absolute = (link: string, origin: string) => (link.startsWith('/') ? `${origin}${link}` : link);
 const rfc822 = (date: string) => new Date(`${date}T00:00:00Z`).toUTCString();
 
+const monthName = (ym: string) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** The entries under a heading per month, newest first; "On this page" lists the months. Each entry keeps
+ * its id: the RSS feed and outside readers link /changes#{id}. */
 export function renderChangesPage(changes: readonly Change[] = CHANGES): string {
-  const items = changes
-    .map((c) => {
-      const more = c.link ? ` <a href="${escapeHtml(c.link)}">More</a>` : '';
-      return `<li id="${escapeHtml(c.id)}"><h2><time datetime="${escapeHtml(c.date)}">${escapeHtml(c.date)}</time>: ${escapeHtml(c.title)}</h2><p>${escapeHtml(c.text)}${more}</p></li>`;
-    })
+  const months: { id: string; items: string[] }[] = [];
+  for (const c of changes) {
+    const id = c.date.slice(0, 7);
+    if (months[months.length - 1]?.id !== id) months.push({ id, items: [] });
+    const more = c.link ? ` <a href="${escapeHtml(c.link)}">More</a>` : '';
+    months[months.length - 1]!.items.push(
+      `<li id="${escapeHtml(c.id)}"><h3><time datetime="${escapeHtml(c.date)}">${escapeHtml(c.date)}</time>: ${escapeHtml(c.title)}</h3><p>${escapeHtml(c.text)}${more}</p></li>`
+    );
+  }
+  const sections = months
+    .map((m) => `<h2 id="${escapeHtml(m.id)}">${escapeHtml(monthName(m.id))}</h2>\n<ol class="changes">\n${m.items.join('\n')}\n</ol>`)
     .join('\n');
-  return renderLayout(
-    "pegproof — what's new",
-    `<h1>What's new</h1>
+  const body = `<h1>What's new</h1>
 <p>Dated changes to pegproof, newest first. Also as an <a href="/changes.xml">RSS feed</a>.</p>
-<ol class="changes">
-${items}
-</ol>`,
-    { reading: true }
-  );
+${sections}`;
+  return renderLayout("pegproof — what's new", body, { reading: true, contents: headingContents(body) });
 }
 
 export function changesRss(changes: readonly Change[] = CHANGES, origin: string = DEFAULT_ORIGIN): string {

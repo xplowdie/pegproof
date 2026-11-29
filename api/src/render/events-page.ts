@@ -42,7 +42,7 @@ ${head}
 <section aria-label="Events">
 ${renderDays(events)}
 </section>`;
-  return renderLayout(issuer ? `pegproof — ${possessive(issuer.name)} events` : 'pegproof — what happened', body, {});
+  return renderLayout(issuer ? `pegproof — ${possessive(issuer.name)} events` : 'pegproof — what happened', body, { current: '/events' });
 }
 
 /** /events/{anything else}. */

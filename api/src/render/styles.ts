@@ -51,7 +51,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 14px 20px 24px; border-top:
 footer nav { margin-bottom: 4px; }
 .changes { list-style: none; padding-left: 0; }
 .changes li { margin: 0 0 20px; }
-.changes h2 { font-size: 17px; margin: 0 0 4px; }
+.changes h3 { font-size: 17px; margin: 0 0 4px; }
 .changes time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .footer-note { margin: 0 0 6px; }
 .link-row { display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -569,6 +569,8 @@ div.ans .ans-short { text-decoration: none; }
 .ans-uses .proof { margin: 2px 0 0; }
 .ans-more > summary { color: var(--link); cursor: pointer; }
 p.ans-more { margin: 4px 0 0; }
+/* A reading page's summary: the lead, set apart from the sections it links. */
+.in-short { margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--link); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 16.5px; line-height: 1.6; }
 .tok-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin: 12px 0 0; }
 .tok-link { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--fg); text-decoration: none; }
 .tok-link b { color: var(--link); font-size: 15px; }
