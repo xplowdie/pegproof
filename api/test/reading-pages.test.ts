@@ -33,8 +33,12 @@ describe('the reading pages: On this page from their headings, and the menu mark
   it('/docs: every section heading has an anchor, and the ones linked from elsewhere keep theirs', async () => {
     const m = main(await get('/docs'));
     expect(m).not.toMatch(/<h2>/);
-    for (const id of ['mcp', 'comparison', 'address-lookup']) expect(m).toContain(`<h2 id="${id}">`);
-    expect(m).toContain('<h2 id="the-kind-enum">');
+    // The contract page's anchors: a heading reworded must not move its link.
+    expect([...m.matchAll(/<h2 id="([^"]+)"/g)].map((x) => x[1])).toEqual([
+      'versioning', 'errors', 'token-resolution', 'common-envelope', 'the-kind-enum', 'units',
+      'what-ledger-coverage-promises-and-what-it-does-not-promise', 'cors-cache-etag', 'free-routes',
+      'citable-series-free', 'address-lookup', 'comparison', 'json-data-routes', 'mcp', 'what-health-reports',
+    ]);
   });
 
   it('/methodology keeps #verifying-independently', async () => {
@@ -75,6 +79,11 @@ describe('In short, at the top of /methodology and /docs', () => {
       for (const id of links) expect(m, id).toContain(` id="${id}"`);
     });
   }
+
+  it('/methodology: the reconciliation sentence names the tokens it covers, as its section does', async () => {
+    const p = main(await get('/methodology')).match(/<p class="in-short">[\s\S]*?<\/p>/)![0];
+    expect(p).toContain('About once an hour, every token with a balance snapshot has its whole mint and burn history added up and compared with its supply');
+  });
 });
 
 it("the methodology's summary says what an answer names, as its section does: the contract, block or document", async () => {

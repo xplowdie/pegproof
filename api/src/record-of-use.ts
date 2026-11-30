@@ -13,10 +13,9 @@ export interface UseLine {
   status: 'adds' | 'unchecked';
   text: string;
   stamp: { block: number; time: string } | null;
-  /** HTML: the seizures on Coinbase's seize line. */
+  /** HTML under the line, outside table cells: Coinbase's seizures, or the link to the page listing
+   * Robinhood's still-blocked addresses. */
   detail: string | null;
-  /** The page listing what the line counts (Robinhood's still-blocked addresses), linked under the line and its answer. */
-  page?: { href: string; text: string };
 }
 
 const ADDRESS_URL = 'https://robinhoodchain.blockscout.com/address/';
@@ -101,8 +100,8 @@ function lines(question: QuestionId, r: ControlRecordJson, nowMs: number): UseLi
           : { status: 'adds', text: `${none}.`, stamp: burnStamp, detail: null };
     // The registry does not carry these: their events are not read yet (spec, builder check).
     const notRead = (text: string): UseLine => ({ status: 'unchecked', text, stamp: null, detail: null });
-    // The list lives on /robinhood/blocked: inline it made the Freeze evidence a page long.
-    const blockLine = b.still_blocked.length ? { ...line(blockText), page: { href: '/robinhood/blocked', text: blockedSummary(r) } } : line(blockText);
+    // The list lives on /robinhood/blocked, so the Freeze evidence stays short.
+    const blockLine = line(blockText, b.still_blocked.length ? `<p class="ans-more"><a href="/robinhood/blocked">${escapeHtml(blockedSummary(r))}</a></p>` : null);
     return [line(pauseText), blockLine, burnLine, notRead('Pause one token: not read yet.'), notRead('Price-oracle pause: not read yet.')];
   }
   if (question === 'change') {
@@ -118,12 +117,21 @@ function lines(question: QuestionId, r: ControlRecordJson, nowMs: number): UseLi
 
 const RECORDED: ReadonlySet<QuestionId> = new Set(['freeze', 'change', 'create']);
 
+/** Why the record cannot be shown as it stands, in the words the answers use: not read in full yet,
+ * or not read for longer than the supply check allows. Null when it can. Every view of the record
+ * (the answers, the blocked list and its link) asks this, so none shows what another calls not read. */
+export function recordNotRead(record: ControlRecordJson | null | undefined, now: Date): string | null {
+  if (!record || !record.complete) return 'Record of use not read yet.';
+  if (now.getTime() - Date.parse(record.read_at) > SUPPLY_BEHIND_MS) return `Record of use not read since ${day(record.read_at)}.`;
+  return null;
+}
+
 export function useLines(question: QuestionId, record: ControlRecordJson | null | undefined, now: Date): UseLine[] {
   if (!RECORDED.has(question)) return [];
-  if (!record || !record.complete) return [{ status: 'unchecked', text: 'Record of use not read yet.', stamp: null, detail: null }];
-  if (now.getTime() - Date.parse(record.read_at) > SUPPLY_BEHIND_MS)
-    return [{ status: 'unchecked', text: `Record of use not read since ${day(record.read_at)}.`, stamp: { block: record.read_through_block, time: record.read_at }, detail: null }];
-  return lines(question, record, now.getTime());
+  const notRead = recordNotRead(record, now);
+  if (notRead !== null)
+    return [{ status: 'unchecked', text: notRead, stamp: record?.complete ? { block: record.read_through_block, time: record.read_at } : null, detail: null }];
+  return lines(question, record!, now.getTime());
 }
 
 const BASE_ADDRESS_URL = 'https://basescan.org/address/';

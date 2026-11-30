@@ -161,7 +161,7 @@ export const CHART_SCRIPT = `document.addEventListener('DOMContentLoaded', funct
 
 /** The all-tokens table's enhancements: the filter (input#token-filter), the chips
  * (#token-chips), the header sort buttons (th[data-sort]) and the pager (#tokens-more: 50 rows,
- * then every row, as after a click on a link to #all-tokens). Everything starts hidden or inert, so without this script the table
+ * then every row). Everything starts hidden or inert, so without this script the table
  * shows every row in its server order. Rows carry their sort and filter keys as data attributes;
  * the server order (data-order) is the ≈ USD sort, and a missing value sorts last either way. */
 export const TABLE_SCRIPT = `(function () {
@@ -250,10 +250,6 @@ export const TABLE_SCRIPT = `(function () {
   if (more) more.addEventListener('click', function () {
     state.limit = body.rows.length;
     apply();
-  });
-  // "See all N in the table below" keeps its jump to the table and lifts the pager.
-  document.querySelectorAll('a[href="#all-tokens"]').forEach(function (a) {
-    a.addEventListener('click', function () { state.limit = body.rows.length; apply(); });
   });
   apply();
 })();`;

@@ -18,6 +18,7 @@ import {
   readHomeExtras,
   readReport,
   readReportList,
+  readSiteControl,
   readSiteHistory,
   readSiteSnapshot,
   readStatus,
@@ -447,19 +448,17 @@ function buildApp() {
   });
 
   /** GET /robinhood/tokens — every token's row, the table /robinhood cuts to its largest. Budget: 2
-   * statements, as /robinhood's figures: the site snapshot row, then `readHomeExtras`. */
+   * statements, as /robinhood's figures: the site snapshot row and `readHomeExtras`, read together. */
   app.get('/robinhood/tokens', async (c) => {
-    const snapshot = await readSiteSnapshot(c.env.DB);
+    const [snapshot, extras] = await Promise.all([readSiteSnapshot(c.env.DB), readHomeExtras(c.env.DB)]);
     if (!snapshot) return notMaterialized(c, 'pegproof — Robinhood’s tokens', 'The index');
-    const extras = await readHomeExtras(c.env.DB);
     return c.html(renderTokensPage(snapshot, new Date(), extras), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /robinhood/blocked — the addresses still blocked on Robinhood's tokens, from the record of
-   * use in the site snapshot. Budget: 1 statement, the snapshot row. */
+   * use in the site snapshot. Budget: 1 statement, the record of use alone (readSiteControl). */
   app.get('/robinhood/blocked', async (c) => {
-    const snapshot = await readSiteSnapshot(c.env.DB);
-    return c.html(renderBlockedPage(snapshot?.control ?? null, new Date()), 200, { 'Cache-Control': 'public, max-age=60' });
+    return c.html(renderBlockedPage(await readSiteControl(c.env.DB), new Date()), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
   /** GET /status — how the collector has run (public_status_daily), the full-history counts and the

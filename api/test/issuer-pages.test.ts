@@ -5,8 +5,9 @@ import { ISSUER_FACTS } from '../src/curated.gen.js';
 import { validateIssuerFacts } from '../src/issuer-facts.js';
 import { applySchema, budgetDb } from './helpers/d1-budget.js';
 import { REGISTRY } from '../src/registry.gen.js';
-import type { ControlRecordJson } from '../src/reads.js';
+import { readSiteControl, type ControlRecordJson } from '../src/reads.js';
 import { RECORD } from './helpers/control-record.js';
+import { renderBlockedPage } from '../src/render/issuer-answers.js';
 
 const get = async (path: string, e: Record<string, unknown> = env) => app.fetch(new Request(`https://x${path}`), e as typeof env);
 
@@ -122,13 +123,13 @@ describe('every issuer page opens with its five answers', () => {
   it('/robinhood: check an address, who controls and how we know, the keys, value and movers open, the largest tokens, what happened; On this page links them', async () => {
     const html = await (await get('/robinhood')).text();
     const at = (s: string) => html.indexOf(s);
-    const order = ['id="check"', '<section id="control"', 'id="power-h"', 'id="how-we-know"', 'id="total-value"', 'id="movers"', 'id="all-tokens"', 'id="happened"'].map(at);
+    const order = ['id="check"', '<section id="control"', 'id="power-h"', 'id="how-we-know"', 'id="total-value"', 'id="all-tokens"', 'id="happened"'].map(at);
     expect(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1]!)), order.join(',')).toBe(true);
-    for (const id of ['total-value', 'movers', 'all-tokens']) expect(html, id).not.toContain(`<details class="fold" id="${id}">`);
+    for (const id of ['total-value', 'all-tokens']) expect(html, id).not.toContain(`<details class="fold" id="${id}">`);
     const toc = html.slice(at('<nav class="otp"'), html.indexOf('</nav>', at('<nav class="otp"')));
     expect(toc).toContain('On this page');
     const links = [...toc.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1]);
-    expect(links.slice(0, 8)).toEqual(['#its-tokens', '#control', '#power-h', '#how-we-know', '#total-value', '#movers', '#all-tokens', '#happened']);
+    expect(links.slice(0, 7)).toEqual(['#its-tokens', '#control', '#power-h', '#how-we-know', '#total-value', '#all-tokens', '#happened']);
     expect(html, 'Coinbase has its own page in the menu').not.toContain('also reads Coinbase');
     expect(html, 'the list is for wide screens only').not.toContain('<details class="otp-phone"');
   });
@@ -168,12 +169,36 @@ describe('every issuer page opens with its five answers', () => {
     expect(html).toContain('<a href="/robinhood">');
   });
 
+  it('/robinhood/blocked reads only the record of use from the snapshot, in one statement', async () => {
+    await seedSnapshot(RECORD);
+    const { proxy, counts } = budgetDb(env.DB);
+    const res = await get('/robinhood/blocked', { ...env, DB: proxy });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('<h1>The 175 blocked addresses</h1>');
+    expect(counts.statements).toBe(1);
+    expect((await readSiteControl(env.DB))?.blocked.still_blocked.length).toBe(RECORD.blocked.still_blocked.length);
+  });
+
+  it('a record not read in full, or older than the supply check allows, lists no blocked address: page and link card', async () => {
+    const at = Date.parse(RECORD.read_at);
+    const partial = renderBlockedPage({ ...RECORD, complete: false }, new Date(at + 60_000));
+    expect(partial).toContain('Record of use not read yet.');
+    expect(partial).not.toContain('<ul class="blocked-list">');
+    const stale = renderBlockedPage(RECORD, new Date(at + 3 * 3_600_000));
+    expect(stale).toContain('Record of use not read since 18 November 2026.');
+    expect(stale).not.toContain('<ul class="blocked-list">');
+    expect(renderBlockedPage(RECORD, new Date(at + 60_000))).toContain('<ul class="blocked-list">');
+    await seedSnapshot({ ...RECORD, complete: false });
+    const html = await (await get('/robinhood')).text();
+    expect(html, 'no link card to a list the Freeze answer calls not read').not.toContain('<a class="tok-link" href="/robinhood/blocked">');
+  });
+
   it('/robinhood/blocked answers before the record of use is read, and says so', async () => {
     const res = await get('/robinhood/blocked');
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain('<h1>Blocked addresses</h1>');
-    expect(html).toContain('The record of use is not read yet.');
+    expect(html).toContain('Record of use not read yet.');
   });
 
   it('the facts table no longer repeats who can mint or the multiplier once the five answers are there', async () => {

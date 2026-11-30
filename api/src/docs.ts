@@ -6,7 +6,7 @@
  * Cache-Control table against the real headers.
  */
 import { DOCUMENTED_DECIMALS, formatBlockCount } from './render/format.js';
-import { headingContents, renderLayout, withHeadingIds } from './render/layout.js';
+import { headingContents, renderLayout } from './render/layout.js';
 import { KIND_LABEL } from './render/token-page.js';
 import { escapeHtml } from './render/layout.js';
 import { addressAnswer } from './address.js';
@@ -25,7 +25,7 @@ export { DOCUMENTED_DECIMALS };
 const REQUESTS_PER_MINUTE = 100;
 
 function envelopeSection(): string {
-  return `<h2>Common envelope</h2>
+  return `<h2 id="common-envelope">Common envelope</h2>
 <p>Every data route wraps its result in the same envelope:</p>
 <pre><code>{
   "data": ...,
@@ -53,7 +53,7 @@ function envelopeSection(): string {
 }
 
 function kindSection(): string {
-  return `<h2>The <code>kind</code> enum</h2>
+  return `<h2 id="the-kind-enum">The <code>kind</code> enum</h2>
 <p>Every event in the ledger has a <code>kind</code> from the fixed vocabulary — the same word appears on the public pages:</p>
 <div class="table-scroll">
 <table>
@@ -70,38 +70,38 @@ ${Object.entries(KIND_LABEL)
 }
 
 function unitsSection(): string {
-  return `<h2>Units</h2>
+  return `<h2 id="units">Units</h2>
 <p>All amounts are in raw units, with <code>decimals=${DOCUMENTED_DECIMALS}</code> (like any standard ERC20 contract) — never pre-divided by the decimals before being put in <code>data</code>. <code>ui_multiplier</code> is scaled by <code>1e18</code> (fixed point): a <code>ui_multiplier</code> of <code>1000000000000000000</code> means a multiplier of 1.0×. The exact formula for the shares outstanding shown on the public pages:</p>
 <pre><code>shares outstanding = total_supply × ui_multiplier / 1e18</code></pre>`;
 }
 
 function coverageSection(): string {
-  return `<h2>What <code>ledger_coverage</code> promises and what it does not promise</h2>
+  return `<h2 id="what-ledger-coverage-promises-and-what-it-does-not-promise">What <code>ledger_coverage</code> promises and what it does not promise</h2>
 <p>Coverage compares the token&#39;s <code>ledger_as_of_block</code> with the chain head as the collector last observed it, not with how far collection has read: collection that has stalled cannot make its own backlog look complete. <code>complete</code> tolerates about one hour of lag (${formatBlockCount(PARTIAL_SLACK_BLOCKS)} blocks, at this chain's nominal ~0.1s/block) between that head and <code>ledger_as_of_block</code>; beyond it the value is <code>partial</code>. If the collector could not read the chain head at all, coverage is <code>partial</code> too: a ledger that could not be compared with the chain is never called complete. <code>gap</code> means an unresolved interruption that overlaps the window in question (24h or 7 days) and takes precedence over both.</p>
 <p><strong><code>ledger_coverage: complete</code> is not a freshness guarantee.</strong> It only means "within the tolerance of the chain head the collector last saw", not "updated right now". Real freshness is read from the dated figures in the envelope — <code>state_as_of_time</code>, <code>ledger_as_of_block</code> — plus the block lag computed from them; never from the word <code>complete</code> alone.</p>`;
 }
 
 function versioningAndErrorsSection(): string {
-  return `<h2>Versioning</h2>
+  return `<h2 id="versioning">Versioning</h2>
 <p>The JSON data routes are prefixed <code>/api/v1</code>; the free citable-series routes are under <code>/v1</code> (see the dedicated section) and carry their own <code>schema_version</code>. A breaking change gets a new prefix (<code>/api/v2</code>); <code>/api/v1</code> is never changed retroactively under an existing consumer.</p>
-<h2>Errors</h2>
+<h2 id="errors">Errors</h2>
 <p>While the public surface is stopped, every route answers with a <code>503</code> JSON <code>{ "error": "..." }</code> (with a <code>Retry-After</code> header), whether that route normally answers with JSON or HTML — it is a stop of the whole public surface, not an error specific to one route. Outside that case, the shape of an error depends on the kind of route:</p>
 <ul>
 <li>JSON data routes (<code>/health</code>, <code>/v1/series*</code>, <code>/v1/address/{address}</code> and the <code>/api/v1/*</code> routes) answer any error with JSON of the form <code>{ "error": "..." }</code> and the correct status code.</li>
 <li>HTML pages (<code>/</code>, <code>/t/{ticker|address}</code>) answer an error with a readable HTML page, never with JSON — for example a <code>404</code> with suggestions for an unknown ticker: someone who mistyped a ticker deserves a readable page, not a JSON blob.</li>
 </ul>
 <p>In both cases the status code is meaningful and can be checked by a script regardless of the body shape: <code>200</code> success, <code>404</code> does not exist, <code>503</code> public surface temporarily stopped.</p>
-<h2>Token resolution</h2>
+<h2 id="token-resolution">Token resolution</h2>
 <p>A token is identified by ticker or by its exact address — never by an internal numeric id, which is not a stable public identifier. An ambiguous ticker (used by several tokens) returns <code>200</code> with candidates; an unknown ticker returns <code>404</code> with suggestions. On the <code>/api/v1/</code> routes, a parameter that is not exactly a ticker or a <code>0x</code> address of 40 hex digits (surrounding whitespace or control characters included) returns <code>400</code> and is never trimmed into a match. A known look-alike is never resolved by ticker; its classification is visible for free only at its exact address. <code>impostor</code> in the API is a look-alike on the pages; <code>unknown</code> means the contract&#39;s identity is not resolved.</p>`;
 }
 
 function corsCacheEtagSection(): string {
-  return `<h2>CORS, cache, ETag</h2>
+  return `<h2 id="cors-cache-etag">CORS, cache, ETag</h2>
 <p>Every free GET route answers with <code>Access-Control-Allow-Origin: *</code> — it can be consumed directly from a browser, from any origin, with no intermediate proxy. Every free response also carries a route-specific <code>Cache-Control</code> (the number of seconds reflects how often that route's data actually changes) plus a stable <code>ETag</code> over the serialized body: the same request repeated with an <code>If-None-Match</code> header gets a bodiless <code>304</code> instead of the same bytes being resent. A <code>304</code> response does not resend <code>Cache-Control</code> (standard HTTP behavior) — a consumer reading directly from <code>fetch()</code>, without an intermediate HTTP cache that keeps the original value, must retain the <code>Cache-Control</code> from the last <code>200</code> response rather than expect it on every <code>304</code>. The <code>/api/v1/</code> routes are never answered <code>304</code>: they always send the body.</p>`;
 }
 
 function freeRoutesSection(): string {
-  return `<h2>Free routes</h2>
+  return `<h2 id="free-routes">Free routes</h2>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Route</th><th><code>Cache-Control</code></th></tr></thead>
@@ -142,7 +142,7 @@ function freeRoutesSection(): string {
 
 /** Written for free only (payments.ts): turning payments on means writing the prices back here. */
 function dataRoutesSection(): string {
-  return `<h2>JSON data routes</h2>
+  return `<h2 id="json-data-routes">JSON data routes</h2>
 <p>Free, with no account and no API key, like every route here: the same facts as the pages and <code>/registry.json</code>, in structured form. They answer <code>GET</code> only: any other method gets a <code>405</code> with <code>Allow: GET, OPTIONS</code>, and a browser's CORS preflight is answered. Every response, errors included, carries <code>Access-Control-Allow-Origin: *</code>. Like every route, they count toward the limit of ${REQUESTS_PER_MINUTE} requests a minute per client IP; over it a request gets a <code>429</code> with <code>Retry-After</code>.</p>
 <div class="table-scroll">
 <table>
@@ -159,7 +159,7 @@ function dataRoutesSection(): string {
 }
 
 function seriesSection(): string {
-  return `<h2>Citable series (free)</h2>
+  return `<h2 id="citable-series-free">Citable series (free)</h2>
 <p>Two free routes, no account, that publish the daily history of the token supply, made to be cited. They live under <code>/v1/series</code>, apart from the <code>/api/v1/*</code> data routes.</p>
 <div class="table-scroll">
 <table>
@@ -265,7 +265,7 @@ ${addressExample(issuerLookAlike)}
 }
 
 function healthHonestySection(): string {
-  return `<h2>What <code>/health</code> reports</h2>
+  return `<h2 id="what-health-reports">What <code>/health</code> reports</h2>
 <p><code>/health</code> reports <code>live</code> / <code>degraded</code> / <code>paused</code> from the age of the data, not from how often collection succeeds. It is also <code>degraded</code> while a declared ledger gap overlaps the last seven days of blocks; <code>open_gaps</code> counts those gaps.</p>`;
 }
 
@@ -274,7 +274,7 @@ const IN_SHORT =
   '<p class="in-short">The JSON data routes are under <code>/api/v1</code> and the citable series under <code>/v1</code>; <code>/api/v1</code> is never changed retroactively (<a href="#versioning">Versioning</a>). Every data route answers in the same envelope, with the block its state was read at (<a href="#common-envelope">Common envelope</a>). Every free GET route can be called from a browser, from any origin (<a href="#cors-cache-etag">CORS, cache, ETag</a>). <code>POST /mcp</code> gives AI assistants the same answers, every tool free (<a href="#mcp">MCP server</a>).</p>';
 
 export function renderDocsPage(): string {
-  const body = withHeadingIds([
+  const body = [
     '<h1>API docs</h1>',
     '<p>pegproof reconstructs, from the chain logs, the issuance ledger of the tokenized Robinhood tokens and publishes what it found — including its limits. This page is the contract: what each field means and what it does not promise.</p>',
     IN_SHORT,
@@ -291,6 +291,6 @@ export function renderDocsPage(): string {
     dataRoutesSection(),
     mcpSection(),
     healthHonestySection(),
-  ].join('\n'));
+  ].join('\n');
   return renderLayout('pegproof — docs', body, { reading: true, contents: headingContents(body), current: '/docs' });
 }

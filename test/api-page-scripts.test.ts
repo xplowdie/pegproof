@@ -89,13 +89,12 @@ function tokenTable(n: number) {
   const table = el();
   Object.assign(table, { tBodies: [{ rows, appendChild: () => undefined }], querySelectorAll: () => [] });
   ids.tokens = table;
-  const seeAll = el({ href: '#all-tokens' });
   const doc = {
     getElementById: (id: string) => ids[id] ?? null,
-    querySelectorAll: (s: string) => (s === 'a[href="#all-tokens"]' ? [seeAll] : []),
+    querySelectorAll: () => [],
   };
   new Function('document', TABLE_SCRIPT)(doc);
-  return { rows, shown: ids['tokens-shown'], more: ids['tokens-more'], seeAll };
+  return { rows, shown: ids['tokens-shown'], more: ids['tokens-more'] };
 }
 
 describe('All tokens table: the pager', () => {
@@ -103,14 +102,6 @@ describe('All tokens table: the pager', () => {
     const { rows, shown } = tokenTable(80);
     expect(rows.filter((r) => !r.hidden).length).toBe(50);
     expect(shown.textContent).toBe('Showing 50 of 80, sorted by value estimate');
-  });
-
-  it('"See all N in the table below" shows every row', () => {
-    const { rows, shown, more, seeAll } = tokenTable(80);
-    seeAll.click();
-    expect(rows.filter((r) => !r.hidden).length).toBe(80);
-    expect(shown.textContent).toBe('Showing 80 of 80, sorted by value estimate');
-    expect(more.hidden).toBe(true);
   });
 });
 
@@ -150,16 +141,25 @@ describe('chart range buttons', () => {
 describe('On this page: the rail marks the section being read', () => {
   // Sections by id with their top edge relative to the viewport; the Control block holds How we
   // know and the keys, as on the issuer pages.
-  function rail(tops: Record<string, number>, opts: { scrollY?: number; scrollHeight?: number; hash?: string } = {}) {
+  function rail(tops: Record<string, number>, opts: { scrollY?: number; scrollHeight?: number; hash?: string; hidden?: boolean } = {}) {
     const ids = Object.keys(tops);
-    const links = ids.map((id) => el({ href: `#${id}` }));
-    const targets = Object.fromEntries(ids.map((id) => [id, { getBoundingClientRect: () => ({ top: tops[id]! }) }]));
-    const nav = Object.assign(el(), { querySelectorAll: () => links });
+    const count = { reads: 0, writes: 0 };
+    const links = ids.map((id) => {
+      const a = el({ href: `#${id}` });
+      const [set, remove] = [a.setAttribute, a.removeAttribute];
+      a.setAttribute = (k, v) => (count.writes++, set(k, v));
+      a.removeAttribute = (k) => (count.writes++, remove(k));
+      return a;
+    });
+    const targets = Object.fromEntries(ids.map((id) => [id, { getBoundingClientRect: () => (count.reads++, { top: tops[id]! }) }]));
+    // A rail hidden by CSS (below 1280 px) has no boxes.
+    const nav = Object.assign(el(), { querySelectorAll: () => links, getClientRects: () => (opts.hidden ? [] : [{}]) });
     let onScroll: (() => void) | null = null;
+    let onResize: (() => void) | null = null;
     const win = {
       innerHeight: 1000,
       scrollY: opts.scrollY ?? 2000,
-      addEventListener: (t: string, f: () => void) => void (t === 'scroll' && (onScroll = f)),
+      addEventListener: (t: string, f: () => void) => void (t === 'scroll' ? (onScroll = f) : t === 'resize' && (onResize = f)),
       requestAnimationFrame: (f: () => void) => f(),
       location: { hash: opts.hash ?? '' },
     };
@@ -174,8 +174,29 @@ describe('On this page: the rail marks the section being read', () => {
       Object.assign(tops, next);
       onScroll?.();
     };
-    return { current, scroll };
+    const show = () => {
+      opts.hidden = false;
+      onResize?.();
+    };
+    return { current, scroll, count, show };
   }
+
+  it('scrolling within the section already marked writes nothing to the links', () => {
+    const r = rail({ control: -2000, 'power-h': 100, 'total-value': 1500 });
+    r.count.writes = 0;
+    r.scroll({ control: -2100, 'power-h': 0, 'total-value': 1400 });
+    expect(r.current()).toEqual(['power-h']);
+    expect(r.count.writes).toBe(0);
+  });
+
+  it('while the rail is hidden (narrow screens) it measures no section, and marks one once the window is wide', () => {
+    const r = rail({ control: -2000, 'power-h': 100 }, { hidden: true });
+    r.scroll({ control: -2100, 'power-h': 0 });
+    expect(r.count.reads).toBe(0);
+    expect(r.current()).toEqual([]);
+    r.show();
+    expect(r.current()).toEqual(['power-h']);
+  });
 
   it('inside a section that holds others, the inner one being read is marked, not its container', () => {
     const r = rail({ control: -2000, 'how-we-know': -500, 'power-h': 100, 'total-value': 1500 });

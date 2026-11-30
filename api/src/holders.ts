@@ -82,7 +82,7 @@ export const REPLACED_BY: Record<Holder['kind'], string> = { eoa: 'one key', mul
 
 /** A card's subject for one holder; an address whose type was not read is never called a key, but a proxy
  * whose upgrader was read is a contract, and the title says who can replace its code. */
-export function cardSubject(g: HolderGroup): string {
+function cardSubject(g: HolderGroup): string {
   if (g.kind === 'unknown') return g.upgrader ? `A contract whose code ${REPLACED_BY[g.upgrader.kind]} can replace` : 'An address, type not read';
   return subject(g);
 }

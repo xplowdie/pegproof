@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PAGE_CSS } from '../src/render/styles.js';
-import { renderIndexPage } from '../src/render/index-page.js';
+import { renderIndexPage, renderTokensPage } from '../src/render/index-page.js';
 import { renderControlHome } from '../src/render/control-home.js';
 import { renderEventsPage } from '../src/render/events-page.js';
 import type { ControlRow } from '../src/comparison.js';
@@ -92,6 +92,7 @@ const PAGES: Record<string, string> = {
   '/events': renderEventsPage([{ day: '2026-11-04', issuer: 'robinhood', symbol: 'SOXX', text: 'The 3-for-1 split took effect a trading day early.', plain: 'Robinhood set SOXX\'s multiplier to ×3 a trading day early', state: 'red', kind: 'exception', txs: ['0x' + 'ab'.repeat(32)], href: '/t/0x0', question: 'multiplier' }]),
   '/compare': renderComparePage(listsTable(stockIndex(), null)),
   '/robinhood': renderIndexPage(SNAPSHOT, NOW, EXTRAS),
+  '/robinhood/tokens': renderTokensPage(SNAPSHOT, NOW, EXTRAS),
   '/t/NVDA': renderTokenPage(NVDA, SUMMARY, EVENTS, IMPOSTORS.filter((i) => i.mimics?.toLowerCase() === NVDA.address), NOW, { series: SERIES }),
   '/reports': renderReportsList([{ week: '2026-w40', frozen_at: '2026-10-03T01:10:00.000Z', ledger_complete: 1, supersedes: null }]),
   '/methodology': renderMethodologyPage(),
@@ -212,7 +213,7 @@ describe('below 720 px', () => {
   });
 
   it('the token table keeps ticker, shares and 7 days; the other columns move into a details cell', () => {
-    const html = PAGES['/robinhood'];
+    const html = PAGES['/robinhood/tokens']!;
     expect(html).toContain(
       '<th data-sort="ticker"><button type="button" class="sort-btn">Token <span class="sort-ind" aria-hidden="true">↕</span></button></th><th class="col-name">Name</th><th class="num col-shares" data-sort="shares"><button type="button" class="sort-btn">Shares <span class="sort-ind" aria-hidden="true">↕</span></button></th><th class="num col-usd" data-sort="usd" aria-sort="descending"><button type="button" class="sort-btn on">Value est. <span class="sort-ind" aria-hidden="true">↓</span></button></th><th class="num" data-sort="change"><button type="button" class="sort-btn">7 days <span class="sort-ind" aria-hidden="true">↕</span></button></th><th class="col-spark">30 days</th><th class="col-note">Note</th><th class="col-more"><span class="sr">Details</span></th>'
     );
@@ -237,7 +238,8 @@ describe('below 720 px', () => {
     const body = narrow!.body;
     expect(body).toContain('.mv-list { grid-template-columns: minmax(0, 1fr); }');
     expect(body).toContain('.mv-track { display: none; }');
-    expect(PAGES['/robinhood']).toContain('<input class="sw-in" type="radio" name="tk-view" id="tv-table" checked>');
+    expect(PAGES['/robinhood/tokens']).toContain('<input class="sw-in" type="radio" name="tk-view" id="tv-table" checked>');
+    expect(PAGES['/robinhood']).toContain('<input class="sw-in" type="radio" name="wk-view" id="wk-largest" checked>');
   });
 
   it('the token page: hero actions three across, tiles two across, events as stacked rows, look-alikes and verify methods one per row', () => {

@@ -17,6 +17,7 @@ import { otherIssuerNames } from './issuers.js';
 import { METHODOLOGY_MD } from './methodology.gen.js';
 import { stockIndex } from './stocks.js';
 import { DEFAULT_ORIGIN } from './render/format.js';
+import { SIDEBAR_ISSUERS } from './render/layout.js';
 import { mcpServerCard, serverCard } from './mcp/card.js';
 import { paymentsOn } from './payments.js';
 
@@ -305,7 +306,8 @@ const GLAMA_CLAIM = { $schema: 'https://glama.ai/mcp/schemas/connector.json', ma
 
 /** The site's pages, /compare and one /t/ page per stock, for search and AI crawlers. */
 export function sitemapXml(): string {
-  const issuers = ['/robinhood', '/robinhood/tokens', '/robinhood/blocked', '/coinbase', '/ondo', '/xstocks', '/bstocks'];
+  // The issuer pages and their sub-pages, as the menu lists them: a page added there is in the sitemap too.
+  const issuers = SIDEBAR_ISSUERS.flatMap((i) => [i.href, ...(i.sub ?? []).map((s) => s.href)]);
   // Every stock's page is /t/{key}: the registry tickers first, then the stocks Robinhood does not list.
   const tickers = new Set(REGISTRY.map((e) => e.ticker));
   const stocks = [...stockIndex().keys()].filter((k) => k !== '' && !tickers.has(k)).map((k) => `/t/${encodeURIComponent(k)}`);

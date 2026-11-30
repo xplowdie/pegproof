@@ -1228,7 +1228,7 @@ describe('GET / — the report layout', () => {
     expect(html).not.toContain('class="tile warn"');
     expect(html).toContain('<p class="read-at mono muted">Read at block 64,000,000, 5 min ago</p>');
     expect(html).toMatch(/<\/nav>as of block 64,000,000 at \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC<\/footer>/);
-    const order = ['<p class="lead">', '<div class="tiles">', 'class="read-at mono', '<h2>Total value estimate</h2>', '<h2>Who grew, who shrank</h2>', 'id="tokens"'].map((s) => html.indexOf(s));
+    const order = ['<p class="lead">', '<div class="tiles">', 'class="read-at mono', '<h2>Total value estimate</h2>', 'id="wk-movers"', 'id="tokens"'].map((s) => html.indexOf(s));
     expect(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1]))).toBe(true);
     expect(html).not.toContain('Figures read at block');
     expect(html).toContain('≈ $1.23M');
@@ -1416,7 +1416,7 @@ describe('GET / — budget at full size', () => {
     const tokens = REGISTRY.slice(0, 3).map((e, i) => tokenEntry({ token_id: i + 1, address: e.address, ticker: e.ticker, figures: undefined }, now));
     const snap = { as_of_time: freshIso(now), as_of_block: 64_000_000, last_event_block: 64_000_000, tokens };
     const parts = { head: '<h1>Robinhood</h1>', control: '', events: '' };
-    const html = renderIndexPage({ ...snap, control: RECORD }, new Date(now), undefined, undefined, parts);
+    const html = renderIndexPage({ ...snap, control: { ...RECORD, read_at: freshIso(now) } }, new Date(now), undefined, undefined, parts);
     const its = html.slice(html.indexOf('<section id="its-tokens"'), html.indexOf('</section>', html.indexOf('id="check"') + 1) + 400);
     expect(its).toContain('<div class="tok-links"><a class="tok-link" href="/robinhood/tokens"><b>All 3 tokens</b><span>Value, shares and 7 days for each, with filter, sort and CSV</span></a><a class="tok-link" href="/robinhood/blocked"><b>The 175 blocked addresses</b><span>Still blocked, each with its transaction</span></a></div>');
     // Before the record of use is read there is no count to link.

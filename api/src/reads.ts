@@ -804,6 +804,15 @@ export async function readSiteHistory(db: D1Database): Promise<SiteHistoryJson |
   return row?.history ? (JSON.parse(row.history) as SiteHistoryJson) : null;
 }
 
+/** Budget: 1 statement, 1 row: the site snapshot's record of use only, extracted in SQL like
+ * readSiteHistory, for /robinhood/blocked. Null before the first snapshot or before the record is read. */
+export async function readSiteControl(db: D1Database): Promise<ControlRecordJson | null> {
+  const row = await first<{ control: string | null }>(
+    db.prepare("SELECT json_extract(json, '$.control') AS control FROM public_site_snapshot WHERE id = 1")
+  );
+  return row?.control ? (JSON.parse(row.control) as ControlRecordJson) : null;
+}
+
 /** robinhood_list_check's freshness, as GET /v1/address publishes it: when the registry last
  * matched Robinhood's published list (`at`, the row's last_ok_at; null before the first success)
  * and how many daily checks have failed since. */

@@ -349,8 +349,8 @@ form.check input:focus-visible, form.check button:focus-visible { outline: 2px s
 .mv-ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .card-head .range { margin: 0; }
 label.seg-btn { display: inline-block; }
-#mv-pct:checked ~ .card-head label[for="mv-pct"], #mv-usd:checked ~ .card-head label[for="mv-usd"], #tv-table:checked ~ .card-head label[for="tv-table"], #tv-heat:checked ~ .card-head label[for="tv-heat"] { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg-strong); }
-#mv-pct:focus-visible ~ .card-head label[for="mv-pct"], #mv-usd:focus-visible ~ .card-head label[for="mv-usd"], #mv-priced:focus-visible ~ .card-head label[for="mv-priced"], #tv-table:focus-visible ~ .card-head label[for="tv-table"], #tv-heat:focus-visible ~ .card-head label[for="tv-heat"] { outline: 2px solid var(--link); outline-offset: 2px; }
+#mv-pct:checked ~ .card-head label[for="mv-pct"], #mv-usd:checked ~ .card-head label[for="mv-usd"], #tv-table:checked ~ .card-head label[for="tv-table"], #tv-heat:checked ~ .card-head label[for="tv-heat"], #wk-largest:checked ~ .card-head label[for="wk-largest"], #wk-movers:checked ~ .card-head label[for="wk-movers"] { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg-strong); }
+#mv-pct:focus-visible ~ .card-head label[for="mv-pct"], #mv-usd:focus-visible ~ .card-head label[for="mv-usd"], #mv-priced:focus-visible ~ .card-head label[for="mv-priced"], #tv-table:focus-visible ~ .card-head label[for="tv-table"], #tv-heat:focus-visible ~ .card-head label[for="tv-heat"], #wk-largest:focus-visible ~ .card-head label[for="wk-largest"], #wk-movers:focus-visible ~ .card-head label[for="wk-movers"] { outline: 2px solid var(--link); outline-offset: 2px; }
 .tog { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; }
 .tog::before { content: ''; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid var(--muted); border-radius: 4px; font: 700 11px/1 ${SANS_STACK}; }
 #mv-priced:checked ~ .card-head .tog { color: var(--fg-strong); }
@@ -385,8 +385,6 @@ label.seg-btn { display: inline-block; }
 #mv-pct:checked ~ #mv-priced:not(:checked) ~ .mv-foot .mv-note-pct-all, #mv-pct:checked ~ #mv-priced:checked ~ .mv-foot .mv-note-pct-priced, #mv-usd:checked ~ .mv-foot .mv-note-usd { display: inline; }
 .wk-panel { display: none; }
 #wk-largest:checked ~ .wk-largest, #wk-movers:checked ~ .wk-movers { display: block; }
-#wk-largest:checked ~ .card-head label[for="wk-largest"], #wk-movers:checked ~ .card-head label[for="wk-movers"] { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg-strong); }
-#wk-largest:focus-visible ~ .card-head label[for="wk-largest"], #wk-movers:focus-visible ~ .card-head label[for="wk-movers"] { outline: 2px solid var(--link); outline-offset: 2px; }
 .wk-movers > .card-head { margin-top: 4px; }
 .tv-panel { display: none; }
 #tv-table:checked ~ .tv-table, #tv-heat:checked ~ .tv-heat { display: block; }

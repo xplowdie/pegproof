@@ -7,7 +7,6 @@
 import { CHART_SCRIPT, TABLE_SCRIPT, chartHeadTags } from './chart-assets.js';
 import { PAGE_CSS, PRELOAD_FONTS } from './styles.js';
 import { monoClass, THEME_HEAD_SCRIPT, THEME_TOGGLE_SCRIPT } from './theme.js';
-import { slugify } from './markdown.js';
 
 export function escapeHtml(s: string): string {
   return s
@@ -16,6 +15,16 @@ export function escapeHtml(s: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+/** The inverse of escapeHtml; &amp; last, so "&amp;lt;" stays "&lt;". */
+export function unescapeHtml(s: string): string {
+  return s
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 /** "Robinhood's", but "Ondo Global Markets'" and "xStocks'": a name ending in s takes the apostrophe only. */
@@ -125,27 +134,13 @@ export function renderSidebar(current?: string): string {
 </aside>`;
 }
 
-const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
 /** Rendered heading HTML as plain text: tags dropped, the entities escapeHtml writes decoded. */
-const headingText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (e) => ENTITIES[e]!);
+const headingText = (html: string) => unescapeHtml(html.replace(/<[^>]+>/g, ''));
 
 /** A page's "On this page" items from its rendered h2 headings with ids, in order; built from the page
  * itself so the list stays right when the text changes. */
 export function headingContents(body: string): { id: string; label: string }[] {
   return [...body.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1]!, label: headingText(m[2]!) }));
-}
-
-/** Gives every h2 without an id one from its text (slugify, as the markdown pages do), unique on the page:
- * a repeated slug gets -2, -3. Headings that have an id keep it, so links into the page still land. */
-export function withHeadingIds(body: string): string {
-  const used = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]!));
-  return body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
-    const base = slugify(headingText(inner));
-    let id = base;
-    for (let i = 2; used.has(id); i++) id = `${base}-${i}`;
-    used.add(id);
-    return `<h2 id="${id}">${inner}</h2>`;
-  });
 }
 
 /** "On this page": a rail (wide screens) or a disclosure (narrower); CSS shows one at a time. */
@@ -183,8 +178,11 @@ export const CONTENTS_SCRIPT = `(function () {
   var links = Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]'));
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   var queued = false;
+  var marked;
   function mark() {
     queued = false;
+    // Hidden below 1280 px: nothing to mark, so nothing is measured.
+    if (rail.getClientRects().length === 0) return;
     var h = window.innerHeight;
     var bottom = window.scrollY + h >= document.documentElement.scrollHeight - 2;
     var line = bottom ? h : h * 0.4;
@@ -192,14 +190,17 @@ export const CONTENTS_SCRIPT = `(function () {
     for (var i = 0; i < links.length; i++) if (targets[i] && targets[i].getBoundingClientRect().top <= line) current = links[i];
     // At the bottom several short sections share the screen: the one picked in the rail wins.
     if (bottom) for (var j = 0; j < links.length; j++) if (links[j].getAttribute('href') === window.location.hash && targets[j] && targets[j].getBoundingClientRect().top < h) current = links[j];
-    links.forEach(function (a) {
-      if (a === current) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
+    if (current === marked) return;
+    if (marked) marked.removeAttribute('aria-current');
+    if (current) current.setAttribute('aria-current', 'true');
+    marked = current;
   }
-  window.addEventListener('scroll', function () {
+  function schedule() {
     if (!queued) { queued = true; window.requestAnimationFrame(mark); }
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  // A window widened past 1280 px shows the rail: mark it then, not at the next scroll.
+  window.addEventListener('resize', schedule);
   mark();
 })();`;
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ISSUER_FACTS } from '../src/curated.gen.js';
-import { cardGroups, holderGroups } from '../src/holders.js';
+import { cardGroups, holderGroups, type HolderGroup } from '../src/holders.js';
 import { renderHolderCards } from '../src/render/holder-cards.js';
 import { PAGE_CSS } from '../src/render/styles.js';
 import type { IssuerId } from '../src/pill-types.js';
@@ -36,6 +36,13 @@ describe('renderHolderCards', () => {
     const contract = html.slice(html.indexOf('<li class="hcard'), html.indexOf('</li>', html.indexOf('<li class="hcard')));
     expect(contract).toContain('<p class="hcard-t">A contract whose code one key can replace</p>');
     expect(contract).not.toContain('code replaceable by');
+  });
+
+  it('a multisig whose code one key can replace says so on its line: its title names only the multisig', () => {
+    const g = { address: '0x' + 'a'.repeat(40), kind: 'multisig', threshold: 3, delay_s: null, chain_ids: [4663], questions: ['create'], roles: ['MINTER_ROLE'], upgrader: { kind: 'eoa' } } as unknown as HolderGroup;
+    const html = renderHolderCards(cardGroups([g]), ONE_KEY);
+    expect(html).toContain('<p class="hcard-t">A multisig needing 3 signatures</p>');
+    expect(html).toContain('MINTER_ROLE, contract, code replaceable by one key');
   });
 
   it('nothing read: one line', () => {

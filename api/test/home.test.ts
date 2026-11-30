@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { renderIndexPage, heatTone } from '../src/render/index-page.js';
+import { renderIndexPage, renderTokensPage, heatTone } from '../src/render/index-page.js';
 import { HEAT, HEAT_FAINT_MAX, HEAT_NONE_MIX, THEME } from '../src/render/theme.js';
 import { PAGE_CSS } from '../src/render/styles.js';
 import { TABLE_SCRIPT } from '../src/render/chart-assets.js';
 import { REGISTRY } from '../src/registry.gen.js';
-import type { SiteSnapshot, SiteSnapshotToken } from '../src/reads.js';
+import { NO_HOME_EXTRAS, type SiteSnapshot, type SiteSnapshotToken } from '../src/reads.js';
 
 const NOW = new Date('2026-10-07T12:00:00.000Z');
 const AT = '2026-10-07T11:55:00.000Z';
@@ -72,7 +72,7 @@ function between(s: string, start: string, end: string): string {
   return s.slice(a, b < 0 ? undefined : b);
 }
 
-const movers = between(html, '<section class="card mv-card"', '</section>');
+const movers = between(html, '<div class="wk-panel wk-movers">', '</section>');
 const list = (variant: string, col: 'grow' | 'shrink') =>
   between(between(movers, `<div class="mv-list mv-${variant}"`, '<div class="mv-list'), `<div class="mv-col mv-${col}">`, '</div>');
 const tickers = (s: string) => [...s.matchAll(/<span class="mv-tk">([^<]+)<\/span>/g)].map((m) => m[1]);
@@ -84,8 +84,9 @@ describe('homepage links', () => {
 });
 
 describe('homepage movers', () => {
-  it('is headed "Who grew, who shrank" under a "Last 7 days" label', () => {
-    expect(movers).toContain('<p class="label">Last 7 days</p><h2>Who grew, who shrank</h2>');
+  it('is the tokens card\'s second view, "Who grew, who shrank", with no heading of its own', () => {
+    expect(html).toContain('<label for="wk-largest" class="seg-btn">Largest by value</label><label for="wk-movers" class="seg-btn">Who grew, who shrank</label>');
+    expect(movers).not.toContain('<h2>');
     expect(html).not.toContain('Growing / shrinking');
   });
 
@@ -130,18 +131,19 @@ describe('homepage movers', () => {
     expect(PAGE_CSS).not.toContain(':has(');
   });
 
-  it('the note follows the mode, and a link points at the full table', () => {
+  it('the note follows the mode; the full table is a page of its own, linked under the address check', () => {
     expect(movers).toContain('<span class="mv-note mv-note-pct-all">Largest relative moves; tokens with little supply can swing far.</span>');
     expect(movers).toContain('<span class="mv-note mv-note-pct-priced">Largest relative moves among priced tokens.</span>');
     expect(movers).toContain('<span class="mv-note mv-note-usd">Estimated dollars minted or burned over 7 days, priced tokens only.</span>');
-    expect(movers).toContain('<a href="#all-tokens">See all 11 in the table below</a>');
+    expect(movers).not.toContain('See all');
+    expect(html).toContain('<p class="tk-foot"><span>All 11, by value estimate</span></p>');
     expect(movers).not.toContain('Tick');
     expect(movers).not.toContain('issuance and redemption');
   });
 });
 
-// With no more than 20 tokens /robinhood shows the whole table, under the #all-tokens anchor.
-const tokensCard = between(html, '<section class="card all-tokens" id="all-tokens">', '</section>');
+// /robinhood/tokens: the whole table, under the #all-tokens anchor.
+const tokensCard = between(renderTokensPage(SNAPSHOT, NOW, NO_HOME_EXTRAS), '<section class="card all-tokens" id="all-tokens">', '</section>');
 const tbody = between(tokensCard, '<tbody>', '</tbody>');
 const rowOf = (t: string) => between(tbody, `<tr data-search="${t.toLowerCase()} `, '</tr>');
 
@@ -209,14 +211,15 @@ describe('homepage all-tokens table', () => {
   });
 
   it('the Note lists every problem of a row, and a never-snapshotted row says so without needing attention', () => {
-    const page = renderIndexPage(
+    const page = renderTokensPage(
       {
         ...SNAPSHOT,
         tokens: SNAPSHOT.tokens.map((t, i) =>
           i === 8 ? { ...t, flags: ['collector_error'] } : i === 1 ? { ...t, state_as_of_block: null, state_as_of_time: null, total_supply: null } : t
         ),
       },
-      NOW
+      NOW,
+      NO_HOME_EXTRAS
     );
     const body = between(page, '<tbody>', '</tbody>');
     const row = (t: string) => between(body, `<tr data-search="${t.toLowerCase()} `, '</tr>');
@@ -375,7 +378,8 @@ describe('homepage polish', () => {
     expect(html).not.toContain('This week');
     const main = between(html, '<main id="main">', '</main>');
     expect(main).not.toContain('class="link-row"');
-    expect(main.match(/href="\/tokens\.csv"/g)!.length).toBe(1);
+    expect(main, 'the CSV is on /robinhood/tokens').not.toContain('href="/tokens.csv"');
+    expect(renderTokensPage(SNAPSHOT, NOW, NO_HOME_EXTRAS).match(/href="\/tokens\.csv"/g)!.length).toBe(1);
   });
 
   it('the pager shows every remaining row in one click', () => {

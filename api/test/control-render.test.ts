@@ -142,7 +142,7 @@ describe('an answer carries its record of use', () => {
   });
 
   it("a line's own page is linked under it, outside a table cell", () => {
-    const paged = [{ status: 'adds' as const, text: 'Blocked 178 addresses since 21 May 2026, 175 still blocked.', stamp: null, detail: null, page: { href: '/robinhood/blocked', text: 'The 175 blocked addresses' } }];
+    const paged = [{ status: 'adds' as const, text: 'Blocked 178 addresses since 21 May 2026, 175 still blocked.', stamp: null, detail: '<p class="ans-more"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>' }];
     expect(control.renderSliceCell({ ...base, uses: paged }, false, NOW)).toContain('<p class="ans-more"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>');
     expect(control.renderSliceCell({ ...base, uses: paged }, true, NOW)).not.toContain('/robinhood/blocked');
   });

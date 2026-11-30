@@ -12,12 +12,12 @@ import { renderRosette, renderSliceCell, renderSourceLine, renderUses, type Slic
 import { NO_LIST, renderEventList, renderPlainItem } from './control-home.js';
 import { renderLargeTiles, TILE_LABELS, type Tile } from './control-tiles.js';
 import { renderHolderCards } from './holder-cards.js';
-import { cardGroups, holderGroups } from '../holders.js';
+import { cardGroups, holderGroups, REPLACED_BY } from '../holders.js';
 import type { IssuerId } from '../pill-types.js';
 import type { Mark } from '../control.js';
 import { escapeHtml, possessive, renderLayout } from './layout.js';
 import { renderReadAtLine } from './format.js';
-import { blockedSummary, renderBlockedList } from '../record-of-use.js';
+import { blockedSummary, recordNotRead, renderBlockedList } from '../record-of-use.js';
 import type { ControlRecordJson } from '../reads.js';
 import { EXPLORER_TX } from './pills.js';
 import { CHAIN_NAMES } from './token-page.js';
@@ -29,7 +29,6 @@ const addressUrl = (chainId: number, address: string): string | null => {
 
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
-const REPLACED_BY: Record<Holder['kind'], string> = { eoa: 'one key', multisig: 'a multisig', timelock: 'a timelock', unknown: 'a contract not read yet' };
 
 function kindWords(h: Holder): string {
   if (h.upgrader) return `contract, code replaceable by ${REPLACED_BY[h.upgrader.kind]}`;
@@ -94,7 +93,6 @@ const ISSUER_SECTIONS: readonly { id: string; label: string }[] = [
   { id: 'power-h', label: 'Who holds the keys' },
   { id: 'how-we-know', label: 'How we know' },
   { id: 'total-value', label: 'Total value' },
-  { id: 'movers', label: 'Who grew, who shrank' },
   { id: 'all-tokens', label: 'Largest and movers' },
   { id: 'checks', label: 'Checks' },
   { id: 'facts', label: 'Facts and sources' },
@@ -126,8 +124,8 @@ function renderAnswerRow(s: Slice, note?: string): string {
   return `<div class="ans-row"><p>${hasEvidence(s) ? `<a class="ans-link" href="#how-${s.question}">${said}</a>` : said}</p>${extra}</div>`;
 }
 
-/** The evidence of the answers, one fold each, across the page's width: inside a fifth of the width it read
- * as a long thin strip. An answer not read yet, with nothing behind it, has no fold. */
+/** The evidence of the answers, one fold each, across the page's width, where its long lines read.
+ * An answer not read yet, with nothing behind it, has no fold. */
 function renderHowWeKnow(slices: readonly Slice[], now: Date): string {
   const folds = slices
     .map((s) => {
@@ -159,13 +157,14 @@ ${renderHowWeKnow(slices ?? [], now)}
 
 /** /robinhood/blocked: the addresses still blocked on Robinhood's tokens, as the record read them. */
 export function renderBlockedPage(r: ControlRecordJson | null, now: Date): string {
-  const body = r
+  const notRead = recordNotRead(r, now);
+  const body = r && notRead === null
     ? `<h1>${blockedSummary(r)}</h1>
 <p class="lead">Addresses blocked from moving Robinhood&#39;s Stock Tokens and not unblocked since, newest first. How this is read: <a href="/robinhood#how-freeze">Robinhood&#39;s page</a>.</p>
 ${renderReadAtLine(r.read_through_block, r.read_at, now)}
 ${renderBlockedList(r)}`
     : `<h1>Blocked addresses</h1>
-<p class="muted">The record of use is not read yet. <a href="/robinhood">Robinhood&#39;s page</a></p>`;
+<p class="muted">${escapeHtml(notRead ?? '')} <a href="/robinhood">Robinhood&#39;s page</a></p>`;
   return renderLayout('pegproof — addresses blocked on Robinhood’s tokens', body, { current: '/robinhood/blocked' });
 }
 

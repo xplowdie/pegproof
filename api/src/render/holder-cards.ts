@@ -6,7 +6,7 @@
  */
 import type { Mark } from '../control.js';
 import type { DesignQuestion } from '../issuer-facts.js';
-import { cardSubject, REPLACED_BY, type HolderCard, type HolderGroup } from '../holders.js';
+import { REPLACED_BY, type HolderCard, type HolderGroup } from '../holders.js';
 import { TILE_LABELS, tileToken } from './control-tiles.js';
 import { escapeHtml } from './layout.js';
 import { EXPLORER_TX } from './pills.js';
@@ -30,7 +30,8 @@ export function renderHolderCards(cards: readonly HolderCard[], marks: Partial<R
   if (cards.length === 0) return '<p class="muted">Holders not read yet.</p>';
   const items = cards.map((c) => {
     const chips = c.questions.map((q) => `<span class="hchip ct-${tileToken(marks[q] ?? 'grey')}">${escapeHtml(TILE_LABELS[q])}</span>`).join('');
-    const list = c.holders.map((h) => holderLine(h, c.holders.length === 1 && c.title === cardSubject(h) && !!h.upgrader)).join('');
+    // Only a contract of unread type has a title that names who replaces its code (cardSubject).
+    const list = c.holders.map((h) => holderLine(h, c.holders.length === 1 && h.kind === 'unknown')).join('');
     const addresses = c.holders.length > 1 ? `<details><summary>${c.holders.length} addresses</summary><ul class="hcard-addrs">${list}</ul></details>` : `<ul class="hcard-addrs">${list}</ul>`;
     return `<li class="hcard${c.questions.length > 1 ? ' hcard-multi' : ''}">
 <p class="hcard-t">${escapeHtml(c.title)}</p>

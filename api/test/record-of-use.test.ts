@@ -64,8 +64,7 @@ describe("Robinhood's record of use, line by line", () => {
 
   it('the blocked line points to the page listing the still-blocked addresses, and lists none itself', () => {
     const blocks = useLines('freeze', RECORD, NOW)[1]!;
-    expect(blocks.page).toEqual({ href: '/robinhood/blocked', text: 'The 175 blocked addresses' });
-    expect(blocks.detail).toBeNull();
+    expect(blocks.detail).toBe('<p class="ans-more"><a href="/robinhood/blocked">The 175 blocked addresses</a></p>');
   });
 
   it('the blocked page lists every still-blocked address whole, each with its explorer link', () => {
@@ -82,14 +81,14 @@ describe("Robinhood's record of use, line by line", () => {
     expect(page.match(/<li>/g)).toHaveLength(175);
     expect(page).toContain('Read at block 117,602,293, 10 min ago');
     expect(page).toContain('<a href="/robinhood#how-freeze">');
-    expect(renderBlockedPage(null, NOW)).toContain('The record of use is not read yet.');
+    expect(renderBlockedPage(null, NOW)).toContain('Record of use not read yet.');
   });
 
   it('a capped list says how many it shows, and the count stays exact', () => {
     const capped = { ...RECORD, blocked: { ...RECORD.blocked, still_blocked: RECORD.blocked.still_blocked.slice(0, 100), still_blocked_count: 600, addresses: 610 } };
     const [, blocks] = useLines('freeze', capped, NOW);
     expect(blocks!.text).toBe('Blocked 610 addresses since 21 May 2026, 600 still blocked; last on 2 November 2026.');
-    expect(blocks!.page!.text).toBe('The latest 100 of 600 blocked addresses');
+    expect(blocks!.detail).toContain('<a href="/robinhood/blocked">The latest 100 of 600 blocked addresses</a>');
     expect(renderBlockedList(capped).match(/<li>/g)).toHaveLength(100);
   });
 });

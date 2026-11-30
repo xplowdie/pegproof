@@ -79,8 +79,7 @@ export function renderUses(uses: readonly UseLine[] | undefined, short: boolean,
     .map((u) => {
       const glyph = u.status === 'unchecked' ? `${renderGlyph('unchecked')} ` : '';
       const stampHtml = u.stamp ? renderProofStamp(u.stamp.block, u.stamp.time, now) : '';
-      const page = !short && u.page ? `<p class="ans-more"><a href="${escapeHtml(u.page.href)}">${escapeHtml(u.page.text)}</a></p>` : '';
-      return `<li>${glyph}${escapeHtml(u.text)}${stampHtml}${!short && u.detail ? u.detail : ''}${page}</li>`;
+      return `<li>${glyph}${escapeHtml(u.text)}${stampHtml}${!short && u.detail ? u.detail : ''}</li>`;
     })
     .join('');
   return `<ul class="ans-uses">${items}</ul>`;

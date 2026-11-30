@@ -10,7 +10,7 @@
  * as the link text alone. A URL that contains a code span is not a link at all and stays literal
  * text. Link text and URL are both escaped.
  */
-import { escapeHtml } from './layout.js';
+import { escapeHtml, unescapeHtml } from './layout.js';
 
 export function slugify(text: string): string {
   return text
@@ -69,15 +69,6 @@ function splitCells(row: string): string[] {
     .replace(/^\||\|$/g, '')
     .split('|')
     .map((c) => c.trim().replace(/\u0002/g, '|'));
-}
-
-function unescapeHtml(s: string): string {
-  return s
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&');
 }
 
 const HEADING = /^(#{1,3})\s+(.*)$/;
