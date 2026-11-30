@@ -202,10 +202,18 @@ describe('On this page: the rail marks the section being read', () => {
 
 describe('a link to a fold opens it', () => {
   function page(hash: string) {
-    const folds: Record<string, { tagName: string; open: boolean }> = {
-      'how-freeze': { tagName: 'DETAILS', open: false },
-      'how-create': { tagName: 'DETAILS', open: false },
-      control: { tagName: 'SECTION', open: false },
+    type El = { tagName: string; open: boolean; closest: (sel: string) => El | null };
+    const el = (tagName: string, inside: El | null = null): El => {
+      const e: El = { tagName, open: false, closest: (sel) => (sel === 'details' ? (tagName === 'DETAILS' ? e : inside) : null) };
+      return e;
+    };
+    const freeze = el('DETAILS');
+    const folds: Record<string, El> = {
+      'how-freeze': freeze,
+      'how-create': el('DETAILS'),
+      control: el('SECTION'),
+      // A heading inside the Freeze fold.
+      flags: el('H3', freeze),
     };
     let onClick: ((e: unknown) => void) | null = null;
     const doc = {
@@ -216,6 +224,14 @@ describe('a link to a fold opens it', () => {
     const click = (href: string | null) => onClick?.({ target: { closest: () => (href === null ? null : { getAttribute: () => href }) } });
     return { folds, click };
   }
+
+  it('a link to something inside a fold opens that fold', () => {
+    const p = page('#flags');
+    expect(p.folds['how-freeze']!.open).toBe(true);
+    const q = page('');
+    q.click('#flags');
+    expect(q.folds['how-freeze']!.open).toBe(true);
+  });
 
   it('arriving with the fold in the address opens it', () => {
     expect(page('#how-freeze').folds['how-freeze']!.open).toBe(true);

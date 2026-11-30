@@ -169,3 +169,18 @@ describe('GET /methodology', () => {
     expect(METHODOLOGY_MD).toContain('They report what was observed, not who did it: an "unexplained" event is one this project cannot yet account for.');
   });
 });
+
+describe('folds, in the form GitHub also renders', () => {
+  it('a <details> block with its <summary> line becomes a fold, its markdown rendered inside', () => {
+    const html = renderMarkdown('Before.\n\n<details>\n<summary>The details</summary>\n\nText with **bold**.\n\n### Inner\n\n- a\n- b\n\n</details>\n\nAfter.');
+    expect(html).toBe(
+      '<p>Before.</p>\n<details class="fold"><summary class="fold-h">The details</summary>\n<div class="fold-body">\n<p>Text with <strong>bold</strong>.</p>\n<h3 id="inner">Inner</h3>\n<ul><li>a</li><li>b</li></ul>\n</div></details>\n<p>After.</p>'
+    );
+  });
+
+  it('only that exact form: other tags stay escaped text, a stray closing tag is text, an unclosed fold is closed', () => {
+    expect(renderMarkdown('<details open>\n<summary>x</summary>')).toBe('<p>&lt;details open&gt; &lt;summary&gt;x&lt;/summary&gt;</p>');
+    expect(renderMarkdown('</details>')).toBe('<p>&lt;/details&gt;</p>');
+    expect(renderMarkdown('<details>\n<summary>A <b>b</b></summary>\n\nx')).toBe('<details class="fold"><summary class="fold-h">A &lt;b&gt;b&lt;/b&gt;</summary>\n<div class="fold-body">\n<p>x</p>\n</div></details>');
+  });
+});

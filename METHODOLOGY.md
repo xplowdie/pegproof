@@ -16,6 +16,9 @@ Several chains are involved and they are easy to confuse: Robinhood's tokens and
 about them in this document live on **Robinhood Chain**. Coinbase's tokenized stocks live on
 **Base**; they are read there and described on /coinbase, not here.
 
+<details>
+<summary>The five platform addresses</summary>
+
 Five platform addresses anchor the issuance picture:
 
 - emission `0xcfaece2151502da2a21d47234ae1f08618a60a94`, which received the mints up to block
@@ -34,6 +37,8 @@ one. The mint and burn contract was given its roles by the admin of Robinhood's 
 token: a mint to it or a burn from it is expected, and a transfer out of it counts as issuance. The
 SGOV replicator contract got the same two roles from the same admin on 2026-10-22 (blocks 95,361,240
 and 95,363,462) and is treated the same way.
+
+</details>
 
 ## Who controls: the five questions
 
@@ -63,6 +68,11 @@ Each answer has one of five states, by the same rules for every issuer:
   minted to an address outside the issuer's emission set; a supply that does not match.
 - **Not read yet** (grey).
 
+The colours come from the facts by these rules, never by hand. No answer is a rating of the issuer.
+
+<details>
+<summary>How a limit, a multisig or a delay counts</summary>
+
 A limit, a multisig or a delay counts only if it is protected itself: one key that can raise the limit, lower the
 threshold or skip the delay at once makes the answer "one key", and the answer still names the limit. An on-chain
 announcement of a multiplier change counts only when the key that announces it cannot also make the change take
@@ -74,7 +84,7 @@ When an issuer's tokens, chains or contracts differ, the answer takes the most s
 The chain itself is named, not judged, for now: Coinbase's tokens are part of Base, so their code changes with a
 Base network upgrade; Robinhood's tokens live on Robinhood Chain. How each chain is upgraded is not read yet.
 
-The colours come from the facts by these rules, never by hand. No answer is a rating of the issuer.
+</details>
 
 ## Event classification
 
@@ -101,19 +111,8 @@ rather than being left for a reader to re-derive.
 
 ## Full-history reconciliation
 
-About once an hour (a check is skipped while the previous one is less than 55 minutes old), every
-token that has a balance snapshot has its entire event history re-added and compared with the
-total supply of the newest snapshot the ledger has reached: the newest snapshot at or below the
-token's ledger watermark. Snapshots are usually taken ahead of the ledger, so this can be an
-earlier snapshot than the one behind the figures at the top of the token page. The token page
-names that snapshot's block, N, and states the comparison as being with the supply at block N. The sum is every mint minus every
-burn in the ledger up to and including block N; the ledger reaches back to the contract's
-deployment once the token's history is backfilled. Whole buckets below the bucket that holds
-block N come from the aggregated buckets, and only buckets that contain at least one
-mint or burn are read, which is exact because every other bucket adds zero to the sum. The mints
-and burns from the first block of that bucket through block N are read
-event by event. Amounts are summed as exact integers in raw token units, never in floating point
-and never by the database. Each token is then published in one of four states:
+About once an hour, every token with a balance snapshot has its whole mint and burn history added
+up and compared with its supply at a stated block. Each token is then published in one of four states:
 
 - **reconciles** — the sum equals the supply at block N exactly.
 - **does not reconcile** — the sum differs, and the difference (sum minus supply) is published
@@ -127,7 +126,32 @@ and never by the database. Each token is then published in one of four states:
   history is loaded and its buckets rebuilt, the next hourly check compares it like any other
   token; a difference then is published as **does not reconcile**.
 
+<details>
+<summary>How the sum is made</summary>
+
+About once an hour (a check is skipped while the previous one is less than 55 minutes old), every
+token that has a balance snapshot has its entire event history re-added and compared with the
+total supply of the newest snapshot the ledger has reached: the newest snapshot at or below the
+token's ledger watermark. Snapshots are usually taken ahead of the ledger, so this can be an
+earlier snapshot than the one behind the figures at the top of the token page. The token page
+names that snapshot's block, N, and states the comparison as being with the supply at block N. The sum is every mint minus every
+burn in the ledger up to and including block N; the ledger reaches back to the contract's
+deployment once the token's history is backfilled. Whole buckets below the bucket that holds
+block N come from the aggregated buckets, and only buckets that contain at least one
+mint or burn are read, which is exact because every other bucket adds zero to the sum. The mints
+and burns from the first block of that bucket through block N are read
+event by event. Amounts are summed as exact integers in raw token units, never in floating point
+and never by the database.
+
+</details>
+
 ## Daily series
+
+Each token's chart has one point per UTC day: the exact supply at a stated block, never an
+interpolation.
+
+<details>
+<summary>How the daily points are chosen</summary>
 
 Each token's chart is rebuilt once per UTC day from the same buckets, on the first hourly check
 after a balance snapshot has been taken that day, which fixes the day's first block. A day's point is the supply at the last bucket edge
@@ -151,10 +175,23 @@ the last 30 points of it, taken before any thinning. A series longer than 400 po
 newest is always kept and pages stay small. On a token's charts, unresolved ledger gaps are drawn as
 hatched bands and never bridged; the home page's sparklines are not gap-aware.
 
+</details>
+
 ## Status, in three independent axes
 
 A single "healthy / unhealthy" badge would hide exactly the cases that matter, so published status
 is always three separate facts:
+
+They are when the balances were last measured, how fully the event ledger covers the last day and
+week, and which flags are open. These can disagree, and when they do the disagreement is the
+information.
+
+How the collector itself has run is published at [/status](/status): its ticks per UTC day, how
+many were ok and how many could not finish, and the integrity incidents opened each day, from the
+first day with a recorded tick.
+
+<details>
+<summary>The three fields, and the flags</summary>
 
 1. **`state_as_of_block` / `state_as_of_time`** — when the balance figures were last measured.
    `null` means not measured yet, and the pages say so rather than rendering a blank cell.
@@ -171,10 +208,6 @@ is always three separate facts:
 These can disagree, and when they do the disagreement is the information: fresh balances with a
 `gap` ledger means the snapshot is current but the history behind it is not.
 
-How the collector itself has run is published at [/status](/status): its ticks per UTC day, how
-many were ok and how many could not finish, and the integrity incidents opened each day, from the
-first day with a recorded tick.
-
 ### Flags
 
 | flag | meaning | closes |
@@ -185,6 +218,8 @@ first day with a recorded tick.
 
 A dashboard reading older than two hours is banner-marked stale. That threshold is on the age of
 the measurement, never on whether the collector believes itself healthy.
+
+</details>
 
 ## Detectors
 
@@ -198,6 +233,9 @@ Six rules run over newly-ingested events. They report what was observed, not who
 | **R3** | an outflow from a known treasury to an address this token has never transacted with |
 | **R4** | a decrease in the multiplier between consecutive same-era snapshots |
 | **R5** | an address receiving 3 or more mints inside a rolling window — a treasury-candidate signal |
+
+<details>
+<summary>R1 calibration and the R3 cap</summary>
 
 ### R1 calibration
 
@@ -215,6 +253,8 @@ privately:
 R3 is capped at 50 qualifying events per tick, so one busy token cannot exhaust the database
 budget and silently starve the others.
 
+</details>
+
 ## Market calendar
 
 Sessions run 20:00 ET the previous day to 20:00 ET, Monday to Friday. NYSE holidays erase the
@@ -231,6 +271,15 @@ the token's Chainlink Data Feed on Robinhood Chain, at the same block as the sup
 multiplies. The feed for each token is verified on-chain when the feed list is built
 (`description()` must name that ticker), and only verified feeds are used. Nothing is read from an off-chain price source.
 
+Supply changes over 7 and 30 days are computed on raw `total_supply`, so a multiplier
+adjustment moves no percentage — only minting and burning do. A token counts as grown or
+shrunk when its 7-day change exceeds 0.5 percent either way, and as flat
+otherwise. A token with less than 7 days of history, or with no supply at either end, is not
+counted at all rather than counted as 0%.
+
+<details>
+<summary>Feeds, pauses and totals</summary>
+
 - The feed prices one **token**, not one underlying share: the oracle folds the token's
   multiplier into its price. The USD estimate is therefore `total_supply × price`.
 - Feeds follow the US equity session (24/5). Every price is published with its feed round time,
@@ -240,13 +289,15 @@ multiplies. The feed for each token is verified on-chain when the feed list is b
 - Tokens without a verified feed carry no USD value, and every total is published with the
   number of tokens it covers (`priced_tokens`).
 
-Supply changes over 7 and 30 days are computed on raw `total_supply`, so a multiplier
-adjustment moves no percentage — only minting and burning do. A token counts as grown or
-shrunk when its 7-day change exceeds 0.5 percent either way, and as flat
-otherwise. A token with less than 7 days of history, or with no supply at either end, is not
-counted at all rather than counted as 0%.
+</details>
 
 ## Weekly reports
+
+Each market week gets one report, normally frozen about an hour after the week's close once the
+ledger is complete, and never edited; a correction is published as a new report.
+
+<details>
+<summary>How a week is closed and frozen</summary>
 
 A market week closes at 20:00 ET on the last trading session of the week. That is normally
 Friday. When Friday is an NYSE holiday (Good Friday, for example), the week closes at the
@@ -259,6 +310,8 @@ anyway and says that its ledger is incomplete. A frozen
 report is never edited. A correction would be published as a new report naming the one it
 corrects, and the original stays readable.
 
+</details>
+
 ## Closing incidents
 
 An R0 divergence is never closed automatically: it is closed only with a written reason, recorded
@@ -268,6 +321,13 @@ integrity incident: it is pegproof's own read failing, and it closes at the next
 The original detection record is never deleted or edited.
 
 ## Registry and look-alikes
+
+The tracked tokens come from the pegproof registry, whose addresses are each checked on Robinhood
+Chain. A look-alike is another contract that presents itself as a registry token; every candidate
+is reviewed by a person before it is added.
+
+<details>
+<summary>How tokens and look-alikes are found</summary>
 
 The tracked tokens come from the pegproof registry
 ([github.com/xplowdie/rwa-registry](https://github.com/xplowdie/rwa-registry)). Its starting list
@@ -289,7 +349,15 @@ Common Stock") can be classified as a look-alike. Every override says so in that
 evidence. A token page lists the look-alikes the registry links to it. A contract deployed after the last registry build appears only once the registry is
 rebuilt, so a page without look-alikes does not mean none exists.
 
+</details>
+
 ### Other issuers' lists
+
+Some issuers publish their own contract lists for Robinhood Chain. pegproof keeps a dated copy of
+each, checks every listed address on-chain, and does not check those tokens' supply.
+
+<details>
+<summary>How other issuers' lists are used</summary>
 
 Some issuers publish their own contract lists for Robinhood Chain. pegproof keeps a dated copy of
 such a list (today Ondo Global Markets', from docs.ondo.finance/addresses, copied 2026-10-28) and
@@ -300,7 +368,15 @@ contract whose `name()` and `symbol()` are exactly those of an address on such a
 not on the list itself, is a look-alike of that issuer's token. The copy is dated, so a token the
 issuer added later is unknown here until the copy is renewed.
 
+</details>
+
 ### Multiplier from a second source
+
+Once a UTC day the multiplier Robinhood publishes is compared with the one on the contract. A
+difference is shown with both values and is not counted as a finding.
+
+<details>
+<summary>How the two multipliers are compared</summary>
 
 Once a UTC day the collector reads the token list Robinhood publishes (the data behind the
 contract table on docs.robinhood.com) and stores, for every registry token, the current multiplier
@@ -311,6 +387,8 @@ not count it as a finding: the list and the contract can be out of step for a wh
 corporate action, and every figure on the page uses the on-chain value. A pending multiplier is
 shown as information only. A token the list does not carry, or one without an observed on-chain
 multiplier, gets no comparison.
+
+</details>
 
 ## What this project does not claim
 

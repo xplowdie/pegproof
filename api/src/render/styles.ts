@@ -685,6 +685,7 @@ const STOCK_CSS = `.crumbs { margin: 0 0 6px; font-size: 14px; }
 .fold[open] > summary.fold-h { border-bottom: 1px solid var(--line); }
 .fold > summary.fold-h::after { content: '▸'; content: '▸' / ''; margin-left: auto; padding-left: 12px; color: var(--muted); font-weight: 400; }
 .fold[open] > summary.fold-h::after { content: '▾'; content: '▾' / ''; }
+.fold > .fold-body { padding: 4px 16px 6px; }
 .fold > summary.fold-h::-webkit-details-marker { display: none; }
 .fold > .card, .fold > section { margin: 0; border: 0; border-radius: 0 0 12px 12px; }
 .cb-detail { margin: 0 0 8px; padding-left: 18px; }

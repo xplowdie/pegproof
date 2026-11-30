@@ -156,13 +156,15 @@ export function renderContents(items: readonly { id: string; label: string }[], 
     : `<details class="otp-phone"><summary>On this page</summary>${links}</details>`;
 }
 
-/** A link to a fold opens it, on a click or on arrival with the fold in the address (an answer's
- * sentence and its evidence in How we know; /robinhood#how-freeze from the blocked page). A closed
- * fold would otherwise scroll into view and show nothing. Enhancement only. */
+/** A link to a fold, or to something inside one, opens that fold, on a click or on arrival with it in
+ * the address (an answer's sentence and its evidence in How we know; /robinhood#how-freeze from the
+ * blocked page; /methodology#flags). A closed fold would otherwise scroll into view and show nothing.
+ * Enhancement only. */
 export const FOLD_LINK_SCRIPT = `(function () {
   function open(id) {
     var t = id ? document.getElementById(id) : null;
-    if (t && t.tagName === 'DETAILS') t.open = true;
+    var fold = t && t.closest ? t.closest('details') : null;
+    if (fold) fold.open = true;
   }
   open(location.hash.slice(1));
   document.addEventListener('click', function (e) {

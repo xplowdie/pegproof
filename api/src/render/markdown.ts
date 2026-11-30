@@ -1,7 +1,7 @@
 /**
  * Renders the Markdown subset METHODOLOGY.md uses — headings (# to ###, with ids), paragraphs,
- * "-" and "1." lists with indented continuation lines, pipe tables, inline `code`, **bold** and
- * [links](url) — and escapes everything else. A small, tested renderer instead of a dependency:
+ * "-" and "1." lists with indented continuation lines, pipe tables, inline `code`, **bold**,
+ * [links](url) and <details> folds — and escapes everything else. A small, tested renderer instead of a dependency:
  * the input is one file in this repository, and test/markdown.test.ts fails if it ever leaves
  * syntax unrendered.
  *
@@ -84,15 +84,36 @@ const HEADING = /^(#{1,3})\s+(.*)$/;
 const BULLET = /^- /;
 const NUMBERED = /^\d+\. /;
 const BLOCK_START = /^(#{1,3}\s|\||- |\d+\. )/;
+/** A fold, in the one form GitHub also renders: "<details>", then "<summary>…</summary>" on the next
+ * line, the markdown, then "</details>". Any other HTML stays escaped text. */
+const FOLD_LINE = /^<\/?details>$/;
+const SUMMARY = /^<summary>(.*)<\/summary>$/;
 
 export function renderMarkdown(md: string): string {
   const lines = stripSlotMarkers(md).replace(/\r\n/g, '\n').split('\n');
   const out: string[] = [];
   let i = 0;
+  let folded = false;
   while (i < lines.length) {
     const line = lines[i];
     if (line.trim() === '') {
       i++;
+      continue;
+    }
+    if (FOLD_LINE.test(line.trim())) {
+      const summary = SUMMARY.exec((lines[i + 1] ?? '').trim());
+      if (line.trim() === '<details>' && summary && !folded) {
+        out.push(`<details class="fold"><summary class="fold-h">${inline(summary[1]!)}</summary>\n<div class="fold-body">`);
+        folded = true;
+        i += 2;
+      } else if (line.trim() === '</details>' && folded) {
+        out.push('</div></details>');
+        folded = false;
+        i++;
+      } else {
+        out.push(`<p>${inline(line.trim())}</p>`);
+        i++;
+      }
       continue;
     }
     const h = HEADING.exec(line);
@@ -131,11 +152,12 @@ export function renderMarkdown(md: string): string {
       continue;
     }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() !== '' && !BLOCK_START.test(lines[i])) {
+    while (i < lines.length && lines[i].trim() !== '' && !BLOCK_START.test(lines[i]) && !FOLD_LINE.test(lines[i].trim())) {
       para.push(lines[i].trim());
       i++;
     }
     out.push(`<p>${inline(para.join(' '))}</p>`);
   }
+  if (folded) out.push('</div></details>');
   return out.join('\n');
 }
