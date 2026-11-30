@@ -152,6 +152,9 @@
     { "ticker": "RINDEX", "address": "0xcAC0F734710130353cdB04BC9009Ca6D4C143cd0", "chainId": 4663, "official": false },
     { "ticker": "SPCX", "address": "0x208920083a67B1C31Aa63d78732780b527E7c6b4", "chainId": 4663, "official": false },
     { "ticker": "UBER", "address": "0xEC33a9C013Fc051A10603F5d0611F886b54F11dE", "chainId": 4663, "official": false },
-    { "ticker": "V", "address": "0x455eFba7918DAfc53a593A4DB4C680346a3309Cd", "chainId": 4663, "official": false }
+    { "ticker": "V", "address": "0x455eFba7918DAfc53a593A4DB4C680346a3309Cd", "chainId": 4663, "official": false },
+    { "ticker": "ANT", "address": "0x368F37937EB364f38F22712356F90e6c0b4A1037", "chainId": 4663, "official": false },
+    { "ticker": "ANT", "address": "0x42022953f4BA264071C9De47d49A6C5cb4dA1e18", "chainId": 4663, "official": false },
+    { "ticker": "ANT", "address": "0x35E1fD8Ae87675009A0E5F4beb7475BA6694EDe0", "chainId": 4663, "official": false }
   ]
 }

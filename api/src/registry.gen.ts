@@ -2430,6 +2430,30 @@ export const IMPOSTORS: readonly ImpostorEntry[] = [
     "classification": "unknown",
     "mimics": null,
     "evidence": "name=\"VISA Inc.\" symbol=\"VISA\"; same 5,150-byte code as the July 11-16, 2026 test set already catalogued (identical bytecode, read 2026-11-23); that set copies the names of several issuers (Robinhood-style legal names, \"(Ondo Tokenized)\", \"(bStocks)\") and its pools hold a few dollars with almost no trades: a test set rather than a copy aimed at buyers, so it is not classified as a look-alike"
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic - Backpack Securities",
+    "address": "0x368F37937EB364f38F22712356F90e6c0b4A1037",
+    "classification": "unknown",
+    "mimics": null,
+    "evidence": "name=\"Anthropic - Backpack Securities\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name names another tokenized-stock issuer (Backpack), so it is not classified"
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic",
+    "address": "0x42022953f4BA264071C9De47d49A6C5cb4dA1e18",
+    "classification": "unknown",
+    "mimics": null,
+    "evidence": "name=\"Anthropic\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name does not contain the official company name, so it is not classified"
+  },
+  {
+    "ticker": "ANT",
+    "name": "ANTHROP/C",
+    "address": "0x35E1fD8Ae87675009A0E5F4beb7475BA6694EDe0",
+    "classification": "unknown",
+    "mimics": null,
+    "evidence": "name=\"ANTHROP/C\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name does not contain the official company name, so it is not classified"
   }
 ];
 

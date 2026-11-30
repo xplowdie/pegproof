@@ -136,6 +136,19 @@ describe('GET /v1/address/{address}', () => {
     expect('classification' in body).toBe(false);
   });
 
+  it('the ANT copies of the 11-29 watch are catalogued, unclassified, under their own on-chain names', async () => {
+    const copies = {
+      '0x368F37937EB364f38F22712356F90e6c0b4A1037': 'Anthropic - Backpack Securities',
+      '0x42022953f4BA264071C9De47d49A6C5cb4dA1e18': 'Anthropic',
+      '0x35E1fD8Ae87675009A0E5F4beb7475BA6694EDe0': 'ANTHROP/C',
+    };
+    for (const [address, name] of Object.entries(copies)) {
+      const { res, body } = await json(`/v1/address/${address}`);
+      expect(res.status).toBe(200);
+      expect(body).toMatchObject({ address, status: 'unknown', catalogued: true, ticker: 'ANT', name, note: CATALOGUED_UNKNOWN_NOTE });
+    }
+  });
+
   it('only a catalogue entry classified impostor, with an established imitated token, is a look-alike', async () => {
     for (const i of IMPOSTORS) {
       const { body } = await json(`/v1/address/${i.address}`);

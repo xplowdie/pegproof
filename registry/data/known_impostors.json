@@ -2085,5 +2085,47 @@
         "as_of": "2026-11-23"
       }
     ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic - Backpack Securities",
+    "chain_id": 4663,
+    "address": "0x368F37937EB364f38F22712356F90e6c0b4A1037",
+    "classification": "unknown",
+    "evidence": "name=\"Anthropic - Backpack Securities\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name names another tokenized-stock issuer (Backpack), so it is not classified",
+    "sources": [
+      {
+        "url": "copycat watch 2026-11-29 (DexScreener search), on-chain name()/symbol() read 2026-11-29",
+        "as_of": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic",
+    "chain_id": 4663,
+    "address": "0x42022953f4BA264071C9De47d49A6C5cb4dA1e18",
+    "classification": "unknown",
+    "evidence": "name=\"Anthropic\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name does not contain the official company name, so it is not classified",
+    "sources": [
+      {
+        "url": "copycat watch 2026-11-29 (DexScreener search), on-chain name()/symbol() read 2026-11-29",
+        "as_of": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "ANTHROP/C",
+    "chain_id": 4663,
+    "address": "0x35E1fD8Ae87675009A0E5F4beb7475BA6694EDe0",
+    "classification": "unknown",
+    "evidence": "name=\"ANTHROP/C\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); exact ticker symbol, but the name does not contain the official company name, so it is not classified",
+    "sources": [
+      {
+        "url": "copycat watch 2026-11-29 (DexScreener search), on-chain name()/symbol() read 2026-11-29",
+        "as_of": "2026-11-30"
+      }
+    ]
   }
 ]
