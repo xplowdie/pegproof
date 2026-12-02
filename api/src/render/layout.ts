@@ -1,11 +1,11 @@
 /**
  * Shared HTML shell for every public HTML page — one shell so every page looks and behaves the
- * same, rather than each page re-inventing its own chrome. ONE inline <style> (styles.ts), no
+ * same, rather than each page re-inventing its own chrome. ONE linked style sheet (styles.ts), no
  * framework, no build step. Without JavaScript the page is light and fully readable, the menu
  * opens by checkbox; with it, the sidebar toggle switches to dark (theme.ts).
  */
 import { CHART_SCRIPT, TABLE_SCRIPT, chartHeadTags } from './chart-assets.js';
-import { PAGE_CSS, PRELOAD_FONTS } from './styles.js';
+import { PAGE_CSS_HREF, PRELOAD_FONTS } from './styles.js';
 import { monoClass, THEME_HEAD_SCRIPT, THEME_TOGGLE_SCRIPT } from './theme.js';
 
 export function escapeHtml(s: string): string {
@@ -223,9 +223,7 @@ ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="${f}" as="font" type="font
 <link rel="alternate" type="application/rss+xml" title="pegproof: what's new" href="/changes.xml">
 <script>${THEME_HEAD_SCRIPT}</script>
 ${opts.charts ? chartHeadTags() : ''}
-<style>
-${PAGE_CSS}
-</style>
+<link rel="stylesheet" href="${PAGE_CSS_HREF}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

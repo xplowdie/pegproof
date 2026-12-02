@@ -120,7 +120,7 @@ describe('MCP with payments off', () => {
 
   it('tools/list: no price, every tool idempotent; the instructions quote no price', async () => {
     const init = await mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
-    expect(init.result.serverInfo.version).toBe('1.3.0');
+    expect(init.result.serverInfo.version).toBe('1.4.0');
     expect(init.result.instructions).not.toMatch(PRICE_WORDS);
     const list = await mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
     for (const t of list.result.tools) {
@@ -138,7 +138,7 @@ describe('MCP with payments off', () => {
 
   it('the server card lists every tool free and the description says free', async () => {
     const card = (await (await get('/.well-known/mcp.json')).json()) as any;
-    expect(card.version).toBe('1.3.0');
+    expect(card.version).toBe('1.4.0');
     expect(card.description).not.toMatch(PRICE_WORDS);
     for (const t of card.tools) expect(t, t.name).toEqual({ name: t.name, paid: false });
   });

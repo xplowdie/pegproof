@@ -1,8 +1,9 @@
 /**
- * The one style sheet every page inlines: the colour tokens (theme.ts), the font faces, then the
+ * The one style sheet every page links (served at PAGE_CSS_HREF, index.ts): the colour tokens (theme.ts), the font faces, then the
  * shared parts — header, label, metric tile, verdict box, dense table, chart frame. Colours appear
  * here only as var(--token); the values live in theme.ts.
  */
+import { fnv1a } from '../etag.js';
 import { HEAT_FAINT_MAX, HEAT_FAINT_MIN, HEAT_NONE_MIX, ISSUER_MARKS, themeCss } from './theme.js';
 
 export const SERIF_STACK = "'Source Serif 4', Georgia, 'Times New Roman', serif";
@@ -749,3 +750,7 @@ ${(['match', 'onekey', 'open', 'differs'] as const).map((t) => `.ctg.ct-${t}, .h
 .tok-chains { margin: 4px 0 8px; padding-left: 18px; }`;
 
 export const PAGE_CSS = [themeCss(), FONT_CSS, BASE_CSS, FRAME_CSS, COMPONENT_CSS, CHART_CSS, TOKEN_PAGE_CSS, READING_CSS, TOKEN_TABLE_CSS, HOME_CSS, COMPARISON_CSS, HOME_V2_CSS, STATUS_CSS, PILL_CSS, CONTROL_CSS, STOCK_CSS, CONTROL_TILES_CSS, MOBILE_CSS].join('\n');
+
+/** Where every page links PAGE_CSS from (index.ts serves it). The name changes with any edit to the
+ * sheet, so the file is cached for a year and a page never gets yesterday's sheet. */
+export const PAGE_CSS_HREF = `/css/page-${fnv1a(PAGE_CSS)}.css`;

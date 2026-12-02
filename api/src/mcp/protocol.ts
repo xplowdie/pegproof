@@ -8,7 +8,7 @@ import type { Env } from '../env.js';
 /** Protocol versions answered, newest first: an initialize asking for one of them gets it back,
  * any other gets the newest. */
 export const MCP_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'] as const;
-export const MCP_SERVER_VERSION = '1.3.0';
+export const MCP_SERVER_VERSION = '1.4.0';
 
 /** A request body larger than this is refused before parsing: no tool takes more than a few fields. */
 export const MCP_MAX_BODY_BYTES = 64 * 1024;
@@ -17,12 +17,15 @@ export const MCP_MAX_BODY_BYTES = 64 * 1024;
 export type Outcome = 'free' | 'challenged' | 'settled' | 'refused' | 'error';
 
 /** Why a call ended in an error (mcp_errors): the caller's input, a token pegproof does not know, the
- * payment set-up or facilitator, or a failure of pegproof's own. */
+ * payment set-up or facilitator or a reading that is off or not readable (Solana), or a failure of
+ * pegproof's own. */
 export type ErrorReason = 'invalid_input' | 'not_found' | 'unavailable' | 'internal';
 
-/** The reason for an HTTP route's error status: 404 not_found, other 4xx invalid_input, else internal. */
+/** The reason for an HTTP route's error status: 404 not_found, other 4xx invalid_input, 503 unavailable
+ * (a reading that is off or not readable), else internal. */
 export function reasonOfStatus(status: number): ErrorReason {
   if (status === 404) return 'not_found';
+  if (status === 503) return 'unavailable';
   return status >= 400 && status < 500 ? 'invalid_input' : 'internal';
 }
 
@@ -58,6 +61,12 @@ export interface ToolDef {
 /** A tool result whose text is the JSON of its structured content. */
 export function jsonResult(data: unknown, outcome: Outcome, isError = false): ToolResult {
   return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data, ...(isError ? { isError: true } : {}), outcome };
+}
+
+/** A route answer as a tool result: its 200 body as the data, else its error message (never charged). */
+export async function routeResult(res: Response, outcome: 'settled' | 'free'): Promise<ToolResult> {
+  const body = (await res.json()) as { error?: string };
+  return res.status === 200 ? jsonResult(body, outcome) : errorResult(body.error ?? `Request failed (${res.status}).`, reasonOfStatus(res.status));
 }
 
 /** An error result with a plain message: invalid input, a tool failure. Never charged. */

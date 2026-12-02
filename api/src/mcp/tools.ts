@@ -1,9 +1,19 @@
-/** Every tool the MCP server lists, free ones first. */
+/** Every tool the MCP server has, free ones first. */
 import { checkAddressTool, findTokenTool, listAddressIssuersTool } from './free-tools.js';
 import { PAID_TOOLS } from './paid-tools.js';
 import type { ToolDef } from './protocol.js';
+import { getSolanaPowersTool, getSolanaTokenTool } from './solana-tools.js';
 
-export const TOOLS: readonly ToolDef[] = [checkAddressTool, listAddressIssuersTool, findTokenTool, ...PAID_TOOLS];
+const SOLANA_TOOLS: readonly ToolDef[] = [getSolanaPowersTool, getSolanaTokenTool];
+
+export const TOOLS: readonly ToolDef[] = [checkAddressTool, listAddressIssuersTool, findTokenTool, ...SOLANA_TOOLS, ...PAID_TOOLS];
+
+/** The tools the server shows (tools/list, the server card, llms.txt, /docs/mcp): the Solana ones only
+ * while the Solana reading is on (sol-read.ts solanaEnabled). */
+const WITHOUT_SOLANA: readonly ToolDef[] = TOOLS.filter((t) => !SOLANA_TOOLS.includes(t));
+export function toolsFor(solana: boolean): readonly ToolDef[] {
+  return solana ? TOOLS : WITHOUT_SOLANA;
+}
 
 /** The paid tools' names until 2026-11-17, still answered by tools/call (never listed), so a client
  * configured with them keeps working: every name is now verb_noun (Glama's naming score). */

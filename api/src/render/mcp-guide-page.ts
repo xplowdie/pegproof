@@ -3,13 +3,13 @@
  * connector directory asks for (what it is for, how to add it, example requests, what to do when a
  * call is refused, privacy and support). The claude.ai steps use claude.ai's own button names
  * (claude.com/docs/connectors/custom/add-unlisted). test/mcp-guide.test.ts keeps the tool list and the
- * examples equal to TOOLS and the limit equal to wrangler.jsonc's.
+ * examples equal to the listed tools (tools.ts toolsFor) and the limit equal to wrangler.jsonc's.
  */
 import { escapeHtml, headingContents, renderLayout } from './layout.js';
 import { DEFAULT_ORIGIN, DOCUMENTED_DECIMALS } from './format.js';
 import { MCP_RATE_LIMIT_PER_MINUTE } from './privacy-page.js';
 import { REGISTRY } from '../registry.gen.js';
-import { TOOLS } from '../mcp/tools.js';
+import { toolsFor } from '../mcp/tools.js';
 
 const SERVER_URL = `${DEFAULT_ORIGIN}/mcp`;
 
@@ -38,6 +38,16 @@ const ASKS: readonly { ask: string; tool: string; back?: string }[] = [
     back: 'the newest snapshot at or before that block',
   },
   { ask: "Has pegproof recorded any integrity incidents on Robinhood's stock tokens lately?", tool: 'list_incidents' },
+  {
+    ask: "Who can freeze xStocks' tokens on Solana, and has that key been used in the last 24 hours?",
+    tool: 'get_solana_powers',
+    back: "each power's key for xStocks and Ondo, how many tokens it covers, and its uses in the last 24 hours",
+  },
+  {
+    ask: 'What can the issuer do with the Solana token XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp?',
+    tool: 'get_solana_token',
+    back: "xStocks' AAPLx: who holds each power, the supply, the multiplier in force and the last uses, each with its transaction",
+  },
 ];
 
 /** A tool's arguments from its input schema, required ones first and marked. */
@@ -51,13 +61,14 @@ function argumentsOf(schema: Record<string, unknown>): string {
     .join(', ');
 }
 
-export function renderMcpGuidePage(): string {
-  const tools = TOOLS.map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td><td>${argumentsOf(t.inputSchema)}</td></tr>`).join('\n');
-  const asks = ASKS.map(
+export function renderMcpGuidePage(solana = false): string {
+  const listed = toolsFor(solana);
+  const tools = listed.map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td><td>${argumentsOf(t.inputSchema)}</td></tr>`).join('\n');
+  const asks = ASKS.filter((a) => listed.some((t) => t.name === a.tool)).map(
     (a) => `<li class="ask"><q>${escapeHtml(a.ask)}</q> uses <code>${a.tool}</code>${a.back ? `: ${escapeHtml(a.back)}` : ''}.</li>`
   ).join('\n');
   const body = `<h1>Use pegproof from an AI assistant</h1>
-<p>pegproof&#39;s MCP server lets an assistant such as Claude check stock tokens on-chain: whether a contract address is in an issuer&#39;s published list or is a known look-alike, the contract address for a ticker or company name, and the supply, supply events and past state of Robinhood&#39;s ${REGISTRY.length} Stock Tokens on Robinhood Chain. Every tool only reads: none signs, sends or moves anything, and none asks for a wallet. It is free, with no account and no key. It states what the chain shows; it is not advice.</p>
+<p>pegproof&#39;s MCP server lets an assistant such as Claude check stock tokens on-chain: whether a contract address is in an issuer&#39;s published list or is a known look-alike, the contract address for a ticker or company name, ${solana ? 'who can mint, freeze, pause or move xStocks&#39; and Ondo&#39;s tokens on Solana and what those keys did, ' : ''}and the supply, supply events and past state of Robinhood&#39;s ${REGISTRY.length} Stock Tokens on Robinhood Chain. Every tool only reads: none signs, sends or moves anything, and none asks for a wallet. It is free, with no account and no key. It states what the chain shows; it is not advice.</p>
 
 <h2 id="add">Add it</h2>
 <p>Server URL: <code>${SERVER_URL}</code>. Transport: Streamable HTTP. No sign-in.</p>

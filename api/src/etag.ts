@@ -1,14 +1,19 @@
 import type { MiddlewareHandler } from 'hono';
 
-/** Stable ETag over the serialized body. FNV-1a (not crypto): a cache validator that must be
- * deterministic for identical bodies across isolates. */
-export function etagOf(body: string): string {
+/** FNV-1a over a string, as hex (not crypto): deterministic across isolates, synchronous. */
+export function fnv1a(s: string): string {
   let h = 0x811c9dc5;
-  for (let i = 0; i < body.length; i++) {
-    h ^= body.charCodeAt(i);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
   }
-  return `W/"${h.toString(16)}-${body.length}"`;
+  return h.toString(16);
+}
+
+/** Stable ETag over the serialized body: a cache validator that must be deterministic for identical
+ * bodies across isolates. */
+export function etagOf(body: string): string {
+  return `W/"${fnv1a(body)}-${body.length}"`;
 }
 
 /** The 304 for a conditional GET whose ETag matches. */

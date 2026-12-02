@@ -10,7 +10,7 @@ import { RECORD } from './helpers/control-record.js';
 import { IMPOSTORS, OTHER_ISSUER_LOOK_ALIKES, OTHER_ISSUER_TOKENS, REGISTRY } from '../src/registry.gen.js';
 import { escapeHtml } from '../src/render/layout.js';
 import { DOCUMENTED_DECIMALS } from '../src/docs.js';
-import { PAGE_CSS } from '../src/render/styles.js';
+import { PAGE_CSS, PAGE_CSS_HREF } from '../src/render/styles.js';
 import { TOKEN_PRICE, EVENTS_PRICE, INCIDENTS_PRICE, SNAPSHOT_PRICE } from '../src/x402-prices.js';
 import wranglerConfig from '../wrangler.jsonc?raw';
 
@@ -101,7 +101,9 @@ describe('GET / — dashboard index', () => {
     expect(html).toContain('ADBE');
     expect(html).toMatch(/ledger behind|ledger gap/); // the state appears as TEXT
     expect(html).not.toMatch(/suspect|suspicious|official|fraud/i); // forbidden vocabulary
-    expect(html).toContain('tabular-nums');
+    // Figures in tabular digits: the rule is in the linked style sheet.
+    expect(html).toContain(`<link rel="stylesheet" href="${PAGE_CSS_HREF}">`);
+    expect(PAGE_CSS).toContain('tabular-nums');
     // The address check: a plain GET form to /search, no JavaScript needed.
     expect(html).toContain('<section class="card" id="check"><div class="card-head"><h2>Check a contract address</h2></div>');
     expect(html).toContain('<form class="check" action="/search" method="get"><label class="sr" for="check-q">Contract address</label><input id="check-q" name="q"');

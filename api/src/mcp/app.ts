@@ -16,12 +16,15 @@ import {
   type RpcId,
   type ToolResult,
 } from './protocol.js';
-import { TOOLS, toolNamed } from './tools.js';
+import { toolNamed, toolsFor } from './tools.js';
 import { countUsage, uaProduct } from './usage.js';
 import { paymentsOn } from '../payments.js';
+import { solanaEnabled } from '../sol-read.js';
 
-const INSTRUCTIONS =
-  "pegproof states what the chain shows about stock tokens on Robinhood Chain and Base: whether an address is a token in Robinhood's list, another issuer's listed token or a known look-alike (check_address), which issuers' published lists include an address on every chain read, Coinbase's tokenized stocks on Base included (list_address_issuers), the addresses behind a ticker or company name (find_token), and supply, issuance, incident and past-state data on Robinhood's tokens (get_token_summary, list_token_events, list_incidents, get_token_snapshot). Every tool is free, with no account and no key. It reports observations, not advice. The comparison of five issuers (Robinhood, Coinbase, Ondo, xStocks, bStocks) is free JSON outside MCP: GET https://pegproof.com/v1/issuers and /v1/stock/{ticker}.";
+/** The server's instructions; the Solana tools are named only while they are listed (tools.ts toolsFor). */
+export function instructions(solana: boolean): string {
+  return `pegproof states what the chain shows about stock tokens on Robinhood Chain and Base${solana ? ' and, for xStocks and Ondo, on Solana' : ''}: whether an address is a token in Robinhood's list, another issuer's listed token or a known look-alike (check_address), which issuers' published lists include an address on every chain read, Coinbase's tokenized stocks on Base included (list_address_issuers), the addresses behind a ticker or company name (find_token), ${solana ? "who can mint, freeze, pause, move holders' tokens and change the multiplier of xStocks' and Ondo's tokens on Solana and what those keys did (get_solana_powers, get_solana_token), " : ''}and supply, issuance, incident and past-state data on Robinhood's tokens (get_token_summary, list_token_events, list_incidents, get_token_snapshot). Every tool is free, with no account and no key. It reports observations, not advice. The comparison of five issuers (Robinhood, Coinbase, Ondo, xStocks, bStocks) is free JSON outside MCP: GET https://pegproof.com/v1/issuers and /v1/stock/{ticker}.`;
+}
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -52,9 +55,9 @@ const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 const annotations = (paid: boolean) => ({ readOnlyHint: true, idempotentHint: !paid, openWorldHint: true });
 
 /** The tools; with payments on (payments.ts) a data tool says its price and is not idempotent. */
-function listTools(payments: boolean) {
+function listTools(payments: boolean, solana: boolean) {
   return {
-    tools: TOOLS.map((t) => {
+    tools: toolsFor(solana).map((t) => {
       const charged = payments && t.paid;
       const description = charged ? `${t.description} Costs ${t.price} per call, paid with x402 (USDC on Base or Arbitrum One).` : t.description;
       return { name: t.name, title: t.title, description, inputSchema: t.inputSchema, annotations: annotations(charged) };
@@ -176,7 +179,7 @@ mcpApp.post('/mcp', async (c) => {
           protocolVersion,
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: 'pegproof', title: 'pegproof', version: MCP_SERVER_VERSION },
-          instructions: INSTRUCTIONS,
+          instructions: instructions(solanaEnabled(c.env)),
         }),
         { 'Mcp-Session-Id': encodeSession(name) }
       );
@@ -185,7 +188,7 @@ mcpApp.post('/mcp', async (c) => {
       return json(rpcResult(id, {}));
     case 'tools/list':
       await countUsage(c.env.DB, { method: 'tools/list', tool: '', ...caller, outcome: 'free' }, nowIso);
-      return json(rpcResult(id, listTools(paymentsOn(c.env))));
+      return json(rpcResult(id, listTools(paymentsOn(c.env), solanaEnabled(c.env))));
     case 'tools/call':
       return callTool(c, id, params, caller);
     default:

@@ -36,7 +36,7 @@ describe('MCP tool names and descriptions', () => {
   });
 
   it('every name is verb_noun, with one of four verbs', () => {
-    expect(TOOLS.map((t) => t.name)).toEqual(['check_address', 'list_address_issuers', 'find_token', 'get_token_summary', 'list_token_events', 'list_incidents', 'get_token_snapshot']);
+    expect(TOOLS.map((t) => t.name)).toEqual(['check_address', 'list_address_issuers', 'find_token', 'get_solana_powers', 'get_solana_token', 'get_token_summary', 'list_token_events', 'list_incidents', 'get_token_snapshot']);
     for (const t of TOOLS) expect(t.name).toMatch(/^(check|find|get|list)_[a-z]+(_[a-z]+)*$/);
   });
 
@@ -62,6 +62,9 @@ describe('MCP tool names and descriptions', () => {
     expect(byName('list_token_events').description).toContain('get_token_summary');
     expect(byName('list_incidents').description).toContain('get_token_summary');
     expect(byName('get_token_snapshot').description).toContain('get_token_summary');
+    expect(byName('get_solana_powers').description).toContain('get_solana_token');
+    expect(byName('get_solana_token').description).toContain('get_solana_powers');
+    expect(byName('get_solana_token').description).toContain('check_address');
   });
 
   it('the old names still answer tools/call as the new tool does; tools/list shows only the new names', async () => {

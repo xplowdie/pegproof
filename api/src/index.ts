@@ -4,6 +4,7 @@ import { isPaidRequest, paidCors, paidMethodGuard, x402Gate, x402LogEvent } from
 import { paymentsOn } from './payments.js';
 import type { Env } from './env.js';
 import { renderDocsPage } from './docs.js';
+import { PAGE_CSS, PAGE_CSS_HREF } from './render/styles.js';
 import { renderMethodologyPage } from './render/methodology-page.js';
 import { renderPrivacyPage } from './render/privacy-page.js';
 import { renderMcpGuidePage } from './render/mcp-guide-page.js';
@@ -31,8 +32,8 @@ import { seriesApp, seriesLimit } from './series.js';
 import { addressApp } from './address.js';
 import { lookupAddress, lookupApp } from './lookup.js';
 import { errorJson } from './envelope.js';
-import { readSolMint, readSolSummaries, readSolSummary, solanaEnabled } from './sol-read.js';
-import { SOLANA_ADDRESS } from '../../solana/src/core/types.js';
+import { readSolSummary, solanaEnabled } from './sol-read.js';
+import { solanaMintRoute, solanaSummaryRoute } from './solana-routes.js';
 import { renderSolanaSection } from './render/solana-section.js';
 import { searchTarget } from './search.js';
 import { findStock, stockIndex, stockOfToken, type Stock } from './stocks.js';
@@ -295,11 +296,23 @@ function buildApp() {
     return c.json(h, 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
+  /** GET /css/page-{hash}.css: the site's one style sheet (styles.ts), linked from every page's head.
+   * The current name is cached for a year: any edit to the sheet changes it. Any other name (a page
+   * cached before a deploy) is a 302 to the current one, never stored, so no page is unstyled and no
+   * cache holds a sheet under a name that is not its own. */
+  app.get('/css/:file{page-[0-9a-z]+\\.css}', (c) => {
+    if (c.req.path !== PAGE_CSS_HREF) {
+      c.header('Cache-Control', 'no-store');
+      return c.redirect(PAGE_CSS_HREF, 302);
+    }
+    return c.body(PAGE_CSS, 200, { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable' });
+  });
+
   /** GET /docs: the static API contract page. */
   app.get('/docs', (c) => c.html(renderDocsPage(solanaEnabled(c.env)), 200, { 'Cache-Control': 'public, max-age=3600' }));
 
   /** GET /docs/mcp: adding the MCP server to an assistant (the guide a connector directory links to). */
-  app.get('/docs/mcp', (c) => c.html(renderMcpGuidePage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
+  app.get('/docs/mcp', (c) => c.html(renderMcpGuidePage(solanaEnabled(c.env)), 200, { 'Cache-Control': 'public, max-age=3600' }));
 
   /** GET /methodology — METHODOLOGY.md as a page. Static content, no D1 read. */
   app.get('/changes', (c) => c.html(renderChangesPage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
@@ -354,29 +367,11 @@ function buildApp() {
 
   /** GET /v1/solana — xStocks' and Ondo's Solana summaries (who holds each power, uses, changes). 1
    * statement on SOL_DB; 503 while SOLANA_PUBLIC is off. */
-  app.get('/v1/solana', async (c) => {
-    if (!solanaEnabled(c.env)) return errorJson('The Solana reading is not published yet.', 503);
-    const summaries = await readSolSummaries(c.env).catch((e: unknown) => (console.error(`sol-read: ${e instanceof Error ? e.message : String(e)}`), null));
-    if (!summaries) return errorJson('The Solana reading is not available right now.', 503);
-    return c.json(summaries, 200, { 'Cache-Control': 'public, max-age=60' });
-  });
+  app.get('/v1/solana', (c) => solanaSummaryRoute(c.env));
 
   /** GET /v1/solana/:mint — one listed Solana mint: its last read, the multiplier in force, its last 50
    * uses and changes. 1 batch on SOL_DB. */
-  app.get('/v1/solana/:mint', async (c) => {
-    if (!solanaEnabled(c.env)) return errorJson('The Solana reading is not published yet.', 503);
-    const mint = c.req.param('mint');
-    if (!SOLANA_ADDRESS.test(mint)) return errorJson('Not a Solana address (base58, 32 to 44 characters).', 400);
-    let view: Awaited<ReturnType<typeof readSolMint>>;
-    try {
-      view = await readSolMint(c.env, mint, new Date());
-    } catch (e) {
-      console.error(`sol-read: ${e instanceof Error ? e.message : String(e)}`);
-      return errorJson('The Solana reading is not available right now.', 503);
-    }
-    if (!view) return errorJson(`No mint ${mint} on the xStocks or Ondo lists pegproof reads on Solana.`, 404);
-    return c.json(view, 200, { 'Cache-Control': 'public, max-age=60' });
-  });
+  app.get('/v1/solana/:mint', (c) => solanaMintRoute(c.env, c.req.param('mint'), new Date()));
 
   /** GET /search?q= — the search box, a plain GET form that works without JS: a 302 to the page
    * searchTarget picks (search.ts), 0 D1 statements. Never cached: the Cache API middleware only

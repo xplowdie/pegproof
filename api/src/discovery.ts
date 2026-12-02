@@ -242,7 +242,7 @@ ${api}
 
 ## MCP server
 
-- [MCP endpoint](${o}/mcp): Streamable HTTP, every tool free: check_address, list_address_issuers (every issuer list that includes an address, Coinbase's on Base included), find_token, and the JSON API above as get_token_summary, list_token_events, list_incidents and get_token_snapshot
+- [MCP endpoint](${o}/mcp): Streamable HTTP, every tool free: check_address, list_address_issuers (every issuer list that includes an address, Coinbase's on Base included), find_token, ${solana ? "get_solana_powers and get_solana_token (who can mint, freeze, pause or move xStocks' and Ondo's tokens on Solana, and what those keys did), " : ''}and the JSON API above as get_token_summary, list_token_events, list_incidents and get_token_snapshot
 - [MCP server guide](${o}/docs/mcp): adding it to Claude or another assistant, example requests, limits
 - [Server card](${o}/.well-known/mcp.json): the endpoint and tools as JSON
 - [Server Card (SEP-2127)](${o}/mcp/server-card): the server's identity and endpoint
@@ -355,7 +355,7 @@ const x402Descriptor = (c: { env: Env; json: (b: unknown, s: 200 | 404, h?: Reco
 discoveryApp.get('/.well-known/x402', (c) => x402Descriptor(c));
 // The name some crawlers guess for the same descriptor.
 discoveryApp.get('/.well-known/x402.json', (c) => x402Descriptor(c));
-discoveryApp.get('/.well-known/mcp.json', (c) => c.json(mcpServerCard(paymentsOn(c.env)), 200, { 'Cache-Control': CACHE_CONTROL }));
+discoveryApp.get('/.well-known/mcp.json', (c) => c.json(mcpServerCard(paymentsOn(c.env), solanaEnabled(c.env)), 200, { 'Cache-Control': CACHE_CONTROL }));
 // SEP-2127's Server Card, with its media type and the CORS the extension asks for; the
 // .well-known path is the one some crawlers guess for it.
 for (const path of ['/mcp/server-card', '/.well-known/mcp/server-card.json']) {

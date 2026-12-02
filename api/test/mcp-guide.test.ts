@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { env } from 'cloudflare:test';
 import app from '../src/index.js';
 import { llmsTxt, sitemapXml } from '../src/discovery.js';
-import { TOOLS } from '../src/mcp/tools.js';
+import { TOOLS, toolsFor } from '../src/mcp/tools.js';
+import { renderMcpGuidePage } from '../src/render/mcp-guide-page.js';
 import { MCP_RATE_LIMIT_PER_MINUTE } from '../src/render/privacy-page.js';
 
 const get = async (path: string) => app.fetch(new Request(`https://x${path}`), env);
@@ -38,17 +39,23 @@ describe('/docs/mcp: the guide a connector directory links to', () => {
 
   it('documents every tool the server lists, so a new tool cannot ship without its line', async () => {
     const main = mainOf(await (await get('/docs/mcp')).text());
-    for (const t of TOOLS) expect(main, t.name).toContain(`<td><code>${t.name}</code></td>`);
+    for (const t of toolsFor(false)) expect(main, t.name).toContain(`<td><code>${t.name}</code></td>`);
+    // With the Solana reading on, its two tools too; off, neither is named.
+    const on = mainOf(renderMcpGuidePage(true));
+    for (const t of TOOLS) expect(on, t.name).toContain(`<td><code>${t.name}</code></td>`);
+    expect(main).not.toContain('get_solana');
   });
 
   it('gives at least three example requests, each naming a tool the server has', async () => {
-    const main = mainOf(await (await get('/docs/mcp')).text());
-    const asks = [...main.matchAll(/<li class="ask"><q>[^<]+<\/q> uses <code>([a-z_]+)<\/code>/g)].map((m) => m[1]);
-    expect(asks.length).toBeGreaterThanOrEqual(3);
-    const names = new Set(TOOLS.map((t) => t.name));
-    for (const tool of asks) expect(names.has(tool!), tool).toBe(true);
-    // One example per tool: a reviewer can try each tool from this list alone.
-    expect(new Set(asks)).toEqual(names);
+    for (const solana of [false, true]) {
+      const main = mainOf(solana ? renderMcpGuidePage(true) : await (await get('/docs/mcp')).text());
+      const asks = [...main.matchAll(/<li class="ask"><q>[^<]+<\/q> uses <code>([a-z_]+)<\/code>/g)].map((m) => m[1]);
+      expect(asks.length).toBeGreaterThanOrEqual(3);
+      const names = new Set(toolsFor(solana).map((t) => t.name));
+      for (const tool of asks) expect(names.has(tool!), tool).toBe(true);
+      // One example per tool: a reviewer can try each tool from this list alone.
+      expect(new Set(asks), String(solana)).toEqual(names);
+    }
   });
 
   it('says what to do when a call is refused, with the limit wrangler.jsonc sets', async () => {

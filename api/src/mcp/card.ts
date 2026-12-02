@@ -5,14 +5,15 @@
  */
 import { DEFAULT_ORIGIN } from '../render/format.js';
 import { MCP_PROTOCOL_VERSIONS, MCP_SERVER_VERSION } from './protocol.js';
-import { TOOLS } from './tools.js';
+import { toolsFor } from './tools.js';
 
 export const MCP_SERVER_NAME = 'com.pegproof/pegproof';
 /** At most 100 characters (the registry's limit). */
 export const MCP_SERVER_DESCRIPTION = 'Free stock token checks: address lookups across issuers, supply and events on Robinhood Chain';
 
-/** With payments on (payments.ts) the data tools carry their price. */
-export function mcpServerCard(payments = false) {
+/** With payments on (payments.ts) the data tools carry their price; the Solana tools are named only
+ * while the Solana reading is on. */
+export function mcpServerCard(payments = false, solana = false) {
   return {
     name: MCP_SERVER_NAME,
     title: 'pegproof',
@@ -20,7 +21,7 @@ export function mcpServerCard(payments = false) {
     description: MCP_SERVER_DESCRIPTION,
     websiteUrl: DEFAULT_ORIGIN,
     remotes: [{ type: 'streamable-http' as const, url: `${DEFAULT_ORIGIN}/mcp` }],
-    tools: TOOLS.map((t) => (payments && t.paid ? { name: t.name, paid: true, price: t.price } : { name: t.name, paid: false })),
+    tools: toolsFor(solana).map((t) => (payments && t.paid ? { name: t.name, paid: true, price: t.price } : { name: t.name, paid: false })),
   };
 }
 

@@ -21,7 +21,7 @@ import { EVENTS_PRICE, INCIDENTS_PRICE, SNAPSHOT_PRICE, TOKEN_PRICE } from '../x
 import type { Env } from '../env.js';
 import { paidCall } from './payment.js';
 import { paymentsOn } from '../payments.js';
-import { errorResult, jsonResult, reasonOfStatus, type ToolDef, type ToolResult } from './protocol.js';
+import { errorResult, reasonOfStatus, routeResult, type ToolDef, type ToolResult } from './protocol.js';
 
 /** The routes' descriptions, one source for the wording; payTo does not change a description. */
 const ROUTE_DESCRIPTIONS = Object.fromEntries(
@@ -31,12 +31,6 @@ const ROUTE_DESCRIPTIONS = Object.fromEntries(
 /** The route's description, then which other tool answers the neighbouring question (Glama's
  * disambiguation score). The price sentence is app.ts's, only while payments are on. */
 const describe = (pattern: string, use: string) => `${ROUTE_DESCRIPTIONS[pattern]} ${use}`;
-
-/** A route answer as a tool result: its 200 body as the data, else its error message (never charged). */
-async function fromRoute(res: Response, outcome: 'settled' | 'free' = 'settled'): Promise<ToolResult> {
-  const body = (await res.json()) as { error?: string };
-  return res.status === 200 ? jsonResult(body, outcome) : errorResult(body.error ?? `Request failed (${res.status}).`, reasonOfStatus(res.status));
-}
 
 async function inputMessage(res: Response): Promise<ToolResult> {
   return errorResult(((await res.json()) as { error?: string }).error ?? 'Invalid input.', reasonOfStatus(res.status));
@@ -80,8 +74,8 @@ function paidTool(
     async run(args, { env, c, meta }) {
       const refused = check(args);
       if (refused) return inputMessage(refused);
-      if (!paymentsOn(env)) return fromRoute(await serve(env, args), 'free');
-      return paidCall(c, name, price, meta, async () => fromRoute(await serve(env, args)));
+      if (!paymentsOn(env)) return routeResult(await serve(env, args), 'free');
+      return paidCall(c, name, price, meta, async () => routeResult(await serve(env, args), 'settled'));
     },
   };
 }

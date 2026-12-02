@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { BACKGROUND_TOKENS, ISSUER_MARKS, LEGACY, NON_TEXT_TOKENS, SPEC_TOKENS, TEXT_TOKENS, THEME, THEME_HEAD_SCRIPT, THEME_TOGGLE_SCRIPT, themeCss, type ThemeTokens } from '../src/render/theme.js';
-import { PAGE_CSS, PRELOAD_FONTS, SANS_STACK, SERIF_STACK } from '../src/render/styles.js';
+import { PAGE_CSS, PAGE_CSS_HREF, PRELOAD_FONTS, SANS_STACK, SERIF_STACK } from '../src/render/styles.js';
 import { renderLayout } from '../src/render/layout.js';
 
 /** WCAG 2 relative luminance of a #rrggbb colour. */
@@ -143,9 +143,11 @@ describe('theme CSS', () => {
     expect(PAGE_CSS).toContain('stroke: var(--notread)');
   });
 
-  it('the page has one style sheet, and no literal colour outside the token table', () => {
+  it('the page links one style sheet, and no literal colour outside the token table', () => {
     const html = renderLayout('t', '<p>x</p>', {});
-    expect(html.match(/<style>/g)!.length).toBe(1);
+    expect(html).not.toContain('<style');
+    expect(html.match(/<link rel="stylesheet"/g)!.length).toBe(1);
+    expect(html).toContain(`<link rel="stylesheet" href="${PAGE_CSS_HREF}">`);
     expect(PAGE_CSS).toContain(themeCss());
     expect(PAGE_CSS.replace(themeCss(), '')).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
@@ -158,7 +160,7 @@ describe('page head', () => {
   it('runs the saved-theme script before the style sheet, inside a try/catch', () => {
     const at = head.indexOf(`<script>${THEME_HEAD_SCRIPT}</script>`);
     expect(at).toBeGreaterThan(-1);
-    expect(at).toBeLessThan(head.indexOf('<style>'));
+    expect(at).toBeLessThan(head.indexOf(`<link rel="stylesheet" href="${PAGE_CSS_HREF}">`));
     expect(THEME_HEAD_SCRIPT).toMatch(/try \{[\s\S]*localStorage\.getItem[\s\S]*\} catch \(e\) \{\}/);
   });
 
@@ -175,12 +177,12 @@ describe('page head', () => {
 
   it('asks no third party for anything; on chart pages only uPlot comes from jsDelivr', () => {
     const refs = (h: string) => [...h.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
-    // Same-origin only: the two font preloads and the RSS feed's alternate link.
-    expect(refs(head)).toEqual([...PRELOAD_FONTS, '/changes.xml']);
+    // Same-origin only: the two font preloads, the RSS feed's alternate link and the style sheet.
+    expect(refs(head)).toEqual([...PRELOAD_FONTS, '/changes.xml', PAGE_CSS_HREF]);
     expect(PAGE_CSS).not.toMatch(/https?:|@import/);
     const charted = renderLayout('t', '<p>x</p>', { charts: true });
     for (const r of refs(charted.slice(0, charted.indexOf('</head>')))) {
-      expect(r === '/changes.xml' || PRELOAD_FONTS.includes(r) || r.startsWith('/vendor/uplot-1.6.32/')).toBe(true);
+      expect(r === '/changes.xml' || r === PAGE_CSS_HREF || PRELOAD_FONTS.includes(r) || r.startsWith('/vendor/uplot-1.6.32/')).toBe(true);
     }
   });
 

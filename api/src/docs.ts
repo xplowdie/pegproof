@@ -12,7 +12,7 @@ import { escapeHtml } from './render/layout.js';
 import { addressAnswer } from './address.js';
 import { REGISTRY_AS_OF } from './registry.gen.js';
 import { otherIssuerNames } from './issuers.js';
-import { TOOLS } from './mcp/tools.js';
+import { toolsFor } from './mcp/tools.js';
 import { MCP_RATE_LIMIT_PER_MINUTE } from './render/privacy-page.js';
 
 /** collector/src/materialize.ts's PARTIAL_SLACK_BLOCKS, restated (see above). */
@@ -204,10 +204,11 @@ function addressExample(address: string): string {
   return `<pre class="address-example"><code>${escapeHtml(JSON.stringify(addressAnswer(address, SAMPLE_LIST_CHECK), null, 2))}</code></pre>`;
 }
 
-function mcpSection(): string {
-  const rows = TOOLS.map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td></tr>`).join('\n');
+/** The tools the server lists (tools.ts toolsFor): the Solana ones only while the Solana reading is on. */
+function mcpSection(solana: boolean): string {
+  const rows = toolsFor(solana).map((t) => `<tr><td><code>${t.name}</code></td><td>${escapeHtml(t.title)}</td></tr>`).join('\n');
   return `<h2 id="mcp">MCP server</h2>
-<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>. To add it to Claude or another assistant, with example requests and what to do when a call is refused: <a href="/docs/mcp">the MCP server guide</a>. It has its own limit of ${MCP_RATE_LIMIT_PER_MINUTE} requests a minute per client IP.</p>
+<p><code>POST /mcp</code> is an MCP server for agents (Streamable HTTP, stateless, JSON answers). Every tool is free: the address lookups, a token search, ${solana ? '<code>GET /v1/solana</code> and <code>/v1/solana/{mint}</code> as tools, ' : ''}and the four <code>/api/v1/</code> routes as tools with the same answers. The tools state what the chain shows and give no buy or sell advice. The server card is <code>GET /.well-known/mcp.json</code>. To add it to Claude or another assistant, with example requests and what to do when a call is refused: <a href="/docs/mcp">the MCP server guide</a>. It has its own limit of ${MCP_RATE_LIMIT_PER_MINUTE} requests a minute per client IP.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>
@@ -289,7 +290,7 @@ export function renderDocsPage(solana = false): string {
     addressSection(),
     comparisonSection(),
     dataRoutesSection(),
-    mcpSection(),
+    mcpSection(solana),
     healthHonestySection(),
   ].join('\n');
   return renderLayout('pegproof — docs', body, { reading: true, contents: headingContents(body), current: '/docs' });
