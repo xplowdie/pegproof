@@ -124,7 +124,7 @@ export function openApi(payments = false, solana = false): Record<string, unknow
       get: {
         operationId: 'solanaMint',
         summary: 'Free: one listed Solana mint: its powers, supply, the multiplier in force, its last uses and changes',
-        description: 'Free, no payment. `mint` is the base58 address of an xStocks or Ondo token on Solana.',
+        description: 'Free, no payment. `mint` is the base58 address of an xStocks or Ondo token on Solana. `underlying` and `page` name the stock it tracks and its page on pegproof, null for a token with no stock page.',
         parameters: [{ name: 'mint', in: 'path', required: true, description: 'Base58, 32 to 44 characters.', schema: { type: 'string' } }],
         security: [],
         responses: { '200': { description: 'The mint.', content: { 'application/json': { schema: { type: 'object' } } } }, '400': errorResponse('Not a Solana address.'), '404': errorResponse('Not on the lists pegproof reads on Solana.') },
@@ -228,7 +228,7 @@ Every figure is read from the chain and can be re-checked: each token page has a
 - [Issuers, JSON](${o}/v1/issuers): the five issuers with their checks, value and sources
 - [One stock, JSON](${o}/v1/stock/TSLA): every tokenized version of one stock, with its checks
 - [Address across issuers](${o}/v1/lookup/0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec): every issuer's published list that includes an address, per chain
-${solana ? `- [Solana, JSON](${o}/v1/solana): who holds each power over xStocks' and Ondo's Token-2022 mints on Solana, and what those keys did in the last 24 hours\n- [One Solana mint, JSON](${o}/v1/solana/XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp): its powers, supply, multiplier in force, uses and changes\n` : ''}
+${solana ? `- [Solana, JSON](${o}/v1/solana): who holds each power over xStocks' and Ondo's Token-2022 mints on Solana, and what those keys did in the last 24 hours\n- [One Solana mint, JSON](${o}/v1/solana/XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp): its powers, supply, multiplier in force, uses and changes, and the stock it tracks\n- [A stock's Solana tokens](${o}/t/TSLA#on-solana): on each stock's page, and as solana in /v1/stock/{ticker}\n` : ''}
 ## Free data
 
 - [Registry](${o}/registry.json): the ${REGISTRY.length} tokens with ticker, name, address, decimals and sources (CC-BY-4.0)
@@ -242,7 +242,7 @@ ${api}
 
 ## MCP server
 
-- [MCP endpoint](${o}/mcp): Streamable HTTP, every tool free: check_address, list_address_issuers (every issuer list that includes an address, Coinbase's on Base included), find_token, ${solana ? "get_solana_powers and get_solana_token (who can mint, freeze, pause or move xStocks' and Ondo's tokens on Solana, and what those keys did), " : ''}and the JSON API above as get_token_summary, list_token_events, list_incidents and get_token_snapshot
+- [MCP endpoint](${o}/mcp): Streamable HTTP, every tool free: check_address, list_address_issuers (every issuer list that includes an address, Coinbase's on Base included), find_token${solana ? ' (Solana tokens included)' : ''}, ${solana ? "get_solana_powers and get_solana_token (who can mint, freeze, pause or move xStocks' and Ondo's tokens on Solana, and what those keys did), " : ''}and the JSON API above as get_token_summary, list_token_events, list_incidents and get_token_snapshot
 - [MCP server guide](${o}/docs/mcp): adding it to Claude or another assistant, example requests, limits
 - [Server card](${o}/.well-known/mcp.json): the endpoint and tools as JSON
 - [Server Card (SEP-2127)](${o}/mcp/server-card): the server's identity and endpoint

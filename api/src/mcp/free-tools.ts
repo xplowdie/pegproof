@@ -10,8 +10,10 @@ import { ADDRESS_PARAM, INVALID_ADDRESS, addressAnswer } from '../address.js';
 import { ISSUER_NAMES, lookupWithCoinbase } from '../lookup.js';
 import { readB20 } from '../b20-read.js';
 import { withCoinbaseIndex } from '../comparison.js';
-import { listedByAddress, listedTokens } from '../issuer-lists.js';
-import { ISSUER_IDS } from '../pill-types.js';
+import { listedByAddress, listedTokens, type ListedSolanaMint } from '../issuer-lists.js';
+import { solanaEnabled } from '../sol-read.js';
+import { solanaMintsOfStock } from '../solana-stocks.js';
+import { ISSUER_IDS, type IssuerId } from '../pill-types.js';
 import { coinbaseStockKey } from '../pills/coinbase.js';
 import { CHAIN_NAMES } from '../render/token-page.js';
 import { stockIndex, type Stock } from '../stocks.js';
@@ -26,8 +28,10 @@ export interface FindTokenMatch {
   ticker: string;
   underlying: string | null;
   name: string;
+  /** An 0x address, lowercase; on Solana the mint as written (base58 is case-sensitive). */
   address: string;
-  chain_id: number;
+  /** null on Solana, which has no EVM chain id: `chain` names it. */
+  chain_id: number | null;
   chain: string;
   supply_checked: boolean;
   look_alikes: { address: string; name: string }[];
@@ -81,7 +85,8 @@ export function findTokens(
   query: string,
   index: ReadonlyMap<string, Stock>,
   coinbase: readonly { symbol: string; name: string; address: string }[] = [],
-  limit = Infinity
+  limit = Infinity,
+  solana = false
 ): { matches: FindTokenMatch[]; total: number } {
   const key = stockKey(query);
   const word = wordIn(query.trim().toLowerCase());
@@ -97,7 +102,8 @@ export function findTokens(
   const own = new Set(ownSymbols.get(key));
   for (const t of coinbase) if (stockKey(t.symbol) === key) own.add(coinbaseStockKey(t.symbol));
 
-  const rows: { stock: Stock; token: Stock['tokens'][number]; chain_id: number; o: number }[] = [];
+  type Row = { stock: Stock; issuer: IssuerId; o: number } & ({ token: Stock['tokens'][number]; chain_id: number } | { mint: ListedSolanaMint });
+  const rows: Row[] = [];
   let order = 0;
   for (const s of index.values()) {
     const whole = keys.has(s.key);
@@ -105,32 +111,54 @@ export function findTokens(
     for (const t of s.tokens) {
       if (!t.address || !(whole || (t.issuer !== 'robinhood' && stockKey(t.symbol) === key))) continue;
       const o = order++;
-      for (const chain_id of [...t.chain_ids].sort((a, b) => a - b)) rows.push({ stock: s, token: t, chain_id, o });
+      for (const chain_id of [...t.chain_ids].sort((a, b) => a - b)) rows.push({ stock: s, issuer: t.issuer, token: t, chain_id, o });
     }
+    // The stock's Solana tokens, numbered after its EVM ones so each sorts after its issuer's EVM rows.
+    if (solana) for (const m of solanaMintsOfStock(s.key)) if (whole || stockKey(m.symbol) === key) rows.push({ stock: s, issuer: m.issuer, mint: m, o: order++ });
   }
-  rows.sort((a, b) => ISSUER_IDS.indexOf(a.token.issuer) - ISSUER_IDS.indexOf(b.token.issuer) || a.o - b.o || a.chain_id - b.chain_id);
+  const chainOrder = (r: Row) => ('mint' in r ? Infinity : r.chain_id);
+  rows.sort((a, b) => ISSUER_IDS.indexOf(a.issuer) - ISSUER_IDS.indexOf(b.issuer) || a.o - b.o || chainOrder(a) - chainOrder(b));
 
   const coinbaseName = new Map(coinbase.map((t) => [t.address.toLowerCase(), t.name]));
   const nameOf = (s: Stock, t: Stock['tokens'][number]): string =>
     (t.issuer === 'robinhood' ? entryForAddress(t.address!)?.name : t.issuer === 'coinbase' ? coinbaseName.get(t.address!) : listedByAddress(t.address!)?.name) ?? s.name;
   // Names and look-alikes only for the matches returned.
-  const matches = rows.slice(0, limit).map(({ stock, token, chain_id }): FindTokenMatch => ({
-    issuer: token.issuer,
-    issuer_name: ISSUER_NAMES[token.issuer],
-    ticker: token.symbol,
-    underlying: stock.ticker,
-    name: nameOf(stock, token),
-    address: token.address!,
-    chain_id,
-    chain: CHAIN_NAMES[chain_id] ?? `chain ${chain_id}`,
-    supply_checked: token.issuer === 'robinhood' || token.issuer === 'coinbase',
-    look_alikes:
-      token.issuer === 'robinhood'
-        ? impostorsOf(token.address!)
-            .filter((i) => i.classification === 'impostor')
-            .map((i) => ({ address: i.address, name: i.name }))
-        : [],
-  }));
+  const matches = rows.slice(0, limit).map((r): FindTokenMatch => {
+    const { stock } = r;
+    if ('mint' in r) {
+      const m = r.mint;
+      return {
+        issuer: m.issuer,
+        issuer_name: ISSUER_NAMES[m.issuer],
+        ticker: m.symbol,
+        underlying: stock.ticker,
+        name: m.name,
+        address: m.mint,
+        chain_id: null,
+        chain: 'Solana',
+        supply_checked: false,
+        look_alikes: [],
+      };
+    }
+    const { token, chain_id } = r;
+    return {
+      issuer: token.issuer,
+      issuer_name: ISSUER_NAMES[token.issuer],
+      ticker: token.symbol,
+      underlying: stock.ticker,
+      name: nameOf(stock, token),
+      address: token.address!,
+      chain_id,
+      chain: CHAIN_NAMES[chain_id] ?? `chain ${chain_id}`,
+      supply_checked: token.issuer === 'robinhood' || token.issuer === 'coinbase',
+      look_alikes:
+        token.issuer === 'robinhood'
+          ? impostorsOf(token.address!)
+              .filter((i) => i.classification === 'impostor')
+              .map((i) => ({ address: i.address, name: i.name }))
+          : [],
+    };
+  });
   return { matches, total: rows.length };
 }
 
@@ -139,6 +167,8 @@ export const checkAddressTool: ToolDef = {
   title: 'Check a stock token address',
   description:
     "Check a contract address on Robinhood Chain before buying, holding or accepting it: a token in Robinhood's list, a known look-alike, or unknown. Free, and about identity only: for a listed token's supply, multiplier and integrity flags, use get_token_summary. A look-alike answer names the token it imitates; another issuer's listed token is unknown with issuer_list. For an address on Base, Ethereum or BNB Chain, use list_address_issuers. Same answer as GET https://pegproof.com/v1/address/{address}.",
+  solanaDescription:
+    "Check a contract address on Robinhood Chain before buying, holding or accepting it: a token in Robinhood's list, a known look-alike, or unknown. Free, and about identity only: for a listed token's supply, multiplier and integrity flags, use get_token_summary. A look-alike answer names the token it imitates; another issuer's listed token is unknown with issuer_list. For an address on Base, Ethereum or BNB Chain, use list_address_issuers; for a Solana mint, get_solana_token. Same answer as GET https://pegproof.com/v1/address/{address}.",
   inputSchema: {
     type: 'object',
     properties: { address: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$', description: 'The contract address, 0x followed by 40 hex digits, either case.' } },
@@ -158,6 +188,8 @@ export const listAddressIssuersTool: ToolDef = {
   title: 'List the issuers that list an address',
   description:
     "List every issuer whose published token list includes an EVM address, one match per chain: Coinbase's tokenized stocks on Base, Robinhood's Stock Tokens on Robinhood Chain, Ondo Global Markets and xStocks on Ethereum and BNB Chain. Free. An address on no list gets the look-alike catalogue's answer, and chains_read says which chains' lists were read. For Robinhood Chain identity with look-alikes, use check_address. Same answer as GET https://pegproof.com/v1/lookup/{address}.",
+  solanaDescription:
+    "List every issuer whose published token list includes an EVM address, one match per chain: Coinbase's tokenized stocks on Base, Robinhood's Stock Tokens on Robinhood Chain, Ondo Global Markets and xStocks on Ethereum and BNB Chain. Free. An address on no list gets the look-alike catalogue's answer, and chains_read says which chains' lists were read. For Robinhood Chain identity with look-alikes, use check_address; for a Solana mint, use get_solana_token. Same answer as GET https://pegproof.com/v1/lookup/{address}.",
   inputSchema: {
     type: 'object',
     properties: { address: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$', description: 'The contract address, 0x followed by 40 hex digits, either case.' } },
@@ -177,6 +209,8 @@ export const findTokenTool: ToolDef = {
   title: 'Find a stock token by ticker or name',
   description:
     "Find a stock token's contract address by ticker or company name, at the five issuers pegproof compares. Free. Use it when you have a name, not an address; to check an address you already have, use check_address (Robinhood Chain) or list_address_issuers (every chain). One match per token and chain: Robinhood's on Robinhood Chain first, with the look-alikes pegproof knows of, then Coinbase's on Base, then Ondo's, xStocks' and bStocks' on Ethereum, BNB Chain and Robinhood Chain. supply_checked says whose supply pegproof checks. At most 10 matches: total counts them all and truncated says when the list was cut.",
+  solanaDescription:
+    "Find a stock token's contract address by ticker or company name, at the five issuers pegproof compares. Free. Use it when you have a name, not an address; to check an address you already have, use check_address (Robinhood Chain), list_address_issuers (every EVM chain) or get_solana_token (a Solana mint). One match per token and chain: Robinhood's on Robinhood Chain first, with the look-alikes pegproof knows of, then Coinbase's on Base, then Ondo's, xStocks' and bStocks' on Ethereum, BNB Chain and Robinhood Chain, and Ondo's and xStocks' on Solana after their other chains (chain Solana, chain_id null, the mint as address). supply_checked says whose supply pegproof checks. At most 10 matches: total counts them all and truncated says when the list was cut.",
   inputSchema: {
     type: 'object',
     properties: { query: { type: 'string', minLength: 1, maxLength: QUERY_MAX, description: 'A ticker (NVDA) or a company name (Nvidia).' } },
@@ -188,7 +222,7 @@ export const findTokenTool: ToolDef = {
     const query = typeof args.query === 'string' ? args.query.trim() : '';
     if (query === '' || query.length > QUERY_MAX) return errorResult(`query must be a ticker or a company name of 1-${QUERY_MAX} characters.`, 'invalid_input');
     const b20 = await readB20(env);
-    const { matches, total } = findTokens(query, withCoinbaseIndex(stockIndex(), b20), b20?.summary?.tokens ?? [], MAX_MATCHES);
+    const { matches, total } = findTokens(query, withCoinbaseIndex(stockIndex(), b20), b20?.summary?.tokens ?? [], MAX_MATCHES, solanaEnabled(env));
     const note = matches.some((m) => !m.supply_checked) ? { note: OTHER_ISSUER_NOTE } : {};
     return jsonResult({ query, matches, total, truncated: total > MAX_MATCHES, ...note }, 'free');
   },

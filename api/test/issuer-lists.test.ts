@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { listedByAddress, listedTokens } from '../src/issuer-lists.js';
+import { listedByAddress, listedSolanaMints, listedTokens } from '../src/issuer-lists.js';
+import { SOLANA_MINTS } from '../../solana/src/lists.gen.js';
 import { ISSUER_LISTS_AS_OF, ISSUER_LISTS_SOURCES } from '../src/issuer-lists.gen.js';
 import { OTHER_ISSUER_TOKENS } from '../src/registry.gen.js';
 
@@ -25,5 +26,14 @@ describe('the compiled issuer lists', () => {
     expect(ISSUER_LISTS_SOURCES.ondo).toBe('https://docs.ondo.finance/addresses');
     expect(ISSUER_LISTS_AS_OF.ondo).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(listedTokens().filter((t) => t.issuer === 'xstocks').length).toBeGreaterThanOrEqual(1_400);
+  });
+
+  it("the Solana mints are the Solana reader's list, mint for mint, each with its row's underlying", () => {
+    const key = (m: { issuer: string; symbol: string; mint: string }) => `${m.issuer} ${m.symbol} ${m.mint}`;
+    expect(listedSolanaMints().map(key).sort()).toEqual(SOLANA_MINTS.map(key).sort());
+    expect(listedSolanaMints().find((m) => m.symbol === 'TSLAx')).toEqual({
+      issuer: 'xstocks', symbol: 'TSLAx', name: 'Tesla xStock', mint: 'XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB', underlying: 'TSLA', exchange: 'NASDAQ',
+    });
+    expect(listedSolanaMints()).toBe(listedSolanaMints());
   });
 });

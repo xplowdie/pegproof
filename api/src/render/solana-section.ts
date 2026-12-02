@@ -9,7 +9,7 @@ import { POWER_FIELD, type Power } from '../../../solana/src/core/types.js';
 import { escapeHtml, formatUtc } from './layout.js';
 
 const REPO = 'https://github.com/xplowdie/token2022-powers';
-const LABEL: Record<Power, string> = {
+export const LABEL: Record<Power, string> = {
   mint: 'Mint new tokens',
   freeze: 'Freeze an account',
   pause: 'Pause all transfers',
@@ -21,11 +21,11 @@ const LABEL: Record<Power, string> = {
 
 const short = (k: string) => `${k.slice(0, 4)}…${k.slice(-4)}`;
 const num = (n: number) => n.toLocaleString('en-US');
-const account = (k: string) => `<a href="https://solscan.io/account/${escapeHtml(k)}" title="${escapeHtml(k)}">${escapeHtml(short(k))}</a>`;
-const code = (k: string) => `<code title="${escapeHtml(k)}">${escapeHtml(short(k))}</code>`;
+export const account = (k: string) => `<a href="https://solscan.io/account/${escapeHtml(k)}" title="${escapeHtml(k)}">${escapeHtml(short(k))}</a>`;
+export const code = (k: string) => `<code title="${escapeHtml(k)}">${escapeHtml(short(k))}</code>`;
 
 /** How a key acts: present tense in the key table ("signs directly"), past for one use ("signed directly"). */
-function via(v: string | null, past = false): string {
+export function via(v: string | null, past = false): string {
   if (!v) return past ? '' : 'not seen acting';
   if (v === 'direct') return past ? 'signed directly' : 'signs directly';
   if (v === 'squads') return 'through a Squads multisig';
@@ -52,7 +52,7 @@ function keyRows(s: SolIssuerSummary): string {
   return out.join('\n');
 }
 
-const KIND_WORDS: Record<string, string> = {
+export const KIND_WORDS: Record<string, string> = {
   mint: 'minted',
   burn: 'burned from its own accounts',
   burn_from_other: 'burned from accounts of',

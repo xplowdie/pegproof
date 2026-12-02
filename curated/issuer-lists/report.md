@@ -7,17 +7,17 @@ Ondo copied 2026-11-26 from https://docs.ondo.finance/addresses; xStocks copied 
 | Ondo | 484 | 484 | 15 |
 | xStocks | 1520 | 1520 | 0 |
 
-Deployments on chains not read in v1:
+Solana deployments (read by the Solana Worker, joined to stock pages by api/src/solana-stocks.ts): Ondo 484, xStocks 1520.
+
+Deployments on chains not read:
 
 - ondo:HyperEVM: 35
-- ondo:Solana: 484
 - xstocks:Arbitrum: 1491
 - xstocks:HyperEVM: 1492
 - xstocks:Ink: 1520
 - xstocks:Mantle: 1513
 - xstocks:Monad: 1519
 - xstocks:Optimism: 1520
-- xstocks:Solana: 1520
 - xstocks:Ton: 1520
 - xstocks:Tron: 75
 - xstocks:XLayer: 1520

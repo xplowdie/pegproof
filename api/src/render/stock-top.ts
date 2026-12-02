@@ -10,15 +10,17 @@ import { renderAnswersFold, renderTileHead, renderTiles } from './control-tiles.
 import { escapeHtml, SIDEBAR_ISSUERS } from './layout.js';
 import { PILL_STATUS, renderProofStamp, renderStatus } from './status.js';
 import { monoClass } from './theme.js';
+import { renderStockSolana } from './stock-solana.js';
 import { CHAIN_NAMES } from './token-page.js';
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 /** "Ethereum", "Ethereum and BNB Chain", "Ethereum, BNB Chain and Robinhood Chain". */
 const inWords = (xs: readonly string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-export function stockContents(_v: StockView): { id: string; label: string }[] {
+export function stockContents(v: StockView): { id: string; label: string }[] {
   return [
     { id: 'control', label: 'Who controls each version' },
+    ...(v.solana ? [{ id: 'on-solana', label: 'On Solana' }] : []),
     { id: 'copycats', label: 'Copycats' },
   ];
 }
@@ -69,7 +71,7 @@ export function renderStockTop(v: StockView, now: Date): string {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/compare">Stocks</a></nav>
 <h1>${escapeHtml(`${name}, tokenized`)}</h1>
 <p class="stock-id"><span class="tk">${escapeHtml(v.ticker)}</span>${v.isin ? ` ISIN ${escapeHtml(v.isin)}` : ''}</p>
-<p class="stock-lede">${plural(v.issuers, 'issuer')} turn${v.issuers === 1 ? 's' : ''} ${escapeHtml(name)} shares into tokens, on ${plural(v.chains, 'chain')}. ${copies}</p>
+<p class="stock-lede">${plural(v.issuers, 'issuer')} turn${v.issuers === 1 ? 's' : ''} ${escapeHtml(name)} shares into tokens, on ${plural(v.chains + (v.solana ? 1 : 0), 'chain')}. ${copies}</p>
 <section id="control" aria-labelledby="control-h">
 <h2 id="control-h">Who controls each version</h2>
 <div class="ct-heads">${renderTileHead()}${renderTileHead()}</div>
@@ -79,6 +81,7 @@ ${v.cards.map((c) => renderVersion(c, now)).join('\n')}
 ${renderControlLegend(marks)}
 ${note}
 </section>
+${v.solana ? renderStockSolana(v.solana) : ''}
 <section id="copycats" aria-labelledby="copycats-h">
 <h2 id="copycats-h">Copycats</h2>
 <p>${escapeHtml(copycatSentence(v.lookAlikes.length))}</p>

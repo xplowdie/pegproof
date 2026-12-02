@@ -64,9 +64,24 @@ describe('buildIssuerLists', () => {
     expect(x).toEqual([
       { issuer: 'xstocks', symbol: 'TSLAx', name: 'Tesla xStock', address: '0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0', chain_ids: [1, 56], underlying: 'TSLA', underlying_isin: 'US88160R1014', exchange: 'NASDAQ', coingecko_id: null },
     ]);
-    expect(built.dropped).toEqual({ 'ondo:Solana': 1, 'ondo:HyperEVM': 1, 'xstocks:Solana': 1, 'xstocks:Tron': 1 });
+    // Solana is read by the Solana Worker: kept apart (built.solana), not dropped.
+    expect(built.dropped).toEqual({ 'ondo:HyperEVM': 1, 'xstocks:Tron': 1 });
     expect(built.asOf).toEqual({ ondo: '2026-11-09', xstocks: '2026-11-09', bstocks: '2026-11-09' });
     expect(built.bstocks.symbols).toEqual([{ symbol: 'TSLAB', underlying: 'TSLA' }]);
+  });
+
+  it('keeps every Solana deployment with its underlying stock, the mint as written (base58 is case-sensitive)', () => {
+    const built = buildIssuerLists(...inputs(), FLOORS);
+    expect(built.solana).toEqual([
+      { issuer: 'ondo', symbol: 'TSLAon', name: 'Tesla (Ondo Tokenized)', mint: 'KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo', underlying: 'TSLA', exchange: null },
+      { issuer: 'xstocks', symbol: 'TSLAx', name: 'Tesla xStock', mint: 'XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB', underlying: 'TSLA', exchange: 'NASDAQ' },
+    ]);
+  });
+
+  it('a malformed Solana address fails, naming the symbol', () => {
+    const bad = { ...TSLAX, deployments: [{ network: 'Solana', address: '0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0' }] };
+    expect(() => buildIssuerLists(...inputs({ xs: page([bad]) }), FLOORS)).toThrow(/xstocks: TSLAx has a malformed Solana address/);
+    expect(() => buildIssuerLists(...inputs({ ondo: ondoCsv([ondoRow({ ...TSLAON, 'Solana Deployed Address': 'not base58 0OIl' }), ondoRow(USDON)]) }), FLOORS)).toThrow(/ondo: TSLAon has a malformed Solana Deployed Address/);
   });
 
   it('a copy whose hash differs from the manifest fails, naming the file', () => {

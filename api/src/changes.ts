@@ -21,6 +21,14 @@ export const CHANGES: readonly Change[] = [
   {
     // Dated the deploy day (move the date with the deploy if it slips; the id stays).
     date: '2026-12-02',
+    id: '2026-12-02-solana-by-stock',
+    title: "Each stock's Solana tokens on its page",
+    text: "A stock's page now has a section On Solana with its tokens there from Ondo's and xStocks' lists: who holds each power (mint, freeze, pause, move or burn any holder's tokens, change the multiplier) and how that key acts, the supply as read, and the newest use of those keys, each with its transaction. They sit beside the comparison, not in it. find_token returns these tokens too, get_solana_token names the stock a mint tracks, /v1/stock/{ticker} lists them, and a mint pasted in the search box opens its stock's page.",
+    link: '/t/TSLA#on-solana',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips; the id stays).
+    date: '2026-12-02',
     id: '2026-12-02-mcp-solana',
     title: 'Two MCP tools for Solana',
     text: "pegproof's MCP server now answers for Solana. get_solana_powers says who holds each power over xStocks' and Ondo's tokens there (mint, freeze, pause, move or burn any holder's tokens, change the multiplier) and what those keys did in the last 24 hours. get_solana_token gives one token's powers, supply, multiplier in force and last uses, by its mint address. Both are free and give the same answers as /v1/solana and /v1/solana/{mint}.",

@@ -6,7 +6,10 @@
 import { SOLANA_ADDRESS } from '../../solana/src/core/types.js';
 import { errorJson } from './envelope.js';
 import type { Env } from './env.js';
+import { CANONICAL_ORIGIN } from './address.js';
 import { readSolMint, readSolSummaries, solanaEnabled } from './sol-read.js';
+import { stockOfSolanaMint } from './solana-stocks.js';
+import { stockIndex } from './stocks.js';
 
 const ok = (body: unknown): Response =>
   new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' } });
@@ -28,7 +31,7 @@ export async function solanaSummaryRoute(env: Env): Promise<Response> {
   }
 }
 
-/** One listed mint: its last read, the multiplier in force, its last 50 uses and changes. 1 statement
+/** One listed mint: the stock it tracks, its last read, the multiplier in force, its last 50 uses and changes. 1 statement
  * and 1 batch on SOL_DB; nothing is read for a malformed address. */
 export async function solanaMintRoute(env: Env, mint: string, now: Date): Promise<Response> {
   if (!solanaEnabled(env)) return errorJson(OFF, 503);
@@ -40,5 +43,8 @@ export async function solanaMintRoute(env: Env, mint: string, now: Date): Promis
     return unavailable(e);
   }
   if (!view) return errorJson(`No mint ${mint} on the xStocks or Ondo lists pegproof reads on Solana.`, 404);
-  return ok(view);
+  // The stock it tracks and its page, when the mint joins one (solana-stocks.ts); null otherwise.
+  const key = stockOfSolanaMint(mint);
+  const { mint: m, issuer, symbol, ...rest } = view;
+  return ok({ mint: m, issuer, symbol, underlying: key ? (stockIndex().get(key)?.ticker ?? key) : null, page: key ? `${CANONICAL_ORIGIN}/t/${key}#on-solana` : null, ...rest });
 }

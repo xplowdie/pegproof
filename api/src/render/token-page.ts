@@ -143,10 +143,11 @@ function renderHero(entry: RegistryEntry, lookAlikes: number, monitored: boolean
 }
 
 /** "On this page" for a token page: with a stock top its two sections come first. */
-function tokenContents(entry: RegistryEntry, lookAlikes: number, monitored: boolean): { id: string; label: string }[] {
+function tokenContents(entry: RegistryEntry, lookAlikes: number, monitored: boolean, solana: boolean): { id: string; label: string }[] {
   const head = monitored
     ? [
         { id: 'control', label: 'Who controls each version' },
+        ...(solana ? [{ id: 'on-solana', label: 'On Solana' }] : []),
         { id: 'copycats', label: 'Copycats' },
         { id: 'monitored', label: `Robinhood ${entry.ticker}` },
       ]
@@ -785,7 +786,7 @@ export function renderTokenPage(
   events: readonly EventRow[],
   impostors: readonly ImpostorEntry[],
   now: Date = new Date(),
-  extra: { series?: TokenSeriesJson | null; origin?: string; stockTop?: string; coinbaseDetail?: string } = {}
+  extra: { series?: TokenSeriesJson | null; origin?: string; stockTop?: string; coinbaseDetail?: string; solana?: boolean } = {}
 ): string {
   const origin = extra.origin ?? DEFAULT_ORIGIN;
   const series = extra.series ?? null;
@@ -835,7 +836,7 @@ export function renderTokenPage(
     ...(block === null ? {} : { asOf: { block, time: summary.state_as_of_time } }),
     charts: true,
     script: VERIFY_SCRIPT,
-    contents: tokenContents(entry, impostors.length, monitored),
+    contents: tokenContents(entry, impostors.length, monitored, extra.solana === true),
     ...(monitored ? { current: '/compare' } : {}),
   });
 }

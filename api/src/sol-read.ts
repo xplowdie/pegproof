@@ -83,3 +83,67 @@ export async function readSolMint(env: Env, mint: string, now: Date): Promise<So
     changes: changes.results as unknown as StoredChange[],
   };
 }
+
+export interface SolStockMint {
+  mint: string;
+  /** null: no stored read of this mint yet. */
+  state: MintPowers | null;
+  supply: string | null;
+  multiplier_now: string | null;
+  /** The newest use of a watched key on this mint that did not fail; null for none. */
+  newest_use: KeyUse | null;
+}
+
+export interface SolStockView {
+  /** The last read of every listed mint (the issuer summaries' read time). */
+  read_at: string | null;
+  /** How each key acts, from the issuer summaries' key rows: 'direct', 'squads', 'program:…', null when
+   * not seen acting, 'not watched' for a key whose transactions are not read. */
+  via: Record<string, string | null>;
+  mints: SolStockMint[];
+}
+
+/** A stock's Solana mints for its page, in one batch: the two issuer summaries (how each key acts), the
+ * mints' states and supplies, and each mint's newest use (sol_uses_mint). Null when the database fails,
+ * so the page keeps the list's facts and says the reading is not available. The caller checks
+ * solanaEnabled and passes at least one mint. */
+export async function readSolStock(env: Env, mints: readonly string[], now: Date): Promise<SolStockView | null> {
+  const db = env.SOL_DB!;
+  const marks = mints.map(() => '?').join(', ');
+  try {
+    const [summaries, states, supplies, ...uses] = await db.batch([
+      db.prepare('SELECT issuer, json FROM sol_summary'),
+      db.prepare(`SELECT mint, powers_json FROM sol_state WHERE mint IN (${marks})`).bind(...mints),
+      db.prepare(`SELECT mint, supply FROM sol_supply WHERE mint IN (${marks})`).bind(...mints),
+      ...mints.map((m) => db.prepare(`SELECT ${USE_COLUMNS} FROM sol_uses WHERE mint = ? AND failed = 0 ORDER BY slot DESC, ix LIMIT 1`).bind(m)),
+    ]);
+    const via: Record<string, string | null> = {};
+    let read_at: string | null = null;
+    for (const r of summaries!.results as { json: string }[]) {
+      const s = parse(r.json);
+      if (!s) continue;
+      if (!read_at || s.read_at > read_at) read_at = s.read_at;
+      for (const k of s.keys) if (k.key) via[k.key] = k.watched ? k.via : 'not watched';
+    }
+    const powers = new Map((states!.results as { mint: string; powers_json: string }[]).map((r) => [r.mint, JSON.parse(r.powers_json) as MintPowers]));
+    const supply = new Map((supplies!.results as { mint: string; supply: string | null }[]).map((r) => [r.mint, r.supply]));
+    return {
+      read_at,
+      via,
+      mints: mints.map((mint, i) => {
+        const state = powers.get(mint) ?? null;
+        const row = uses[i]!.results[0] as unknown as UseRow | undefined;
+        return {
+          mint,
+          state,
+          supply: supply.get(mint) ?? null,
+          multiplier_now: state ? effectiveMultiplier(state, now.getTime() / 1000) : null,
+          newest_use: row ? rowToUse(row) : null,
+        };
+      }),
+    };
+  } catch (e) {
+    console.error(`sol-read: stock mints not readable: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  }
+}

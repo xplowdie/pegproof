@@ -220,10 +220,10 @@ ${rows}
 }
 
 /** The comparison's free JSON: an address across issuers, one stock, the five issuers. */
-function comparisonSection(): string {
+function comparisonSection(solana = false): string {
   return `<h2 id="comparison">The comparison (free)</h2>
 <p><code>GET /v1/lookup/{address}</code> returns every published list that includes an address: Robinhood&#39;s registry (checked on-chain) and each issuer&#39;s own list, one match per chain, with the list&#39;s source and the day it was copied, or the token a catalogued look-alike imitates. Same well-formed address rule as <code>/v1/address</code>; 0 database reads; <code>Cache-Control</code> 3600s.</p>
-<p><code>GET /v1/stock/{ticker}</code> returns every tokenized version of one US-listed stock that pegproof reads (any spelling of the ticker), one entry per contract with its issuer, chains, list source and date, and its five checks: for each, the state (<code>green</code> adds up, <code>red</code> exception, <code>open</code> open question, <code>grey</code> not checked yet), the counts and what it is as of. An unknown stock is a <code>404</code>. <code>Cache-Control</code> 60s.</p>
+<p><code>GET /v1/stock/{ticker}</code> returns every tokenized version of one US-listed stock that pegproof reads (any spelling of the ticker), one entry per contract with its issuer, chains, list source and date, and its five checks: for each, the state (<code>green</code> adds up, <code>red</code> exception, <code>open</code> open question, <code>grey</code> not checked yet), the counts and what it is as of. An unknown stock is a <code>404</code>. <code>Cache-Control</code> 60s.${solana ? ' While pegproof reads Solana, <code>solana</code> lists the stock&#39;s tokens there on Ondo&#39;s and xStocks&#39; lists (issuer, symbol, mint and its JSON at <code>/v1/solana/{mint}</code>), beside <code>tokens</code>: they are not in the comparison.' : ''}</p>
 <p><code>GET /v1/issuers</code> returns the five issuers largest first, each with its value and the value&#39;s source and time (market data pegproof does not check), its five checks with counts and as-of, and the day its facts were read. <code>Cache-Control</code> 60s.</p>`;
 }
 
@@ -288,7 +288,7 @@ export function renderDocsPage(solana = false): string {
     freeRoutesSection(solana),
     seriesSection(),
     addressSection(),
-    comparisonSection(),
+    comparisonSection(solana),
     dataRoutesSection(),
     mcpSection(solana),
     healthHonestySection(),

@@ -11,8 +11,10 @@ export const TOOLS: readonly ToolDef[] = [checkAddressTool, listAddressIssuersTo
 /** The tools the server shows (tools/list, the server card, llms.txt, /docs/mcp): the Solana ones only
  * while the Solana reading is on (sol-read.ts solanaEnabled). */
 const WITHOUT_SOLANA: readonly ToolDef[] = TOOLS.filter((t) => !SOLANA_TOOLS.includes(t));
+/** With Solana listed, the tools that send a Solana question to get_solana_token say so. */
+const WITH_SOLANA: readonly ToolDef[] = TOOLS.map((t) => (t.solanaDescription ? { ...t, description: t.solanaDescription } : t));
 export function toolsFor(solana: boolean): readonly ToolDef[] {
-  return solana ? TOOLS : WITHOUT_SOLANA;
+  return solana ? WITH_SOLANA : WITHOUT_SOLANA;
 }
 
 /** The paid tools' names until 2026-11-17, still answered by tools/call (never listed), so a client

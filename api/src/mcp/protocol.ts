@@ -8,7 +8,7 @@ import type { Env } from '../env.js';
 /** Protocol versions answered, newest first: an initialize asking for one of them gets it back,
  * any other gets the newest. */
 export const MCP_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'] as const;
-export const MCP_SERVER_VERSION = '1.4.0';
+export const MCP_SERVER_VERSION = '1.5.0';
 
 /** A request body larger than this is refused before parsing: no tool takes more than a few fields. */
 export const MCP_MAX_BODY_BYTES = 64 * 1024;
@@ -51,6 +51,8 @@ export interface ToolDef {
   name: string;
   title: string;
   description: string;
+  /** The description while the Solana tools are listed (tools.ts toolsFor), when it names them. */
+  solanaDescription?: string;
   inputSchema: Record<string, unknown>;
   paid: boolean;
   /** USD per call for a paid tool, from x402-prices.ts. */

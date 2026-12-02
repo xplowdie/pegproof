@@ -44,9 +44,9 @@ const ASKS: readonly { ask: string; tool: string; back?: string }[] = [
     back: "each power's key for xStocks and Ondo, how many tokens it covers, and its uses in the last 24 hours",
   },
   {
-    ask: 'What can the issuer do with the Solana token XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp?',
+    ask: "Who can freeze or move holders' tokens of xStocks' Tesla token on Solana?",
     tool: 'get_solana_token',
-    back: "xStocks' AAPLx: who holds each power, the supply, the multiplier in force and the last uses, each with its transaction",
+    back: "find_token gives TSLAx's mint, then xStocks' TSLAx: who holds each power, the supply, the multiplier in force and the last uses, each with its transaction",
   },
 ];
 

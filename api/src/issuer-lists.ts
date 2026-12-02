@@ -4,7 +4,7 @@
  * lookup, search or stock page needs it. Another issuer's token is never `official`: it is on that
  * issuer's published list, as of the copy's date.
  */
-import { BSTOCKS_FOUND, BSTOCKS_SYMBOLS, ISSUER_LISTS_JSON } from './issuer-lists.gen.js';
+import { BSTOCKS_FOUND, BSTOCKS_SYMBOLS, ISSUER_LISTS_JSON, SOLANA_LISTED_JSON } from './issuer-lists.gen.js';
 
 export interface ListedToken {
   issuer: 'ondo' | 'xstocks';
@@ -21,6 +21,17 @@ export interface ListedToken {
   coingecko_id: string | null;
 }
 
+/** A Solana deployment on Ondo's or xStocks' list. The mint keeps its case (base58). */
+export interface ListedSolanaMint {
+  issuer: 'ondo' | 'xstocks';
+  symbol: string;
+  name: string;
+  mint: string;
+  underlying: string | null;
+  /** The underlying's exchange as xStocks gives it, else null. */
+  exchange: string | null;
+}
+
 export interface BStocksSymbol {
   symbol: string;
   underlying: string;
@@ -28,6 +39,7 @@ export interface BStocksSymbol {
 
 /** The compiled form: one array per field, the same length each. */
 export type ListColumns = { [K in keyof ListedToken]: ListedToken[K][] };
+export type SolanaColumns = { [K in keyof ListedSolanaMint]: ListedSolanaMint[K][] };
 
 let tokens: ListedToken[] | null = null;
 let byAddress: Map<string, ListedToken> | null = null;
@@ -48,6 +60,24 @@ export function listedTokens(): readonly ListedToken[] {
     }));
   }
   return tokens;
+}
+
+let solana: ListedSolanaMint[] | null = null;
+
+/** Every Solana deployment on Ondo's and xStocks' lists (the copy of ISSUER_LISTS_AS_OF), in list order. */
+export function listedSolanaMints(): readonly ListedSolanaMint[] {
+  if (!solana) {
+    const cols = JSON.parse(SOLANA_LISTED_JSON) as SolanaColumns;
+    solana = cols.mint.map((_, i) => ({
+      issuer: cols.issuer[i]!,
+      symbol: cols.symbol[i]!,
+      name: cols.name[i]!,
+      mint: cols.mint[i]!,
+      underlying: cols.underlying[i]!,
+      exchange: cols.exchange[i]!,
+    }));
+  }
+  return solana;
 }
 
 export function listedByAddress(address: string): ListedToken | undefined {

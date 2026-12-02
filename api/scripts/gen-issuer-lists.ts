@@ -32,7 +32,9 @@ const report = [
   `| Ondo | ${count('ondo', 1)} | ${count('ondo', 56)} | ${count('ondo', 4663)} |`,
   `| xStocks | ${count('xstocks', 1)} | ${count('xstocks', 56)} | ${count('xstocks', 4663)} |`,
   '',
-  'Deployments on chains not read in v1:',
+  `Solana deployments (read by the Solana Worker, joined to stock pages by api/src/solana-stocks.ts): Ondo ${built.solana.filter((m) => m.issuer === 'ondo').length}, xStocks ${built.solana.filter((m) => m.issuer === 'xstocks').length}.`,
+  '',
+  'Deployments on chains not read:',
   '',
   ...Object.entries(built.dropped)
     .sort()

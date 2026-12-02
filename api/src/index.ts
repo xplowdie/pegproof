@@ -29,7 +29,7 @@ import {
 } from './reads.js';
 import { impostorsOf, resolveOtherIssuer, resolveToken } from './resolve.js';
 import { seriesApp, seriesLimit } from './series.js';
-import { addressApp } from './address.js';
+import { addressApp, CANONICAL_ORIGIN } from './address.js';
 import { lookupAddress, lookupApp } from './lookup.js';
 import { errorJson } from './envelope.js';
 import { readSolSummary, solanaEnabled } from './sol-read.js';
@@ -39,6 +39,8 @@ import { searchTarget } from './search.js';
 import { findStock, stockIndex, stockOfToken, type Stock } from './stocks.js';
 import { stockView } from './stock-view.js';
 import { renderStockTop, stockContents } from './render/stock-top.js';
+import { SOLANA_ADDRESS } from '../../solana/src/core/types.js';
+import { solanaForStock, solanaMintsOfStock, stockOfSolanaMint } from './solana-stocks.js';
 import { stockJson } from './stock-json.js';
 import { renderCoinbaseDetail, renderStockNotFound, renderStockOnlyPage } from './render/stock-page.js';
 import { controlRow, controlRows, issuerRows, pillSupply, pillsForToken, readComparison, withCoinbase, withCoinbaseIndex, type ControlRow, type Supply } from './comparison.js';
@@ -398,7 +400,11 @@ function buildApp() {
     const found = STOCK_PARAM.test(param) ? await lookupStock(c.env, param, false) : undefined;
     if (!found) return errorJson(`No stock ${param.slice(0, 32)} in the issuer lists pegproof reads.`, 404);
     const cmp = await readComparison(c.env, new Date(), found.b20);
-    const body = stockJson(withCoinbase(found.stock, cmp.b20), { pillsFor: pillsForToken(cmp), coinbaseListDay: cmp.b20?.summary?.list.last_check_day ?? null });
+    const body = {
+      ...stockJson(withCoinbase(found.stock, cmp.b20), { pillsFor: pillsForToken(cmp), coinbaseListDay: cmp.b20?.summary?.list.last_check_day ?? null }),
+      // Beside the tokens, not among them: Solana is not in the comparison (spec 2026-12-02). No read.
+      ...(solanaEnabled(c.env) ? { solana: solanaMintsOfStock(found.stock.key).map((m) => ({ issuer: m.issuer, symbol: m.symbol, mint: m.mint, json: `${CANONICAL_ORIGIN}/v1/solana/${m.mint}` })) } : {}),
+    };
     return c.json(body, 200, { 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': '*' });
   });
 
@@ -547,6 +553,10 @@ function buildApp() {
    * resolveToken trims, so `ADBE%0A` would otherwise be a cache key of its own that reads D1). */
   app.get('/t/:param', async (c) => {
     const param = c.req.param('param');
+    // A Solana mint on Ondo's or xStocks' list: its stock's page, at its On Solana section (the search
+    // box sends any text here, so a pasted mint lands there too).
+    const solanaStock = solanaEnabled(c.env) && SOLANA_ADDRESS.test(param) ? stockOfSolanaMint(param) : undefined;
+    if (solanaStock) return c.redirect(`/t/${solanaStock}#on-solana`, 301);
     if (!isCanonicalTokenParam(param)) return c.html(renderUnknownToken(param, suggestionsForNonCanonical(param)), 404);
     const resolution = resolveToken(param);
 
@@ -576,8 +586,10 @@ function buildApp() {
       if (found) {
         if (param !== found.stock.key) return c.redirect(`/t/${found.stock.key}`, 301);
         const now = new Date();
-        const cmp = await readComparison(c.env, now, found.b20);
-        return c.html(renderStockOnlyPage(stockView(withCoinbase(found.stock, cmp.b20), cmp, now), now), 200, { 'Cache-Control': 'public, max-age=60' });
+        // Solana's batch is on its own database: read beside the comparison, not after it.
+        const [cmp, solana] = await Promise.all([readComparison(c.env, now, found.b20), solanaForStock(c.env, found.stock.key, now)]);
+        const view = { ...stockView(withCoinbase(found.stock, cmp.b20), cmp, now), solana };
+        return c.html(renderStockOnlyPage(view, now), 200, { 'Cache-Control': 'public, max-age=60' });
       }
     }
 
@@ -589,9 +601,9 @@ function buildApp() {
     const summary = await readTokenPageSummary(c.env.DB, entry.address);
     // The stock block (every issuer's version) does not wait for Robinhood's token to be processed.
     const now = new Date();
-    const cmp = await readComparison(c.env, now);
     const stock = stockOfToken(entry.address);
-    const view = stock ? stockView(withCoinbase(stock, cmp.b20), cmp, now) : null;
+    const [cmp, solana] = await Promise.all([readComparison(c.env, now), stock ? solanaForStock(c.env, stock.key, now) : null]);
+    const view = stock ? { ...stockView(withCoinbase(stock, cmp.b20), cmp, now), solana } : null;
     const stockTop = view ? renderStockTop(view, now) : '';
     const coinbaseDetail = view ? renderCoinbaseDetail(view) : '';
     if (!summary) {
@@ -605,6 +617,7 @@ function buildApp() {
       origin: new URL(c.req.url).origin,
       stockTop,
       coinbaseDetail,
+      solana: Boolean(view?.solana),
     });
     return c.html(page, 200, { 'Cache-Control': 'public, max-age=60' });
   });

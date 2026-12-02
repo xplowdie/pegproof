@@ -5,6 +5,7 @@
  * compiled lists. Coinbase appears only when the caller added its token (`withCoinbase`, B20 switch).
  */
 import { controlRows, pillsForToken, type Comparison } from './comparison.js';
+import type { StockSolana } from './render/stock-solana.js';
 import { QUESTIONS, type Mark, type QuestionId } from './control.js';
 import { ISSUER_FACTS } from './curated.gen.js';
 import { holderGroups, holderLine } from './holders.js';
@@ -57,6 +58,9 @@ export interface StockView {
   lookAlikes: { address: string; name: string; of: string }[];
   /** The B20 entry of the Coinbase version's first address; null while B20 is off or without one. */
   coinbaseToken: B20PublicToken | null;
+  /** The stock's Solana tokens, set by the route (solanaForStock); absent or null when Solana is off or
+   * the stock has none. */
+  solana?: StockSolana | null;
 }
 
 const STATE_MARK: Record<PillState, Mark> = { green: 'green', red: 'red', open: 'open', grey: 'grey' };

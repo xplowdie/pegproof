@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { env } from 'cloudflare:test';
+import { env as rawEnv } from 'cloudflare:test';
 import { budgetDb, applySchema } from './helpers/d1-budget.js';
 import app from '../src/index.js';
 import type { SiteSnapshot, SiteSnapshotToken, TokenSummaryRow } from '../src/reads.js';
@@ -13,6 +13,11 @@ import { DOCUMENTED_DECIMALS } from '../src/docs.js';
 import { PAGE_CSS, PAGE_CSS_HREF } from '../src/render/styles.js';
 import { TOKEN_PRICE, EVENTS_PRICE, INCIDENTS_PRICE, SNAPSHOT_PRICE } from '../src/x402-prices.js';
 import wranglerConfig from '../wrangler.jsonc?raw';
+
+// Every request here shares one limiter key ('unknown': no cf-connecting-ip), 100 a minute on the wall
+// clock, so with the limiter on, whether a test got a 429 depended on how fast the file ran. The
+// limiter has tests of its own; these check the pages.
+const env = { ...rawEnv, PUBLIC_LIMITER: undefined } as typeof rawEnv;
 
 // Route tests seed timestamps relative to Date.now(), because the pages compare against the wall
 // clock; the market-state tests call renderIndexPage with a fixed `now` instead.
@@ -494,11 +499,8 @@ describe('GET /t/:param — token page', () => {
     expect(html).toContain('On-chain name: NVDA.');
     expect(html).toContain(`The tracked token with the ticker NVDA is <a href="/t/${impostor.mimics}">NVIDIA</a>`);
     expect(html).not.toMatch(/suspect|suspicious|official|fraud/i);
-    // One page per catalogue entry would spend the whole per-IP limit (100/min) and 429 the tests
-    // after this one; the limiter has tests of its own.
-    const unlimited = { ...env, PUBLIC_LIMITER: undefined };
     for (const other of IMPOSTORS) {
-      const page = await (await app.fetch(new Request(`https://x/t/${other.address}`), unlimited)).text();
+      const page = await (await app.fetch(new Request(`https://x/t/${other.address}`), env)).text();
       expect(page).not.toContain(escapeHtml(other.evidence));
       // The on-chain name is the contract's own choice (one calls itself "Coinbase | Official Team"); only pegproof's words are checked.
       expect(page.split(escapeHtml(other.name)).join(''), other.address).not.toMatch(/suspect|suspicious|official|fraud/i);
@@ -2195,8 +2197,7 @@ describe('copy formatting on every served page', () => {
       .run();
     const out: Record<string, string> = {};
     for (const path of ['/', '/robinhood', '/t/NVDA', '/t/ADBE', '/t/JNJ', '/docs', '/methodology', '/reports', '/reports/2026-w41', '/status', '/t/ZZZZNOTATICKER']) {
-      // Eleven pages per call, five calls: past the per-IP limiter's 100 a minute, which is not what these tests check.
-      out[path] = await (await fetchFresh(`https://x${path}`, { ...env, PUBLIC_LIMITER: undefined } as typeof env)).text();
+      out[path] = await (await fetchFresh(`https://x${path}`, env)).text();
     }
     return out;
   }

@@ -38,7 +38,7 @@ export interface StockIndexInput {
   bstocksFound?: readonly { address: string; symbol: string; name: string }[];
 }
 
-const US_EXCHANGES = new Set(['NYSE', 'NASDAQ', 'ARCA', 'BATS', 'AMEX']);
+export const US_EXCHANGES = new Set(['NYSE', 'NASDAQ', 'ARCA', 'BATS', 'AMEX']);
 
 /** The company part of an issuer's token name. */
 export function companyName(name: string): string {
