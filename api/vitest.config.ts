@@ -27,6 +27,8 @@ export default defineConfig({
           // exercising the dormant gate. test/free-mode.test.ts sets '0' on the env it passes.
           PAYMENTS: '1',
           MULTIPLIER_PILL: '0',
+          // SOLANA_PUBLIC is off until the public reader is pushed; the Solana tests set it on the env they pass.
+          SOLANA_PUBLIC: '0',
           ...cdpKey,
           // Identity needles for test/hygiene.test.ts, read on the Node side because workerd has no
           // filesystem. A test-only binding: wrangler.jsonc never declares it, so it is never deployed.

@@ -8,6 +8,7 @@
  * Everything is derived from the paid route table, the price constants and the registry, so it
  * cannot drift from what the routes serve; test/discovery.test.ts checks that.
  */
+import { solanaEnabled } from './sol-read.js';
 import { Hono } from 'hono';
 import type { Env } from './env.js';
 import { paidRoutes } from './x402-gate.js';
@@ -68,7 +69,7 @@ const errorResponse = (description: string) => ({ description, content: { 'appli
 /** OpenAPI 3.1 for the /api/v1/ routes and the address lookup, free while payments are off. With
  * payments on, an /api/v1/ operation carries `x-payment-info` (x402, a fixed USD price) and its 402;
  * the live terms (networks, asset, payTo, atomic amount) are in the 402's PAYMENT-REQUIRED header. */
-export function openApi(payments = false): Record<string, unknown> {
+export function openApi(payments = false, solana = false): Record<string, unknown> {
   const paths: Record<string, unknown> = {};
   for (const [pattern, e] of Object.entries(PAID_EXAMPLES)) {
     const q = queryParamsOf(pattern);
@@ -109,6 +110,27 @@ export function openApi(payments = false): Record<string, unknown> {
       },
     },
   };
+  if (solana) {
+    paths['/v1/solana'] = {
+      get: {
+        operationId: 'solana',
+        summary: "Free: who holds each power over xStocks' and Ondo's Token-2022 mints on Solana, and what those keys did",
+        description: 'Free, no payment. One summary per issuer: every key that can mint, freeze, pause, move any holder\'s tokens (permanent delegate), set the multiplier, add a transfer hook or rename, on how many tokens, how it acts (signs directly, through a Squads multisig or a program), its uses in the last 24 hours grouped, changes, and whether the two RPC providers agree. All mints read every 10 minutes, keys every minute.',
+        security: [],
+        responses: { '200': { description: 'Both summaries.', content: { 'application/json': { schema: { type: 'object' } } } } },
+      },
+    };
+    paths['/v1/solana/{mint}'] = {
+      get: {
+        operationId: 'solanaMint',
+        summary: 'Free: one listed Solana mint: its powers, supply, the multiplier in force, its last uses and changes',
+        description: 'Free, no payment. `mint` is the base58 address of an xStocks or Ondo token on Solana.',
+        parameters: [{ name: 'mint', in: 'path', required: true, description: 'Base58, 32 to 44 characters.', schema: { type: 'string' } }],
+        security: [],
+        responses: { '200': { description: 'The mint.', content: { 'application/json': { schema: { type: 'object' } } } }, '400': errorResponse('Not a Solana address.'), '404': errorResponse('Not on the lists pegproof reads on Solana.') },
+      },
+    };
+  }
   return {
     openapi: '3.1.0',
     info: {
@@ -176,7 +198,7 @@ export function wellKnownX402(): { version: 1; resources: string[]; ownershipPro
 }
 
 /** Written for free only (payments.ts): turning payments on means writing the prices back here. */
-export function llmsTxt(): string {
+export function llmsTxt(solana = false): string {
   const o = DEFAULT_ORIGIN;
   const api = Object.entries(PAID_EXAMPLES)
     .map(([pattern, e]) => `- [${pattern.replace(':param', '{ticker|address}')}](${o}${e.path}): ${DESCRIPTIONS[pattern]}`)
@@ -206,7 +228,7 @@ Every figure is read from the chain and can be re-checked: each token page has a
 - [Issuers, JSON](${o}/v1/issuers): the five issuers with their checks, value and sources
 - [One stock, JSON](${o}/v1/stock/TSLA): every tokenized version of one stock, with its checks
 - [Address across issuers](${o}/v1/lookup/0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec): every issuer's published list that includes an address, per chain
-
+${solana ? `- [Solana, JSON](${o}/v1/solana): who holds each power over xStocks' and Ondo's Token-2022 mints on Solana, and what those keys did in the last 24 hours\n- [One Solana mint, JSON](${o}/v1/solana/XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp): its powers, supply, multiplier in force, uses and changes\n` : ''}
 ## Free data
 
 - [Registry](${o}/registry.json): the ${REGISTRY.length} tokens with ticker, name, address, decimals and sources (CC-BY-4.0)
@@ -325,7 +347,7 @@ Canonical: ${DEFAULT_ORIGIN}/.well-known/security.txt
 
 export const discoveryApp = new Hono<{ Bindings: Env }>();
 
-discoveryApp.get('/openapi.json', (c) => c.json(openApi(paymentsOn(c.env)), 200, { 'Cache-Control': CACHE_CONTROL }));
+discoveryApp.get('/openapi.json', (c) => c.json(openApi(paymentsOn(c.env), solanaEnabled(c.env)), 200, { 'Cache-Control': CACHE_CONTROL }));
 discoveryApp.get('/.well-known/agent-registration.json', (c) => c.json(agentRegistration(paymentsOn(c.env)), 200, { 'Cache-Control': CACHE_CONTROL }));
 /** x402scan's descriptor while payments are on; off, nothing is for sale. */
 const x402Descriptor = (c: { env: Env; json: (b: unknown, s: 200 | 404, h?: Record<string, string>) => Response }) =>
@@ -352,7 +374,7 @@ discoveryApp.get('/.well-known/mcp-registry-auth', (c) =>
 );
 discoveryApp.get('/sitemap.xml', (c) => c.body(sitemapXml(), 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': CACHE_CONTROL }));
 discoveryApp.get('/.well-known/security.txt', (c) => c.body(SECURITY_TXT, 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': CACHE_CONTROL }));
-discoveryApp.get('/llms.txt', (c) => c.body(llmsTxt(), 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': CACHE_CONTROL }));
+discoveryApp.get('/llms.txt', (c) => c.body(llmsTxt(solanaEnabled(c.env)), 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': CACHE_CONTROL }));
 discoveryApp.get('/methodology.md', (c) =>
   c.body(METHODOLOGY_MD, 200, { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': CACHE_CONTROL })
 );

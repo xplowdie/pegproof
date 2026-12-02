@@ -15,7 +15,9 @@
     // Read only by b20-read.ts (Coinbase's B20 summary), and only while B20_PUBLIC is "1".
     { "binding": "B20_DB", "database_name": "pegproof-b20", "database_id": "<your-d1-database-id>" },
     // Read only by mult-read.ts (the multiplier reader's events and cursor), while MULTIPLIER_PILL is "1".
-    { "binding": "MULT_DB", "database_name": "pegproof-multiplier", "database_id": "<your-d1-database-id>" }
+    { "binding": "MULT_DB", "database_name": "pegproof-multiplier", "database_id": "<your-d1-database-id>" },
+    // Read only by sol-read.ts (xStocks' and Ondo's Solana summaries), and only while SOLANA_PUBLIC is "1".
+    { "binding": "SOL_DB", "database_name": "pegproof-solana", "database_id": "<your-d1-database-id>" }
   ],
   "vars": {
     // The kill switch (index.ts): "1" serves the public surface, which is live; anything else, or
@@ -30,6 +32,9 @@
     "B20_PUBLIC": "1",
     // The Multiplier pill (mult-read.ts): "0" keeps it grey; "1" after the 11-20 checkpoint says ship.
     // Checkpoint re-run 2026-11-26: ship (reader 0 min behind, 0 unexplained, 83 green / 1 red / 3 open).
-    "MULTIPLIER_PILL": "1"
+    "MULTIPLIER_PILL": "1",
+    // The Solana section on /xstocks and /ondo and /v1/solana (sol-read.ts): "1" from 2026-12-02 (Worker live
+    // since 06:40 UTC, first hourly cross-check with no difference). "0" hides every Solana figure and route.
+    "SOLANA_PUBLIC": "1"
   }
 }

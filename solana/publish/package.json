@@ -1,0 +1,21 @@
+{
+  "name": "token2022-powers",
+  "version": "0.1.0",
+  "description": "Who can mint, freeze, pause, move any holder's tokens and set the multiplier of Solana Token-2022 mints, and what those keys did, from public chain data alone.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "read": "tsx scripts/read.ts",
+    "uses": "tsx scripts/uses.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  }
+}

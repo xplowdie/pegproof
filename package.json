@@ -11,7 +11,8 @@
     "export:source": "tsx scripts/export-source.ts",
     "export:b20": "tsx scripts/export-b20-verify.ts",
     "copycat:watch": "tsx scripts/copycat-watch.ts",
-    "parity:watch": "tsx scripts/parity-watch.ts"
+    "parity:watch": "tsx scripts/parity-watch.ts",
+    "export:solana": "tsx scripts/export-solana.ts"
   },
   "dependencies": {
     "viem": "^2.21.0"

@@ -20,6 +20,14 @@ export interface Change {
 export const CHANGES: readonly Change[] = [
   {
     // Dated the deploy day (move the date with the deploy if it slips).
+    date: '2026-12-02',
+    id: '2026-12-02-solana',
+    title: 'Solana: who controls xStocks and Ondo there',
+    text: "pegproof now reads the tokenized stocks of xStocks (1,520) and Ondo (484) on Solana. Every 10 minutes it reads each token's account: who can mint, freeze, pause, move any holder's tokens and change the multiplier, and the supply. Every minute it reads what those keys did (mints, burns, freezes, pauses, transfers out of other holders' accounts and key changes), each with its transaction. Once an hour the same read goes through a second RPC provider. The section On Solana is on /xstocks and /ondo, the JSON at /v1/solana, and the reading is open source at github.com/xplowdie/token2022-powers.",
+    link: '/xstocks',
+  },
+  {
+    // Dated the deploy day (move the date with the deploy if it slips).
     date: '2026-11-29',
     id: '2026-11-29-robinhood-page',
     title: "Robinhood's page, reordered and lighter",

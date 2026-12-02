@@ -45,7 +45,7 @@ const B20_VERIFY_REPO = 'https://github.com/xplowdie/b20-verify';
 /** The issuer page with the home's blocks (spec 2026-11-27 pages round): `parts` carries the head
  * (the one h1), the control block and the events section (render/issuer-answers.ts). Its tokens come
  * first, then control, the checks, facts and open questions folded, and what happened last. */
-export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, parts: { head: string; control: string; events: string }): string {
+export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record<PillName, Pill>, questions: readonly OpenQuestion[], chainId: number, parts: { head: string; control: string; events: string; solana?: string }): string {
   const name = ISSUER_NAMES[id];
   const mine = questions.filter((q) => q.issuer === id && q.state !== 'green');
   const rows = [
@@ -69,6 +69,7 @@ export function renderIssuerPage(id: IssuerId, facts: IssuerFacts, pills: Record
 <p><a href="/compare">Every stock and which issuers list it</a></p>
 </section>
 ${parts.control}
+${parts.solana ?? ''}
 ${fold('checks', 'Checks', `<section aria-label="Checks">
 ${renderPillStrip(pills, chainId)}
 ${PILL_LEGEND_HTML}

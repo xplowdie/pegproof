@@ -1,0 +1,17 @@
+{
+  "name": "pegproof-solana",
+  "account_id": "<your-cloudflare-account-id>",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  // Every minute: the watched keys' new signatures; on minutes divisible by 10 every listed mint;
+  // at minute 5 of each hour the read through the second provider (src/tick.ts).
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    // Created 2026-12-02 (npx wrangler d1 create pegproof-solana); a fork creates its own and puts its id here.
+    { "binding": "DB", "database_name": "pegproof-solana", "database_id": "<your-d1-database-id>" }
+  ]
+}

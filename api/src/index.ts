@@ -31,6 +31,9 @@ import { seriesApp, seriesLimit } from './series.js';
 import { addressApp } from './address.js';
 import { lookupAddress, lookupApp } from './lookup.js';
 import { errorJson } from './envelope.js';
+import { readSolMint, readSolSummaries, readSolSummary, solanaEnabled } from './sol-read.js';
+import { SOLANA_ADDRESS } from '../../solana/src/core/types.js';
+import { renderSolanaSection } from './render/solana-section.js';
 import { searchTarget } from './search.js';
 import { findStock, stockIndex, stockOfToken, type Stock } from './stocks.js';
 import { stockView } from './stock-view.js';
@@ -293,7 +296,7 @@ function buildApp() {
   });
 
   /** GET /docs: the static API contract page. */
-  app.get('/docs', (c) => c.html(renderDocsPage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
+  app.get('/docs', (c) => c.html(renderDocsPage(solanaEnabled(c.env)), 200, { 'Cache-Control': 'public, max-age=3600' }));
 
   /** GET /docs/mcp: adding the MCP server to an assistant (the guide a connector directory links to). */
   app.get('/docs/mcp', (c) => c.html(renderMcpGuidePage(), 200, { 'Cache-Control': 'public, max-age=3600' }));
@@ -333,19 +336,47 @@ function buildApp() {
     return c.html(renderIssuerPage('coinbase', shown, pills, OPEN_QUESTIONS, 8453, parts), 200, { 'Cache-Control': 'public, max-age=60' });
   });
 
-  /** GET /ondo, /xstocks, /bstocks — the issuer's facts, dated and sourced, and its grey pills. 0 D1. */
+  /** GET /ondo, /xstocks, /bstocks — the issuer's facts, dated and sourced, and its grey pills. 0 D1;
+   * with SOLANA_PUBLIC on, /ondo and /xstocks read their Solana summary (1 statement on SOL_DB). */
   for (const id of ['ondo', 'xstocks', 'bstocks'] as const) {
-    app.get(`/${id}`, (c) => {
+    app.get(`/${id}`, async (c) => {
       const facts = ISSUER_FACTS.find((f) => f.issuer === id)!;
       const chainId = facts.chains[0]?.chain_id ?? 1;
       const pills = placeholderPills(id, facts.read_on);
       const chains = facts.chains.map((x) => ISSUER_CHAIN_NAMES[x.chain_id] ?? `chain ${x.chain_id}`).join(' and ');
       const row = issuerRow(id, facts, pills, { mark: 'grey', text: 'not checked yet', short: 'Not checked yet' });
       // 0 D1: the events section links the issuer's events page instead of reading them.
-      const parts = { head: renderIssuerHead(row, `${chains}, facts read on ${facts.read_on}`), control: renderIssuerControl(row, facts), events: renderIssuerEvents(id, row.name, null) };
-      return c.html(renderIssuerPage(id, facts, pills, OPEN_QUESTIONS, chainId, parts), 200, { 'Cache-Control': 'public, max-age=3600' });
+      const sol = id === 'bstocks' ? null : await readSolSummary(c.env, id);
+      const parts = { head: renderIssuerHead(row, `${chains}, facts read on ${facts.read_on}`), control: renderIssuerControl(row, facts), events: renderIssuerEvents(id, row.name, null), solana: sol ? renderSolanaSection(sol) : '' };
+      return c.html(renderIssuerPage(id, facts, pills, OPEN_QUESTIONS, chainId, parts), 200, { 'Cache-Control': sol ? 'public, max-age=60' : 'public, max-age=3600' });
     });
   }
+
+  /** GET /v1/solana — xStocks' and Ondo's Solana summaries (who holds each power, uses, changes). 1
+   * statement on SOL_DB; 503 while SOLANA_PUBLIC is off. */
+  app.get('/v1/solana', async (c) => {
+    if (!solanaEnabled(c.env)) return errorJson('The Solana reading is not published yet.', 503);
+    const summaries = await readSolSummaries(c.env).catch((e: unknown) => (console.error(`sol-read: ${e instanceof Error ? e.message : String(e)}`), null));
+    if (!summaries) return errorJson('The Solana reading is not available right now.', 503);
+    return c.json(summaries, 200, { 'Cache-Control': 'public, max-age=60' });
+  });
+
+  /** GET /v1/solana/:mint — one listed Solana mint: its last read, the multiplier in force, its last 50
+   * uses and changes. 1 batch on SOL_DB. */
+  app.get('/v1/solana/:mint', async (c) => {
+    if (!solanaEnabled(c.env)) return errorJson('The Solana reading is not published yet.', 503);
+    const mint = c.req.param('mint');
+    if (!SOLANA_ADDRESS.test(mint)) return errorJson('Not a Solana address (base58, 32 to 44 characters).', 400);
+    let view: Awaited<ReturnType<typeof readSolMint>>;
+    try {
+      view = await readSolMint(c.env, mint, new Date());
+    } catch (e) {
+      console.error(`sol-read: ${e instanceof Error ? e.message : String(e)}`);
+      return errorJson('The Solana reading is not available right now.', 503);
+    }
+    if (!view) return errorJson(`No mint ${mint} on the xStocks or Ondo lists pegproof reads on Solana.`, 404);
+    return c.json(view, 200, { 'Cache-Control': 'public, max-age=60' });
+  });
 
   /** GET /search?q= — the search box, a plain GET form that works without JS: a 302 to the page
    * searchTarget picks (search.ts), 0 D1 statements. Never cached: the Cache API middleware only

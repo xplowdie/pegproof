@@ -30,4 +30,8 @@ export interface Env {
   MULT_DB?: D1Database;
   /** "1" colours the Multiplier pill from MULT_DB; anything else keeps it grey and reads nothing. */
   MULTIPLIER_PILL?: string;
+  /** Read-only binding to the Solana reader's database (pegproof-solana), read only by sol-read.ts. */
+  SOL_DB?: D1Database;
+  /** "1" shows the On Solana section, /v1/solana and their docs; anything else reads nothing from SOL_DB. */
+  SOLANA_PUBLIC?: string;
 }

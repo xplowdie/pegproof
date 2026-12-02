@@ -100,7 +100,7 @@ function corsCacheEtagSection(): string {
 <p>Every free GET route answers with <code>Access-Control-Allow-Origin: *</code> — it can be consumed directly from a browser, from any origin, with no intermediate proxy. Every free response also carries a route-specific <code>Cache-Control</code> (the number of seconds reflects how often that route's data actually changes) plus a stable <code>ETag</code> over the serialized body: the same request repeated with an <code>If-None-Match</code> header gets a bodiless <code>304</code> instead of the same bytes being resent. A <code>304</code> response does not resend <code>Cache-Control</code> (standard HTTP behavior) — a consumer reading directly from <code>fetch()</code>, without an intermediate HTTP cache that keeps the original value, must retain the <code>Cache-Control</code> from the last <code>200</code> response rather than expect it on every <code>304</code>. The <code>/api/v1/</code> routes are never answered <code>304</code>: they always send the body.</p>`;
 }
 
-function freeRoutesSection(): string {
+function freeRoutesSection(solana = false): string {
   return `<h2 id="free-routes">Free routes</h2>
 <div class="table-scroll">
 <table>
@@ -118,7 +118,7 @@ function freeRoutesSection(): string {
 <tr><td><code>GET /v1/lookup/{address}</code></td><td>3600s</td></tr>
 <tr><td><code>GET /v1/stock/{ticker}</code></td><td>60s</td></tr>
 <tr><td><code>GET /v1/issuers</code></td><td>60s</td></tr>
-<tr><td><code>GET /health</code></td><td>60s</td></tr>
+${solana ? '<tr><td><code>GET /v1/solana</code></td><td>60s</td></tr>\n<tr><td><code>GET /v1/solana/{mint}</code></td><td>60s</td></tr>\n' : ''}<tr><td><code>GET /health</code></td><td>60s</td></tr>
 <tr><td><code>GET /status</code></td><td>300s</td></tr>
 <tr><td><code>GET /docs</code></td><td>3600s</td></tr>
 <tr><td><code>GET /methodology</code></td><td>3600s</td></tr>
@@ -273,7 +273,7 @@ function healthHonestySection(): string {
 const IN_SHORT =
   '<p class="in-short">The JSON data routes are under <code>/api/v1</code> and the citable series under <code>/v1</code>; <code>/api/v1</code> is never changed retroactively (<a href="#versioning">Versioning</a>). Every data route answers in the same envelope, with the block its state was read at (<a href="#common-envelope">Common envelope</a>). Every free GET route can be called from a browser, from any origin (<a href="#cors-cache-etag">CORS, cache, ETag</a>). <code>POST /mcp</code> gives AI assistants the same answers, every tool free (<a href="#mcp">MCP server</a>).</p>';
 
-export function renderDocsPage(): string {
+export function renderDocsPage(solana = false): string {
   const body = [
     '<h1>API docs</h1>',
     '<p>pegproof reconstructs, from the chain logs, the issuance ledger of the tokenized Robinhood tokens and publishes what it found — including its limits. This page is the contract: what each field means and what it does not promise.</p>',
@@ -284,7 +284,7 @@ export function renderDocsPage(): string {
     unitsSection(),
     coverageSection(),
     corsCacheEtagSection(),
-    freeRoutesSection(),
+    freeRoutesSection(solana),
     seriesSection(),
     addressSection(),
     comparisonSection(),
