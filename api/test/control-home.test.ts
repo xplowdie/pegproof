@@ -31,6 +31,25 @@ const card = (html: string, id: string) => html.slice(html.indexOf(`<article cla
 describe('GET / — tokenized stocks, today', () => {
   beforeEach(async () => seed());
 
+  it("xStocks' and Ondo's cards name Solana among their chains and, while the Solana reading is public, link their On Solana section", async () => {
+    // Own hosts: the Cache API keys pages by URL, so on and off must not share one.
+    const on = await (await app.fetch(new Request('https://sol-on.test/'), { ...env, SOL_DB: env.DB, SOLANA_PUBLIC: '1' } as typeof env)).text();
+    for (const id of ['xstocks', 'ondo']) {
+      expect(card(on, id)).toContain(`<p class="card-sol"><a href="/${id}#on-solana">On Solana: who holds each key, and what those keys do</a></p>`);
+      // The same tokens on another chain: the count stays the lists' symbols (1,520 and 484 on the 2026-12-02 lists).
+      expect(visible(card(on, id))).toMatch(/, Solana, [\d,]+ tokens /);
+    }
+    for (const id of ['robinhood', 'bstocks']) {
+      expect(card(on, id)).not.toContain('on-solana');
+      expect(visible(card(on, id))).not.toContain('Solana');
+    }
+    // Off (the test default): the chain is still named (it is on the issuers' lists), the card link is not there.
+    const off = await (await app.fetch(new Request('https://sol-off.test/'), env)).text();
+    expect(off).not.toContain('class="card-sol"');
+    expect(visible(card(off, 'xstocks'))).toMatch(/, Solana, 1,520 tokens /);
+    expect(visible(on)).not.toMatch(VERDICT);
+  });
+
   it('opens with the title, one sentence on what it is, and a search for any stock', async () => {
     const res = await get('/');
     expect(res.status).toBe(200);

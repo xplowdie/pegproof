@@ -33,6 +33,7 @@ import { addressApp, CANONICAL_ORIGIN } from './address.js';
 import { lookupAddress, lookupApp } from './lookup.js';
 import { errorJson } from './envelope.js';
 import { readSolSummary, solanaEnabled } from './sol-read.js';
+import { listedSolanaMints } from './issuer-lists.js';
 import { solanaMintRoute, solanaSummaryRoute } from './solana-routes.js';
 import { renderSolanaSection } from './render/solana-section.js';
 import { searchTarget } from './search.js';
@@ -92,6 +93,13 @@ import { feedForToken } from '../../collector/src/price-feeds.js';
 
 /** Events shown on a token page. */
 const RECENT_EVENTS = 50;
+
+/** The issuers whose published lists hold Solana mints (the home's card links), while the Solana reading is public. */
+let SOL_ISSUERS: ReadonlySet<string> | undefined;
+function solanaIssuers(env: Env): ReadonlySet<string> | undefined {
+  if (!solanaEnabled(env)) return undefined;
+  return (SOL_ISSUERS ??= new Set(listedSolanaMints().map((m) => m.issuer)));
+}
 
 /** The stock a param names (findStock): the static index first, with no read; else, while B20 is on, the
  * index with Coinbase's tokens and the stocks only it lists, after one read of the B20 summary, returned
@@ -417,7 +425,7 @@ function buildApp() {
     const rows = controlRows(cmp);
     // Coinbase's tokens join their stocks while B20 is on (no read: the comparison already read B20).
     const index = withCoinbaseIndex(stockIndex(), cmp.b20);
-    const html = renderControlHome({ rows, events: eventsOf(cmp, catalogueLookAlikes()), figures: homeFigures(cmp, rows, now), now, stocks: exampleStocks(index), most: mostIssuers(index) });
+    const html = renderControlHome({ rows, events: eventsOf(cmp, catalogueLookAlikes()), figures: homeFigures(cmp, rows, now), now, stocks: exampleStocks(index), most: mostIssuers(index), solanaIssuers: solanaIssuers(c.env) });
     return c.html(html, 200, { 'Cache-Control': 'public, max-age=60' });
   });
 

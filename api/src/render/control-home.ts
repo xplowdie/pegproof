@@ -118,7 +118,12 @@ function answerLine(s: Slice): string {
   return `<li>${renderControlMark(s.mark)}<span class="sr">${escapeHtml(markWords(s.question, s.mark))}: </span><span>${escapeHtml(s.summary)}</span></li>`;
 }
 
-function renderCard(r: ControlRow, f: HomeFigures, now: Date): string {
+/** The link to an issuer page's On Solana section, on the cards of issuers with Solana tokens while the Solana reading is public. */
+function solanaLine(r: ControlRow): string {
+  return `<p class="card-sol"><a href="${escapeHtml(r.page)}#on-solana">On Solana: who holds each key, and what those keys do</a></p>`;
+}
+
+function renderCard(r: ControlRow, f: HomeFigures, now: Date, solana: boolean): string {
   const value = r.value ? `<span class="card-val">${escapeHtml(money(r.value.usd))}</span>` : '';
   const lines = r.slices
     ? `<ul class="card-answers">${r.slices.filter((s) => s.question === 'create' || s.question === 'change').map(answerLine).join('')}</ul>`
@@ -126,7 +131,7 @@ function renderCard(r: ControlRow, f: HomeFigures, now: Date): string {
   return `<article class="iss-card" data-issuer="${r.id}">
 <div class="card-head"><span class="${monoClass(r.id)}" aria-hidden="true">${MONO[r.id]}</span><div class="card-id"><h3><a href="${escapeHtml(r.page)}">${escapeHtml(r.name)}</a></h3><small>${escapeHtml(r.where)}</small></div>${value}${renderRosette(r.slices ?? [], 44)}</div>
 ${lines}
-${supplyLine(r, f, now)}
+${supplyLine(r, f, now)}${solana ? solanaLine(r) : ''}
 </article>`;
 }
 
@@ -150,7 +155,7 @@ ${items ? `<ul class="ctl-events week">${items}</ul>` : '<p class="muted">Nothin
 </section>`;
 }
 
-export function renderControlHome(input: { rows: ControlRow[]; events: SiteEvent[]; figures: HomeFigures; now: Date; stocks?: TopStock[]; most?: MostIssuers }): string {
+export function renderControlHome(input: { rows: ControlRow[]; events: SiteEvent[]; figures: HomeFigures; now: Date; stocks?: TopStock[]; most?: MostIssuers; solanaIssuers?: ReadonlySet<string> }): string {
   const stocks = input.stocks ?? [];
   const f = input.figures;
   const marks: Mark[] = input.rows.flatMap((r) => (r.slices ? r.slices.map((s) => s.mark) : ['grey' as const]));
@@ -164,7 +169,7 @@ ${renderFigures(input.rows, f)}
 <section id="issuers" aria-labelledby="issuers-h">
 <h2 id="issuers-h">Who controls each issuer's tokens</h2>
 <div class="iss-cards">
-${input.rows.map((r) => renderCard(r, f, input.now)).join('\n')}
+${input.rows.map((r) => renderCard(r, f, input.now, !!input.solanaIssuers?.has(r.id))).join('\n')}
 </div>
 <p class="muted small">Rosette slices clockwise from the top: who mints, code change, freeze, multiplier, supply.</p>
 ${renderControlLegend(marks)}

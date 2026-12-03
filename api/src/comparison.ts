@@ -11,7 +11,7 @@ import { CORPORATE_ACTIONS, ISSUER_FACTS, MARKET_VALUES } from './curated.gen.js
 import { orderIssuers, type MarketValues } from './market-values.js';
 import type { Env } from './env.js';
 import { ISSUER_LISTS_AS_OF } from './issuer-lists.gen.js';
-import { listedTokens } from './issuer-lists.js';
+import { listedSolanaMints, listedTokens } from './issuer-lists.js';
 import { ISSUER_NAMES } from './lookup.js';
 import { multiplierEnabled, readMultiplierEvents } from './mult-read.js';
 import type { IssuerId, PillName } from './pill-types.js';
@@ -93,9 +93,11 @@ export function withCoinbaseIndex(index: ReadonlyMap<string, Stock>, b20: B20Vie
 
 function chainsOf(issuer: 'ondo' | 'xstocks'): { where: string; count: number } {
   const tokens = listedTokens().filter((t) => t.issuer === issuer);
-  const chains = [...new Set(tokens.flatMap((t) => t.chain_ids))].sort((a, b) => a - b);
-  // Ondo lists one entry per chain for the same token: count tokens by symbol, not entries.
-  return { where: chains.map((c) => CHAIN_NAMES[c] ?? `chain ${c}`).join(', '), count: new Set(tokens.map((t) => t.symbol)).size };
+  const mints = listedSolanaMints().filter((m) => m.issuer === issuer);
+  const chains = [...new Set(tokens.flatMap((t) => t.chain_ids))].sort((a, b) => a - b).map((c) => CHAIN_NAMES[c] ?? `chain ${c}`);
+  // Ondo lists one entry per chain for the same token: count tokens by symbol, not entries. A Solana mint
+  // is the same token on another chain (the 2026-12-02 lists: the same 1,520 and 484 symbols).
+  return { where: [...chains, ...(mints.length ? ['Solana'] : [])].join(', '), count: new Set([...tokens, ...mints].map((t) => t.symbol)).size };
 }
 
 const factsOf = (id: IssuerId) => ISSUER_FACTS.find((f) => f.issuer === id) ?? null;

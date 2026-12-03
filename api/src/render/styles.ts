@@ -647,7 +647,7 @@ const HOME_V2_CSS = `.home-hero { padding: 4px 0 8px; }
 .card-val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-answers { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .card-answers li, .card-supply { display: flex; align-items: baseline; gap: 8px; margin: 0; }
-.iss-card .proof { margin: 0; }
+.iss-card .proof, .iss-card .card-sol { margin: 0; }
 .ctl-events.week li { grid-template-columns: 110px minmax(0, 1fr); }
 .ctl-events.ev li { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
 .ctl-events.ev p { margin: 0; }
