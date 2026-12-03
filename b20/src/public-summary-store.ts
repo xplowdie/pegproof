@@ -2,7 +2,6 @@
  * Keeps b20_public_summary: one statement on a tick with nothing new, a rebuild when checks ran, the
  * list check moved to another day, or the row is missing.
  */
-import type { CheckName } from './core/all-checks.js';
 import { buildPublicSummary, type B20AllowanceNow, type PublicSummaryInputs } from './core/public-summary.js';
 import { ALLOWANCE_STATE_SQL, type AllowanceRow } from './allowance.js';
 import { latestStates } from './state.js';
@@ -58,7 +57,15 @@ export async function storePublicSummary(db: D1Database, checked: number, nowIso
          FROM b20_tokens WHERE address NOT IN (SELECT address FROM b20_off_list) ORDER BY address`
     )
     .all<PublicSummaryInputs['tokens'][number]>()).results ?? [];
-  const checks = (await db.prepare('SELECT address, check_name, as_of_block, result FROM b20_checks').all<{ address: string; check_name: CheckName; as_of_block: number; result: string }>()).results ?? [];
+  // The admin check's count, not its body (PublicSummaryInputs.checks): the bodies alone passed D1's 50 MB response limit.
+  const checks = (await db
+    .prepare(
+      `SELECT address, check_name, as_of_block,
+              CASE WHEN check_name = 'admin' THEN NULL ELSE result END AS result,
+              CASE WHEN check_name = 'admin' THEN json_array_length(result) END AS items
+         FROM b20_checks`
+    )
+    .all<PublicSummaryInputs['checks'][number]>()).results ?? [];
   const states = await latestStates(db);
   const multiplierLogs = (await db
     .prepare("SELECT address, tx_hash, log_index, block_time, event FROM b20_logs WHERE event IN ('UIMultiplierUpdated', 'UIMultiplierUpdateCancelled', 'MultiplierUpdated')")

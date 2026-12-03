@@ -1,10 +1,12 @@
 import { LIST_DATE, SOLANA_MINTS } from '../src/lists.gen.js';
 
-it('holds the 26 Nov lists: 1,520 xStocks and 484 Ondo Solana mints, each once', () => {
-  expect(LIST_DATE).toBe('2026-11-26');
-  expect(SOLANA_MINTS.filter((m) => m.issuer === 'xstocks')).toHaveLength(1520);
-  expect(SOLANA_MINTS.filter((m) => m.issuer === 'ondo')).toHaveLength(484);
-  expect(new Set(SOLANA_MINTS.map((m) => m.mint)).size).toBe(2004);
+// Not pinned to one copy: the daily list job (.superpowers/ops/lists-auto.sh) tests every new copy with this file.
+// The floors are the build's (api/scripts/issuer-lists-build.ts FLOORS); the 2026-12-02 copy held 1,520 and 484.
+it('holds the copied lists: xStocks and Ondo Solana mints above their floors, each mint once', () => {
+  expect(LIST_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(SOLANA_MINTS.filter((m) => m.issuer === 'xstocks').length).toBeGreaterThanOrEqual(1_400);
+  expect(SOLANA_MINTS.filter((m) => m.issuer === 'ondo').length).toBeGreaterThanOrEqual(400);
+  expect(new Set(SOLANA_MINTS.map((m) => m.mint)).size).toBe(SOLANA_MINTS.length);
   expect(SOLANA_MINTS.find((m) => m.symbol === 'AAPLx')?.mint).toBe('XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp');
 });
 

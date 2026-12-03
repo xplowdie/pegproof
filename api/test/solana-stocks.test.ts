@@ -28,7 +28,7 @@ describe("a stock's Solana mints", () => {
     expect(stockOfSolanaMint(usdon.mint)).toBeUndefined();
   });
 
-  it('every joined mint names a stock on a page; most of the 2,004 join (1,657 on the 2026-11-26 lists)', () => {
+  it('every joined mint names a stock on a page; most of the 2,004 join (1,657 on the 2026-12-02 lists)', () => {
     const joined = listedSolanaMints().filter((m) => stockOfSolanaMint(m.mint));
     for (const m of joined) expect(stockIndex().has(stockOfSolanaMint(m.mint)!)).toBe(true);
     expect(joined.length).toBeGreaterThan(1_600);

@@ -4,8 +4,12 @@
  * from api/wrangler.jsonc, the one place they are configured (the source export redacts them there).
  */
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const WRANGLER = readFileSync(new URL('../api/wrangler.jsonc', import.meta.url), 'utf8');
+// A path built from import.meta.url (a string), not a URL object: under a Worker package's tsconfig
+// (multiplier/scripts imports this file) the global URL is the workerd one, which node:fs does not accept.
+const WRANGLER = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../api/wrangler.jsonc'), 'utf8');
 
 function fromWrangler(re: RegExp, what: string): string {
   const m = re.exec(WRANGLER);

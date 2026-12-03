@@ -266,4 +266,34 @@ describe('storePublicSummary', () => {
     const row = await db.prepare(PUBLIC_SUMMARY_READ_SQL).first<PublicSummaryReadRow>();
     expect(row).toEqual({ json: null, last_block: 300, cursor_updated_at: NOW });
   });
+
+  it("reads the admin check's event count, never its body: 173 bodies of ~290 KB passed D1's 50 MB response limit", async () => {
+    const body = [{ event: 'ADMIN-BODY', i: 0 }, { event: 'ADMIN-BODY', i: 1 }, { event: 'ADMIN-BODY', i: 2 }];
+    await db.prepare("UPDATE b20_checks SET result = ? WHERE check_name = 'admin'").bind(JSON.stringify(body)).run();
+    // Every row any read returns, as text.
+    const returned: string[] = [];
+    const capturing = new Proxy(db, {
+      get(target, prop) {
+        if (prop === 'prepare')
+          return (sql: string) => {
+            const wrap = (st: D1PreparedStatement): D1PreparedStatement =>
+              new Proxy(st, {
+                get(t, p) {
+                  if (p === 'bind') return (...a: unknown[]) => wrap((t as any).bind(...a));
+                  if (p === 'all') return async () => { const r = await t.all(); returned.push(JSON.stringify(r.results)); return r; };
+                  if (p === 'first') return async (...a: unknown[]) => { const r = await (t as any).first(...a); returned.push(JSON.stringify(r)); return r; };
+                  const v = (t as any)[p];
+                  return typeof v === 'function' ? v.bind(t) : v;
+                },
+              });
+            return wrap(target.prepare(sql));
+          };
+        const v = (target as any)[prop];
+        return typeof v === 'function' ? v.bind(target) : v;
+      },
+    });
+    expect(await storePublicSummary(capturing, 1, NOW)).toBe(true);
+    expect(returned.join('\n')).not.toContain('ADMIN-BODY');
+    expect((await summary())?.doc.tokens[0].admin_events).toBe(3);
+  });
 });

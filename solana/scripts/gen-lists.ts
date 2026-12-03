@@ -1,11 +1,12 @@
 /**
  * Writes src/lists.gen.ts from the issuers' published lists copied into curated/issuer-lists (xStocks'
  * public API pages, Ondo's addresses CSV): every Solana deployment, sorted by issuer then symbol. The
- * lists are copied by hand; re-run after a new copy and set LIST_DATE to it.
+ * files and the date come from curated/issuer-lists/manifest.json, as the api's build reads them, so a
+ * new copy (api: npm run lists:fetch) needs no edit here.
  *
  *   npx tsx scripts/gen-lists.ts
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,13 +15,19 @@ import type { ListedMint } from '../src/core/types.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LISTS = join(HERE, '../../curated/issuer-lists');
-const LIST_DATE = '2026-11-26';
+type Copy = { fetched_at: string; files: { path: string }[] };
+const MANIFEST = JSON.parse(readFileSync(join(LISTS, 'manifest.json'), 'utf8')) as { ondo: Copy; xstocks: Copy };
+const LIST_DATE = MANIFEST.xstocks.fetched_at.slice(0, 10);
+if (MANIFEST.ondo.fetched_at.slice(0, 10) !== LIST_DATE) {
+  // lists:fetch copies both at once; one date keeps LIST_DATE true for every mint.
+  throw new Error(`the copies differ in date (ondo ${MANIFEST.ondo.fetched_at}, xstocks ${MANIFEST.xstocks.fetched_at}): run lists:fetch again`);
+}
+const gz = (path: string) => gunzipSync(readFileSync(join(LISTS, path))).toString('utf8');
 
 function xstocks(): ListedMint[] {
-  const dir = join(LISTS, 'xstocks', LIST_DATE);
   const out: ListedMint[] = [];
-  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json.gz'))) {
-    const page = JSON.parse(gunzipSync(readFileSync(join(dir, f))).toString('utf8')) as { nodes: { symbol: string; deployments?: { network: string; address: string }[] }[] };
+  for (const { path } of MANIFEST.xstocks.files) {
+    const page = JSON.parse(gz(path)) as { nodes: { symbol: string; deployments?: { network: string; address: string }[] }[] };
     for (const a of page.nodes) for (const d of a.deployments ?? []) if (d.network === 'Solana') out.push({ issuer: 'xstocks', symbol: a.symbol, mint: d.address });
   }
   return out;
@@ -28,7 +35,7 @@ function xstocks(): ListedMint[] {
 
 function ondo(): ListedMint[] {
   // The same parser and pinned header as the api's issuer-list build: a moved or renamed column stops here.
-  const [head, ...rows] = parseCsv(gunzipSync(readFileSync(join(LISTS, 'ondo', `${LIST_DATE}.csv.gz`))).toString('utf8'));
+  const [head, ...rows] = parseCsv(gz(MANIFEST.ondo.files[0].path));
   if (JSON.stringify(head) !== JSON.stringify(ONDO_HEADER)) throw new Error("Ondo's CSV header is not the pinned one (api/scripts/issuer-lists-build.ts ONDO_HEADER)");
   const iSym = head.indexOf('Symbol');
   const iSol = head.indexOf('Solana Deployed Address');

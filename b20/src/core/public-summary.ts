@@ -98,7 +98,10 @@ export interface PublicSummaryInputs {
     backfilled_to: number;
     backfill_target: number;
   }[];
-  checks: { address: string; check_name: CheckName; as_of_block: number; result: string }[];
+  /** `result` is null where the read gives `items` instead: the admin check, whose bodies list every manager
+   * and policy log for each token (~290 KB each, 50 MB on 173 tokens, past D1's response limit) while the
+   * summary needs only their count. */
+  checks: { address: string; check_name: CheckName; as_of_block: number; result: string | null; items?: number | null }[];
   /** The latest stored totalSupply per token. */
   totalSupply: ReadonlyMap<string, string>;
   /** `address`: the token that emitted the log; one transaction can update several tokens. */
@@ -160,10 +163,10 @@ function allowanceNowOf(reads: readonly B20AllowanceNow[] | undefined): B20Allow
 }
 
 export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
-  const byToken = new Map<string, Map<CheckName, { as_of_block: number; result: string }>>();
+  const byToken = new Map<string, Map<CheckName, { as_of_block: number; result: string | null; items: number | null }>>();
   for (const c of i.checks) {
     if (!byToken.has(c.address)) byToken.set(c.address, new Map());
-    byToken.get(c.address)!.set(c.check_name, { as_of_block: c.as_of_block, result: c.result });
+    byToken.get(c.address)!.set(c.check_name, { as_of_block: c.as_of_block, result: c.result, items: c.items ?? null });
   }
 
   const offList = i.offList ?? new Set<string>();
@@ -185,7 +188,8 @@ export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
     if (!complete) {
       return { ...base, checks_as_of_block: null, supply: null, mint_path: null, minters: [], allowance: null, multiplier: null, admin_events: 0 };
     }
-    const r = <T>(n: CheckName) => JSON.parse(rows.get(n)!.result) as T;
+    const r = <T>(n: CheckName) => JSON.parse(rows.get(n)!.result!) as T;
+    const admin = rows.get('admin')!;
     const supply = r<SupplyResult>('supply');
     const roles = r<{ token: RolesResult }>('roles');
     const multiplier = r<MultiplierResult>('multiplier');
@@ -197,7 +201,7 @@ export function buildPublicSummary(i: PublicSummaryInputs): B20PublicSummary {
       minters: roles.token.holders.MINT_ROLE ?? [],
       allowance: r<AllowanceResult>('allowance'),
       multiplier: { current: multiplier.current, pending: multiplier.pending, updates: withLogTimes(base.address, multiplier.updates, i.multiplierLogs) },
-      admin_events: r<unknown[]>('admin').length,
+      admin_events: admin.items ?? (JSON.parse(admin.result!) as unknown[]).length,
     };
   });
 

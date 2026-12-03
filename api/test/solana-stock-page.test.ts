@@ -6,6 +6,7 @@ import { applySchema, budgetDb } from './helpers/d1-budget.js';
 import { __resetGuardianForTest } from '../src/guardian.js';
 import { XSTOCKS, ONDO, M, NINE, D } from './helpers/solana-summaries.js';
 import { applySchema as applySolanaSchema } from '../../solana/test/helpers/schema.js';
+import { ISSUER_LISTS_AS_OF } from '../src/issuer-lists.gen.js';
 
 const TSLAX = 'XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB';
 const TSLAON = 'KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo';
@@ -88,7 +89,8 @@ describe("a stock's Solana tokens", () => {
     expect(html).toContain('153,760.3');
     expect(html).toContain(`href="/v1/solana/${TSLAX}"`);
     expect(html).toContain('href="/ondo#on-solana"');
-    expect(html).toContain('From Ondo Global Markets&#39; and xStocks&#39; published lists, copied 2026-11-26.');
+    // The copy date as generated (moves with every copy); the sentence is what this checks.
+    expect(html).toContain(`From Ondo Global Markets&#39; and xStocks&#39; published lists, copied ${ISSUER_LISTS_AS_OF.ondo}.`);
     expect(html).toContain('xStocks&#39; keys on all its Solana tokens');
     expect(html).toContain('https://solscan.io/tx/SigNew');
     expect(html).not.toContain('SigFailed');

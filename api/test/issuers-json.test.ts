@@ -4,6 +4,7 @@ import app from '../src/index.js';
 import { ISSUER_FACTS, MARKET_VALUES } from '../src/curated.gen.js';
 import { applySchema, budgetDb } from './helpers/d1-budget.js';
 import { RECORD } from './helpers/control-record.js';
+import { ISSUER_LISTS_AS_OF } from '../src/issuer-lists.gen.js';
 
 describe('GET /v1/issuers', () => {
   beforeEach(async () => applySchema(env.DB));
@@ -20,7 +21,9 @@ describe('GET /v1/issuers', () => {
     expect(ondo.value_source).toEqual({ source: 'CoinGecko', url: MARKET_VALUES.source_url, data_time: MARKET_VALUES.data_time, checked_by_pegproof: false });
     expect(Object.keys(ondo.pills)).toEqual(['supply', 'minters', 'multiplier', 'token_list', 'issuer_actions']);
     const ondoRead = ISSUER_FACTS.find((f) => f.issuer === 'ondo')!.read_on;
-    expect(ondo.pills.supply).toEqual({ state: 'grey', red: 0, open: 0, checked: 0, total: 0, as_of: { kind: 'facts', day: ondoRead } });
+    // A placeholder pill is as of the list copy (comparison.ts placeholderPills), not the facts' read day; the two were
+    // the same day until the 2026-12-02 copy.
+    expect(ondo.pills.supply).toEqual({ state: 'grey', red: 0, open: 0, checked: 0, total: 0, as_of: { kind: 'facts', day: ISSUER_LISTS_AS_OF.ondo } });
     expect(ondo.facts_read_on).toBe(ondoRead);
     expect(counts.statements).toBe(1);
     expect(counts.rowsRead).toBeLessThanOrEqual(20);
