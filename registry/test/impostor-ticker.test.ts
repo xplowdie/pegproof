@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateImpostors, isSafeImpostorTicker } from '../src/validate.js';
 import { buildRecords } from '../src/build.js';
-import { buildImpostors } from '../../api/scripts/registry-build.js';
 import type { Candidate, OnchainFacts } from '../src/types.js';
 
 // Impostor tickers are attacker-chosen on-chain symbols. They may be lowercase or odd, so the rule
@@ -60,11 +59,5 @@ describe('impostor ticker constraint', () => {
     expect(out.impostors).toEqual([]);
     expect(out.pending).toHaveLength(1);
     expect(out.pending[0].reason).toMatch(/ticker/);
-  });
-
-  it('gen-registry refuses an impostor with an unsafe ticker', () => {
-    const r = { ...record('NV‮DA'), classification: 'unknown' } as any;
-    expect(() => buildImpostors([r])).toThrow(/ticker/);
-    expect(buildImpostors([record('nvda') as any])).toHaveLength(1);
   });
 });

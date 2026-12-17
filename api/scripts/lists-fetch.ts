@@ -8,7 +8,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import type { Manifest, ManifestEntry } from './issuer-lists-build.js';
+import { readXstocksPages, type Manifest, type ManifestEntry } from './issuer-lists-build.js';
 
 const ROOT = fileURLToPath(new URL('../../curated/issuer-lists/', import.meta.url).href);
 const UA = { 'user-agent': 'pegproof-lists/1 (+https://pegproof.com)' };
@@ -35,20 +35,21 @@ const docs = new TextDecoder().decode(await get(ONDO_DOCS));
 const link = /https:\/\/www\.dropbox\.com\/scl\/fi\/[^"\\<> ]*EXTERNAL-Ondo-GM-Tokens[^"\\<> ]*\.csv\?[^"\\<> `]*/.exec(docs)?.[0];
 if (!link) throw new Error(`ondo: no CSV link on ${ONDO_DOCS}`);
 const csvUrl = link.replace(/&amp;/g, '&').replace(/\\u0026/g, '&').replace(/([?&])dl=0/, '$1dl=1');
+const csv = await get(csvUrl);
+
+const xs = await readXstocksPages((page, size) => get(`${XSTOCKS_API}?page=${page}&pageSize=${size}`), {
+  maxPages: MAX_PAGES,
+  pause: () => new Promise((r) => setTimeout(r, 1000)),
+});
+for (const s of xs.skipped) console.log(`lists:fetch: xstocks pages of ${s.size} repeated ${s.repeated.join(', ')}; read again`);
+
+// Both lists are read before either copy is replaced, so a failed read leaves the previous copies whole.
 rmSync(ROOT + 'ondo', { recursive: true, force: true });
 mkdirSync(ROOT + 'ondo', { recursive: true });
-const ondo: ManifestEntry = { url: ONDO_DOCS, fetched_at: now, files: [store(`ondo/${day}.csv.gz`, await get(csvUrl))] };
-
+const ondo: ManifestEntry = { url: ONDO_DOCS, fetched_at: now, files: [store(`ondo/${day}.csv.gz`, csv)] };
 rmSync(ROOT + 'xstocks', { recursive: true, force: true });
 mkdirSync(ROOT + `xstocks/${day}`, { recursive: true });
-const xfiles: ManifestEntry['files'] = [];
-for (let page = 0; page < MAX_PAGES; page++) {
-  const bytes = await get(`${XSTOCKS_API}?page=${page}`);
-  xfiles.push(store(`xstocks/${day}/p${page}.json.gz`, bytes));
-  const doc = JSON.parse(new TextDecoder().decode(bytes)) as { page?: { hasNextPage?: boolean } };
-  if (!doc.page?.hasNextPage) break;
-  await new Promise((r) => setTimeout(r, 1000));
-}
+const xfiles = xs.pages.map((bytes, page) => store(`xstocks/${day}/p${page}.json.gz`, bytes));
 const manifest: Manifest = { ondo, xstocks: { url: XSTOCKS_API, fetched_at: new Date().toISOString(), files: xfiles } };
 writeFileSync(ROOT + 'manifest.json', JSON.stringify(manifest, null, 2) + '\n');
-console.log(`lists:fetch: ondo 1 file, xstocks ${xfiles.length} pages -> curated/issuer-lists/ (${day})`);
+console.log(`lists:fetch: ondo 1 file, xstocks ${xfiles.length} pages of ${xs.size} -> curated/issuer-lists/ (${day})`);

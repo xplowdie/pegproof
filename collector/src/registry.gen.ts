@@ -2588,6 +2588,94 @@ export const REGISTRY: readonly RegistryEntry[] = [
     "emission": "unknown",
     "treasuries": [],
     "redemptions": []
+  },
+  {
+    "address": "0x0ef754390ff70ee1f2326b3be86f3e51bd0e425c",
+    "ticker": "DKNG",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x22d8e3b004288da6da60195a17031eba47d537e7",
+    "ticker": "MNST",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x9ceed531991d5c04c69a2497056c4b3e984bca4d",
+    "ticker": "DASH",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0xd938e7a9dfc827151815f0caa2da82dca01de137",
+    "ticker": "KO",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x4cb1967bf60deeb4be4d3274dc319958eff2f0aa",
+    "ticker": "HAS",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x999129f011665f03516186bbf1a61476bc531323",
+    "ticker": "DPZ",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x677406e6d47a78dd9416cad79d93f8551282e5f6",
+    "ticker": "CMG",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x176cde2a6ae48dc6af7c3b6fff52b3f15cdda6d2",
+    "ticker": "SBUX",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x8b8daa9d27741528f567221ed724abb963d9ab26",
+    "ticker": "SONY",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x94e1c8e6009f4e4717388c02bed4c08f1fce7407",
+    "ticker": "SPOT",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
+  },
+  {
+    "address": "0x9b9c7ef9f0831dd4af6de6c525a04a792d577cc4",
+    "ticker": "PEP",
+    "decimals": 18,
+    "emission": "unknown",
+    "treasuries": [],
+    "redemptions": []
   }
 ] as const;
 

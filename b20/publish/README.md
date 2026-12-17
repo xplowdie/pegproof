@@ -1,8 +1,8 @@
 # b20-verify
 
-Rebuild [pegproof](https://pegproof.com/coinbase)'s checks of Coinbase's B20 stock tokens on Base from public data alone: Coinbase's published token list, the chain's logs and the chain's state at one block. No account with pegproof, no database, no API key of ours.
+Rebuild [pegproof](https://pegproof.com)'s checks of Coinbase's B20 stock tokens on Base from public data alone: Coinbase's published token list, the chain's logs and the chain's state at one block. No account with pegproof, no database, no API key of ours.
 
-pegproof runs the same checks every 10 minutes and publishes them at https://pegproof.com/coinbase. This repository is the same filters, decoding and checks, as a command anyone can run to get the same answer.
+pegproof runs the same checks every 10 minutes and publishes what they find, with the transactions behind it, at https://pegproof.com. This repository is the same filters, decoding and checks, as a command anyone can run to get the same answer.
 
 ## What it checks
 

@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as T from '../collector/src/incident-types.js';
 
-// The paid /api/v1/incidents feed filters with an explicit allowlist (api/src/reads.ts), so a type
-// the collector can write but nobody categorised would silently vanish from the feed with no error.
+// Readers of incidents filter by category (INTEGRITY or OPERATIONAL), so a type the collector can write
+// but nobody categorised would silently drop out of every count with no error.
 // This derives the set of types the collector can actually INSERT from its own source, and fails
 // if it differs from INTEGRITY ∪ OPERATIONAL.
 

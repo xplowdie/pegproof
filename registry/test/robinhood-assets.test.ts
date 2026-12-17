@@ -31,9 +31,9 @@ function asset(overrides: Record<string, unknown> = {}): Record<string, unknown>
 }
 
 describe('parseRobinhoodAssets', () => {
-  it('parses a list built from the registry: 205 chain-4663 entries, all valid, lowercased addresses', () => {
+  it('parses a list built from the registry: 216 chain-4663 entries, all valid, lowercased addresses', () => {
     const parsed = parseRobinhoodAssets(fixture);
-    expect(parsed.assets).toHaveLength(205);
+    expect(parsed.assets).toHaveLength(216);
     expect(parsed.invalid).toEqual([]);
     for (const a of parsed.assets) expect(a.address).toMatch(/^0x[0-9a-f]{40}$/);
   });

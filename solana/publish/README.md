@@ -2,7 +2,7 @@
 
 Who can mint, freeze, pause, move any holder's tokens and set the multiplier of Solana [Token-2022](https://solana.com/docs/tokens/extensions) mints, and what those keys did, from public chain data alone. No account, no database, no API key of ours.
 
-[pegproof](https://pegproof.com) runs the same reading every 10 minutes for the tokenized stocks of xStocks and Ondo on Solana, watches their keys every minute, and publishes the result at https://pegproof.com/xstocks and https://pegproof.com/ondo. This repository is the same parsing and classification, as two commands anyone can run.
+[pegproof](https://pegproof.com) runs the same reading every 10 minutes for the tokenized stocks of xStocks and Ondo on Solana, watches their keys every minute, and publishes what it finds, with the transactions behind it, at https://pegproof.com. This repository is the same parsing and classification, as two commands anyone can run.
 
 ## What a Token-2022 mint lets its keys do
 

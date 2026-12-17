@@ -1,104 +1,54 @@
 # pegproof
 
-pegproof tracks the on-chain supply of Robinhood's tokenized stocks on Robinhood Chain
-(chain ID 4663) and publishes it at [pegproof.com](https://pegproof.com).
+pegproof reads tokenized stocks on-chain and publishes what it finds, with the transactions behind each
+finding, at [pegproof.com](https://pegproof.com). The findings are in [FINDINGS.md](FINDINGS.md); what is read
+and how is in [METHODOLOGY.md](METHODOLOGY.md).
 
-Its home page compares five issuers of tokenized stocks (Robinhood, Coinbase, Ondo, xStocks and
-bStocks): one stock across issuers, and five checks for every token and every issuer (Supply,
-Minters, Multiplier, Token list, Issuer actions). Each check is green when it adds up, red with its
-transactions, blue for an open question pegproof cannot explain yet, or grey until it is checked.
-Robinhood's tokens are checked in full; the other issuers' checks come one at a time, with the
-facts read from their contracts and published lists shown in the meantime.
+## What it reads
 
-## What it does
+- **Robinhood Chain (Robinhood):** every mint, burn and transfer of the Stock Tokens on Robinhood's list, the
+  role registry's grants, revokes and upgrades, and each token's multiplier, every 10 minutes. About once an
+  hour each token's whole mint and burn history is summed and compared with its supply at a stated block.
+- **Base (Coinbase B20):** supply against mints and burns, mints against the supply manager's records, the mint
+  rate against its allowance, role holders, seizures and pauses, every 10 minutes.
+- **Solana (xStocks, Ondo):** each listed Token-2022 mint's powers and who holds them, every 10 minutes; the
+  keys that hold them, every minute.
+- **Look-alikes:** once a week, contracts on Robinhood Chain that copy a listed token's ticker and name.
 
-- **Reads the chain directly.** For every tracked token it ingests the contract's event logs and
-  takes periodic snapshots of `totalSupply`, the multiplier and related values with `eth_call`.
-  Every published figure comes from the chain; the only off-chain input is Robinhood's official
-  token list, used to decide which contracts are Robinhood's.
-- **Checks supply against an event ledger.** Every mint and burn is kept in a ledger. About once
-  an hour each token's full history is summed and compared with the snapshotted supply at a stated
-  block: it either reconciles exactly, does not reconcile (the difference is published), or is
-  waiting for the ledger to catch up.
-- **Raises flags.** Detectors look for ledger/chain divergence, unusually large issuance or
-  redemption, mints or burns outside the known addresses, unexpected treasury outflows, multiplier
-  decreases and new treasury candidates. Open flags, data freshness and ledger coverage are shown
-  as three separate facts rather than one health badge.
-- **Keeps a registry matched to Robinhood's official list.** The token list is compared once a day
-  with Robinhood's official Stock Token list, and any difference raises an alert. New official
-  addresses are onboarded with one reviewed command after on-chain checks. Look-alike contracts
-  using the same ticker or name are linked to the real token.
-
-What it does not do: verify off-chain backing, give financial advice, or assert wrongdoing. See
-[METHODOLOGY.md](METHODOLOGY.md) for the exact rules, thresholds and limits.
-
-## Verify it yourself
-
-Every token page lists the exact `eth_call`s behind its figures, for a block explorer, a wallet
-console, Foundry `cast` or `curl`. Each token also has a check script:
-
-```sh
-curl -fsSL https://pegproof.com/t/<TICKER>/verify.sh | sh
-```
-
-It is plain POSIX `sh` that needs only `curl` and `bc`. It re-reads the token's supply,
-multiplier, price and paused flag at the block pegproof read them and prints `MATCH`, `DIFFERS` or
-`NOT CHECKED` for each value. It only reads; nothing is signed or sent. Exit codes:
-
-| code | meaning |
-|---|---|
-| 0 | every value matches |
-| 1 | at least one value differs |
-| 2 | something could not be checked (no answer, wrong chain, or a missing tool) |
-
-To ask a different Robinhood Chain node, set `PEGPROOF_RPC=https://your-node` before `sh`. Reading
-the script before running it is encouraged.
-
-## API
-
-Everything is free, with no account and no API key: the pages, CSV exports, `verify.sh` scripts,
-`/registry.json`, `/registry.csv`, the citable daily series under `/v1/series`, the address lookup
-`/v1/address/{address}` (registry token, known look-alike or neither), the structured JSON routes
-under `/api/v1/*` and the MCP server at `/mcp`. One limit applies to every route: 100 requests a
-minute per client. Routes and the response envelope are documented at
-[pegproof.com/docs](https://pegproof.com/docs). The x402 payment code is kept in `api/` behind the
-`PAYMENTS` switch, which is off.
+When a rule fires, a person looks at it; what holds up becomes a finding. pegproof does not verify off-chain
+backing, give financial advice or assert wrongdoing.
 
 ## Architecture
 
-- **api worker** (`api/`): a Cloudflare Worker built on Hono. It renders the HTML pages, serves
-  the CSV and JSON routes, `verify.sh` and the MCP server. It only reads the database.
-- **collector worker** (`collector/`): a Cloudflare Worker on a cron trigger every 10 minutes. Each
-  tick ingests and classifies new events, takes balance snapshots, runs the reconciliation and the
-  detectors, materializes what the pages read, and sends alerts.
-- **D1**: both workers share one Cloudflare D1 (SQLite) database. The schema is in
-  `collector/schema.sql`.
-- **Ingest relay**: the public Robinhood Chain RPC rate-limits Cloudflare's shared egress IPs, so
-  `eth_getLogs` can be fetched by a small relay client (`collector/scripts/ingest-relay.mjs`) running
-  on a GitHub Actions runner. The relay only forwards RPC responses to guarded collector routes;
-  cursors, classification and database writes stay in the worker. The collector can trigger the
-  relay workflow on each tick; without a dispatch token it fetches logs itself.
-- **Pinned state reads** (`eth_call` at a fixed block) go through an archive-capable RPC
-  (Alchemy), because the public RPC serves historical state only a few thousand blocks back.
+Cloudflare Workers, each with its own D1 (SQLite) database:
+
+- **collector** (`collector/`): Robinhood Chain, on a cron every 10 minutes. It ingests and classifies events,
+  takes balance snapshots, runs the reconciliation and the detectors, and sends alerts. The public Robinhood
+  Chain RPC rate-limits Cloudflare's shared egress IPs, so `eth_getLogs` can be fetched by a small relay
+  client (`collector/scripts/ingest-relay.mjs`) on a GitHub Actions runner; cursors, classification and
+  database writes stay in the worker. Pinned state reads go through an archive-capable RPC.
+- **b20** (`b20/`): Coinbase's B20 tokens on Base.
+- **solana** (`solana/`): xStocks' and Ondo's Token-2022 mints on Solana.
+- **api** (`api/`): pegproof.com, one page of findings with a status line per check, and the methodology. It
+  only reads the databases.
 
 ## Repository layout
 
 | path | contents |
 |---|---|
-| `api/` | public worker: routes, page rendering, MCP server, static files and fonts; the x402 gate, off |
-| `collector/` | ingest worker: chain reads, ingest, snapshots, detectors, alerts; operational scripts |
-| `registry/` | token registry: data, sources, JSON schema, build and validation code |
-| `scripts/` | root tooling: `registry:sync` and `export:source` |
+| `collector/`, `b20/`, `solana/` | the readers, one Worker each |
+| `api/` | the site; `api/scripts/` also copies Ondo's and xStocks' published lists for the Solana reader |
+| `registry/` | Robinhood token registry and the look-alike catalogue: data, sources, schema, validation |
+| `curated/issuer-lists/` | dated copies of Ondo's and xStocks' published token lists |
+| `scripts/` | `registry:sync`, the weekly look-alike scan, and the source exports |
 | `test/` | root tests covering the registry, scripts and cross-package checks |
-
-`METHODOLOGY.md` is the source for the methodology page; the api package renders it.
 
 ## Running locally
 
 Node.js and npm are required. Install each package separately:
 
 ```sh
-npm ci && (cd api && npm ci) && (cd collector && npm ci)
+npm ci && (cd api && npm ci) && (cd collector && npm ci) && (cd b20 && npm ci) && (cd solana && npm ci)
 (cd api && npm run types) && (cd collector && npm run types)   # generates worker-configuration.d.ts
 ```
 
@@ -133,19 +83,19 @@ triggers. Secrets are set with `wrangler secret put` (or `.dev.vars` locally):
   the plain var `RELAY_WORKFLOW` in `collector/wrangler.jsonc`, written `owner/repo/workflow.yml`;
   point it at your own workflow or remove it. Unset or malformed, the collector never calls
   GitHub and fetches logs itself.
-- api: `PUBLIC_ENABLED=1` to serve the site (anything else answers 503). `PAYMENTS` is `0`
-  (everything free); `1` turns the x402 gate back on and then needs `PAY_TO_ADDRESS`,
-  `CDP_API_KEY_ID` and `CDP_API_KEY_SECRET`.
+- api: `PUBLIC_ENABLED=1` to serve the site (anything else answers 503).
 
 To refresh the registry from Robinhood's official list, run `npm run registry:sync` (add
 `-- --dry-run` to only print the diff), review the changes and run the tests.
 
 ## Related repositories
 
-- [xplowdie/rwa-registry](https://github.com/xplowdie/rwa-registry): the token registry on its own, its
-  data (CC-BY-4.0) and the code that builds and validates it (MIT), for anyone who only needs the list.
 - [xplowdie/b20-verify](https://github.com/xplowdie/b20-verify): a small command that rebuilds the
   checks of Coinbase's B20 tokens on Base from public data (MIT).
+- [xplowdie/token2022-powers](https://github.com/xplowdie/token2022-powers): who can mint, freeze, pause
+  and move Solana Token-2022 tokens, and what those keys did, from public chain data (MIT).
+
+The token registry is in [`registry/`](registry/) here.
 
 ## Licenses
 

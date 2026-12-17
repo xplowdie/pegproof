@@ -12,6 +12,7 @@ import { allowanceTick } from './allowance.js';
 import { dueTokens, runChecks } from './run-checks.js';
 import { sleepOf, type Deps, type Env } from './env.js';
 import { storePublicSummary } from './public-summary-store.js';
+import { marketTick } from './market-store.js';
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -126,8 +127,18 @@ export async function runTick(env: Env, deps: Deps, nowIso: string): Promise<voi
     errors.push(`summary: ${message(e)}`);
   }
 
+  // Coinbase's value estimate: DefiLlama's prices once an hour (src/market-store.ts). Its failures are
+  // its own (market_error): a price source going quiet is not a B20 error.
+  let marketFailed: string | null = null;
+  try {
+    await marketTick(db, deps.fetchFn, nowIso);
+  } catch (e) {
+    marketFailed = redact(`market: ${message(e)}`, env).slice(0, 200);
+  }
+
   const meta: Record<string, string | number> = { last_tick_at: nowIso, last_block: cursor, finalized: fin.number, tokens: tokens.length, checks: checked, last_error: redact(errors.join('; '), env) };
   if (summaryFailed) meta.summary_dirty = 1;
+  if (marketFailed !== null) meta.market_error = marketFailed;
   if (undecoded.size > 0) {
     const prev = await db.prepare("SELECT value FROM b20_meta WHERE key = 'undecoded_logs'").first<{ value: string }>();
     const total = new Map<string, number>(Object.entries(prev ? (JSON.parse(prev.value) as Record<string, number>) : {}));

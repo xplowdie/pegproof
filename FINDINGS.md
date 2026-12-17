@@ -1,0 +1,74 @@
+# Findings
+
+What pegproof's checks found on-chain, newest first. Each entry lists the transactions, so anyone can re-check it
+on a block explorer without trusting pegproof. An entry says what happened. It does not judge whether it was
+right.
+
+## 2026-12-15: xStocks on Solana, six issuer powers moved from two multisigs to two plain addresses
+
+On December 15, on every xStocks mint, six powers moved out of two Squads multisig vaults to two plain addresses:
+the permanent delegate (it can move or burn any holder's tokens), the transfer hook, the metadata pointer, the
+metadata update authority, freeze and pause. Three signers approved each move. The two new holders are points on
+the ed25519 curve with no account (read on December 16), so neither is a multisig vault. Whether either sits in MPC
+custody cannot be seen on-chain. We found no announcement.
+
+- Permanent delegate, transfer hook, metadata pointer, metadata update: from vault
+  [`5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq`](https://solscan.io/account/5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq) of Squads multisig [`Dsm8Dmh6ip3pc19G3oB3FBc2Kx7A9sQBSA2akD2Jraot`](https://solscan.io/account/Dsm8Dmh6ip3pc19G3oB3FBc2Kx7A9sQBSA2akD2Jraot)
+  to [`FKyWvdEc677LgDJj7aZaPuq2GAe2RCcdqmk3R2NcoxPC`](https://solscan.io/account/FKyWvdEc677LgDJj7aZaPuq2GAe2RCcdqmk3R2NcoxPC). Proposal 14, a batch of 796 transactions, executed 21:34 UTC.
+  [Example transaction](https://solscan.io/tx/jSm9F5LzYqB33m6GGz49iYMYPv3fdgx2H5Dm7y6ZCusnunY1kTh9ixyWAq2eEW8vtCwVDyP5bfm2b3pe5SkVM1C).
+- Freeze and pause: from vault [`JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs`](https://solscan.io/account/JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs) of Squads multisig
+  [`8gep9m2BmCqz4qCQMcqZoqnaGedXgRWehFYhKaPuiu8X`](https://solscan.io/account/8gep9m2BmCqz4qCQMcqZoqnaGedXgRWehFYhKaPuiu8X) to [`91XxqBuCppj6vL9zTqjB651Fb6GoNgv2NU4o7aAueZ8c`](https://solscan.io/account/91XxqBuCppj6vL9zTqjB651Fb6GoNgv2NU4o7aAueZ8c). Proposal 482, a
+  batch of 266 transactions, executed 19:17 UTC.
+  [Example transaction](https://solscan.io/tx/44GaiHxNE6EJJginFVT6YjVNB4bfUGL4P14nmBCCiz9gjDVA9Ao9JjgrGL8fDiq5o5DrKek75MsyoQbCxC4Kz3f3).
+- The delegate multisig needed 2 of 3 signatures with no time lock until December 2, then 3 of 4, with a 2-hour
+  time lock from December 8.
+- Unchanged: the mint authority [`7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj`](https://solscan.io/account/7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj), one key before and after.
+
+## 2026-12-07: Robinhood Chain, five more keys can mint every Robinhood Stock Token
+
+On December 7, between 23:14 and 23:15 UTC, the admin of Robinhood's role registry
+([`0xd6f8378f8e440c65f8382f5f2728c78dfd55b66d`](https://robinhoodchain.blockscout.com/address/0xd6f8378f8e440c65f8382f5f2728c78dfd55b66d)) granted `MINTER_ROLE` to five new addresses. Before that, one key
+([`0x2b94105fff37630f98e1f24811dad588fc5c3a87`](https://robinhoodchain.blockscout.com/address/0x2b94105fff37630f98e1f24811dad588fc5c3a87)) and two platform contracts held it. The mint has no cap. The 40 most
+recent mints, read on December 16, were all sent by the five new keys and went to the same emission addresses as
+before, so every token's supply still matches its mint and burn history.
+
+- Role registry: [`0xe10b6f6b275de231345c20d14ab812db62151b00`](https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00). Re-check with `hasRole(MINTER_ROLE, address)`.
+- [`0x66cb0257e17a70f3dd47bd640e120d435ff4f1dc`](https://robinhoodchain.blockscout.com/address/0x66cb0257e17a70f3dd47bd640e120d435ff4f1dc), granted at block [132,625,640](https://robinhoodchain.blockscout.com/tx/0x106aefe31df100cc0f4390576df8f82da4d2eb32cbb70afc55de404b76896003)
+- [`0x5fba9f0fcb897d1a9ac3510c1b7943a1663c9fd1`](https://robinhoodchain.blockscout.com/address/0x5fba9f0fcb897d1a9ac3510c1b7943a1663c9fd1), granted at block [132,625,742](https://robinhoodchain.blockscout.com/tx/0xcb71fd412c8101349d22b51ff917cb29fa0417dd6cca688abd3a1ea1943279e9)
+- [`0x48cca0b93a82b001e63f27fd55a74ec5bf5aadb0`](https://robinhoodchain.blockscout.com/address/0x48cca0b93a82b001e63f27fd55a74ec5bf5aadb0), granted at block [132,625,886](https://robinhoodchain.blockscout.com/tx/0x98a8ac784035dfef4ec208bab59e50f63eb07af4f8c631e7c792396132ce5aab)
+- [`0x676d0de611b0ac8b95c4f4875eccbd0c0b54c230`](https://robinhoodchain.blockscout.com/address/0x676d0de611b0ac8b95c4f4875eccbd0c0b54c230), granted at block [132,626,036](https://robinhoodchain.blockscout.com/tx/0x4085cd7a5f8678fdfb9a294872db95d7cb35ef91bc009d1c70c5e468a0b253f3)
+- [`0x050fdd80c8841e51ac84b8515fe9a5ce0d84b2cf`](https://robinhoodchain.blockscout.com/address/0x050fdd80c8841e51ac84b8515fe9a5ce0d84b2cf), granted at block [132,626,140](https://robinhoodchain.blockscout.com/tx/0xaf28581f1df3f20405b44f52e88b8df9cdc96896951f29e33136a87393579055)
+
+## 2026-11-20: Robinhood Chain, look-alike ANT tokens next to Robinhood's ANT
+
+Robinhood added ANT (Anthropic, PBC Class A) to its Stock Token list on November 20. Its token is
+[`0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373`](https://robinhoodchain.blockscout.com/address/0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373). Other contracts on Robinhood Chain use the same symbol, and none of
+them is on Robinhood's list:
+
+- [`0x36E93e3F85472F206FAf96a2c2313355f9be1e18`](https://robinhoodchain.blockscout.com/address/0x36E93e3F85472F206FAf96a2c2313355f9be1e18) "ANThropic", trading since September 13
+- [`0xdc42765D1ed6b090461B93581948a25d95257074`](https://robinhoodchain.blockscout.com/address/0xdc42765D1ed6b090461B93581948a25d95257074) "Anthropic", since November 19
+- [`0xfb8F505953E4d7E5d68b19f9Cb2d39566e4ED136`](https://robinhoodchain.blockscout.com/address/0xfb8F505953E4d7E5d68b19f9Cb2d39566e4ED136) "ANTHROPIC", since November 19
+- [`0x1C4B5f6587EDC3dB65C6c39FEF7DfF6d072D647B`](https://robinhoodchain.blockscout.com/address/0x1C4B5f6587EDC3dB65C6c39FEF7DfF6d072D647B) "Anthropic", since November 21, about $912k of 24-hour volume on
+  November 24
+- [`0x318fDA96655534e825aCdC5046AC7aa39B6b3701`](https://robinhoodchain.blockscout.com/address/0x318fDA96655534e825aCdC5046AC7aa39B6b3701) "Anthropic", since November 21, about $644k of 24-hour volume on
+  November 24
+
+Names and symbols come from each contract's `name()` and `symbol()`. Trading dates and volumes come from
+DexScreener. The weekly copy scan keeps finding new ones. The catalogue is in the source repository under
+[`registry/data/known_impostors.json`](https://github.com/xplowdie/pegproof/blob/main/registry/data/known_impostors.json).
+
+## 2026-11-04: Robinhood Chain, SOXX's 3-for-1 multiplier was live one trading day early, for three hours
+
+The iShares Semiconductor ETF split 3-for-1. Its first split-adjusted session on Nasdaq was November 5. On Robinhood
+Chain, the SOXX token ([`0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38`](https://robinhoodchain.blockscout.com/address/0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38)) had its multiplier set from 1.000451 to
+3.001353 effective 14:30 UTC on November 4, then back to 1.000451 at 17:32 UTC. It was set to 3.001353 again,
+effective 14:30 UTC on November 5. For those three hours on November 4, anything that read `uiMultiplier()` showed
+three shares behind each token instead of one. Every change was sent by [`0x92905e8d0e2301ba143215b8d86d63ffd4188143`](https://robinhoodchain.blockscout.com/address/0x92905e8d0e2301ba143215b8d86d63ffd4188143).
+
+- [Set to ×3, effective 11-04 14:30 UTC](https://robinhoodchain.blockscout.com/tx/0x9120b4256309caa0ba67b4496e53cd6c08ea4168450d952525f85c79c4d2620f),
+  block 105,928,538
+- [Set back, effective 11-04 17:32 UTC](https://robinhoodchain.blockscout.com/tx/0xf23eaafc8e312687c269c2f143303c0cf96ee5c3ae7eef45c3ce364eb80a232e),
+  block 106,055,512
+- [Set to ×3 again, effective 11-05 14:30 UTC](https://robinhoodchain.blockscout.com/tx/0x098f024e7aabc7674d5823108d3103bc61cdbaad8a25c0613d1ec273a8787b18),
+  block 106,765,009
+- The split: [the fund's announcement, as reported](https://etfshelf.com/etf-newswire/ishares-semiconductor-etf-soxx-announces-3-for-1-stock-split-4436)

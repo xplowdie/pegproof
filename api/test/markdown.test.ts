@@ -1,9 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { env } from 'cloudflare:test';
-import { budgetDb } from './helpers/d1-budget.js';
-import app from '../src/index.js';
-import { renderMarkdown, slugify } from '../src/render/markdown.js';
-import { METHODOLOGY_MD } from '../src/methodology.gen.js';
+import { renderMarkdown, slugify } from '../src/markdown.js';
+import { FINDINGS_MD, METHODOLOGY_MD } from '../src/docs.gen.js';
 
 describe('renderMarkdown', () => {
   it('headings carry stable ids', () => {
@@ -117,56 +114,9 @@ describe('renderMarkdown', () => {
     });
   });
 
-  it('leaves no Markdown syntax behind in the real METHODOLOGY.md', () => {
-    const html = renderMarkdown(METHODOLOGY_MD);
-    expect(html).not.toMatch(/\*\*|\|---|`|^#/m);
-    for (const id of ['full-history-reconciliation', 'daily-series', 'closing-incidents', 'status-in-three-independent-axes', 'prices']) {
-      expect(html).toContain(`id="${id}"`);
-    }
-  });
-});
-
-describe('GET /methodology', () => {
-  it('serves the rendered methodology with no D1 read', async () => {
-    const { proxy, counts } = budgetDb(env.DB);
-    const res = await app.fetch(new Request('https://x/methodology'), { ...env, DB: proxy });
-    expect(res.status).toBe(200);
-    expect(res.headers.get('Cache-Control')).toBe('public, max-age=3600');
-    const html = await res.text();
-    expect(html).toContain('<h1 id="methodology">Methodology</h1>');
-    expect(html).toContain('<main id="main" class="reading">');
-    expect(counts.statements).toBe(0);
-  });
-
-  it('points to the chain, not to source the reader cannot open, and says how incidents are closed', async () => {
-    const html = await (await app.fetch(new Request('https://x/methodology'), env)).text();
-    expect(html).toContain('verifiable against Robinhood Chain itself');
-    expect(html).not.toMatch(/this repository|collector\/scripts|harness|blocks release|operator tool|review-and-incidents/);
-    expect(html).toContain('<h2 id="closing-incidents">Closing incidents</h2>');
-    expect(html).toContain('An R0 divergence is never closed automatically: it is closed only with a written reason, recorded with the closure.');
-    expect(html).toContain('A <code>rebaseline</code> closes when the token&#39;s next balance snapshot starts a fresh baseline');
-    expect(html).toContain('The original detection record is never deleted or edited.');
-    // both emission addresses, with the block the mints moved at
-    expect(html).toContain('<code>0xc5844fc781aefad2f2d9f8a8f0459eac8d50e616</code>, which receives them from block 92,178,167');
-    expect(html).not.toMatch(/ui multiplier|split multiplier/i);
-    // supply moves only by minting and burning; issuance and redemption are transfers
-    expect(html).toContain('only minting and burning do');
-    expect(html).not.toContain('only issuance and redemption do');
-  });
-
-  it('says where the token list comes from and what the look-alike list cannot promise', async () => {
-    const html = await (await app.fetch(new Request('https://x/methodology'), env)).text();
-    expect(html).toContain('<h2 id="registry-and-look-alikes">Registry and look-alikes</h2>');
-    expect(html).toContain('eth_getCode');
-    expect(html).toContain('does not mean none exists');
-    expect(html).toContain('<h3 id="flags">Flags</h3>');
-    for (const f of ['collector_error', 'r0a_divergence', 'r0b_divergence', 'rebaseline']) expect(html).toContain(`<code>${f}</code>`);
-  });
-
-  it('the methodology opens plainly and does not discuss its own vocabulary or ask for trust', () => {
-    expect(METHODOLOGY_MD).toContain('How pegproof produces its numbers, and what it does not claim.');
-    expect(METHODOLOGY_MD).not.toMatch(/just as importantly|trust|vocabulary|suspicious|fraudulent/i);
-    expect(METHODOLOGY_MD).toContain('They report what was observed, not who did it: an "unexplained" event is one this project cannot yet account for.');
+  it('leaves no Markdown syntax behind in the real METHODOLOGY.md and FINDINGS.md', () => {
+    for (const md of [METHODOLOGY_MD, FINDINGS_MD]) expect(renderMarkdown(md)).not.toMatch(/\*\*|\|---|`|^#|\]\(/m);
+    expect(renderMarkdown(METHODOLOGY_MD)).toContain('id="full-history-reconciliation"');
   });
 });
 

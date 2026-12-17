@@ -45,7 +45,12 @@ export const ONDO_HEADER = [
   'Stock Ticker', 'Type Detail', 'Type', 'Sector / Taxonomy', 'ISIN', 'Description', 'Etherscan Descriptions',
 ] as const;
 /** The xStocks asset fields the build reads. */
-export const XSTOCKS_FIELDS = ['name', 'symbol', 'underlyingSymbol', 'underlyingIsin', 'underlying', 'deployments'] as const;
+export const XSTOCKS_FIELDS = ['id', 'name', 'symbol', 'underlyingSymbol', 'underlyingIsin', 'underlying', 'deployments'] as const;
+/**
+ * Page sizes tried in turn (the API's maximum is 100). It pages by offset, and a pass can send a row at a page
+ * boundary twice and never send another; a different size moves the boundaries.
+ */
+export const XSTOCKS_PAGE_SIZES = [100, 99, 97] as const;
 /** Rows below which a copy is refused (11-09: Ondo 458, xStocks 1,516). */
 export const FLOORS = { ondo: 400, xstocks: 1_400 };
 
@@ -165,12 +170,16 @@ export function buildIssuerLists(
 
   // xStocks: pages of assets; the same EVM address is listed on every EVM network.
   let assets = 0;
+  const assetIds = new Set<string>();
   for (const page of verified('xstocks', manifest.xstocks, files)) {
     const doc = JSON.parse(new TextDecoder().decode(page)) as { nodes?: Record<string, any>[] };
     if (!Array.isArray(doc.nodes)) throw new Error('xstocks: a page has no nodes');
     for (const n of doc.nodes) {
       assets++;
       for (const f of XSTOCKS_FIELDS) if (!(f in n)) throw new Error(`xstocks: ${n.symbol ?? '?'} lacks ${f}`);
+      // A repeat means the paging dropped some other asset, which no count would show.
+      if (assetIds.has(String(n.id))) throw new Error(`xstocks: ${n.symbol} appears twice in the copy, so another asset is missing; copy again`);
+      assetIds.add(String(n.id));
       const byAddress = new Map<string, number[]>();
       for (const d of n.deployments as { network: string; address: string }[]) {
         if (d.network === 'Solana') {
@@ -218,6 +227,42 @@ export function buildIssuerLists(
     dropped,
     bstocks: { source: b.source, read_on: b.read_on, symbols: b.symbols.map((s) => ({ symbol: s.symbol, underlying: s.underlying })) },
   };
+}
+
+/**
+ * Reads xStocks' asset pages at the first page size that sends each asset once (see XSTOCKS_PAGE_SIZES).
+ * The pages are kept as sent, for the manifest's hashes. Fails, naming the repeats, when every size repeats one.
+ */
+export async function readXstocksPages(
+  get: (page: number, size: number) => Promise<Uint8Array>,
+  opts: { sizes?: readonly number[]; maxPages?: number; pause?: () => Promise<void> } = {}
+): Promise<{ size: number; pages: Uint8Array[]; skipped: { size: number; repeated: string[] }[] }> {
+  const { sizes = XSTOCKS_PAGE_SIZES, maxPages = 40, pause = async () => {} } = opts;
+  const skipped: { size: number; repeated: string[] }[] = [];
+  let requests = 0;
+  for (const size of sizes) {
+    const pages: Uint8Array[] = [];
+    const seen = new Set<string>();
+    const repeated: string[] = [];
+    for (let n = 0; ; n++) {
+      if (n === maxPages) throw new Error(`xstocks: more than ${maxPages} pages of ${size}`);
+      if (requests++ > 0) await pause();
+      const bytes = await get(n, size);
+      pages.push(bytes);
+      const doc = JSON.parse(new TextDecoder().decode(bytes)) as { nodes?: { id?: unknown; symbol?: unknown }[]; page?: { hasNextPage?: boolean } };
+      for (const node of doc.nodes ?? []) {
+        if (node.id === undefined || node.id === null) throw new Error(`xstocks: ${String(node.symbol ?? '?')} has no id`);
+        const id = String(node.id);
+        if (seen.has(id)) repeated.push(String(node.symbol));
+        seen.add(id);
+      }
+      if (!doc.page?.hasNextPage) break;
+    }
+    if (repeated.length === 0) return { size, pages, skipped };
+    skipped.push({ size, repeated });
+  }
+  const names = [...new Set(skipped.flatMap((s) => s.repeated))].join(', ');
+  throw new Error(`xstocks: ${names} came twice at every page size (${sizes.join(', ')}), so the copy would miss assets`);
 }
 
 /** bStocks' tokens found on chain (curated/issuer-lists/bstocks-onchain.json, written by

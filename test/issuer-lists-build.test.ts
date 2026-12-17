@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
-import { buildIssuerLists, parseCsv, ONDO_HEADER, type Manifest } from '../api/scripts/issuer-lists-build.js';
+import { buildIssuerLists, parseCsv, readXstocksPages, ONDO_HEADER, type Manifest } from '../api/scripts/issuer-lists-build.js';
 
 const enc = (s: string) => new TextEncoder().encode(s);
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
@@ -17,7 +17,7 @@ const ondoCsv = (rows: string[], header = ONDO_HEADER.join(',')) => enc('﻿' + 
 const ONDO_RH = [{ ticker: 'TSLAon', address: '0xb197f36c25ba9b66960688882a4dc595c6b04309' }];
 
 const TSLAX = {
-  name: 'Tesla xStock', symbol: 'TSLAx', isin: 'CH1234567890', underlyingSymbol: 'TSLA', underlyingIsin: 'US88160R1014',
+  id: 'asset-tsla', name: 'Tesla xStock', symbol: 'TSLAx', isin: 'CH1234567890', underlyingSymbol: 'TSLA', underlyingIsin: 'US88160R1014',
   underlying: { exchange: { abbreviation: 'NASDAQ' } },
   deployments: [
     { network: 'Ethereum', address: '0x8ad3c73f833d3f9a523ab01476625f269aeb7cf0' },
@@ -113,5 +113,48 @@ describe('buildIssuerLists', () => {
   it('a bStocks file with an address anywhere fails: no address from a third-party table', () => {
     const b = { source: 'https://example.com', read_on: '2026-11-09', symbols: [{ symbol: 'TSLAB', underlying: 'TSLA', address: '0x5b19' }] };
     expect(() => buildIssuerLists(...inputs({ bstocks: b }), FLOORS)).toThrow(/address/);
+  });
+
+  it('an xStocks asset listed twice fails: the paging skipped another one', () => {
+    expect(() => buildIssuerLists(...inputs({ xs: page([TSLAX, TSLAX]) }), FLOORS)).toThrow(/xstocks: TSLAx appears twice/);
+  });
+});
+
+describe('readXstocksPages', () => {
+  const asset = (id: string) => ({ id, symbol: `${id}x` });
+  // At size 2 the API repeats B at a page boundary and never sends D; at size 3 it sends each asset once.
+  const API: Record<number, string[][]> = { 2: [['A', 'B'], ['B', 'C'], ['E']], 3: [['A', 'B', 'C'], ['D', 'E']] };
+  const fake = (api: Record<number, string[][]>) => {
+    const calls: string[] = [];
+    const get = async (n: number, size: number) => {
+      calls.push(`${size}:${n}`);
+      const pages = api[size]!;
+      return page(pages[n]!.map(asset), n < pages.length - 1);
+    };
+    return { get, calls };
+  };
+  const ids = (pages: Uint8Array[]) => pages.flatMap((p) => JSON.parse(new TextDecoder().decode(p)).nodes.map((n: { id: string }) => n.id));
+
+  it('keeps the first page size that sends each asset once, and says which size repeated what', async () => {
+    const { get, calls } = fake(API);
+    const read = await readXstocksPages(get, { sizes: [2, 3] });
+    expect(read.size).toBe(3);
+    expect(ids(read.pages)).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect(read.skipped).toEqual([{ size: 2, repeated: ['Bx'] }]);
+    expect(calls).toEqual(['2:0', '2:1', '2:2', '3:0', '3:1']);
+  });
+
+  it('fails naming the repeated assets when every page size repeats one', async () => {
+    const { get } = fake(API);
+    await expect(readXstocksPages(get, { sizes: [2] })).rejects.toThrow(/xstocks: Bx came twice at every page size \(2\)/);
+  });
+
+  it('an asset without an id fails, naming it', async () => {
+    await expect(readXstocksPages(async () => page([{ symbol: 'Ax' }]), { sizes: [1] })).rejects.toThrow(/xstocks: Ax has no id/);
+  });
+
+  it('fails when the pages do not end within the page limit', async () => {
+    const { get } = fake({ 1: [['A'], ['B'], ['C']] });
+    await expect(readXstocksPages(get, { sizes: [1], maxPages: 2 })).rejects.toThrow(/more than 2 pages/);
   });
 });

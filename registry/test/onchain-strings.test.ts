@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { TICKER_PATTERN, tickerProblem, nameProblem } from '../src/onchain-strings.js';
 import { validateRegistry } from '../src/validate.js';
-import { REGISTRY, IMPOSTORS } from '../../api/src/registry.gen.js';
 
 // On-chain symbol() and name() are chosen by whoever deploys the contract. These checks run at the
 // source (onboarding + the registry schema) so a symbol carrying a newline, `../` or a formula
@@ -18,9 +17,9 @@ describe('ticker pattern', () => {
     expect(schema.items.properties.ticker.pattern).toBe(TICKER_PATTERN.source);
   });
 
-  it('accepts every ticker that exists today (registry, impostors, api registry.gen.ts)', () => {
-    const all = [...chain, ...impostors, ...REGISTRY, ...IMPOSTORS].map((r) => r.ticker);
-    expect(all.length).toBeGreaterThan(390);
+  it('accepts every ticker that exists today (registry and impostors)', () => {
+    const all = [...chain, ...impostors].map((r) => r.ticker);
+    expect(all.length).toBeGreaterThan(370);
     expect(all.filter((t) => tickerProblem(t) !== null)).toEqual([]);
   });
 

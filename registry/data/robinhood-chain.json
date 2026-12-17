@@ -6267,5 +6267,291 @@
         "as_of": "2026-11-20"
       }
     ]
+  },
+  {
+    "ticker": "DKNG",
+    "name": "DraftKings • Robinhood Token",
+    "underlying": "DKNG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x0ef754390ff70ee1f2326b3be86f3e51bd0e425c",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "MNST",
+    "name": "Monster • Robinhood Token",
+    "underlying": "MNST",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x22d8e3b004288da6da60195a17031eba47d537e7",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "DASH",
+    "name": "DoorDash • Robinhood Token",
+    "underlying": "DASH",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9ceed531991d5c04c69a2497056c4b3e984bca4d",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "KO",
+    "name": "Coca-Cola • Robinhood Token",
+    "underlying": "KO",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0xd938e7a9dfc827151815f0caa2da82dca01de137",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "HAS",
+    "name": "Hasbro • Robinhood Token",
+    "underlying": "HAS",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x4cb1967bf60deeb4be4d3274dc319958eff2f0aa",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "DPZ",
+    "name": "Domino's Pizza • Robinhood Token",
+    "underlying": "DPZ",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x999129f011665f03516186bbf1a61476bc531323",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "CMG",
+    "name": "Chipotle • Robinhood Token",
+    "underlying": "CMG",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x677406e6d47a78dd9416cad79d93f8551282e5f6",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "SBUX",
+    "name": "Starbucks • Robinhood Token",
+    "underlying": "SBUX",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x176cde2a6ae48dc6af7c3b6fff52b3f15cdda6d2",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "SONY",
+    "name": "Sony • Robinhood Token",
+    "underlying": "SONY",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x8b8daa9d27741528f567221ed724abb963d9ab26",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "SPOT",
+    "name": "Spotify • Robinhood Token",
+    "underlying": "SPOT",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x94e1c8e6009f4e4717388c02bed4c08f1fce7407",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "PEP",
+    "name": "PepsiCo • Robinhood Token",
+    "underlying": "PEP",
+    "issuer": "robinhood",
+    "chain_id": 4663,
+    "address": "0x9b9c7ef9f0831dd4af6de6c525a04a792d577cc4",
+    "decimals": 18,
+    "standard": "erc20",
+    "dividend_mechanism": {
+      "type": "erc8056-ui-multiplier"
+    },
+    "emission_mechanism": "unknown",
+    "treasury_addresses": [],
+    "redemption_addresses": [],
+    "oracle_feed": null,
+    "verification": "verified",
+    "status": "active",
+    "first_seen": "2026-12-15",
+    "sources": [
+      {
+        "url": "https://api.robinhood.com/rhj/assets",
+        "as_of": "2026-12-15"
+      }
+    ]
   }
 ]

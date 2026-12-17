@@ -1740,7 +1740,7 @@ async function runRpcProbes(rhRpc: string): Promise<Record<string, ProbeResult>>
   const singleUa = await rawRpcCall(
     rhRpc,
     { jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] },
-    { 'User-Agent': 'pegproof-collector/1.0 (+https://github.com/xplowdie/rwa-registry)' }
+    { 'User-Agent': 'pegproof-collector/1.0 (+https://github.com/xplowdie/pegproof)' }
   );
 
   // Derive `latest` from probe 1 when it parsed; otherwise use PROBE_FALLBACK_RECENT_BLOCK.

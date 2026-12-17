@@ -21,6 +21,8 @@ const TABLES: Record<string, string[]> = {
   b20_public_summary: ['id', 'json', 'list_day', 'built_at'],
   b20_public_summary_inputs: ['id', 'takes', 'control_id', 'list_day', 'uses'],
   b20_off_list: ['address', 'creator', 'created_block', 'found_at'],
+  b20_market: ['id', 'json', 'built_at'],
+  b20_market_daily: ['day', 'total_usd', 'priced', 'tokens', 'built_at'],
 };
 
 describe('b20 schema', () => {

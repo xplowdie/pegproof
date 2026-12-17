@@ -1,16 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
+  carryOver,
+  catalogueEntry,
   collectCopycats,
   companyName,
+  decideCopycat,
   matchCopycat,
   newCopycats,
   otherIssuerAddressSet,
   otherIssuerOf,
   realLiquidityUsd,
   renderReport,
+  settle,
+  type Copycat,
   type DexPair,
   type Official,
 } from '../scripts/copycat-watch.js';
+import { mergeCatalogue } from '../scripts/copycat-apply.js';
 import { loadOtherIssuers } from '../registry/src/other-issuers.js';
 
 const NVDA: Official = { ticker: 'NVDA', name: 'NVIDIA • Robinhood Token', address: '0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC' };
@@ -131,5 +137,96 @@ describe('a token the other issuer bridged after its list was taken', () => {
     expect(md).toContain('0 new candidate(s)');
     expect(md).toContain('0x07');
     expect(renderReport('d', { queries: 1, failed: 0, pairs: 1 }, [], new Map(), [], 16)).not.toContain('Possibly another');
+  });
+});
+
+describe('the rule that decides a candidate read on-chain', () => {
+  const off = (ticker: string, company: string, address = `0x${ticker.toLowerCase().padStart(40, '0')}`): Official =>
+    ({ ticker, name: `${company} • Robinhood Token`, address });
+  const SATS = off('SATS', 'EchoStar');
+  const PENG = off('PENG', 'Penguin Solutions');
+  const COIN = off('COIN', 'Coinbase');
+  const AMC = off('AMC', 'AMC Entertainment');
+  const SPCX = off('SPCX', 'Space Exploration Technologies Corp. Class A Common Stock');
+  const ANT = off('ANT', 'Anthropic, PBC Class A Common Stock');
+  const GOOGL = off('GOOGL', 'Alphabet Class A');
+  const JNJ = off('JNJ', 'Johnson & Johnson');
+  const AMZN = off('AMZN', 'Amazon');
+
+  it('says look-alike only for the exact ticker with Robinhood\'s own "Robinhood Token" in the name, whole or cut short', () => {
+    expect(decideCopycat({ name: 'Anthropic, PBC Class A Common Stock • Robinhood Token', symbol: 'ANT' }, ANT))
+      .toMatchObject({ verdict: 'look-alike', rule: 'robinhood-token-name' });
+    expect(decideCopycat({ name: 'Alphabet Class A  Robinhood Toke', symbol: 'GOOGL' }, GOOGL).verdict).toBe('look-alike');
+    expect(decideCopycat({ name: 'Circle Internet Group • Robinhoodtoken', symbol: 'nvda' }, NVDA).verdict).toBe('look-alike');
+    // "Robinhood" alone may be a legacy Robinhood product: it names NVIDIA, so it is unclassified.
+    expect(decideCopycat({ name: 'NVIDIA Robinhood Coin', symbol: 'NVDA' }, NVDA)).toMatchObject({ verdict: 'unclassified', rule: 'names-company' });
+  });
+
+  it('catalogues a name that names the company as unclassified, even the company\'s name alone', () => {
+    expect(decideCopycat({ name: 'Apple', symbol: 'AAPL' }, AAPL)).toMatchObject({ verdict: 'unclassified', rule: 'names-company' });
+    expect(decideCopycat({ name: 'Johnson & Johnson', symbol: 'JNJ' }, JNJ).verdict).toBe('unclassified');
+    expect(decideCopycat({ name: 'AMC Theatres', symbol: 'AMC' }, AMC).verdict).toBe('unclassified');
+    expect(decideCopycat({ name: 'NVIDIA (Ondo Tokenized)', symbol: 'NVDA' }, NVDA)).toMatchObject({ verdict: 'unclassified', rule: 'other-issuer-name' });
+  });
+
+  it('leaves out a common word or meme on the ticker, another symbol, and a token that copies no registry ticker', () => {
+    expect(decideCopycat({ name: 'sats', symbol: 'SATS' }, SATS)).toMatchObject({ verdict: 'not-a-copy', rule: 'unrelated-name' });
+    expect(decideCopycat({ name: 'peng', symbol: 'peng' }, PENG).verdict).toBe('not-a-copy');
+    expect(decideCopycat({ name: 'COIN', symbol: 'COIN' }, COIN).verdict).toBe('not-a-copy');
+    // The company's usual short name is not in the registry name: an override, by hand, if ever.
+    expect(decideCopycat({ name: 'SpaceX', symbol: 'SPCX' }, SPCX).verdict).toBe('not-a-copy');
+    expect(decideCopycat({ name: 'Amazon Coin', symbol: 'AMAZON' }, AMZN)).toMatchObject({ verdict: 'not-a-copy', rule: 'other-symbol' });
+    expect(decideCopycat({ name: 'ROBINHOOD', symbol: 'HOOD' }, undefined)).toMatchObject({ verdict: 'not-a-copy', rule: 'no-registry-token' });
+  });
+
+  it('never closes a "Robinhood Token" name that matches no ticker: a token not synced yet, or a near-miss symbol', () => {
+    // Robinhood's own MNST was a candidate on 12-13, two days before the registry sync listed it.
+    expect(decideCopycat({ name: 'Monster • Robinhood Token', symbol: 'MNST' }, undefined))
+      .toMatchObject({ verdict: 'undecided', rule: 'robinhood-token-name-unmatched' });
+    expect(decideCopycat({ name: 'Apple • Robinhood Token', symbol: '\u0410APL' }, AAPL).verdict).toBe('undecided'); // Cyrillic A
+    expect(decideCopycat({ name: 'Apple • Robinhood Token', symbol: '\uFF21\uFF21\uFF30\uFF2C' }, AAPL).verdict).toBe('look-alike'); // full-width AAPL
+  });
+
+  it('settles each decided candidate into catalogue, not-a-copy or undecided, and leaves an unread one out', () => {
+    const cc = (address: string, imitates: string | null) => ({ address, imitates, name: '', symbol: '' }) as unknown as Copycat;
+    const fresh = [cc('0x01', 'AAPL'), cc('0x02', 'AAPL'), cc('0x03', null), cc('0x04', 'AAPL')];
+    const v = (address: string, name: string, symbol: string, o: Official | undefined) => [address.toLowerCase(), { address, name, symbol, decision: decideCopycat({ name, symbol }, o) }] as const;
+    const verified = new Map([v('0x01', 'Apple', 'AAPL', AAPL), v('0x02', 'sats', 'AAPL', AAPL), v('0x03', 'Monster • Robinhood Token', 'MNST', undefined)]);
+    const r = settle('2026-12-20', fresh, verified, [AAPL]);
+    expect(r.toCatalogue.map((e) => [e.address, e.classification])).toEqual([['0x01', 'unknown']]);
+    expect(r.notCopies.map((e) => e.address)).toEqual(['0x02']);
+    expect(r.notCopies[0]!.verdict).toBe('not a copy (rule unrelated-name: the exact ticker, and a name that does not name the company)');
+    expect(r.undecided.map((e) => e.address)).toEqual(['0x03']);
+  });
+
+  it('carries earlier reports\' open candidates once each, with the newest read, and drops the closed ones', () => {
+    const cc = (address: string) => ({ address, imitates: 'AAPL', name: 'x', symbol: 'AAPL' }) as unknown as Copycat;
+    const { carried, facts } = carryOver([
+      { fresh: [cc('0xA1'), cc('0xB2')], verified: [{ address: '0xA1', name: 'old', symbol: 'AAPL', decision: null }] },
+      { fresh: [cc('0xA1'), cc('0xC3')], verified: [{ address: '0xA1', name: 'Apple', symbol: 'AAPL', decision: null }, { address: '0xC3', name: '', symbol: '', decision: null, error: 'timeout' }] },
+    ], new Set(['0xb2']));
+    expect(carried.map((c) => c.address)).toEqual(['0xA1', '0xC3']);
+    expect(facts.get('0xa1')).toEqual({ name: 'Apple', symbol: 'AAPL' });
+    expect(facts.has('0xc3')).toBe(false);
+  });
+
+  it('a catalogue entry: impostor with the official address as mimics, unclassified without, both saying which rule', () => {
+    const fact = { address: '0x9d891A34f2BA6f925Ce038b09F558C29908Be6a7', name: 'ANTHROPIC • Robinhood Token', symbol: 'ANT' };
+    const look = catalogueEntry('2026-12-15', fact, ANT, decideCopycat(fact, ANT));
+    expect(look).toMatchObject({ ticker: 'ANT', chain_id: 4663, address: fact.address, classification: 'impostor', mimics: ANT.address.toLowerCase() });
+    expect(look.evidence).toContain('rule robinhood-token-name');
+    expect(look.sources).toEqual([{ url: 'copycat watch 2026-12-15 (DexScreener search), on-chain name()/symbol() read 2026-12-15', as_of: '2026-12-15' }]);
+    const apple = { address: '0x33d901D3D5e9a768BB06676c11E302Bcbbc8b2DC', name: 'Apple', symbol: 'AAPL' };
+    const un = catalogueEntry('2026-12-15', apple, AAPL, decideCopycat(apple, AAPL));
+    expect(un.classification).toBe('unknown');
+    expect(un).not.toHaveProperty('mimics');
+  });
+
+  it('apply adds only what is neither catalogued nor official', () => {
+    const e = (address: string) => catalogueEntry('d', { address, name: 'Apple', symbol: 'AAPL' }, AAPL, decideCopycat({ name: 'Apple', symbol: 'AAPL' }, AAPL));
+    const { merged, added, skipped } = mergeCatalogue([e('0xAA')], [e('0xaa'), e('0xBB'), e('0xCC'), e('0xbb')], new Set(['0xcc']));
+    expect(added.map((x) => x.address)).toEqual(['0xBB']);
+    expect(merged.map((x) => x.address)).toEqual(['0xAA', '0xBB']);
+    expect(skipped.map((x) => x.why)).toEqual(['already catalogued', 'in the registry (official)', 'already catalogued']);
   });
 });

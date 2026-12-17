@@ -7,6 +7,7 @@ import { ingestTick } from '../src/ingest.js';
 import { B20_START_BLOCK, FACTORY, SUPPLY_MANAGER } from '../src/config.js';
 import { ROLE_IDS } from '../src/core/abi.js';
 import type { Env } from '../src/env.js';
+import { PRICES_URL } from '../src/core/market.js';
 
 const db = (rawEnv as { DB: D1Database }).DB;
 const HS = 'https://hs.example/query';
@@ -64,7 +65,9 @@ interface World {
   throwRpcWith?: (url: string) => string;
   /** Runs inside each HyperSync call, before it answers: something another tick does meanwhile. */
   duringHs?: () => Promise<void>;
-  calls: { hs: number; rpc: number; list: number; getLogs: number; ethCall: number };
+  /** DefiLlama's status: 200 answers a price for every address asked. */
+  priceStatus?: number;
+  calls: { hs: number; rpc: number; list: number; getLogs: number; ethCall: number; prices: number };
 }
 
 function world(over: Partial<World> = {}): World {
@@ -74,7 +77,7 @@ function world(over: Partial<World> = {}): World {
     supply: new Map([[T1, 100n], [T2, 50n]]),
     listed: [{ symbol: 'AAPLc', address: T1, total_supply: '0.000001' }, { symbol: 'MSFTc', address: T2, total_supply: '0.0000005' }],
     hsSpan: 1_000_000,
-    calls: { hs: 0, rpc: 0, list: 0, getLogs: 0, ethCall: 0 },
+    calls: { hs: 0, rpc: 0, list: 0, getLogs: 0, ethCall: 0, prices: 0 },
     ...over,
   };
 }
@@ -94,6 +97,13 @@ function fetchFor(w: World): typeof fetch {
     if (u.startsWith('https://api.coinbase.com')) {
       w.calls.list++;
       return Response.json({ tokens: w.listed.map((t) => ({ contract_address: t.address, symbol: t.symbol, name: t.symbol, decimals: 8, multiplier: '1', ...(t.total_supply ? { total_supply: t.total_supply } : {}) })) });
+    }
+    if (u.startsWith(PRICES_URL)) {
+      w.calls.prices++;
+      if (w.priceStatus && w.priceStatus !== 200) return new Response('slow down', { status: w.priceStatus });
+      // Ten minutes before nowOn(7), the market tests' tick: a price from after the read is dropped.
+      const timestamp = Date.parse('2026-11-07T00:00:00.000Z') / 1000;
+      return Response.json({ coins: Object.fromEntries(u.slice(PRICES_URL.length).split(',').map((coin) => [coin, { price: 10, timestamp }])) });
     }
     const body = JSON.parse(String(init?.body));
     if (u === HS) {
@@ -277,6 +287,9 @@ describe('the B20 tick', () => {
     expect(allowance.callers[0]).toMatchObject({ caller: CALLER, interval_s: 86_400, max_per_window: String(2_000n * 10n ** 8n) });
     const roles = JSON.parse(rows.find((r) => r.address === T1 && r.check_name === 'roles').result);
     expect(roles.token.holders.MINT_ROLE).toEqual([SUPPLY_MANAGER]);
+    // The admin check is kept as its count: each token's list repeats the supply manager's global acts and
+    // its policies' events (173 lists held 50.2 MB on 2026-12-02), and only the count is read.
+    for (const r of rows.filter((x) => x.check_name === 'admin')) expect(JSON.parse(r.result)).toEqual({ events: expect.any(Number) });
   });
 
   it('an RpcRefused records last_error and the handler does not throw', async () => {
@@ -347,6 +360,22 @@ describe('the B20 tick', () => {
     await runTick(ENV, deps(w), at(30));
     expect((await db.prepare('SELECT built_at FROM b20_public_summary WHERE id = 1').first<{ built_at: string }>())?.built_at).toBe(at(30));
     expect(await count("SELECT COUNT(*) AS n FROM b20_meta WHERE key = 'summary_dirty'")).toBe(0);
+  });
+
+  it('a tick reads DefiLlama once an hour and keeps the market row', async () => {
+    const w = world();
+    await runTick(ENV, deps(w), nowOn(7));
+    expect(w.calls.prices).toBe(1);
+    const m = JSON.parse((await db.prepare('SELECT json FROM b20_market WHERE id = 1').first<{ json: string }>())!.json);
+    expect([m.tokens, m.priced, m.source]).toEqual([2, 2, 'DefiLlama']);
+  });
+
+  it("DefiLlama refusing is the market's error, not the tick's", async () => {
+    const w = world({ priceStatus: 429 });
+    await runTick(ENV, deps(w), nowOn(7));
+    const meta = Object.fromEntries(((await db.prepare("SELECT key, value FROM b20_meta WHERE key IN ('last_error', 'market_error')").all<{ key: string; value: string }>()).results ?? []).map((r) => [r.key, r.value]));
+    expect(meta.last_error).toBe('');
+    expect(meta.market_error).toContain('DefiLlama HTTP 429');
   });
 
   it('a tick keeps the public summary', async () => {

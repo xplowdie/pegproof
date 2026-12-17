@@ -3,7 +3,7 @@ import type { Address, Candidate, Classification, ImpostorRecord, OnchainFacts, 
 
 // Names of other tokenized-stock issuers. A contract whose name carries one may be that issuer's
 // own product rather than a copy, so the rule never calls it a look-alike; a person decides.
-const OTHER_ISSUERS = ['backpack', 'xstock', 'dinari', 'ondo', 'reality', 'kraken'];
+export const OTHER_ISSUERS = ['backpack', 'xstock', 'dinari', 'ondo', 'reality', 'kraken'];
 
 /** The registry name without the issuer suffix: 'NVIDIA • Robinhood Token' -> 'NVIDIA'. */
 export function companyOf(officialName: string): string {

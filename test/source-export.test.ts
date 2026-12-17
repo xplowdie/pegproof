@@ -285,24 +285,17 @@ describe('the publishable tree as committed', () => {
     expect(isExcludedPath('api/CLAUDE.md')).toBe(false);
   });
 
-  it('README.md says every route is free: no payment wording', () => {
+  it('README.md names no API, MCP server or payment: the site is the findings', () => {
     const text = readFileSync(join(ROOT, 'README.md'), 'utf8');
-    expect(text).not.toMatch(/USDC|paid through|paid `\/api|for the paid routes/);
-    expect(text).toContain('## API');
-    expect(text).toContain('Everything is free');
+    expect(text).not.toMatch(/USDC|x402|MCP|\/api\/v1|\/v1\/|verify\.sh/);
+    expect(text).toContain('[FINDINGS.md](FINDINGS.md)');
   });
 
   it('README.md links the two smaller public repositories', () => {
     const text = readFileSync(join(ROOT, 'README.md'), 'utf8');
     expect(text).toContain('## Related repositories');
-    expect(text).toContain('https://github.com/xplowdie/rwa-registry');
     expect(text).toContain('https://github.com/xplowdie/b20-verify');
-  });
-
-  it('scripts/d1-read.ts holds no Cloudflare id: it reads them from api/wrangler.jsonc', () => {
-    const text = readFileSync(join(ROOT, 'scripts/d1-read.ts'), 'utf8');
-    expect(text).not.toMatch(/\b[0-9a-f]{32}\b/);
-    expect(text).not.toMatch(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/);
-    expect(text).toContain('api/wrangler.jsonc');
+    expect(text).toContain('https://github.com/xplowdie/token2022-powers');
+    expect(text).not.toContain('rwa-registry');
   });
 });

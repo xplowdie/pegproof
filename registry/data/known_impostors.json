@@ -2127,5 +2127,164 @@
         "as_of": "2026-11-30"
       }
     ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic, PBC Class A Common Stock • Robinhood Token",
+    "chain_id": 4663,
+    "address": "0xDA41b9549E8908b68d257071069dfADad25255ed",
+    "classification": "impostor",
+    "mimics": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+    "evidence": "name=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); the official name and ticker, word for word",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-13",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic, PBC Class A Common Stock • Robinhood Token",
+    "chain_id": 4663,
+    "address": "0x3042b24a315F738A3cB7e451b634586d2cc03A35",
+    "classification": "impostor",
+    "mimics": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+    "evidence": "name=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); the official name and ticker, word for word",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-13",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "Anthropic, PBC Class A Common Stock • Robinhood Token",
+    "chain_id": 4663,
+    "address": "0x17d3976a9B713E077E66A17f57b54FC8aD7574fF",
+    "classification": "impostor",
+    "mimics": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+    "evidence": "name=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); the official name and ticker, word for word",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-13",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "NVDA",
+    "name": "NVIDIA Robinhood Coin",
+    "chain_id": 4663,
+    "address": "0x5DD716Fe12275B69f04b26bEeca343843C8e3539",
+    "classification": "unknown",
+    "evidence": "name=\"NVIDIA Robinhood Coin\" symbol=\"NVDA\" vs official=\"NVIDIA • Robinhood Token\" (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-06 (DexScreener search), on-chain name()/symbol() read 2026-12-06",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "ORCL",
+    "name": "Oracle Fox",
+    "chain_id": 4663,
+    "address": "0x8BF52e4C3771854113A71E8b42B18A4BD768bD3A",
+    "classification": "unknown",
+    "evidence": "name=\"Oracle Fox\" symbol=\"ORCL\" vs official=\"Oracle • Robinhood Token\" (0xb0992820e760d836549ba69bc7598b4af75dee03); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-10-20 (DexScreener search), on-chain name()/symbol() read 2026-12-15",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "GOOGL",
+    "name": "Alphabet Class A  Robinhood Toke",
+    "chain_id": 4663,
+    "address": "0x03e09E3f2d0F2E55a5E23bE502f2D644B4d6a336",
+    "classification": "impostor",
+    "mimics": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+    "evidence": "name=\"Alphabet Class A  Robinhood Toke\" symbol=\"GOOGL\" vs official=\"Alphabet Class A • Robinhood Token\" (0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3); rule robinhood-token-name: the exact ticker, and Robinhood's own \"Robinhood Token\" in the name",
+    "sources": [
+      {
+        "url": "copycat watch 2026-10-20 (DexScreener search), on-chain name()/symbol() read 2026-12-15",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "ANT",
+    "name": "ANTHROPIC • Robinhood Token",
+    "chain_id": 4663,
+    "address": "0x9d891A34f2BA6f925Ce038b09F558C29908Be6a7",
+    "classification": "impostor",
+    "mimics": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+    "evidence": "name=\"ANTHROPIC • Robinhood Token\" symbol=\"ANT\" vs official=\"Anthropic, PBC Class A Common Stock • Robinhood Token\" (0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373); rule robinhood-token-name: the exact ticker, and Robinhood's own \"Robinhood Token\" in the name",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-06 (DexScreener search), on-chain name()/symbol() read 2026-12-06",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "AMC",
+    "name": "AMC Theatres",
+    "chain_id": 4663,
+    "address": "0x4f65F450Aa43463511b89d750bAEE346fc9440eC",
+    "classification": "unknown",
+    "evidence": "name=\"AMC Theatres\" symbol=\"AMC\" vs official=\"AMC Entertainment • Robinhood Token\" (0x05a3d1cd21d0c88145e82600e62e7e496e0f222b); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-13",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "SPCX",
+    "name": "SpaceX",
+    "chain_id": 4663,
+    "address": "0xC40A8118fD33330772De5Be4C6e2587a07489BA3",
+    "classification": "unknown",
+    "evidence": "name=\"SpaceX\" symbol=\"SPCX\" vs official=\"Space Exploration Technologies Corp. Class A Common Stock • Robinhood Token\" (0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea); rule override: override: \"SpaceX\" is the company's usual short name and SPCX the ticker Robinhood gave it; the rule (unrelated-name) does not know the short name",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-13",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "chain_id": 4663,
+    "address": "0x33d901D3D5e9a768BB06676c11E302Bcbbc8b2DC",
+    "classification": "unknown",
+    "evidence": "name=\"Apple\" symbol=\"AAPL\" vs official=\"Apple • Robinhood Token\" (0xaf3d76f1834a1d425780943c99ea8a608f8a93f9); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-15",
+        "as_of": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "ticker": "JNJ",
+    "name": "Johnson & Johnson",
+    "chain_id": 4663,
+    "address": "0x9690c99f88970E1DCe547Af6A78De4D33e531E18",
+    "classification": "unknown",
+    "evidence": "name=\"Johnson & Johnson\" symbol=\"JNJ\" vs official=\"Johnson & Johnson • Robinhood Token\" (0x03dfbbe0ac4e7bcdafd08ed41a400326b77d8c80); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-13 (DexScreener search), on-chain name()/symbol() read 2026-12-15",
+        "as_of": "2026-12-15"
+      }
+    ]
   }
 ]

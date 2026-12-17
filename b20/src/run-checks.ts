@@ -8,6 +8,7 @@ import { policyIdsOf } from './core/checks.js';
 import { policySubject } from './core/filters.js';
 import type { DecodedLog } from './core/types.js';
 import { SUPPLY_MANAGER } from './config.js';
+import type { CheckName } from './core/all-checks.js';
 import { latestStates } from './state.js';
 
 interface LogRow {
@@ -120,13 +121,23 @@ export async function runChecks(
             `INSERT INTO b20_checks (address, check_name, as_of_block, result, updated_at) VALUES (?, ?, ?, ?, ?)
              ON CONFLICT(address, check_name) DO UPDATE SET as_of_block = excluded.as_of_block, result = excluded.result, updated_at = excluded.updated_at`
           )
-          .bind(token, name, at, JSON.stringify(result), nowIso)
+          .bind(token, name, at, JSON.stringify(storedResult(name as CheckName, result)), nowIso)
       );
     }
     checked++;
   }
   for (let i = 0; i < upserts.length; i += UPSERT_BATCH) await db.batch(upserts.slice(i, i + UPSERT_BATCH));
   return checked;
+}
+
+/**
+ * What b20_checks keeps of a check: its result, except the admin check's list, kept as its count. Each
+ * token's list repeats the supply manager's global acts and the events of the policies many tokens share:
+ * 173 lists held 50.2 MB on 2026-12-02, and only the count is read (the public summary's admin_events).
+ * The list can be recomputed from b20_logs at any time (adminCheck).
+ */
+export function storedResult(name: CheckName, result: unknown): unknown {
+  return name === 'admin' ? { events: (result as readonly unknown[]).length } : result;
 }
 
 /**

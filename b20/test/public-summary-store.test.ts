@@ -3,6 +3,8 @@ import { env } from 'cloudflare:test';
 import { applySchema } from './helpers/schema.js';
 import { storePublicSummary, USES_SQL } from '../src/public-summary-store.js';
 import { PUBLIC_SUMMARY_READ_SQL, type B20PublicSummary, type PublicSummaryReadRow } from '../src/core/public-summary.js';
+// @ts-ignore - vitest pool-workers handles ?raw imports (as collector/test does)
+import ADMIN_COUNTS_SQL from '../scripts/admin-counts.sql?raw';
 
 const db = (env as { DB: D1Database }).DB;
 const T1 = '0xb200000000000000000000c2e324d24d7eecd1fb';
@@ -295,5 +297,23 @@ describe('storePublicSummary', () => {
     expect(await storePublicSummary(capturing, 1, NOW)).toBe(true);
     expect(returned.join('\n')).not.toContain('ADMIN-BODY');
     expect((await summary())?.doc.tokens[0].admin_events).toBe(3);
+  });
+
+  it('scripts/admin-counts.sql turns a stored list into its count, leaves a count as it is, and the summary reads it', async () => {
+    const list = JSON.stringify([{ event: 'A' }, { event: 'B' }, { event: 'C' }, { event: 'D' }]);
+    await db.prepare("UPDATE b20_checks SET result = ? WHERE check_name = 'admin'").bind(list).run();
+    const T2 = '0xb200000000000000000000c2e324d24d7eecd1fc';
+    await db.prepare("INSERT INTO b20_checks (address, check_name, as_of_block, result, updated_at) VALUES (?, 'admin', 300, '{\"events\":9}', ?)").bind(T2, NOW).run();
+    await db.exec(ADMIN_COUNTS_SQL.replace(/^--.*$/gm, '').replace(/\s+/g, ' ').trim());
+    const rows = (await db.prepare("SELECT address, result FROM b20_checks WHERE check_name = 'admin' ORDER BY address").all<{ address: string; result: string }>()).results;
+    expect(rows.map((r) => JSON.parse(r.result))).toEqual([{ events: 4 }, { events: 9 }]);
+    expect(await storePublicSummary(db, 1, NOW)).toBe(true);
+    expect((await summary())?.doc.tokens[0].admin_events).toBe(4);
+  });
+
+  it('reads the admin count as the checks store it now, {"events": N}', async () => {
+    await db.prepare("UPDATE b20_checks SET result = '{\"events\":7}' WHERE check_name = 'admin'").run();
+    expect(await storePublicSummary(db, 1, NOW)).toBe(true);
+    expect((await summary())?.doc.tokens[0].admin_events).toBe(7);
   });
 });

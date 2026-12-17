@@ -57,12 +57,13 @@ export async function storePublicSummary(db: D1Database, checked: number, nowIso
          FROM b20_tokens WHERE address NOT IN (SELECT address FROM b20_off_list) ORDER BY address`
     )
     .all<PublicSummaryInputs['tokens'][number]>()).results ?? [];
-  // The admin check's count, not its body (PublicSummaryInputs.checks): the bodies alone passed D1's 50 MB response limit.
+  // The admin check's count, not its body (PublicSummaryInputs.checks): stored as {"events": N} (run-checks storedResult);
+  // a row from before that holds the list, whose length is read here (the lists alone passed D1's 50 MB response limit).
   const checks = (await db
     .prepare(
       `SELECT address, check_name, as_of_block,
               CASE WHEN check_name = 'admin' THEN NULL ELSE result END AS result,
-              CASE WHEN check_name = 'admin' THEN json_array_length(result) END AS items
+              CASE WHEN check_name = 'admin' THEN COALESCE(json_extract(result, '$.events'), json_array_length(result)) END AS items
          FROM b20_checks`
     )
     .all<PublicSummaryInputs['checks'][number]>()).results ?? [];

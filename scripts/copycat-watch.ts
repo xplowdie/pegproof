@@ -9,20 +9,25 @@
 //   - reads name() and symbol() on-chain for the new ones (not in the catalogue, not reviewed, not
 //     in another issuer's list in registry/sources/other-issuers/, not named like that issuer's
 //     tokens: those go in their own section, "refresh that issuer's list"), at most MAX_VERIFY per
-//     run, and proposes a class with the registry's own classifyCollider;
+//     run, and decides each one read with decideCopycat; the rest wait for the next run;
+//   - carries the open candidates of earlier reports in the same folder, reusing their reads, so
+//     one that drops out of the search is still decided;
+//   - records the rule's "not a copy" verdicts in reviewed.json, and lists the ones to catalogue
+//     (look-alike or unclassified) in the report's JSON as ready catalogue entries, and the ones
+//     the rule leaves for a person (undecided);
 //   - writes a dated report and appends one row per token to a series CSV.
-// It never edits the registry or the catalogue: a human reviews the report, adds confirmed copies
-// to registry/data/known_impostors.json and deploys.
+// It never edits the registry or the catalogue: `npm run copycat:apply` copies the listed entries
+// into registry/data/known_impostors.json, then `npm run gen` in api/, tests, commit and deploy.
 //
 // Usage: npm run copycat:watch [-- --out DIR] [--limit N]
 //   --out    where reports go (default .superpowers/copycat, which git ignores)
 //   --limit  search only the first N registry tokens (a quick trial)
 
-import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyCollider } from '../registry/src/build.js';
+import { OTHER_ISSUERS } from '../registry/src/build.js';
 import { loadOtherIssuers, type OtherIssuerSource } from '../registry/src/other-issuers.js';
 import { rpcFactsReader } from '../registry/src/verify.js';
 import type { Address } from '../registry/src/types.js';
@@ -33,7 +38,8 @@ const CHAIN = 'robinhood';
 const USER_AGENT = 'pegproof-copycat-watch/1 (weekly look-alike search)';
 const GENERIC_QUERIES = ['Robinhood Token', 'Robinhood', 'Robinhood Stock', 'Tokenized Stock'];
 const PACE_MS = 1000;
-const MAX_VERIFY = 20;
+// A candidate left unread waits for the next run, and is lost if its pairs drop out of the search.
+const MAX_VERIFY = 40;
 
 export interface Official { ticker: string; name: string; address: string }
 export interface DexToken { address: string; name?: string; symbol?: string }
@@ -163,11 +169,105 @@ export function newCopycats(found: Map<string, Copycat>, catalogued: ReadonlySet
     .sort((x, y) => y.volH24 - x.volH24 || y.txnsH24 - x.txnsH24);
 }
 
+export type Verdict = 'look-alike' | 'unclassified' | 'not-a-copy' | 'undecided';
+export interface Decision { verdict: Verdict; rule: string; why: string }
+
+/** Lowercase letters and digits only, one space apart: "Johnson & Johnson" -> "johnson johnson". */
+const plainWords = (s: string) => (s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ');
+
+/**
+ * The fixed rule for a candidate whose name() and symbol() were read on-chain. "look-alike" is a
+ * public claim about someone else's contract, so it takes the one name that cannot be a
+ * coincidence: the exact ticker and Robinhood's own suffix, "Robinhood Token", whole or cut short
+ * ("Robinhood Toke", "Robinhoodtoken"). "Robinhood" alone is not enough: "NVIDIA Robinhood Coin"
+ * may be a legacy Robinhood product. A suffix name on no registry ticker is left undecided, never
+ * closed: it may be Robinhood's own new token before the registry sync, or a copy with a near-miss
+ * symbol. A name that names the company, even the company's name alone, is catalogued
+ * unclassified, since it can be another issuer's product. Anything else stays out.
+ */
+export function decideCopycat(fact: { name: string; symbol: string }, official: Official | undefined): Decision {
+  const name = plainWords(fact.name);
+  const exact = !!official && plainWords(fact.symbol) === plainWords(official.ticker);
+  const otherIssuer = OTHER_ISSUERS.some((w) => name.includes(w));
+  if (name.replace(/ /g, '').includes('robinhoodto')) {
+    if (!exact) {
+      return { verdict: 'undecided', rule: 'robinhood-token-name-unmatched', why: 'a "Robinhood Token" name on no registry ticker: Robinhood\'s own new token, or a near-miss copy' };
+    }
+    if (!otherIssuer) return { verdict: 'look-alike', rule: 'robinhood-token-name', why: 'the exact ticker, and Robinhood\'s own "Robinhood Token" in the name' };
+  }
+  if (!official) return { verdict: 'not-a-copy', rule: 'no-registry-token', why: 'it copies no registry token' };
+  if (!exact) return { verdict: 'not-a-copy', rule: 'other-symbol', why: `its symbol is not the ticker ${official.ticker}` };
+  if (otherIssuer) {
+    return { verdict: 'unclassified', rule: 'other-issuer-name', why: 'the exact ticker, and a name that carries another tokenized-stock issuer' };
+  }
+  const company = plainWords(companyName(official.name));
+  const first = (w: string) => w.split(' ')[0]!;
+  if (company.length >= 3 && (` ${name} `.includes(` ${company} `) || (first(name).length >= 3 && first(name) === first(company)))) {
+    return { verdict: 'unclassified', rule: 'names-company', why: 'the exact ticker, and a name that names the company' };
+  }
+  return { verdict: 'not-a-copy', rule: 'unrelated-name', why: 'the exact ticker, and a name that does not name the company' };
+}
+
+export interface CatalogueEntry {
+  ticker: string; name: string; chain_id: number; address: string; classification: 'impostor' | 'unknown';
+  mimics?: string; evidence: string; sources: { url: string; as_of: string }[];
+}
+
+/** The known_impostors.json entry for a candidate the rule catalogues. */
+export function catalogueEntry(day: string, fact: { address: string; name: string; symbol: string }, official: Official, d: Decision): CatalogueEntry {
+  const impostor = d.verdict === 'look-alike';
+  return {
+    ticker: official.ticker,
+    name: fact.name,
+    chain_id: 4663,
+    address: fact.address,
+    classification: impostor ? 'impostor' : 'unknown',
+    ...(impostor ? { mimics: official.address.toLowerCase() } : {}),
+    evidence: `name=${JSON.stringify(fact.name)} symbol=${JSON.stringify(fact.symbol)} vs official=${JSON.stringify(official.name)} (${official.address.toLowerCase()}); rule ${d.rule}: ${d.why}`,
+    sources: [{ url: `copycat watch ${day} (DexScreener search), on-chain name()/symbol() read ${day}`, as_of: day }],
+  };
+}
+
+export interface ReviewedEntry { address: string; name: string; symbol: string; reviewed: string; verdict: string }
+
+/** What the decisions come to: entries for the catalogue, "not a copy" records for reviewed.json, and
+ * the ones the rule leaves for a person. A candidate without a decision (not read yet) is in none. */
+export function settle(day: string, fresh: readonly Copycat[], verified: ReadonlyMap<string, Verified>, officials: readonly Official[]):
+  { toCatalogue: CatalogueEntry[]; notCopies: ReviewedEntry[]; undecided: (Verified & { imitates: string | null })[] } {
+  const toCatalogue: CatalogueEntry[] = [];
+  const notCopies: ReviewedEntry[] = [];
+  const undecided: (Verified & { imitates: string | null })[] = [];
+  for (const c of fresh) {
+    const v = verified.get(c.address.toLowerCase());
+    if (!v?.decision) continue;
+    const o = officials.find((x) => x.ticker === c.imitates);
+    if (v.decision.verdict === 'undecided') undecided.push({ ...v, imitates: c.imitates });
+    else if (v.decision.verdict === 'not-a-copy' || !o) {
+      notCopies.push({ address: v.address, name: v.name, symbol: v.symbol, reviewed: day, verdict: `not a copy (rule ${v.decision.rule}: ${v.decision.why})` });
+    } else toCatalogue.push(catalogueEntry(day, v, o, v.decision));
+  }
+  return { toCatalogue, notCopies, undecided };
+}
+
+/** Candidates of earlier reports that are still open (not in `closed`), oldest report first, with the
+ * newest on-chain read any report made of each. A candidate the search no longer finds is kept
+ * this way until it is decided. */
+export function carryOver(reports: readonly { fresh?: Copycat[]; verified?: Verified[] }[], closed: ReadonlySet<string>):
+  { carried: Copycat[]; facts: Map<string, { name: string; symbol: string }> } {
+  const carried = new Map<string, Copycat>();
+  const facts = new Map<string, { name: string; symbol: string }>();
+  for (const r of reports) {
+    for (const c of r.fresh ?? []) if (!closed.has(c.address.toLowerCase())) carried.set(c.address.toLowerCase(), c);
+    for (const v of r.verified ?? []) if (!v.error && (v.name || v.symbol)) facts.set(v.address.toLowerCase(), { name: v.name, symbol: v.symbol });
+  }
+  return { carried: [...carried.values()], facts };
+}
+
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 /** On-chain and DexScreener strings are attacker-chosen: no pipes or newlines in a table cell. */
 const cell = (s: string) => JSON.stringify(s.slice(0, 60)).replace(/\|/g, '\\|');
 
-export interface Verified { address: string; name: string; symbol: string; proposed: 'impostor' | 'unknown' | null; error?: string }
+export interface Verified { address: string; name: string; symbol: string; decision: Decision | null; error?: string }
 
 export function renderReport(day: string, stats: { queries: number; failed: number; pairs: number }, fresh: Copycat[],
   verified: Map<string, Verified>, known: Copycat[], catalogued: number, possiblyOwn: { copy: Copycat; issuer: string }[] = []): string {
@@ -180,17 +280,17 @@ export function renderReport(day: string, stats: { queries: number; failed: numb
     'Search returns at most 30 pairs per query, so this is a lower bound. 24h figures only. ' +
       '"Real liquidity" is twice the other side of the pool; DexScreener values a copy against its own price.',
     '',
-    '## New candidates (review)',
+    '## New candidates, decided by rule',
     '',
   ];
   if (fresh.length === 0) lines.push('None.');
   else {
-    lines.push('| Imitates | Match | Address | DexScreener name / symbol | On-chain name / symbol | Proposed | 24h vol | 24h txns | Real liq | First pair |',
+    lines.push('| Imitates | Match | Address | DexScreener name / symbol | On-chain name / symbol | Decision (rule) | 24h vol | 24h txns | Real liq | First pair |',
       '|---|---|---|---|---|---|---|---|---|---|');
     for (const c of fresh) {
       const v = verified.get(c.address.toLowerCase());
       const chain = !v ? 'not read (over the per-run limit)' : v.error ? `read failed: ${v.error.slice(0, 60)}` : `${cell(v.name)} / ${cell(v.symbol)}`;
-      lines.push(`| ${c.imitates ?? '-'} | ${c.reason} | ${c.address} | ${cell(c.name)} / ${cell(c.symbol)} | ${chain} | ${v?.proposed ?? '-'} | ${usd(c.volH24)} | ${c.txnsH24} | ${usd(c.realLiqUsd)} | ${c.firstPair ?? '-'} |`);
+      lines.push(`| ${c.imitates ?? '-'} | ${c.reason} | ${c.address} | ${cell(c.name)} / ${cell(c.symbol)} | ${chain} | ${v?.decision ? `${v.decision.verdict} (${v.decision.rule})` : 'next run'} | ${usd(c.volH24)} | ${c.txnsH24} | ${usd(c.realLiqUsd)} | ${c.firstPair ?? '-'} |`);
     }
   }
   if (possiblyOwn.length > 0) {
@@ -208,8 +308,8 @@ export function renderReport(day: string, stats: { queries: number; failed: numb
       lines.push(`| ${c.imitates ?? '-'} | ${c.address} | ${cell(c.name)} | ${usd(c.volH24)} | ${c.txnsH24} | ${usd(c.realLiqUsd)} |`);
     }
   }
-  lines.push('', 'To add a confirmed copy: registry/data/known_impostors.json (+ registry/sources/known-colliders.json), `npm run gen` in api/, tests, deploy. ' +
-    'To silence a reviewed non-copy: add its address to reviewed.json next to this report.', '');
+  lines.push('', '"not-a-copy" verdicts are in reviewed.json already. Look-alike and unclassified ones go into the catalogue with ' +
+    '`npm run copycat:apply`, then `npm run gen` in api/, tests, commit, deploy. An override of the rule is a hand edit whose evidence says so.', '');
   return lines.join('\n');
 }
 
@@ -267,29 +367,48 @@ async function main() {
   }
   const known = [...found.entries()].filter(([a]) => catalogued.has(a)).map(([, c]) => c);
 
+  const day = new Date().toISOString().slice(0, 10);
+  const earlier = (await readdir(out)).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f !== `${day}.json`).sort();
+  const closed = new Set([...catalogued, ...reviewed, ...otherIssuerAddressSet(otherSources), ...officials.map((o) => o.address.toLowerCase()),
+    ...found.keys(), ...possiblyOwn.map((p) => p.copy.address.toLowerCase())]);
+  const { carried, facts } = carryOver(await Promise.all(earlier.map(async (f) => JSON.parse(await readFile(path.join(out, f), 'utf8')))), closed);
+  fresh.push(...carried);
+
   const read = rpcFactsReader();
   const verified = new Map<string, Verified>();
-  for (const c of fresh.slice(0, MAX_VERIFY)) {
+  let reads = 0;
+  for (const c of fresh) {
     const key = c.address.toLowerCase();
+    const o = officials.find((x) => x.ticker === c.imitates);
+    const prior = facts.get(key);
+    if (prior) {
+      verified.set(key, { address: c.address, ...prior, decision: decideCopycat(prior, o) });
+      continue;
+    }
+    if (reads >= MAX_VERIFY) continue;
+    reads++;
     try {
       const f = await read(c.address as Address);
-      const o = officials.find((x) => x.ticker === c.imitates);
-      verified.set(key, { address: c.address, name: f.name, symbol: f.symbol, proposed: o ? classifyCollider(f.name, f.symbol, o.name, o.ticker) : null });
+      verified.set(key, { address: c.address, name: f.name, symbol: f.symbol, decision: decideCopycat(f, o) });
     } catch (e) {
-      verified.set(key, { address: c.address, name: '', symbol: '', proposed: null, error: String((e as Error).message ?? e) });
+      verified.set(key, { address: c.address, name: '', symbol: '', decision: null, error: String((e as Error).message ?? e) });
     }
     await sleep(500);
   }
 
-  const day = new Date().toISOString().slice(0, 10);
+  const { toCatalogue, notCopies, undecided } = settle(day, fresh, verified, officials);
+  if (notCopies.length > 0) {
+    const prior = existsSync(reviewedFile) ? (JSON.parse(await readFile(reviewedFile, 'utf8')) as unknown[]) : [];
+    await writeFile(reviewedFile, JSON.stringify([...prior, ...notCopies], null, 2) + '\n');
+  }
   const stats = { queries: queries.length + catalogued.size, failed, pairs: pairs.size };
   await writeFile(path.join(out, `${day}.md`), renderReport(day, stats, fresh, verified, known, catalogued.size, possiblyOwn));
-  await writeFile(path.join(out, `${day}.json`), JSON.stringify({ day, stats, fresh, possiblyOwn, verified: [...verified.values()], known }, null, 2) + '\n');
+  await writeFile(path.join(out, `${day}.json`), JSON.stringify({ day, stats, fresh, possiblyOwn, verified: [...verified.values()], toCatalogue, undecided, known }, null, 2) + '\n');
   const series = path.join(out, 'series.csv');
   if (!existsSync(series)) await writeFile(series, 'day,address,imitates,catalogued,pairs,vol_h24,txns_h24,real_liq_usd\n');
   await appendFile(series, [...found.entries()].map(([a, c]) =>
     [day, c.address, c.imitates ?? '', catalogued.has(a) ? 1 : 0, c.pairs, c.volH24.toFixed(2), c.txnsH24, c.realLiqUsd.toFixed(2)].join(',') + '\n').join(''));
-  console.log(`copycat watch ${day}: ${fresh.length} new, ${known.length}/${catalogued.size} catalogued seen, ${failed} failed requests; report ${path.join(out, `${day}.md`)}`);
+  console.log(`copycat watch ${day}: ${fresh.length} open, ${carried.length} of them from earlier reports (${toCatalogue.length} to catalogue, ${notCopies.length} not copies, ${undecided.length} for a person, ${fresh.length - verified.size} not read yet), ${known.length}/${catalogued.size} catalogued seen, ${failed} failed requests; report ${path.join(out, `${day}.md`)}`);
 }
 
 if (path.resolve(fileURLToPath(import.meta.url)) === path.resolve(process.argv[1] ?? '')) {

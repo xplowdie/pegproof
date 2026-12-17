@@ -274,10 +274,8 @@ CREATE INDEX IF NOT EXISTS idx_anomalies_opened_at ON anomalies(opened_at);
    NULL, which never matches (SQLite NULL != NULL), so this index costs nothing extra to maintain
    for them and simply isn't consulted for their rows. */
 CREATE INDEX IF NOT EXISTS idx_anomalies_dedup ON anomalies(token_id, rule, trigger_tx_hash, trigger_log_index);
-/* Serves the api's read of unresolved R2 mints for the Minters pill (api/src/reads.ts
-   MINTER_EXCEPTIONS_SUBQUERY: rule = 'R2' AND state IN (...)), which runs on every home render: without
-   it each render scans the whole table (20,715 rows on 2026-11-09). Write cost: one index entry per
-   anomaly row, as for the two indexes above. */
+/* (rule, state): no query in this repository reads anomalies by rule and state any more, so this index
+   only costs one entry per anomaly row. Dropping it takes a migration. */
 CREATE INDEX IF NOT EXISTS idx_anomalies_rule_state ON anomalies(rule, state);
 CREATE TABLE IF NOT EXISTS integrity_incidents (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -316,7 +314,7 @@ CREATE INDEX IF NOT EXISTS idx_incidents_token_type_resolved ON integrity_incide
    predicate, so the index above doesn't help - not in the original d1 insights
    top-4, same growing-full-scan shape, cheap to add given this table's low insert rate. */
 CREATE INDEX IF NOT EXISTS idx_incidents_opened_at ON integrity_incidents(opened_at);
-/* Serves api/src/reads.ts's readIncidents (the paid /api/v1/incidents feed): SELECT ... FROM
+/* Serves reads of the newest incidents by type (status-daily.ts names it with INDEXED BY): SELECT ... FROM
    integrity_incidents WHERE type IN (...) ORDER BY id DESC LIMIT n. Neither index above can serve
    it (the first leads with token_id, the second is on opened_at), so without this one SQLite walks
    the rowid backwards and filters by type as it goes. In production ~99.98% of rows are
@@ -497,8 +495,8 @@ CREATE TABLE IF NOT EXISTS public_weekly_reports (
   frozen_at TEXT NOT NULL,
   supersedes TEXT
 );
-/* readReport (api/src/reads.ts) finds a report and every correction naming it in one statement:
-   week = ? OR supersedes = ?. This index keeps that a seek, never a scan of every frozen week. */
+/* For a lookup of a report and every correction naming it (week = ? OR supersedes = ?). No query in this
+   repository makes that lookup any more: dropping the index takes a migration. */
 CREATE INDEX IF NOT EXISTS idx_weekly_reports_supersedes ON public_weekly_reports(supersedes);
 /* One row per token that has a balance snapshot: the hourly full-history reconciliation written
    by history-proof.ts. snap_block and total_supply are the snapshot compared with: the token's

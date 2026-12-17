@@ -41,15 +41,15 @@ describe('the ten-minute read of every mint', () => {
     await applySchema(db);
   });
 
-  it('the first read stores 2,004 states, no changes, and two summaries', async () => {
+  it('the first read stores 2,024 states, no changes, and two summaries', async () => {
     await readAllMints(env, deps(), '2026-12-01T18:00:00.000Z');
-    expect(await count('sol_state')).toBe(2004);
-    expect(await count('sol_supply')).toBe(2004);
+    expect(await count('sol_state')).toBe(2024);
+    expect(await count('sol_supply')).toBe(2024);
     expect(await count('sol_changes')).toBe(0);
     expect(await count('sol_summary')).toBe(2);
     const x = await summary('xstocks');
-    expect(x).toMatchObject({ issuer: 'xstocks', tokens: 1520, slot: 1000, read_at: '2026-12-01T18:00:00.000Z', missing: [] });
-    expect(x.keys.find((k: any) => k.power === 'delegate')).toMatchObject({ key: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', tokens: 1520 });
+    expect(x).toMatchObject({ issuer: 'xstocks', tokens: 1540, slot: 1000, read_at: '2026-12-01T18:00:00.000Z', missing: [] });
+    expect(x.keys.find((k: any) => k.power === 'delegate')).toMatchObject({ key: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', tokens: 1540 });
     expect((await summary('ondo')).tokens).toBe(484);
   });
 
@@ -63,7 +63,7 @@ describe('the ten-minute read of every mint', () => {
     expect(rows).toEqual([{ mint: XSTOCK, kind: 'power', field: 'permanent_delegate', old: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', new: 'NewDelegateKey', slot: 1100, issuer: 'xstocks' }]);
     const x = await summary('xstocks');
     expect(x.read_at).toBe('2026-12-01T18:10:00.000Z');
-    expect(x.keys.filter((k: any) => k.power === 'delegate').map((k: any) => k.tokens)).toEqual([1519, 1]);
+    expect(x.keys.filter((k: any) => k.power === 'delegate').map((k: any) => k.tokens)).toEqual([1539, 1]);
     expect(x.changes).toHaveLength(1);
   });
 

@@ -10,8 +10,8 @@
 //     is the confirmation, so no --official is needed, but the on-chain symbol and decimals must
 //     equal the list's, and onboard-tokens' string, collision and known-impostor gates all apply.
 //     Any refusal stops the run before a file is written;
-//   - regenerates the registry outputs (registry CSV, api/public + api/src/registry.gen.ts,
-//     collector/src/registry.gen.ts) the same way their own gen scripts do;
+//   - regenerates the registry outputs (registry CSV, collector/src/registry.gen.ts) the same way their own
+//     gen scripts do;
 //   - prints removed, inactive and renamed tokens and invalid list entries for a human. It never
 //     changes or removes an existing entry.
 //
@@ -179,19 +179,17 @@ export async function runRegistrySync(opts: SyncOptions, deps: SyncDeps): Promis
   log(`[registry-sync] onboarded ${result.records.length} official token(s): ${result.records.map((r) => `${r.ticker} ${r.address}`).join(', ')}`);
   log('[registry-sync] emission attribution starts as "unknown"; attribute later with collector/scripts/attribute-emission.mjs against real ingest data.');
   log('[registry-sync] next steps:');
-  log('  1. review: git diff registry/ api/public/ api/src/registry.gen.ts collector/src/registry.gen.ts');
+  log('  1. review: git diff registry/ collector/src/registry.gen.ts');
   log('  2. test:   npm test && npx tsc --noEmit');
-  log('             (cd api && npx tsc --noEmit && npm test)');
   log('             (cd collector && npx tsc --noEmit && npx vitest run)');
-  log('  3. commit, then deploy: (cd collector && npm run deploy) && (cd api && npm run deploy)');
+  log('  3. commit, then deploy the collector');
   return { findings, onboarded };
 }
 
-/** The same gen steps as the existing scripts: registry CSV, api outputs, collector registry.gen.ts. */
+/** The same gen steps as the existing scripts: registry CSV, collector registry.gen.ts. */
 async function regenerateOutputs(log: (line: string) => void): Promise<void> {
   const steps: [string, string[], string][] = [
     ['npx', ['tsx', 'registry/scripts/export-csv.ts'], ROOT],
-    ['npm', ['run', 'gen'], path.join(ROOT, 'api')],
     ['npm', ['run', 'gen'], path.join(ROOT, 'collector')],
   ];
   for (const [cmd, args, cwd] of steps) {

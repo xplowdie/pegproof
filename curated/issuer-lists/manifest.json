@@ -1,10 +1,10 @@
 {
   "ondo": {
     "url": "https://docs.ondo.finance/addresses",
-    "fetched_at": "2026-12-02T14:42:20.844Z",
+    "fetched_at": "2026-12-16T05:31:31.010Z",
     "files": [
       {
-        "path": "ondo/2026-12-02.csv.gz",
+        "path": "ondo/2026-12-16.csv.gz",
         "sha256": "d6961912224b73521b93e56634b954fc1ac4b1818fa55f4b127df21e53fb7a8b",
         "bytes": 698571
       }
@@ -12,87 +12,87 @@
   },
   "xstocks": {
     "url": "https://api.xstocks.fi/api/v2/public/assets",
-    "fetched_at": "2026-12-02T14:42:40.737Z",
+    "fetched_at": "2026-12-16T05:31:57.513Z",
     "files": [
       {
-        "path": "xstocks/2026-12-02/p0.json.gz",
-        "sha256": "a04476ee06be3a6fbae4ebedcfeda4da4435a919b1aa9fe160ab444d1d54dde3",
-        "bytes": 624559
+        "path": "xstocks/2026-12-16/p0.json.gz",
+        "sha256": "936b17716d2e6bbf9e4b1f825c267ed4e633626321a05b79cda6b96f9e9c2603",
+        "bytes": 620399
       },
       {
-        "path": "xstocks/2026-12-02/p1.json.gz",
-        "sha256": "0df6e0c91099a83b7c974d1c38ae1f52e5f6d37a55ed43cd5ee6a56f46f8cee3",
-        "bytes": 634253
+        "path": "xstocks/2026-12-16/p1.json.gz",
+        "sha256": "975c98c44dfae1c8d61664fce2eed59369580121e24d727f2b28e70fbc250e44",
+        "bytes": 633174
       },
       {
-        "path": "xstocks/2026-12-02/p2.json.gz",
-        "sha256": "76ad3dccaf1f4c25d48d1f5bbec67dc4de5ac4e84220c0a283f6ee16956e670b",
-        "bytes": 635949
+        "path": "xstocks/2026-12-16/p2.json.gz",
+        "sha256": "a45b7e71c35f9c0d9503d01138d92ff311ddec7e637b71f5e168dafe6f5203cc",
+        "bytes": 636285
       },
       {
-        "path": "xstocks/2026-12-02/p3.json.gz",
-        "sha256": "61af7332804b1e48770f3b24f250dd1fa5a287bd31b041b5d2dad5805a6eba6b",
-        "bytes": 635759
+        "path": "xstocks/2026-12-16/p3.json.gz",
+        "sha256": "d05a2fa38d1054506b73bfb2cf690c532d8f968efaf09c291eb25ff72e5a8861",
+        "bytes": 636092
       },
       {
-        "path": "xstocks/2026-12-02/p4.json.gz",
-        "sha256": "65a3c95c0284365093f07a9555278c03b91efc389399fc1afea8223df08ff793",
-        "bytes": 636040
+        "path": "xstocks/2026-12-16/p4.json.gz",
+        "sha256": "eece6ea141c6684f067e7471a71b00fde6ffcdd6c29cc29e421162611dc2f680",
+        "bytes": 636336
       },
       {
-        "path": "xstocks/2026-12-02/p5.json.gz",
-        "sha256": "e266476378cd75a6d13718a8baa80783b456b12f2d5137cd7167599c9a3d41f4",
-        "bytes": 636572
+        "path": "xstocks/2026-12-16/p5.json.gz",
+        "sha256": "b885da7cba985dfcc1eaaa7e5e980f8e10d1e76d1ba0ecba555916afec9582d3",
+        "bytes": 636471
       },
       {
-        "path": "xstocks/2026-12-02/p6.json.gz",
-        "sha256": "2a3e962f26038440607930c6a4692bfd1298b41de73e3ee10c14f3c63efb98a2",
-        "bytes": 638755
+        "path": "xstocks/2026-12-16/p6.json.gz",
+        "sha256": "e2fbd87cdee2b4111481ac56204d4dd2fb1c75f7a3ebed9e39427d3aad45d989",
+        "bytes": 638581
       },
       {
-        "path": "xstocks/2026-12-02/p7.json.gz",
-        "sha256": "955120027de309f3b8082b6a09c010f0d38a7fef5293bc059fcad690afcfecb0",
-        "bytes": 640331
+        "path": "xstocks/2026-12-16/p7.json.gz",
+        "sha256": "1e009401a3dbdb8b3366081127948ba78fde8f7e134ea65443e5f743c95df911",
+        "bytes": 640191
       },
       {
-        "path": "xstocks/2026-12-02/p8.json.gz",
-        "sha256": "5e56ee1b755bd852fa1401aae77d1b5a4c543382d841b5cf72906da352fdc95d",
-        "bytes": 639692
+        "path": "xstocks/2026-12-16/p8.json.gz",
+        "sha256": "7a4a260b052a47db1f25e8adbb1c03a1448e5b92ea03887a038a98d22f4e5d7a",
+        "bytes": 640617
       },
       {
-        "path": "xstocks/2026-12-02/p9.json.gz",
-        "sha256": "47165a6629450ae62f33d76f550e9665a93eca6c1b8c69ad9349c3f55352e672",
-        "bytes": 636035
+        "path": "xstocks/2026-12-16/p9.json.gz",
+        "sha256": "f38e7e98ab7f7380e306a0e2e630d70bb922af06ffce569c50b97214015183cb",
+        "bytes": 636383
       },
       {
-        "path": "xstocks/2026-12-02/p10.json.gz",
-        "sha256": "b6bbc94c5b8dd86d44d65eb393154a79e159c93ac6ea21a1fb7a198b6f16692c",
-        "bytes": 635984
+        "path": "xstocks/2026-12-16/p10.json.gz",
+        "sha256": "36d81014ef79140cd3aa55e5e1285472eadf5430eec54146a3a5b7f0e23422cc",
+        "bytes": 636313
       },
       {
-        "path": "xstocks/2026-12-02/p11.json.gz",
-        "sha256": "35a246d3b2b39750cb351b8a03f03c2dac3f9c438ef91caf20cc9c9c1836ea80",
-        "bytes": 635992
+        "path": "xstocks/2026-12-16/p11.json.gz",
+        "sha256": "ec76180ca7680799b15dc706e63b8f29c91b28b7a7deb50493d7926722764701",
+        "bytes": 636208
       },
       {
-        "path": "xstocks/2026-12-02/p12.json.gz",
-        "sha256": "f435bd26aa22157a1c259885a620c96acc2c0fb20fea4f8f5959bcfee0b340a6",
-        "bytes": 636084
+        "path": "xstocks/2026-12-16/p12.json.gz",
+        "sha256": "f7828566d66c2a505ade5ae3e8f3bda185cd7648a83660b553be71758ebb4858",
+        "bytes": 636388
       },
       {
-        "path": "xstocks/2026-12-02/p13.json.gz",
-        "sha256": "83fdec5c4082ca9f8e01d37a142d2e1155fc6396a292a780c100207e9aa80b71",
-        "bytes": 615338
+        "path": "xstocks/2026-12-16/p13.json.gz",
+        "sha256": "fb8c80c1b0cfa4d3d45bdf384a89c99a4d7ad7fcfa2bc24f249e569ef9ea0b6e",
+        "bytes": 628408
       },
       {
-        "path": "xstocks/2026-12-02/p14.json.gz",
-        "sha256": "1ca392221909807c62838bf50fba18a141e47638d083d3b43c9f3b7079f57d76",
-        "bytes": 674304
+        "path": "xstocks/2026-12-16/p14.json.gz",
+        "sha256": "67a0ec31adb7ffe3826e3006c53fe53026f1cc3866d12e9b6aa0fdce2f98bd49",
+        "bytes": 650643
       },
       {
-        "path": "xstocks/2026-12-02/p15.json.gz",
-        "sha256": "3dba7b9a08b7fa285463467495bcba711b53cfdd7f74abc28eafb9efa6f4934a",
-        "bytes": 139467
+        "path": "xstocks/2026-12-16/p15.json.gz",
+        "sha256": "cf6a537e51e1475708695094f6d2543184403f7292b2fb769786b074a7d28586",
+        "bytes": 277943
       }
     ]
   }

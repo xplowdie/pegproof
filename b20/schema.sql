@@ -140,3 +140,23 @@ CREATE TABLE IF NOT EXISTS b20_public_summary_inputs (
   list_day TEXT,
   uses TEXT NOT NULL
 );
+
+/* What /coinbase shows as value: every listed token's value estimate (DefiLlama price × supply read
+   on Base) and its 7- and 30-day supply changes, rebuilt with the prices (src/core/market.ts). The
+   prices of the next build start from this row's, so no table holds them (b20_prices, CoinGecko's
+   until 2026-12-04, is no longer read). */
+CREATE TABLE IF NOT EXISTS b20_market (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  json TEXT NOT NULL,
+  built_at TEXT NOT NULL
+);
+
+/* One row per UTC day for /coinbase's chart: the day's last build. total_usd is NULL when no token was
+   priced, never 0. */
+CREATE TABLE IF NOT EXISTS b20_market_daily (
+  day TEXT PRIMARY KEY,
+  total_usd REAL,
+  priced INTEGER NOT NULL,
+  tokens INTEGER NOT NULL,
+  built_at TEXT NOT NULL
+);
