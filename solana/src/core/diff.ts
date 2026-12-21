@@ -24,7 +24,8 @@ export function diffPowers(prev: MintPowers | null, next: MintPowers): PowerChan
   if (next.program === 'missing') return one('missing');
   if (prev.program === 'missing') return one('back');
   const out: PowerChange[] = [];
-  for (const f of POWER_FIELDS) if (prev[f] !== next[f]) out.push({ mint: next.mint, kind: 'power', field: f, old: asText(prev[f]), new: asText(next[f]) });
+  // A stored read made before the reader had a field: that field's first value is not a change.
+  for (const f of POWER_FIELDS) if (f in prev && prev[f] !== next[f]) out.push({ mint: next.mint, kind: 'power', field: f, old: asText(prev[f]), new: asText(next[f]) });
   for (const f of MULTIPLIER_FIELDS) if (prev[f] !== next[f]) out.push({ mint: next.mint, kind: 'multiplier', field: f, old: asText(prev[f]), new: asText(next[f]) });
   return out;
 }

@@ -85,3 +85,48 @@ export function decodeControlLog(log: HyperLog, ts: string): ControlEvent | null
     sender: roleEvent ? addressOf(log.topic3) : null,
   };
 }
+
+export type MultiplierEventName = 'UIMultiplierUpdated' | 'UIMultiplierUpdateCancelled' | 'MultiplierUpdated';
+
+/** The registry tokens' multiplier events: a scheduled change, its cancellation, and a direct set. */
+export const MULTIPLIER_TOPICS: Record<MultiplierEventName, string> = {
+  UIMultiplierUpdated: toEventSelector('UIMultiplierUpdated(uint256,uint256,uint256)'),
+  UIMultiplierUpdateCancelled: toEventSelector('UIMultiplierUpdateCancelled(uint256,uint256)'),
+  MultiplierUpdated: toEventSelector('MultiplierUpdated(uint256)'),
+};
+
+const MULTIPLIER_OF = new Map(Object.entries(MULTIPLIER_TOPICS).map(([name, topic]) => [topic, name as MultiplierEventName]));
+/** Data words per event: every argument is a non-indexed uint256. */
+const WORDS: Record<MultiplierEventName, number> = { UIMultiplierUpdated: 3, UIMultiplierUpdateCancelled: 2, MultiplierUpdated: 1 };
+
+/** One row of `multiplier_events`. Multipliers are scaled by 1e18, as emitted. */
+export interface MultiplierEvent {
+  tx_hash: string;
+  log_index: number;
+  block: number;
+  ts: string;
+  token: string;
+  event: MultiplierEventName;
+  old: string | null;
+  new: string;
+  effective_at: number;
+}
+
+/**
+ * A registry token's multiplier log as a row; null for any other address, so a contract anyone deploys
+ * with the same events cannot plant a lead. `tokens` holds lowercase addresses.
+ */
+export function decodeMultiplierLog(log: HyperLog, ts: string, tokens: ReadonlySet<string>): MultiplierEvent | null {
+  const token = log.address.toLowerCase();
+  if (!tokens.has(token)) return null;
+  const event = log.topic0 ? MULTIPLIER_OF.get(log.topic0.toLowerCase()) : undefined;
+  if (!event) return null;
+  const hex = log.data.startsWith('0x') ? log.data.slice(2) : log.data;
+  if (hex.length !== WORDS[event] * 64) return null;
+  const word = (i: number) => BigInt('0x' + hex.slice(i * 64, (i + 1) * 64));
+  const base = { tx_hash: log.transaction_hash.toLowerCase(), log_index: log.log_index, block: log.block_number, ts, token, event };
+  if (event === 'UIMultiplierUpdated') return { ...base, old: word(0).toString(), new: word(1).toString(), effective_at: Number(word(2)) };
+  if (event === 'UIMultiplierUpdateCancelled') return { ...base, old: null, new: word(0).toString(), effective_at: Number(word(1)) };
+  // A direct set takes effect in its own block.
+  return { ...base, old: null, new: word(0).toString(), effective_at: Date.parse(ts) / 1000 };
+}

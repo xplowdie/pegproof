@@ -6,15 +6,57 @@ export const FINDINGS_MD =
   "on a block explorer without trusting pegproof. An entry says what happened. It does not judge whether it was\n" +
   "right.\n" +
   "\n" +
-  "## 2026-12-15: xStocks on Solana, six issuer powers moved from two multisigs to two plain addresses\n" +
+  "## 2026-12-15: Robinhood Chain and Solana, each issuer credited the EWY and EWT distributions at a different size\n" +
   "\n" +
-  "On December 15, on every xStocks mint, six powers moved out of two Squads multisig vaults to two plain addresses:\n" +
+  "Two iShares country funds went ex-distribution on December 15, both with capital gains in the payout. Both paid on\n" +
+  "December 18. From each fund's data file on its iShares page:\n" +
+  "\n" +
+  "| Fund | Per share | Income | Short-term gains | Long-term gains |\n" +
+  "|---|---|---|---|---|\n" +
+  "| EWY (South Korea) | $16.081677 | $5.981802 | $10.099875 | 0 |\n" +
+  "| EWT (Taiwan) | $7.451998 | $1.670209 | $2.319082 | $3.462707 |\n" +
+  "\n" +
+  "A token's multiplier is the number of shares behind it. How each issuer moved it, with nothing pending on Robinhood's\n" +
+  "side on December 21:\n" +
+  "\n" +
+  "| Token | Multiplier, from 1 to | In effect from (UTC) |\n" +
+  "|---|---|---|\n" +
+  "| EWY, Ondo (Solana) | 1.093401 | Dec 15 01:04 |\n" +
+  "| EWY, xStocks (Solana) | 1.102439 | Dec 15 02:39, the time it was set (its effective time says 02:00) |\n" +
+  "| EWY, Robinhood Chain | 1.023260, then 1.077152 | Dec 16 01:15, then Dec 17 01:15 |\n" +
+  "| EWT, xStocks (Solana) | 1.086272 | Dec 15 02:05 (set at 01:47) |\n" +
+  "| EWT, Robinhood Chain | 1.016245 | Dec 16 01:15 |\n" +
+  "\n" +
+  "Ondo has no EWT token on Solana.\n" +
+  "\n" +
+  "Robinhood's EWY token is priced by a Chainlink feed that includes the multiplier. On December 15 the feed went from\n" +
+  "139.69 at 00:45 UTC to 120.40 at 01:18 UTC. It read 116.74 at 01:09 UTC on December 16, before the first change, and\n" +
+  "119.37 at 01:16 UTC, after it. We found no statement from the issuers on how they set these amounts.\n" +
+  "\n" +
+  "- The funds: [EWY](https://www.ishares.com/us/products/239681/ishares-msci-south-korea-etf) and [EWT](https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf), data file, Distributions sheet\n" +
+  "- Robinhood's EWY token [`0x7f0abef0c07280f82c6a08ead09ded6bae2c13fc`](https://robinhoodchain.blockscout.com/address/0x7f0abef0c07280f82c6a08ead09ded6bae2c13fc): [1.023260](https://robinhoodchain.blockscout.com/tx/0x610d8a8a6c32d890c700aa620b4ff60a58be36c7f6b0c3143f0728278054b384), block 139,110,111;\n" +
+  "  [1.077152](https://robinhoodchain.blockscout.com/tx/0xa7c90f640c56fdb8a10eb941a2d1f06b6b05486e49598e4a8d3571a7d2590d5b), block 139,933,758\n" +
+  "- Robinhood's EWT token [`0x1c690498150252222c275a5ced69d3a6b1f52d5e`](https://robinhoodchain.blockscout.com/address/0x1c690498150252222c275a5ced69d3a6b1f52d5e): [1.016245](https://robinhoodchain.blockscout.com/tx/0xaa31d233b5ef21041f74b23e80abde399bc594a7faf482d9d0a44dca146c32b9), block 139,110,139\n" +
+  "- All three Robinhood changes were sent by [`0x92905e8d0e2301ba143215b8d86d63ffd4188143`](https://robinhoodchain.blockscout.com/address/0x92905e8d0e2301ba143215b8d86d63ffd4188143)\n" +
+  "- The EWY feed [`0xefdf54610b62a7753ec30bdc380847c12d32e1d1`](https://robinhoodchain.blockscout.com/address/0xefdf54610b62a7753ec30bdc380847c12d32e1d1) (\"Robinhood EWY / USD\"); its aggregator's updates:\n" +
+  "  [139.69](https://robinhoodchain.blockscout.com/tx/0xa85d91adcf4adb1dbc5801c596876b8359db6432a29b0437fa184ea3b8047de2),\n" +
+  "  [120.40](https://robinhoodchain.blockscout.com/tx/0xb7af4f29602491f93f9cc64ce9594f7a077bb2263788a5aa7ea2efaacb81d523),\n" +
+  "  [116.74](https://robinhoodchain.blockscout.com/tx/0x71d9d8f488eec7bffe6e978f90875005d29c711c063051b6456a163786e0bfd9),\n" +
+  "  [119.37](https://robinhoodchain.blockscout.com/tx/0xf4474c2560f23115cc85d787128fb1c53a5ff1a23e1bbfd2851fcb4823bb8edc)\n" +
+  "- xStocks EWYx [`XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo`](https://solscan.io/token/XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo): [set 02:39 UTC](https://solscan.io/tx/23mfo9tQ7jnH5hrwc3FMHXCmjonutVQucCKmsRKcgU1b4n9riDn8wH5iuhudb6cPcqRLLGyYZTWnPxfUz31RkDYT)\n" +
+  "- xStocks EWTx [`XsM8hCeX916xAiVLCeFwxmVpTNYq14rjM8h8Ha2UiTe`](https://solscan.io/token/XsM8hCeX916xAiVLCeFwxmVpTNYq14rjM8h8Ha2UiTe): [set 01:47 UTC](https://solscan.io/tx/3SG7d8NsFEiowE8SXLtFtKPMHUoY4oKRntD3QhoArt3jQTZrh2WhxLB4mz52RpzPd2aRNCoU5uLPEgo72iZvaHCP)\n" +
+  "- Ondo EWYon [`C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo`](https://solscan.io/token/C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo): [set 01:04 UTC](https://solscan.io/tx/48bcn4rrAE3qUm2pdkjcYaR41kNMHvUJ2mYH8SCYofacyqNMreWTNP8y3J2nswkU6tTmd1wrri53zZvdD1pzDWhS)\n" +
+  "\n" +
+  "## 2026-12-15: xStocks on Solana, seven issuer powers moved from two multisigs to two plain addresses\n" +
+  "\n" +
+  "On December 15, on every xStocks mint, seven powers moved out of two Squads multisig vaults to two plain addresses:\n" +
   "the permanent delegate (it can move or burn any holder's tokens), the transfer hook, the metadata pointer, the\n" +
-  "metadata update authority, freeze and pause. Three signers approved each move. The two new holders are points on\n" +
-  "the ed25519 curve with no account (read on December 16), so neither is a multisig vault. Whether either sits in MPC\n" +
-  "custody cannot be seen on-chain. We found no announcement.\n" +
+  "metadata update authority, the confidential transfer authority (it approves accounts for confidential transfers and\n" +
+  "sets their auditor), freeze and pause. Three signers approved each move. The two new holders are points on the\n" +
+  "ed25519 curve with no account (read on December 16 and 17), so neither is a multisig vault. Whether either sits in\n" +
+  "MPC custody cannot be seen on-chain. We found no announcement.\n" +
   "\n" +
-  "- Permanent delegate, transfer hook, metadata pointer, metadata update: from vault\n" +
+  "- Permanent delegate, transfer hook, metadata pointer, metadata update, confidential transfer: from vault\n" +
   "  [`5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq`](https://solscan.io/account/5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq) of Squads multisig [`Dsm8Dmh6ip3pc19G3oB3FBc2Kx7A9sQBSA2akD2Jraot`](https://solscan.io/account/Dsm8Dmh6ip3pc19G3oB3FBc2Kx7A9sQBSA2akD2Jraot)\n" +
   "  to [`FKyWvdEc677LgDJj7aZaPuq2GAe2RCcdqmk3R2NcoxPC`](https://solscan.io/account/FKyWvdEc677LgDJj7aZaPuq2GAe2RCcdqmk3R2NcoxPC). Proposal 14, a batch of 796 transactions, executed 21:34 UTC.\n" +
   "  [Example transaction](https://solscan.io/tx/jSm9F5LzYqB33m6GGz49iYMYPv3fdgx2H5Dm7y6ZCusnunY1kTh9ixyWAq2eEW8vtCwVDyP5bfm2b3pe5SkVM1C).\n" +
@@ -25,6 +67,9 @@ export const FINDINGS_MD =
   "- The delegate multisig needed 2 of 3 signatures with no time lock until December 2, then 3 of 4, with a 2-hour\n" +
   "  time lock from December 8.\n" +
   "- Unchanged: the mint authority [`7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj`](https://solscan.io/account/7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj), one key before and after.\n" +
+  "- A mint created on December 16 got the two new addresses from the start\n" +
+  "  ([transaction](https://solscan.io/tx/M6Y3zEAfqZkbjEk5Y49bQYuMSjiNpXvwuhJrWakXtTqXmBEb5PFQzVr4d21mAMdtEX1CZC96MQfRwJxRyTfRAiX)).\n" +
+  "- Corrected on December 17: the first version counted six powers and left out the confidential transfer authority.\n" +
   "\n" +
   "## 2026-12-07: Robinhood Chain, five more keys can mint every Robinhood Stock Token\n" +
   "\n" +
@@ -90,7 +135,7 @@ export const METHODOLOGY_MD =
   "|---|---|---|---|\n" +
   "| Robinhood Chain (4663) | Robinhood | every mint, burn and transfer of the Stock Tokens on Robinhood's list; the role registry's grants, revokes and upgrades; each token's multiplier | every 10 minutes |\n" +
   "| Base | Coinbase (B20) | supply against mints and burns, mints against the supply manager's records, mint rate against its allowance, role holders, seizures and pauses | every 10 minutes |\n" +
-  "| Solana | xStocks, Ondo | each listed Token-2022 mint's powers (mint, freeze, pause, permanent delegate, transfer hook, metadata) and who holds them | every 10 minutes; the keys that hold them, every minute |\n" +
+  "| Solana | xStocks, Ondo | each listed Token-2022 mint's powers (mint, freeze, pause, permanent delegate, transfer hook, metadata and where it points, confidential transfers) and who holds them | every 10 minutes; the keys that hold them, every minute |\n" +
   "\n" +
   "New Robinhood tokens are added the day Robinhood lists them.\n" +
   "\n" +
@@ -131,6 +176,8 @@ export const METHODOLOGY_MD =
   "| **R3** | an outflow from a known treasury to an address the token has never dealt with |\n" +
   "| **R4** | a multiplier decrease between consecutive snapshots |\n" +
   "| **R5** | an address receiving 3 or more mints inside a rolling window |\n" +
+  "| **Roles** | a grant, revoke, block, pause or code upgrade in Robinhood's role registry |\n" +
+  "| **Multiplier** | a Robinhood multiplier change of 10% or more either way, a scheduled change cancelled, or a multiplier set directly |\n" +
   "| **Solana** | a watched key acts, or a power moves to another key |\n" +
   "| **Coinbase** | a mint without the supply manager's record, a seizure, a pause, a role change |\n" +
   "\n" +

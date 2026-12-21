@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { keccak256, toEventSelector, toHex } from 'viem';
-import { CONTROL_TOPICS, REGISTRY_FIRST_BLOCK, ROLE_NAMES, ROLE_REGISTRY, decodeControlLog } from '../src/control-events.js';
+import { CONTROL_TOPICS, MULTIPLIER_TOPICS, REGISTRY_FIRST_BLOCK, ROLE_NAMES, ROLE_REGISTRY, decodeControlLog, decodeMultiplierLog } from '../src/control-events.js';
 
 // Logs as HyperSync returned them from Robinhood's role registry on 2026-11-18.
 const BLOCKED = {
@@ -102,5 +102,60 @@ describe('control events of Robinhood’s role registry', () => {
   it('ignores another contract and an unknown event', () => {
     expect(decodeControlLog({ ...BLOCKED, address: '0x0000000000000000000000000000000000000001' }, TS)).toBeNull();
     expect(decodeControlLog({ ...BLOCKED, topic0: '0x' + '11'.repeat(32) }, TS)).toBeNull();
+  });
+});
+
+// A scheduled x3 change of SOXX, with the values the chain emitted.
+const SOXX = '0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38';
+const TOKENS = new Set([SOXX]);
+const words = (...v: bigint[]) => '0x' + v.map((x) => x.toString(16).padStart(64, '0')).join('');
+const SOXX_X3 = {
+  log_index: 18,
+  transaction_hash: '0x9120b4256309caa0ba67b4496e53cd6c08ea4168450d952525f85c79c4d2620f',
+  block_number: 105928538,
+  address: '0x75742C18bc1f1c5c5f448f4c9d9c6f66dafaaa38',
+  data: words(1000450838210425960n, 3001352514631277879n, 1793802600n),
+  topic0: '0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055',
+};
+const SENT = '2026-11-04T13:16:31.000Z';
+
+describe('multiplier events of the registry tokens', () => {
+  it("the three selectors are the ones the multiplier worker read Robinhood's events with", () => {
+    expect(MULTIPLIER_TOPICS).toEqual({
+      UIMultiplierUpdated: '0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055',
+      UIMultiplierUpdateCancelled: '0x883856335ba5f60c18b9817c4505d3c7d3f6223dcf39516b30c508c46a5e1cad',
+      MultiplierUpdated: '0x4dbe4840d7465bd162f67814cea0b519567a2e0e578bcde61e7f4ced361e5a3d',
+    });
+  });
+
+  it("SOXX's scheduled x3 decodes to its old, new and effective time", () => {
+    expect(decodeMultiplierLog(SOXX_X3, SENT, TOKENS)).toEqual({
+      tx_hash: '0x9120b4256309caa0ba67b4496e53cd6c08ea4168450d952525f85c79c4d2620f',
+      log_index: 18,
+      block: 105928538,
+      ts: SENT,
+      token: SOXX,
+      event: 'UIMultiplierUpdated',
+      old: '1000450838210425960',
+      new: '3001352514631277879',
+      effective_at: 1793802600,
+    });
+  });
+
+  it('a cancelled change and a direct update carry no old value', () => {
+    const cancelled = decodeMultiplierLog(
+      { ...SOXX_X3, topic0: MULTIPLIER_TOPICS.UIMultiplierUpdateCancelled, data: words(3001352514631277879n, 1793802600n) },
+      SENT,
+      TOKENS
+    );
+    expect(cancelled).toMatchObject({ event: 'UIMultiplierUpdateCancelled', old: null, new: '3001352514631277879', effective_at: 1793802600 });
+    const direct = decodeMultiplierLog({ ...SOXX_X3, topic0: MULTIPLIER_TOPICS.MultiplierUpdated, data: words(2n * 10n ** 18n) }, SENT, TOKENS);
+    expect(direct).toMatchObject({ event: 'MultiplierUpdated', old: null, new: '2000000000000000000', effective_at: Date.parse(SENT) / 1000 });
+  });
+
+  it('a contract outside the registry tokens, another topic or short data decodes to nothing', () => {
+    expect(decodeMultiplierLog({ ...SOXX_X3, address: '0x00000000000000000000000000000000000000aa' }, SENT, TOKENS)).toBeNull();
+    expect(decodeMultiplierLog({ ...SOXX_X3, topic0: CONTROL_TOPICS.Paused }, SENT, TOKENS)).toBeNull();
+    expect(decodeMultiplierLog({ ...SOXX_X3, data: words(1n, 2n) }, SENT, TOKENS)).toBeNull();
   });
 });

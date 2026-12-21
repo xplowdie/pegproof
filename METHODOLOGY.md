@@ -12,7 +12,7 @@ feed or an issuer's API. Issuers' published token lists are read only to know wh
 |---|---|---|---|
 | Robinhood Chain (4663) | Robinhood | every mint, burn and transfer of the Stock Tokens on Robinhood's list; the role registry's grants, revokes and upgrades; each token's multiplier | every 10 minutes |
 | Base | Coinbase (B20) | supply against mints and burns, mints against the supply manager's records, mint rate against its allowance, role holders, seizures and pauses | every 10 minutes |
-| Solana | xStocks, Ondo | each listed Token-2022 mint's powers (mint, freeze, pause, permanent delegate, transfer hook, metadata) and who holds them | every 10 minutes; the keys that hold them, every minute |
+| Solana | xStocks, Ondo | each listed Token-2022 mint's powers (mint, freeze, pause, permanent delegate, transfer hook, metadata and where it points, confidential transfers) and who holds them | every 10 minutes; the keys that hold them, every minute |
 
 New Robinhood tokens are added the day Robinhood lists them.
 
@@ -53,6 +53,8 @@ These rules run on every new read. A hit is looked at before anything is publish
 | **R3** | an outflow from a known treasury to an address the token has never dealt with |
 | **R4** | a multiplier decrease between consecutive snapshots |
 | **R5** | an address receiving 3 or more mints inside a rolling window |
+| **Roles** | a grant, revoke, block, pause or code upgrade in Robinhood's role registry |
+| **Multiplier** | a Robinhood multiplier change of 10% or more either way, a scheduled change cancelled, or a multiplier set directly |
 | **Solana** | a watched key acts, or a power moves to another key |
 | **Coinbase** | a mint without the supply manager's record, a seizure, a pause, a role change |
 

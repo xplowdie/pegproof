@@ -2,7 +2,8 @@
    Keys and mints are base58. Supply and amounts are raw integers kept as decimal strings. */
 
 /* The latest read of each listed mint's powers. powers_json is the whole MintPowers but supply, and a row is
-   written only when the read changed something (core/diff.ts), so slot and read_at say since when it is so. */
+   written only when the read changed something (core/diff.ts), so slot and read_at say since when it is so.
+   A row that predates a field the reader now has is rewritten once, and then they say when that was. */
 CREATE TABLE IF NOT EXISTS sol_state (
   mint TEXT PRIMARY KEY,
   issuer TEXT NOT NULL,

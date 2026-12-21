@@ -73,10 +73,15 @@ export interface MintPowers {
   transfer_hook_authority: string | null;
   transfer_hook_program: string | null;
   metadata_update_authority: string | null;
+  /** Who can change where wallets read the name and symbol, and where that is now. */
+  metadata_pointer_authority: string | null;
+  metadata_pointer_address: string | null;
   name: string | null;
   symbol: string | null;
   default_state: string | null;
   confidential_authority: string | null;
+  /** The key that can decrypt confidential transfer amounts, if one is set. */
+  confidential_auditor: string | null;
   confidential_auto_approve: boolean | null;
 }
 
@@ -92,8 +97,11 @@ export const POWER_FIELDS = [
   'transfer_hook_authority',
   'transfer_hook_program',
   'metadata_update_authority',
+  'metadata_pointer_authority',
+  'metadata_pointer_address',
   'default_state',
   'confidential_authority',
+  'confidential_auditor',
   'confidential_auto_approve',
 ] as const satisfies readonly (keyof MintPowers)[];
 

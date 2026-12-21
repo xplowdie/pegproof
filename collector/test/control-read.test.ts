@@ -3,7 +3,7 @@ import { env } from 'cloudflare:test';
 // @ts-ignore - vitest pool-workers handles ?raw imports
 import schema from '../schema.sql?raw';
 import { CONTROL_CURSOR_KEY, CONTROL_LIVE_KEY, CONTROL_PAGES_PER_TICK, CONTROL_READ_AT_KEY, HyperSyncRateLimited, readControlEvents } from '../src/control-read.js';
-import { CONTROL_TOPICS, REGISTRY_FIRST_BLOCK, ROLE_REGISTRY } from '../src/control-events.js';
+import { CONTROL_TOPICS, MULTIPLIER_TOPICS, REGISTRY_FIRST_BLOCK, ROLE_REGISTRY } from '../src/control-events.js';
 import type { Env } from '../src/env.js';
 
 const db = env.DB as D1Database;
@@ -25,7 +25,26 @@ function log(event: keyof typeof CONTROL_TOPICS, block: number, account: string 
   };
 }
 
-interface Page { logs: ReturnType<typeof log>[]; next_block: number; status?: number }
+// A scheduled x3 change of SOXX, as a registry token's log.
+const SOXX = '0x75742c18bc1f1c5c5f448f4c9d9c6f66dafaaa38';
+const words = (...v: bigint[]) => '0x' + v.map((x) => x.toString(16).padStart(64, '0')).join('');
+function mlog(block: number) {
+  return {
+    block_number: block,
+    log_index: 18,
+    transaction_hash: '0x9120b4256309caa0ba67b4496e53cd6c08ea4168450d952525f85c79c4d2620f',
+    address: SOXX,
+    data: words(1000450838210425960n, 3001352514631277879n, 1793802600n),
+    topic0: MULTIPLIER_TOPICS.UIMultiplierUpdated,
+    topic1: null,
+  };
+}
+const seedSoxx = () =>
+  db.prepare("INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (1, ?, 'SOXX', 18, 'treasury', '[]')").bind(SOXX).run();
+const multiplierRows = async () =>
+  (await db.prepare('SELECT tx_hash, log_index, block, ts, token, event, old, new, effective_at FROM multiplier_events').all()).results ?? [];
+
+interface Page { logs: (ReturnType<typeof log> | ReturnType<typeof mlog>)[]; next_block: number; status?: number }
 /** HyperSync stub: answers the pages in order and records each request body. */
 function hs(pages: Page[], seen: unknown[] = [], signals: unknown[] = []): typeof fetch {
   return (async (_url: RequestInfo | URL, init?: RequestInit) => {
@@ -46,13 +65,13 @@ const alerts = async () => (await db.prepare('SELECT severity, message FROM aler
 describe('reading the role registry each tick', () => {
   beforeEach(async () => {
     for (const stmt of (schema as string).split(';').map((x) => x.trim().replace(/\s+/g, ' ')).filter(Boolean)) await db.exec(stmt);
-    for (const t of ['control_events', 'collector_meta', 'alerts_outbox']) await db.exec(`DELETE FROM ${t}`);
+    for (const t of ['control_events', 'multiplier_events', 'tokens', 'collector_meta', 'alerts_outbox']) await db.exec(`DELETE FROM ${t}`);
   });
 
   it('the history goes in without a single alert, and the record turns live at the anchor', async () => {
     const seen: any[] = [];
     const r = await readControlEvents(db, ENV, hs([{ logs: [log('RoleGranted', 7662), log('Blocked', 43543), log('Paused', 611101, null)], next_block: ANCHOR + 1 }], seen), ANCHOR, NOW);
-    expect(r).toEqual({ inserted: 3, cursor: ANCHOR, live: true });
+    expect(r).toEqual({ inserted: 3, multipliers: 0, cursor: ANCHOR, live: true });
     expect(seen[0].from_block).toBe(REGISTRY_FIRST_BLOCK);
     expect(seen[0].logs).toEqual([{ address: [ROLE_REGISTRY], topics: [Object.values(CONTROL_TOPICS)] }]);
     expect(await rows()).toBe(3);
@@ -79,7 +98,7 @@ describe('reading the role registry each tick', () => {
     const pages = Array.from({ length: CONTROL_PAGES_PER_TICK + 1 }, (_, i) => ({ logs: [], next_block: 1_000_000 * (i + 1) }));
     const r = await readControlEvents(db, ENV, hs(pages), ANCHOR, NOW);
     expect(CONTROL_PAGES_PER_TICK).toBe(3);
-    expect(r).toEqual({ inserted: 0, cursor: 2_999_999, live: false });
+    expect(r).toEqual({ inserted: 0, multipliers: 0, cursor: 2_999_999, live: false });
     expect(await meta(CONTROL_LIVE_KEY)).toBeNull();
   });
 
@@ -130,5 +149,63 @@ describe('reading the role registry each tick', () => {
     await expect(readControlEvents(db, ENV, f, ANCHOR, NOW)).rejects.toThrow(/block time/);
     expect(await rows()).toBe(0);
     expect(await meta(CONTROL_CURSOR_KEY)).toBeNull();
+  });
+
+  it("with registry tokens, one request asks for the role registry and the tokens' multiplier events", async () => {
+    await seedSoxx();
+    const seen: any[] = [];
+    await readControlEvents(db, ENV, hs([{ logs: [], next_block: ANCHOR + 1 }], seen), ANCHOR, NOW);
+    expect(seen[0].logs).toEqual([
+      { address: [ROLE_REGISTRY], topics: [Object.values(CONTROL_TOPICS)] },
+      { address: [SOXX], topics: [Object.values(MULTIPLIER_TOPICS)] },
+    ]);
+  });
+
+  it('a multiplier log is stored with the cursor and raises no alert', async () => {
+    await seedSoxx();
+    await readControlEvents(db, ENV, hs([{ logs: [], next_block: ANCHOR + 1 }]), ANCHOR, NOW);
+    const r = await readControlEvents(db, ENV, hs([{ logs: [mlog(ANCHOR + 5)], next_block: ANCHOR + 11 }]), ANCHOR + 10, NOW);
+    expect(r).toEqual({ inserted: 0, multipliers: 1, cursor: ANCHOR + 10, live: true });
+    expect(await multiplierRows()).toEqual([
+      {
+        tx_hash: '0x9120b4256309caa0ba67b4496e53cd6c08ea4168450d952525f85c79c4d2620f',
+        log_index: 18,
+        block: ANCHOR + 5,
+        ts: new Date((1_780_000_000 + ANCHOR + 5) * 1000).toISOString(),
+        token: SOXX,
+        event: 'UIMultiplierUpdated',
+        old: '1000450838210425960',
+        new: '3001352514631277879',
+        effective_at: 1793802600,
+      },
+    ]);
+    expect(await meta(CONTROL_CURSOR_KEY)).toBe(String(ANCHOR + 10));
+    expect(await alerts()).toEqual([]);
+  });
+
+  it('a failed page stores no multiplier row and leaves the cursor where the last stored page put it', async () => {
+    await seedSoxx();
+    await readControlEvents(db, ENV, hs([{ logs: [], next_block: ANCHOR + 1 }]), ANCHOR, NOW);
+    const pages = [
+      { logs: [mlog(ANCHOR + 5)], next_block: ANCHOR + 101 },
+      { logs: [], next_block: 0, status: 429 },
+    ];
+    await expect(readControlEvents(db, ENV, hs(pages), ANCHOR + 1000, NOW)).rejects.toBeInstanceOf(HyperSyncRateLimited);
+    expect(await multiplierRows()).toHaveLength(1);
+    expect(await meta(CONTROL_CURSOR_KEY)).toBe(String(ANCHOR + 100));
+    const f = (async () => Response.json({ data: [{ logs: [mlog(ANCHOR + 150)], blocks: [] }], next_block: ANCHOR + 1001, archive_height: ANCHOR })) as typeof fetch;
+    await expect(readControlEvents(db, ENV, f, ANCHOR + 1000, NOW)).rejects.toThrow(/block time/);
+    expect(await multiplierRows()).toHaveLength(1);
+    expect(await meta(CONTROL_CURSOR_KEY)).toBe(String(ANCHOR + 100));
+  });
+
+  it('re-reading the same multiplier log stores nothing more', async () => {
+    await seedSoxx();
+    await readControlEvents(db, ENV, hs([{ logs: [], next_block: ANCHOR + 1 }]), ANCHOR, NOW);
+    await readControlEvents(db, ENV, hs([{ logs: [mlog(ANCHOR + 5)], next_block: ANCHOR + 11 }]), ANCHOR + 10, NOW);
+    await db.prepare('UPDATE collector_meta SET value = ? WHERE key = ?').bind(String(ANCHOR), CONTROL_CURSOR_KEY).run();
+    const r = await readControlEvents(db, ENV, hs([{ logs: [mlog(ANCHOR + 5)], next_block: ANCHOR + 11 }]), ANCHOR + 10, NOW);
+    expect(r.multipliers).toBe(0);
+    expect(await multiplierRows()).toHaveLength(1);
   });
 });

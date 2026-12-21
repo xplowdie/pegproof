@@ -2286,5 +2286,33 @@
         "as_of": "2026-12-15"
       }
     ]
+  },
+  {
+    "ticker": "UPS",
+    "name": "UPS On-chain",
+    "chain_id": 4663,
+    "address": "0xbEA34e39e673f7EAc85Faf29940e0265768b72c1",
+    "classification": "unknown",
+    "evidence": "name=\"UPS On-chain\" symbol=\"UPS\" vs official=\"UPS • Robinhood Token\" (0xf23250dac154d05bb671cb0d0ebef3c635c79ce2); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-20 (DexScreener search), on-chain name()/symbol() read 2026-12-20",
+        "as_of": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "ticker": "RH",
+    "name": "Robinhood Token",
+    "chain_id": 4663,
+    "address": "0x492E832CC76cd40487428F8096bBBecD2792579E",
+    "classification": "unknown",
+    "evidence": "name=\"Robinhood Token\" symbol=\"RH\"; the name is the suffix of Robinhood's own token names, but RH is not the ticker of any token on Robinhood's list (216 on 2026-12-21, two days after its first pair) and the contract is a minimal clone of 0xedf3f3981e98077591c1b909bccff0e572bd50f8, not the proxy Robinhood's tokens use (UPS 0xf23250dac154d05bb671cb0d0ebef3c635c79ce2); the rule leaves such a name undecided, so a person reviewed it (2026-12-21) and it is not classified",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-20 (DexScreener search), on-chain name()/symbol() read 2026-12-20, eth_getCode read 2026-12-21",
+        "as_of": "2026-12-21"
+      }
+    ]
   }
 ]

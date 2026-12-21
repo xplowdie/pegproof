@@ -10,6 +10,8 @@ const db = (rawEnv as { DB: D1Database }).DB;
 const env = testEnv(db);
 const XSTOCK = SOLANA_MINTS.find((m) => m.issuer === 'xstocks')!.mint;
 const ONDO = SOLANA_MINTS.find((m) => m.issuer === 'ondo')!.mint;
+// Counts come from the list: the daily copy adds tokens, and lists.test.ts guards the list itself.
+const listed = (issuer: string) => SOLANA_MINTS.filter((m) => m.issuer === issuer).length;
 
 interface Fake {
   slot?: number;
@@ -41,16 +43,16 @@ describe('the ten-minute read of every mint', () => {
     await applySchema(db);
   });
 
-  it('the first read stores 2,024 states, no changes, and two summaries', async () => {
+  it('the first read stores one state per listed mint, no changes, and two summaries', async () => {
     await readAllMints(env, deps(), '2026-12-01T18:00:00.000Z');
-    expect(await count('sol_state')).toBe(2024);
-    expect(await count('sol_supply')).toBe(2024);
+    expect(await count('sol_state')).toBe(SOLANA_MINTS.length);
+    expect(await count('sol_supply')).toBe(SOLANA_MINTS.length);
     expect(await count('sol_changes')).toBe(0);
     expect(await count('sol_summary')).toBe(2);
     const x = await summary('xstocks');
-    expect(x).toMatchObject({ issuer: 'xstocks', tokens: 1540, slot: 1000, read_at: '2026-12-01T18:00:00.000Z', missing: [] });
-    expect(x.keys.find((k: any) => k.power === 'delegate')).toMatchObject({ key: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', tokens: 1540 });
-    expect((await summary('ondo')).tokens).toBe(484);
+    expect(x).toMatchObject({ issuer: 'xstocks', tokens: listed('xstocks'), slot: 1000, read_at: '2026-12-01T18:00:00.000Z', missing: [] });
+    expect(x.keys.find((k: any) => k.power === 'delegate')).toMatchObject({ key: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', tokens: listed('xstocks') });
+    expect((await summary('ondo')).tokens).toBe(listed('ondo'));
   });
 
   it('a second read with one new delegate stores exactly one power change and rebuilds the summaries', async () => {
@@ -63,8 +65,23 @@ describe('the ten-minute read of every mint', () => {
     expect(rows).toEqual([{ mint: XSTOCK, kind: 'power', field: 'permanent_delegate', old: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', new: 'NewDelegateKey', slot: 1100, issuer: 'xstocks' }]);
     const x = await summary('xstocks');
     expect(x.read_at).toBe('2026-12-01T18:10:00.000Z');
-    expect(x.keys.filter((k: any) => k.power === 'delegate').map((k: any) => k.tokens)).toEqual([1539, 1]);
+    expect(x.keys.filter((k: any) => k.power === 'delegate').map((k: any) => k.tokens)).toEqual([listed('xstocks') - 1, 1]);
     expect(x.changes).toHaveLength(1);
+  });
+
+  it('rows stored before the pointer and auditor were read: no change, every row gains them, and a later move is one change', async () => {
+    await readAllMints(env, deps(), '2026-12-01T18:00:00.000Z');
+    await db.prepare("UPDATE sol_state SET powers_json = json_remove(powers_json, '$.metadata_pointer_authority', '$.metadata_pointer_address', '$.confidential_auditor')").run();
+    await readAllMints(env, deps({ slot: 1100 }), '2026-12-01T18:10:00.000Z');
+    expect(await count('sol_changes')).toBe(0);
+    const upToDate = await db.prepare("SELECT COUNT(*) AS n FROM sol_state WHERE json_type(powers_json, '$.metadata_pointer_authority') IS NOT NULL AND json_type(powers_json, '$.metadata_pointer_address') IS NOT NULL AND json_type(powers_json, '$.confidential_auditor') IS NOT NULL").first<{ n: number }>();
+    expect(upToDate!.n).toBe(SOLANA_MINTS.length);
+    await readAllMints(env, deps({ slot: 1200, edit: (mint, acc: any) => {
+      if (mint === XSTOCK) acc.data.parsed.info.extensions.find((e: any) => e.extension === 'metadataPointer').state.authority = 'NewPointerKey';
+      return acc;
+    } }), '2026-12-01T18:20:00.000Z');
+    const rows = (await db.prepare('SELECT mint, kind, field, old, new, slot FROM sol_changes').all()).results;
+    expect(rows).toEqual([{ mint: XSTOCK, kind: 'power', field: 'metadata_pointer_authority', old: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', new: 'NewPointerKey', slot: 1200 }]);
   });
 
   it('a second read where one account is null stores one missing change and the summary lists it', async () => {
@@ -119,14 +136,15 @@ describe('the ten-minute read of every mint', () => {
 
   it('runMinute reads all mints at minute 0 and 10, not at minute 3', async () => {
     let calls = 0;
+    const perRead = Math.ceil(SOLANA_MINTS.length / 100); // getMultipleAccounts takes at most 100 keys
     const d = deps();
     const counting = { ...d, fetchFn: (async (u: any, i: any) => (JSON.parse(String(i.body)).method === 'getMultipleAccounts' && calls++, d.fetchFn(u, i))) as typeof fetch };
     await runMinute(env, counting, new Date('2026-12-01T18:03:00Z'));
     expect(calls).toBe(0);
     await runMinute(env, counting, new Date('2026-12-01T18:10:00Z'));
-    expect(calls).toBe(21);
+    expect(calls).toBe(perRead);
     await runMinute(env, counting, new Date('2026-12-01T19:00:00Z'));
-    expect(calls).toBe(42);
+    expect(calls).toBe(2 * perRead);
   });
 
   it('syncKeys: the first read with since_slot null, nothing new on the second, a later key from the previous read slot', async () => {

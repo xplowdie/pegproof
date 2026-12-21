@@ -17,6 +17,8 @@ import mcpUsage from '../migrations/2026-11-mcp-usage.sql?raw';
 import anomaliesRuleState from '../migrations/2026-11-anomalies-rule-state.sql?raw';
 // @ts-ignore
 import controlEvents from '../migrations/2026-11-control-events.sql?raw';
+// @ts-ignore
+import multiplierEvents from '../migrations/2026-12-multiplier-events.sql?raw';
 
 // The migration file is a REPLAYABLE ARTIFACT, not a logbook: it is read top to bottom and every
 // uncommented line executes. Two defects of that kind shipped on 2026-10-05 and are pinned here.
@@ -90,7 +92,7 @@ describe('migration file replay safety', () => {
 
   // The review tables are the audit trail; a replayed database must match the declared schema
   // exactly, or a fresh deploy silently differs from production.
-  it.each(['label_reviews', 'public_labels', 'robinhood_list_check', 'public_status_daily', 'robinhood_token_multipliers', 'collector_leases', 'collector_meta', 'mcp_usage', 'control_events'])('%s matches schema.sql exactly', (table) => {
+  it.each(['label_reviews', 'public_labels', 'robinhood_list_check', 'public_status_daily', 'robinhood_token_multipliers', 'collector_leases', 'collector_meta', 'mcp_usage', 'control_events', 'multiplier_events'])('%s matches schema.sql exactly', (table) => {
     const mig = tableBody(MIG, table);
     const sch = tableBody(SCH, table);
     expect(mig).not.toBeNull();
@@ -203,8 +205,21 @@ describe('migration file replay safety', () => {
         .filter(Boolean);
     const raw = migration as string;
     expect(raw.indexOf('-- 26. (2026-11-18)')).toBeGreaterThan(0);
-    const section = raw.slice(raw.indexOf('-- 26. (2026-11-18)'));
+    const section = raw.slice(raw.indexOf('-- 26. (2026-11-18)'), raw.indexOf('-- 27. (2026-12-17)'));
     expect(statements(controlEvents as string)).toEqual(statements(section));
     expect(statements(controlEvents as string)).toHaveLength(2);
+  });
+
+  it('2026-12-multiplier-events.sql is exactly section 27, statement for statement', () => {
+    const statements = (sql: string) =>
+      executable(sql)
+        .split(';')
+        .map((s) => s.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    const raw = migration as string;
+    expect(raw.indexOf('-- 27. (2026-12-17)')).toBeGreaterThan(0);
+    const section = raw.slice(raw.indexOf('-- 27. (2026-12-17)'));
+    expect(statements(multiplierEvents as string)).toEqual(statements(section));
+    expect(statements(multiplierEvents as string)).toHaveLength(1);
   });
 });

@@ -17,7 +17,7 @@
 //     the rule leaves for a person (undecided);
 //   - writes a dated report and appends one row per token to a series CSV.
 // It never edits the registry or the catalogue: `npm run copycat:apply` copies the listed entries
-// into registry/data/known_impostors.json, then `npm run gen` in api/, tests, commit and deploy.
+// into registry/data/known_impostors.json, then tests and a commit.
 //
 // Usage: npm run copycat:watch [-- --out DIR] [--limit N]
 //   --out    where reports go (default .superpowers/copycat, which git ignores)
@@ -309,7 +309,7 @@ export function renderReport(day: string, stats: { queries: number; failed: numb
     }
   }
   lines.push('', '"not-a-copy" verdicts are in reviewed.json already. Look-alike and unclassified ones go into the catalogue with ' +
-    '`npm run copycat:apply`, then `npm run gen` in api/, tests, commit, deploy. An override of the rule is a hand edit whose evidence says so.', '');
+    '`npm run copycat:apply`, then tests and a commit. An override of the rule is a hand edit whose evidence says so.', '');
   return lines.join('\n');
 }
 

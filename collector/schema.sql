@@ -735,3 +735,21 @@ CREATE TABLE IF NOT EXISTS control_events (
   PRIMARY KEY (tx_hash, log_index)
 );
 CREATE INDEX IF NOT EXISTS idx_control_events_block ON control_events(block);
+
+/* Multiplier changes of the registry's tokens (UIMultiplierUpdated, UIMultiplierUpdateCancelled,
+   MultiplierUpdated), read with the role registry in one HyperSync request (control-read.ts). Every
+   change is kept whatever its size: the morning report decides which ones are leads, so the
+   threshold can move without a deploy. Values are as emitted: multipliers scaled by 1e18,
+   effective_at in unix seconds. */
+CREATE TABLE IF NOT EXISTS multiplier_events (
+  tx_hash TEXT NOT NULL,
+  log_index INTEGER NOT NULL,
+  block INTEGER NOT NULL,
+  ts TEXT NOT NULL,
+  token TEXT NOT NULL,
+  event TEXT NOT NULL,
+  old TEXT,
+  new TEXT NOT NULL,
+  effective_at INTEGER NOT NULL,
+  PRIMARY KEY (tx_hash, log_index)
+);

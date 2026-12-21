@@ -21,6 +21,25 @@ describe('diffPowers', () => {
     ]);
   });
 
+  it('a new metadata pointer authority is one power change', () => {
+    expect(diffPowers(base(), { ...base(), metadata_pointer_authority: 'NewKey' })).toEqual([
+      { mint: A, kind: 'power', field: 'metadata_pointer_authority', old: '5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq', new: 'NewKey' },
+    ]);
+  });
+
+  it('a confidential transfer auditor set is one power change', () => {
+    expect(diffPowers(base(), { ...base(), confidential_auditor: 'AuditorKey' })).toEqual([
+      { mint: A, kind: 'power', field: 'confidential_auditor', old: null, new: 'AuditorKey' },
+    ]);
+  });
+
+  it('a field the stored read does not have yet is not a change', () => {
+    const stored: Partial<ReturnType<typeof base>> = base();
+    delete stored.metadata_pointer_authority;
+    delete stored.metadata_pointer_address;
+    expect(diffPowers(stored as ReturnType<typeof base>, base())).toEqual([]);
+  });
+
   it('paused false→true is one power change on paused', () => {
     expect(diffPowers(base(), { ...base(), paused: true })).toEqual([{ mint: A, kind: 'power', field: 'paused', old: 'false', new: 'true' }]);
   });

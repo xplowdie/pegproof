@@ -1,6 +1,7 @@
 /**
  * A mint's powers from its jsonParsed account: who can mint, freeze, pause, move any holder's tokens
- * (permanent delegate), set the multiplier, add a transfer hook and rename it, plus supply. Pure.
+ * (permanent delegate), set the multiplier, add a transfer hook, rename it or point its name elsewhere, plus
+ * supply. Pure.
  */
 import { POWER_FIELDS, SPL_TOKEN, TOKEN_2022, type MintPowers, type RawAccount } from './types.js';
 
@@ -33,10 +34,13 @@ export function parseMint(mint: string, account: RawAccount | null): MintPowers 
     transfer_hook_authority: str(ext.transferHook?.authority),
     transfer_hook_program: str(ext.transferHook?.programId),
     metadata_update_authority: str(ext.tokenMetadata?.updateAuthority),
+    metadata_pointer_authority: str(ext.metadataPointer?.authority),
+    metadata_pointer_address: str(ext.metadataPointer?.metadataAddress),
     name: str(ext.tokenMetadata?.name),
     symbol: str(ext.tokenMetadata?.symbol),
     default_state: str(ext.defaultAccountState?.accountState),
     confidential_authority: str(ext.confidentialTransferMint?.authority),
+    confidential_auditor: str(ext.confidentialTransferMint?.auditorElgamalPubkey),
     confidential_auto_approve: bool(ext.confidentialTransferMint?.autoApproveNewAccounts),
   };
 }

@@ -17,6 +17,8 @@ On Solana every Token-2022 token runs the same program; what an issuer can do is
 | Multiplier | scaled UI amount extension | change the multiplier wallets apply to balances (for splits and dividends), now or at a set time |
 | Transfer hook | transfer hook extension | attach a program that runs on every transfer |
 | Name and symbol | token metadata | change the token's name, symbol and metadata link |
+| Where the name is read | metadata pointer extension | point wallets to another account for the token's name and symbol |
+| Confidential transfers | confidential transfer extension | approve accounts for confidential transfers and set their auditor |
 
 ## Run it
 

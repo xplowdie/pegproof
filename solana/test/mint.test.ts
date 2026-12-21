@@ -31,6 +31,19 @@ describe('parseMint', () => {
     expect(typeof p.new_multiplier_at).toBe('number');
   });
 
+  it('reads the metadata pointer: who can move where wallets read the name and symbol, and where it points now', () => {
+    const p = parseMint(AAPLX, acc(aaplx));
+    expect(p.metadata_pointer_authority).toBe('5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq');
+    expect(p.metadata_pointer_address).toBe(AAPLX);
+  });
+
+  it('reads the confidential transfer auditor: none on AAPLx, and the key when one is set', () => {
+    expect(parseMint(AAPLX, acc(aaplx)).confidential_auditor).toBeNull();
+    const a = acc(aaplx) as any;
+    a.data.parsed.info.extensions.find((e: any) => e.extension === 'confidentialTransferMint').state.auditorElgamalPubkey = 'AuditorKey';
+    expect(parseMint(AAPLX, a).confidential_auditor).toBe('AuditorKey');
+  });
+
   it('reads AAPLon: no permanent delegate, one key for mint, pause and multiplier', () => {
     const p = parseMint('AAPLon', acc(aaplon));
     expect(p.permanent_delegate).toBeNull();

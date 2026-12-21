@@ -1222,6 +1222,7 @@ export async function runTick(
       try {
         const control = await readControlEvents(db, env, (input, init) => fetch(input, init), Number(anchors.anchor.number), nowIso);
         if (control.inserted > 0) noteParts.push(`control events +${control.inserted}`);
+        if (control.multipliers > 0) noteParts.push(`multiplier events +${control.multipliers}`);
       } catch (e) {
         noteParts.push(`control: ${e instanceof Error ? e.message : String(e)}`);
       }

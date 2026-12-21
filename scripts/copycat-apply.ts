@@ -1,8 +1,8 @@
 // `npm run copycat:apply [-- REPORT.json]`: copies the catalogue entries the copycat watch decided by
 // rule (the report JSON's `toCatalogue`) into registry/data/known_impostors.json. Without an argument
 // it takes the newest report in .superpowers/copycat. An address already catalogued, or in the
-// registry, is skipped. Then `npm run gen` in api/, tests and a commit; the entries go public with
-// the next api deploy.
+// registry, is skipped. Then tests and a commit; no worker reads the catalogue, so the entries go public
+// with the next push of the source export.
 
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -39,7 +39,7 @@ async function main() {
   if (added.length > 0) await writeFile(file, JSON.stringify(merged, null, 2) + '\n');
   for (const e of added) console.log(`added   ${e.classification.padEnd(8)} ${e.ticker.padEnd(6)} ${e.address} ${JSON.stringify(e.name)}`);
   for (const s of skipped) console.log(`skipped ${s.address}: ${s.why}`);
-  console.log(`${path.basename(report)}: ${added.length} added, ${skipped.length} skipped. Next: npm run gen in api/, tests, commit.`);
+  console.log(`${path.basename(report)}: ${added.length} added, ${skipped.length} skipped. Next: tests, commit.`);
 }
 
 if (path.resolve(fileURLToPath(import.meta.url)) === path.resolve(process.argv[1] ?? '')) {

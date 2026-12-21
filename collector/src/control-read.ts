@@ -3,9 +3,21 @@
  * eth_getLogs is mostly refused by the public RPC (the ledger's ingest goes through the relay for
  * that reason). The first passes load the whole history since the registry's first event; only events
  * read after the record first reached the anchor raise an alert, so history never floods Telegram.
+ * The same request carries the registry tokens' multiplier events into `multiplier_events`: they raise
+ * no alert, the morning report lists the split-sized ones.
  */
 import { fitAlert } from './alerts.js';
-import { CONTROL_TOPICS, REGISTRY_FIRST_BLOCK, ROLE_REGISTRY, decodeControlLog, type ControlEvent, type HyperLog } from './control-events.js';
+import {
+  CONTROL_TOPICS,
+  MULTIPLIER_TOPICS,
+  REGISTRY_FIRST_BLOCK,
+  ROLE_REGISTRY,
+  decodeControlLog,
+  decodeMultiplierLog,
+  type ControlEvent,
+  type HyperLog,
+  type MultiplierEvent,
+} from './control-events.js';
 import type { Env } from './env.js';
 
 export const CONTROL_CURSOR_KEY = 'control_events_cursor';
@@ -82,7 +94,8 @@ function alertText(fresh: readonly ControlEvent[]): string {
  * Reads the registry from the stored cursor up to `anchorBlock`, at most CONTROL_PAGES_PER_TICK pages
  * and READ_BUDGET_MS. Without HYPERSYNC_TOKEN it reads nothing. A 429, an error or a timeout throws and
  * leaves the cursor and the read time; a page whose logs come without block times throws before
- * anything is stored. Once live, each page's new events are one alert, stored in the same batch.
+ * anything is stored. Once live, each page's new events are one alert, stored in the same batch. The
+ * registry tokens' multiplier events go in that batch too; `multipliers` counts the rows they added.
  */
 export async function readControlEvents(
   db: D1Database,
@@ -90,27 +103,34 @@ export async function readControlEvents(
   fetchFn: typeof fetch,
   anchorBlock: number,
   nowIso: string
-): Promise<{ inserted: number; cursor: number; live: boolean }> {
+): Promise<{ inserted: number; multipliers: number; cursor: number; live: boolean }> {
   let cursor = Number((await meta(db, CONTROL_CURSOR_KEY)) ?? REGISTRY_FIRST_BLOCK - 1);
   const liveBefore = (await meta(db, CONTROL_LIVE_KEY)) === '1';
   let live = liveBefore;
   const token = env.HYPERSYNC_TOKEN;
-  if (!token) return { inserted: 0, cursor, live };
+  if (!token) return { inserted: 0, multipliers: 0, cursor, live };
   if (cursor >= anchorBlock) {
     // Caught up and nothing new to read: the record is current as of now.
     await setMeta(db, CONTROL_READ_AT_KEY, nowIso).run();
-    return { inserted: 0, cursor, live };
+    return { inserted: 0, multipliers: 0, cursor, live };
   }
+
+  const tokens = new Set(
+    ((await db.prepare('SELECT address FROM tokens').all<{ address: string }>()).results ?? []).map((r) => r.address.toLowerCase())
+  );
+  const selections: { address: string[]; topics: string[][] }[] = [{ address: [ROLE_REGISTRY], topics: [Object.values(CONTROL_TOPICS)] }];
+  if (tokens.size > 0) selections.push({ address: [...tokens], topics: [Object.values(MULTIPLIER_TOPICS)] });
 
   const url = env.HYPERSYNC_RH_URL ?? HYPERSYNC_RH_URL_DEFAULT;
   const started = Date.now();
   let inserted = 0;
+  let multipliers = 0;
   for (let page = 0; page < CONTROL_PAGES_PER_TICK && cursor < anchorBlock && Date.now() - started < READ_BUDGET_MS; page++) {
     const from = cursor + 1;
     const body = JSON.stringify({
       from_block: from,
       to_block: anchorBlock + 1,
-      logs: [{ address: [ROLE_REGISTRY], topics: [Object.values(CONTROL_TOPICS)] }],
+      logs: selections,
       field_selection: {
         block: ['number', 'timestamp'],
         log: ['block_number', 'transaction_hash', 'log_index', 'address', 'data', 'topic0', 'topic1', 'topic2', 'topic3'],
@@ -121,12 +141,16 @@ export async function readControlEvents(
     for (const c of json.data ?? [])
       for (const b of c.blocks ?? []) times.set(Number(b.number), new Date(Number(BigInt(b.timestamp)) * 1000).toISOString());
     const events: ControlEvent[] = [];
+    const changes: MultiplierEvent[] = [];
     for (const c of json.data ?? [])
       for (const l of c.logs ?? []) {
         const ts = times.get(Number(l.block_number));
         if (!ts) throw new Error(`HyperSync page without a block time for block ${l.block_number}`);
-        const e = decodeControlLog({ ...l, block_number: Number(l.block_number), log_index: Number(l.log_index) }, ts);
+        const log = { ...l, block_number: Number(l.block_number), log_index: Number(l.log_index) };
+        const e = decodeControlLog(log, ts);
         if (e) events.push(e);
+        const m = decodeMultiplierLog(log, ts, tokens);
+        if (m) changes.push(m);
       }
 
     const next = Math.min(Number(json.next_block), anchorBlock + 1);
@@ -139,6 +163,12 @@ export async function readControlEvents(
         .prepare('INSERT OR IGNORE INTO control_events (tx_hash, log_index, block, ts, contract, event, role, account, sender) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
         .bind(e.tx_hash, e.log_index, e.block, e.ts, e.contract, e.event, e.role, e.account, e.sender)
     );
+    for (const m of changes)
+      stmts.push(
+        db
+          .prepare('INSERT OR IGNORE INTO multiplier_events (tx_hash, log_index, block, ts, token, event, old, new, effective_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(m.tx_hash, m.log_index, m.block, m.ts, m.token, m.event, m.old, m.new, m.effective_at)
+      );
     cursor = next - 1;
     const reachedAnchor = cursor >= anchorBlock;
     stmts.push(setMeta(db, CONTROL_CURSOR_KEY, String(cursor)), setMeta(db, CONTROL_READ_AT_KEY, nowIso));
@@ -151,7 +181,8 @@ export async function readControlEvents(
       );
     const results = await db.batch(stmts);
     inserted += liveBefore ? fresh.length : events.filter((_, i) => (results[i]?.meta.changes ?? 0) > 0).length;
+    multipliers += changes.filter((_, i) => (results[events.length + i]?.meta.changes ?? 0) > 0).length;
     if (reachedAnchor) live = true;
   }
-  return { inserted, cursor, live };
+  return { inserted, multipliers, cursor, live };
 }

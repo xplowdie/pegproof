@@ -7,7 +7,7 @@ import { chunkArray } from '../../collector/src/d1-batch.js';
 import type { Disagreement } from './core/crosscheck.js';
 import { rowToUse, USE_COLUMNS, type UseRow } from './core/rows.js';
 import type { StoredChange, SolIssuerSummary, SummaryRecent } from './core/summary.js';
-import { POWER_FIELD, WATCHED_POWERS, type Issuer, type KeyUse, type ListedMint, type MintPowers } from './core/types.js';
+import { POWER_FIELD, POWER_FIELDS, WATCHED_POWERS, type Issuer, type KeyUse, type ListedMint, type MintPowers } from './core/types.js';
 import { SOLANA_MINTS } from './lists.gen.js';
 
 const ROWS_PER_STATEMENT = 400;
@@ -47,8 +47,13 @@ export async function loadStates(db: D1Database): Promise<Map<string, MintPowers
  * supplies that moved, the changes, and when the read was made. */
 export async function saveRead(db: D1Database, states: readonly MintPowers[], prev: ReadonlyMap<string, MintPowers>, changes: readonly StoredChange[], slot: number, readAt: string): Promise<void> {
   const changed = new Set(changes.map((c) => c.mint));
+  // A stored row that predates a field is rewritten once with it, so that field's next change is seen.
+  const behind = (s: MintPowers) => {
+    const stored = prev.get(s.mint);
+    return !!stored && POWER_FIELDS.some((f) => f in s && !(f in stored));
+  };
   const stateRows = states
-    .filter((s) => !prev.has(s.mint) || changed.has(s.mint))
+    .filter((s) => !prev.has(s.mint) || changed.has(s.mint) || behind(s))
     .map((s) => ({ mint: s.mint, issuer: LISTED.get(s.mint)?.issuer ?? '', symbol: LISTED.get(s.mint)?.symbol ?? '', powers_json: JSON.stringify({ ...s, supply: null }), slot, read_at: readAt }));
   const supplyRows = states.filter((s) => !prev.has(s.mint) || prev.get(s.mint)!.supply !== s.supply).map((s) => ({ mint: s.mint, supply: s.supply, slot, read_at: readAt }));
   const changeRows = changes.map((c) => ({ ...c, issuer: LISTED.get(c.mint)?.issuer ?? '' }));
