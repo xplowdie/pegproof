@@ -10,7 +10,7 @@ feed or an issuer's API. Issuers' published token lists are read only to know wh
 
 | Chain | Issuer | What | How often |
 |---|---|---|---|
-| Robinhood Chain (4663) | Robinhood | every mint, burn and transfer of the Stock Tokens on Robinhood's list; the role registry's grants, revokes and upgrades; each token's multiplier | every 10 minutes |
+| Robinhood Chain (4663) | Robinhood | every mint and burn of the Stock Tokens on Robinhood's list, and every transfer to or from Robinhood's issuing addresses; the role registry's grants, revokes and upgrades; each token's multiplier | every 10 minutes |
 | Base | Coinbase (B20) | supply against mints and burns, mints against the supply manager's records, mint rate against its allowance, role holders, seizures and pauses | every 10 minutes |
 | Solana | xStocks, Ondo | each listed Token-2022 mint's powers (mint, freeze, pause, permanent delegate, transfer hook, metadata and where it points, confidential transfers) and who holds them | every 10 minutes; the keys that hold them, every minute |
 

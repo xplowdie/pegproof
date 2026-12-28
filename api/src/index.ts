@@ -6,10 +6,9 @@
 import { Hono } from 'hono';
 import { FINDINGS_MD, METHODOLOGY_MD } from './docs.gen.js';
 import type { Env } from './env.js';
-import { CONTACT_EMAIL, renderHome, renderMethodology, renderNotFound, SOURCE_URL } from './page.js';
+import { renderHome, renderMethodology, renderNotFound } from './page.js';
 import { cachedStatus } from './status.js';
-
-const ORIGIN = 'https://pegproof.com';
+import { GONE_TEXT, ORIGIN, SECURITY_TXT } from './texts.js';
 
 const HTML_HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
@@ -19,13 +18,6 @@ const HTML_HEADERS = {
   'Referrer-Policy': 'no-referrer',
 };
 const TEXT = (type: string) => ({ 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' });
-
-/** RFC 9116. Renew Expires before it passes (the test fails once it has). */
-export const SECURITY_TXT = `Contact: mailto:${CONTACT_EMAIL}
-Expires: 2027-11-01T00:00:00.000Z
-Preferred-Languages: en
-Canonical: ${ORIGIN}/.well-known/security.txt
-`;
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -38,8 +30,6 @@ const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 const OLD_PAGE = /^\/(t|stock|robinhood|coinbase|ondo|xstocks|bstocks|b20|compare|events|changes|reports|status|docs|search|privacy|tokens)(\/|$)/;
 /** The API, the MCP server, discovery and data files: gone, and said so. */
 const GONE = /^\/(v1|api|mcp)(\/|$)|^\/\.well-known\/|^\/(llms\.txt|openapi\.json|registry\.(json|csv)|tokens\.csv|compare\.csv|changes\.xml)$|\.(csv|sh)$/;
-
-export const GONE_TEXT = `pegproof no longer serves an API, an MCP server or data files. Its findings, with the transactions behind them, are at ${ORIGIN}/ and in FINDINGS.md at ${SOURCE_URL}.\n`;
 
 const app = new Hono<{ Bindings: Env }>();
 

@@ -8,7 +8,8 @@ export interface RobinhoodStatus {
   tokens: number;
   matched: number;
   mismatched: number;
-  /** Tokens the last check did not compare: no proof row yet, or the ledger behind the snapshot. */
+  /** Tokens the last check did not compare: no proof row yet, the ledger behind the snapshot, or a match on a
+   * supply reading more than MAX_READING_AGE old. */
   unchecked: number;
   /** The last hourly full-history check. */
   checkedAt: string | null;
@@ -34,15 +35,22 @@ export interface Status {
   solana: SolanaStatus | null;
 }
 
-// One pass over token_history_proof for its three figures: the page reads this on every request.
+/** The check compares with a snapshot up to about two hours old in normal running (hourly snapshots, and the
+ * ledger trails the newest one). Older than this, reads are failing: the match says nothing about today. */
+const MAX_READING_AGE = '3 hours';
+
+// The page reads this on every request: one pass over token_history_proof, one index seek per token for the time
+// its supply was read. A mismatch counts whatever its age; a match needs a recent reading.
 const ROBINHOOD_SQL = `SELECT
   (SELECT COUNT(*) FROM tokens) AS tokens,
-  COALESCE(SUM(status = 'match'), 0) AS matched,
+  COALESCE(SUM(status = 'match' AND read_at >= strftime('%Y-%m-%dT%H:%M:%fZ', checked_at, '-${MAX_READING_AGE}')), 0) AS matched,
   COALESCE(SUM(status = 'mismatch'), 0) AS mismatched,
   MAX(checked_at) AS checkedAt,
   (SELECT last_block FROM cursors WHERE id = 1) AS block,
   (SELECT updated_at FROM cursors WHERE id = 1) AS blockAt
-FROM token_history_proof`;
+FROM (SELECT p.status, p.checked_at,
+        (SELECT MAX(s.ts) FROM balance_snapshots s WHERE s.token_id = p.token_id AND s.block = p.snap_block) AS read_at
+      FROM token_history_proof p)`;
 
 const BASE_SQL = `SELECT
   (SELECT json_array_length(json, '$.tokens') FROM b20_public_summary WHERE id = 1) AS tokens,

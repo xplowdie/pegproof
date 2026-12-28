@@ -19,6 +19,10 @@ describe('isTransientRpcErrorMessage (pure classifier)', () => {
     expect(isTransientRpcErrorMessage('server overloaded')).toBe(true);
   });
 
+  it('matches a gateway that could not reach its own backend', () => {
+    expect(isTransientRpcErrorMessage('failed to call backend endpoint')).toBe(true);
+  });
+
   it('does NOT match a deterministic "query impossible" message — the whole point of this finding', () => {
     expect(isTransientRpcErrorMessage('logs matched exceeds 10000')).toBe(false);
     expect(isTransientRpcErrorMessage('invalid params')).toBe(false);
@@ -123,6 +127,18 @@ describe('rpcCall (transient/deterministic classification and retry policy)', ()
       { status: 503, body: {} },
     ]);
     await expect(call('eth_blockNumber', [])).rejects.toMatchObject({ chainSoftFail: true });
+    expect(calls).toHaveLength(2);
+  });
+
+  it('a gateway error in a JSON-RPC body (HTTP 200, -32000) is retried once, and soft-fails if it persists', async () => {
+    const gatewayDown = { status: 200, body: { jsonrpc: '2.0', id: 1, error: { code: -32000, message: 'failed to call backend endpoint' } } };
+    mockRpc([gatewayDown, { status: 200, body: { jsonrpc: '2.0', id: 1, result: [] } }]);
+    await expect(call('eth_getLogs', [{}])).resolves.toEqual([]);
+    expect(calls).toHaveLength(2);
+
+    calls = [];
+    mockRpc([gatewayDown]);
+    await expect(call('eth_getLogs', [{}])).rejects.toMatchObject({ chainSoftFail: true });
     expect(calls).toHaveLength(2);
   });
 

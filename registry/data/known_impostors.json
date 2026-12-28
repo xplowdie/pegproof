@@ -2314,5 +2314,89 @@
         "as_of": "2026-12-21"
       }
     ]
+  },
+  {
+    "ticker": "GME",
+    "name": "GameStop",
+    "chain_id": 4663,
+    "address": "0x0a1016818D5F1C1C0ecE2e6C54BdBc00731053fC",
+    "classification": "unknown",
+    "evidence": "name=\"GameStop\" symbol=\"GME\" vs official=\"GameStop • Robinhood Token\" (0x1b0e319c6a659f002271b69db8a7df2f911c153e); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "ticker": "GME",
+    "name": "GameStop",
+    "chain_id": 4663,
+    "address": "0x00E29693aE6039cEe8e60c5A72D9d87864a0d625",
+    "classification": "unknown",
+    "evidence": "name=\"GameStop\" symbol=\"GME\" vs official=\"GameStop • Robinhood Token\" (0x1b0e319c6a659f002271b69db8a7df2f911c153e); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "chain_id": 4663,
+    "address": "0x3bECc4F5bA08A52034f2bCee29647A26065182da",
+    "classification": "unknown",
+    "evidence": "name=\"Nvidia\" symbol=\"NVDA\" vs official=\"NVIDIA • Robinhood Token\" (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "ticker": "P",
+    "name": "Everpure",
+    "chain_id": 4663,
+    "address": "0xA54c4b78044B6C791b77d1315ADa1345eC400606",
+    "classification": "unknown",
+    "evidence": "name=\"Everpure\" symbol=\"P\" vs official=\"Everpure • Robinhood Token\" (0x1cdad396db64bda184d5182a97dd9b3c62100b7d); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "ticker": "F",
+    "name": "FORD MOTORS",
+    "chain_id": 4663,
+    "address": "0x7833a6611D5126F43192280766448828dC0a0606",
+    "classification": "unknown",
+    "evidence": "name=\"FORD MOTORS\" symbol=\"F\" vs official=\"Ford Motor • Robinhood Token\" (0x25c288e6d899b9bc30160965ad9644c67e73be0c); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "ticker": "ZETA",
+    "name": "Zeta Intelligence",
+    "chain_id": 4663,
+    "address": "0x2E9582E9Ef9F4058B574945ad0d5be3E55DCe5ec",
+    "classification": "unknown",
+    "evidence": "name=\"Zeta Intelligence\" symbol=\"Zeta\" vs official=\"Zeta Global • Robinhood Token\" (0xe674c5c071821f48bb2d12cadb83617eff438f9e); rule names-company: the exact ticker, and a name that names the company",
+    "sources": [
+      {
+        "url": "copycat watch 2026-12-27 (DexScreener search), on-chain name()/symbol() read 2026-12-27",
+        "as_of": "2026-12-27"
+      }
+    ]
   }
 ]

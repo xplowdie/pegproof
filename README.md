@@ -6,9 +6,10 @@ and how is in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## What it reads
 
-- **Robinhood Chain (Robinhood):** every mint, burn and transfer of the Stock Tokens on Robinhood's list, the
-  role registry's grants, revokes and upgrades, and each token's multiplier, every 10 minutes. About once an
-  hour each token's whole mint and burn history is summed and compared with its supply at a stated block.
+- **Robinhood Chain (Robinhood):** every mint and burn of the Stock Tokens on Robinhood's list, and every
+  transfer to or from Robinhood's issuing addresses; the role registry's grants, revokes and upgrades; and each
+  token's multiplier, every 10 minutes. About once an hour each token's whole mint and burn history is summed
+  and compared with its supply at a stated block.
 - **Base (Coinbase B20):** supply against mints and burns, mints against the supply manager's records, the mint
   rate against its allowance, role holders, seizures and pauses, every 10 minutes.
 - **Solana (xStocks, Ondo):** each listed Token-2022 mint's powers and who holds them, every 10 minutes; the
@@ -58,6 +59,8 @@ Tests and type checks:
 npx vitest run && npx tsc --noEmit                 # root: registry, scripts, test/
 (cd api && npm test && npx tsc --noEmit)
 (cd collector && npm test && npx tsc --noEmit)
+(cd b20 && npm test && npx tsc --noEmit)
+(cd solana && npm test && npx tsc --noEmit)
 ```
 
 The collector and api tests run inside the Workers runtime with a local D1, so they need no

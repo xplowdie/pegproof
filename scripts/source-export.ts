@@ -28,15 +28,12 @@ export function isExcludedPath(path: string): boolean {
   if (path === 'docs/superpowers' || path.startsWith('docs/superpowers/')) return true;
   if (segments[0] === 'spike') return true;
   // Internal working notes for the coding agent; it imports a file under .superpowers/.
-  if (path === 'CLAUDE.md') return true;
+  if (path === 'CLAUDE.md' || path === 'REVIEW.md') return true;
+  if (segments.some((s) => s === '.claude')) return true;
   if (segments.some((s) => s.startsWith('CLAUDE-SECURITY-'))) return true;
   if (segments.some((s) => s === '.superpowers')) return true;
   if (base === '.hygiene-needles') return true;
   if (base.startsWith('.dev.vars')) return true;
-  // The separate registry export (scripts/export-public.ts and its publish/ template) is not part of
-  // this source release.
-  if (segments[0] === 'publish') return true;
-  if (path === 'scripts/export-public.ts') return true;
   return false;
 }
 
@@ -136,20 +133,6 @@ export function redactWranglerIds(text: string): string {
     .replace(DATABASE_ID_RE, (_m, a: string, _v: string, b: string) => `${a}${D1_DATABASE_ID_PLACEHOLDER}${b}`);
 }
 
-/** A script command that needs a path this export leaves out. */
-const EXCLUDED_REFERENCE_RE = /export-public|(?:^|[\s'"=(./])publish\//;
-
-/** The same package.json text without the `scripts` entries that call the excluded registry export.
- * A package.json with nothing to drop comes back unchanged, byte for byte. */
-export function neutralizePackageJson(text: string): string {
-  const pkg = JSON.parse(text) as { scripts?: Record<string, string> };
-  if (!pkg.scripts) return text;
-  const kept = Object.entries(pkg.scripts).filter(([, cmd]) => !EXCLUDED_REFERENCE_RE.test(cmd));
-  if (kept.length === Object.keys(pkg.scripts).length) return text;
-  pkg.scripts = Object.fromEntries(kept);
-  return JSON.stringify(pkg, null, 2) + '\n';
-}
-
 export function countByKind(findings: readonly Finding[]): Record<FindingKind, number> {
   const counts = {
     identity: 0,
@@ -240,12 +223,6 @@ export function exportSource(opts: ExportOptions): ExportResult {
     configIds.push(...configIdsFromWrangler(text));
     if (existsSync(join(opts.repoRoot, p))) configIds.push(...configIdsFromWrangler(readFileSync(join(opts.repoRoot, p), 'utf8')));
     writeFileSync(exported, redactWranglerIds(text));
-  }
-  for (const p of paths.filter((p) => p === 'package.json' || p.endsWith('/package.json'))) {
-    const exported = join(opts.outDir, p);
-    const text = readFileSync(exported, 'utf8');
-    const neutral = neutralizePackageJson(text);
-    if (neutral !== text) writeFileSync(exported, neutral);
   }
   const uniqueIds = [...new Map(configIds.map((c) => [`${c.kind}:${c.value}`, c])).values()];
   const ctx: ScanContext = { identityNeedles: opts.identityNeedles, configIds: uniqueIds };

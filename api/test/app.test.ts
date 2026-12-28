@@ -1,17 +1,18 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { env } from 'cloudflare:test';
 import { applySchema } from './helpers/schema.js';
-import app, { GONE_TEXT, SECURITY_TXT } from '../src/index.js';
+import app, * as entry from '../src/index.js';
 import { FINDINGS_MD, METHODOLOGY_MD } from '../src/docs.gen.js';
 import type { Env } from '../src/env.js';
 import { escapeHtml } from '../src/html.js';
 import { cachedStatus, forgetStatus } from '../src/status.js';
+import { GONE_TEXT, SECURITY_TXT } from '../src/texts.js';
 
 const get = (path: string, e: Env = env as unknown as Env, init?: RequestInit) => app.fetch(new Request(`https://pegproof.com${path}`, init), e);
 
 async function seedRobinhood(matched: number, mismatched: number) {
   await applySchema(env.DB);
-  await env.DB.exec('DELETE FROM token_history_proof; DELETE FROM cursors; DELETE FROM tokens');
+  await env.DB.exec('DELETE FROM token_history_proof; DELETE FROM balance_snapshots; DELETE FROM cursors; DELETE FROM tokens');
   const tokens = matched + mismatched + 1;
   for (let i = 1; i <= tokens; i++) {
     await env.DB.prepare("INSERT INTO tokens (id, address, ticker, decimals, emission_mechanism, treasury_addresses) VALUES (?, ?, ?, 18, 'treasury', '[]')")
@@ -21,6 +22,9 @@ async function seedRobinhood(matched: number, mismatched: number) {
   for (let i = 1; i <= matched + mismatched; i++) {
     await env.DB.prepare("INSERT INTO token_history_proof (token_id, snap_block, net, total_supply, diff, status, checked_at) VALUES (?, 100, '1', '1', '0', ?, '2026-12-17T08:10:38.000Z')")
       .bind(i, i <= matched ? 'match' : 'mismatch')
+      .run();
+    await env.DB.prepare("INSERT INTO balance_snapshots (token_id, ts, block, block_hash, total_supply) VALUES (?, '2026-12-17T06:20:38.000Z', 100, '0xabc', '1')")
+      .bind(i)
       .run();
   }
   await env.DB.prepare("INSERT INTO cursors (id, last_block, last_block_hash, updated_at) VALUES (1, 140179618, '0xabc', '2026-12-17T09:00:49.832Z')").run();
@@ -67,6 +71,21 @@ describe('the home page', () => {
   it('names the tokens the last check did not compare', async () => {
     await env.DB.prepare('DELETE FROM token_history_proof WHERE token_id = 3').run();
     expect(await (await get('/')).text()).toContain('2 of 4 Robinhood Stock Tokens have a supply equal to their full mint and burn history; 2 were not compared in the last check.');
+  });
+
+  it('does not count a match on a supply reading more than three hours older than the check', async () => {
+    const readAt = (ts: string) => env.DB.prepare('UPDATE balance_snapshots SET ts = ? WHERE token_id = 3').bind(ts).run();
+    await readAt('2026-12-17T05:10:38.000Z');
+    expect(await (await get('/')).text()).toContain('3 of 4 Robinhood Stock Tokens');
+    forgetStatus();
+    await readAt('2026-12-17T05:10:37.999Z');
+    expect(await (await get('/')).text()).toContain('2 of 4 Robinhood Stock Tokens have a supply equal to their full mint and burn history; 2 were not compared in the last check.');
+  });
+
+  it('keeps showing a mismatch, however old its supply reading', async () => {
+    await seedRobinhood(2, 1);
+    await env.DB.prepare("UPDATE balance_snapshots SET ts = '2026-12-10T00:00:00.000Z' WHERE token_id = 3").run();
+    expect(await (await get('/')).text()).toContain('; 1 does not; 1 was not compared in the last check.');
   });
 
   it('reads the databases at most once a minute, however many views', async () => {
@@ -123,6 +142,11 @@ describe('the other routes', () => {
     expect(methodology).toContain('<a href="/methodology" aria-current="page">Methodology</a>');
     expect(await (await get('/methodology.md')).text()).toBe(METHODOLOGY_MD);
     expect(await (await get('/findings.md')).text()).toBe(FINDINGS_MD);
+  });
+
+  // The Workers runtime reads every export of the entry file as a handler: a string there stops `wrangler dev`.
+  it('exports nothing but the worker from the entry file', () => {
+    expect(Object.keys(entry)).toEqual(['default']);
   });
 
   it('serves security.txt, not yet expired', async () => {

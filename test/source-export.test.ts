@@ -7,7 +7,6 @@ import {
   configIdsFromWrangler,
   exportSource,
   isExcludedPath,
-  neutralizePackageJson,
   redactWranglerIds,
   renderManifest,
   scanText,
@@ -38,9 +37,9 @@ describe('isExcludedPath', () => {
     'collector/.dev.vars.production',
     '.superpowers/oss-prep-report.md',
     'api/.superpowers/x',
-    'publish/README.md',
-    'publish/package.json',
-    'scripts/export-public.ts',
+    '.claude/skills/verify/SKILL.md',
+    'api/.claude/settings.json',
+    'REVIEW.md',
   ])('excludes %s', (p) => expect(isExcludedPath(p)).toBe(true));
 
   it.each(['README.md', 'docs/other.md', 'api/src/index.ts', 'test/spike-free.test.ts', 'registry/spike.json', 'superpowers.md', 'scripts/export-source.ts', 'docs/publish.md', 'api/src/publish/x.ts'])(
@@ -121,23 +120,6 @@ describe('redactWranglerIds', () => {
     expect(out).toContain('// a comment naming "database_id" stays as written');
     expect(out).toContain('"NOTE": "abc123 elsewhere is not a key"');
     expect(out.split('\n').length).toBe(text.split('\n').length);
-  });
-});
-
-describe('neutralizePackageJson', () => {
-  it('drops only the scripts that call the excluded export', () => {
-    const pkg = {
-      name: 'x',
-      scripts: { test: 'vitest run', export: 'tsx scripts/export-public.ts', check: 'vitest run && tsx scripts/export-public.ts', copy: 'cp -r publish/ dist' },
-      dependencies: { viem: '^2' },
-    };
-    const out = JSON.parse(neutralizePackageJson(JSON.stringify(pkg, null, 2) + '\n'));
-    expect(out).toEqual({ name: 'x', scripts: { test: 'vitest run' }, dependencies: { viem: '^2' } });
-  });
-
-  it('returns a package.json with nothing to drop byte-for-byte unchanged', () => {
-    const text = '{\n    "name": "x",\n    "scripts": { "test": "vitest run" }\n}\n';
-    expect(neutralizePackageJson(text)).toBe(text);
   });
 });
 
@@ -239,21 +221,6 @@ describe('exportSource (temporary git repository)', () => {
       { kind: 'cloudflare-account-id', file: 'scripts/x.ts', line: 1 },
     ]);
     expect(readFileSync(join(dir, 'out/MANIFEST.txt'), 'utf8')).not.toContain(D1_ID);
-  });
-
-  it('excludes publish/ and export-public.ts and drops the package.json scripts that call them', () => {
-    const pkg = { name: 'p', scripts: { test: 'vitest run', export: 'tsx scripts/export-public.ts' } };
-    const dir = repo({
-      'package.json': JSON.stringify(pkg, null, 2) + '\n',
-      'publish/README.md': 'separate export\n',
-      'scripts/export-public.ts': 'export {};\n',
-      'scripts/export-source.ts': 'export {};\n',
-    });
-    const result = run(dir);
-    expect(result.files.map((f) => f.path).sort()).toEqual(['package.json', 'scripts/export-source.ts']);
-    expect(JSON.parse(readFileSync(join(dir, 'out/src/package.json'), 'utf8')).scripts).toEqual({ test: 'vitest run' });
-    expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts.export).toBe('tsx scripts/export-public.ts');
-    expect(result.blocking).toBe(0);
   });
 
   it('re-running replaces the previous export', () => {

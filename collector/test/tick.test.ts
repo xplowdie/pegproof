@@ -3,7 +3,8 @@ import { env } from 'cloudflare:test';
 import { createPublicClient, custom, encodeFunctionData, parseAbi, padHex, toHex, numberToHex } from 'viem';
 // @ts-ignore - vitest pool-workers handles ?raw imports
 import schema from '../schema.sql?raw';
-import { runTick, shouldSkipMaterialize, PRE_MATERIALIZE_MAX_D1_STATEMENTS, RELAY_DELEGATED_MAX_LAG_BLOCKS } from '../src/index.js';
+import { runTick, shouldSkipMaterialize } from '../src/index.js';
+import { PRE_MATERIALIZE_MAX_D1_STATEMENTS, RELAY_DELEGATED_MAX_LAG_BLOCKS } from '../src/tick-constants.js';
 import { runTickFast, NO_SLEEP } from './runtick-helper.js';
 import { PINNED_READ_STAGGER_PAUSE_MS } from '../src/snapshots.js';
 import { REGISTRY, seedTokens } from '../src/registry.gen.js';

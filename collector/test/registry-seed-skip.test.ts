@@ -4,7 +4,8 @@ import { createPublicClient, custom, numberToHex } from 'viem';
 // @ts-ignore - vitest pool-workers handles ?raw imports
 import schema from '../schema.sql?raw';
 import { runTickFast } from './runtick-helper.js';
-import { __resetTokensSeededForTests, compiledRegistryHash, REGISTRY_HASH_KEY } from '../src/index.js';
+import { __resetTokensSeededForTests, compiledRegistryHash } from '../src/index.js';
+import { REGISTRY_HASH_KEY } from '../src/tick-constants.js';
 import { REGISTRY, seedTokens } from '../src/registry.gen.js';
 import type { Clients } from '../src/chain.js';
 import type { Env } from '../src/env.js';

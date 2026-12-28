@@ -6,7 +6,7 @@ import { ingest, writeChunk, buildChunkQueries, TRANSFER_TOPIC, ZERO_TOPIC, MAX_
 import { runR0, loadLatestSnapshotRows, r0WindowEventsStatement, LATEST_ROWS_BATCH, type EventRow, type R0Preloaded, type SnapshotRow } from './detect-r0.js';
 import { runRules, type RuleEventInput, type RuleSnapshotInput, type RuleTokenMeta } from './detect-rules.js';
 import { assessStall, rebaseline } from './gaps.js';
-import { materializeTick, PARTIAL_SLACK_BLOCKS } from './materialize.js';
+import { materializeTick } from './materialize.js';
 import { D1_IN_CLAUSE_BATCH, chunkArray } from './d1-batch.js';
 import { handleBackfillNext, handleBackfillPost, rebuildBackfilledBuckets, reconcileBackfillQueue } from './history-backfill.js';
 import { blockInRange, isValidRawLogShape, jsonResponse } from './relay-http.js';
@@ -20,6 +20,13 @@ import { acquireDetectorLock, releaseDetectorLock } from './detector-lock.js';
 import { seedTokens, REGISTRY, PLATFORM_TREASURY_ADDRESSES } from './registry.gen.js';
 import type { Env } from './env.js';
 import { COLLECTOR_ERROR, OPERATIONAL, REBASELINE } from './incident-types.js';
+import {
+  DIRTY_ROWS_PER_TICK,
+  DIRTY_TOKENS_PER_TICK,
+  PRE_MATERIALIZE_MAX_D1_STATEMENTS,
+  REGISTRY_HASH_KEY,
+  RELAY_DELEGATED_MAX_LAG_BLOCKS,
+} from './tick-constants.js';
 
 /**
  * Scheduled tick orchestration. Tick order:
@@ -83,25 +90,6 @@ export interface TokenMeta {
 const BOOTSTRAP_BATCH_TOKENS = 40;
 
 /**
- * Detector-loop token budget. The `ingest_dirty` watermark always advances to the max id read this
- * tick; `dirty_deferred` (schema.sql) holds the tokens the detector loop has not examined yet, and
- * deferred tokens are picked first. 24 tokens per tick is a D1 statement budget: measured against the
- * 192-token `REGISTRY` in steady state, cost ≈ 216 + 5.8·N statements (N=5 -> 244, N=10 -> 274,
- * N=30 -> 389; the ~216 floor is gone, see `tokens.last_snapshot_ts` in schema.sql). Wall time was
- * 1.1-5.4 s, so only statement count binds. The ceiling is ~1,000 D1 binding calls per invocation.
- */
-export const DIRTY_TOKENS_PER_TICK = 24;
-
-/**
- * Bounds how many new `ingest_dirty` rows a tick reads (`ORDER BY id ASC LIMIT`). The bounded read
- * is what makes advancing the watermark to the max id read safe: a huge backlog just takes more
- * ticks to drain. 48 covers the busy-profile arrival rate (~37 rows/tick at 4.4 ticks/h) with margin;
- * the read is one indexed `id > ? ORDER BY id LIMIT ?`, so there is no statement-cost reason to
- * lower it.
- */
-export const DIRTY_ROWS_PER_TICK = 48;
-
-/**
  * Cap on the stale-refresh bucket. After a multi-hour tick gap every token's snapshot ages past
  * `HOURLY_STALE_MS` at once; each token refreshed lands in `activeTokenIds` (the
  * `balance_snapshots WHERE ts = ?` read in step 6) and feeds the same per-token detector loop as
@@ -161,19 +149,6 @@ const DETECTOR_LOOP_MAX_D1_STATEMENTS = 700;
 const DETECTOR_LOOP_MAX_WALL_MS = 45_000;
 
 /**
- * Budget check immediately before step 6b (`materializeTick`). Skipping materialization for a tick
- * is safe: its watermark does not advance when it does not run, so the next tick picks up the same
- * `ingest_dirty` range (the same property the `try`/`catch` around that call relies on).
- *
- * Sized to trip only on a pathological tick. The worst modeled tick (rebaseline-triggered
- * full-registry refresh, both dirty caps saturated, the detector loop's 700 guard tripped) reaches
- * ~762 statements by this point; steady state is ~333; the largest tick ever measured is 811 (a
- * one-time bootstrap pass). 2_000 leaves over 2.5x margin. It is not a binding-call safety measure
- * (batching protects that ceiling); it exists so a skip is legible and rare.
- */
-export const PRE_MATERIALIZE_MAX_D1_STATEMENTS = 2_000;
-
-/**
  * Pure predicate for the step 6b budget check, exported for direct testing. `>=`, not `>`: the
  * ceiling may be reached but not exceeded before step 6b runs, matching the detector loop's `>=`.
  */
@@ -199,15 +174,6 @@ export function shouldSkipMaterialize(statements: number): boolean {
  * 1_000_000 keeps a ~500,000-block margin under gaps.ts's ceiling.
  */
 const TICK_INGEST_LAG_CEILING_BLOCKS = 1_000_000;
-
-/**
- * How far the cursor may trail the anchor while the cron tick leaves ingestion to the dispatched
- * relay. A relay that is dispatched but never delivers (workflow failing, runner outage) would
- * otherwise leave nothing ingesting. Beyond this lag the tick tries its own ingest again, as it does
- * without a relay. Same width as `PARTIAL_SLACK_BLOCKS`: the point where published ledger coverage
- * degrades anyway; a healthy relay keeps the cursor within a few thousand blocks of the anchor.
- */
-export const RELAY_DELEGATED_MAX_LAG_BLOCKS = PARTIAL_SLACK_BLOCKS;
 
 /** The dispatch-failure alerts repeat at most this often: the token lasts a year, one nudge a day is enough. */
 const RELAY_AUTH_ALERT_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -316,9 +282,6 @@ export async function rebaselineOnRegistryChanges(
   if (statements.length > 0) await db.batch(statements);
   return statements.length;
 }
-
-/** `collector_meta` key of the hash of the registry `seedTokens` last wrote (schema.sql). */
-export const REGISTRY_HASH_KEY = 'registry_hash';
 
 /** Part of the hashed text: change it when `seedTokens` starts writing different columns, so the
  * first isolate after that deploy re-seeds even though the registry itself did not change. */

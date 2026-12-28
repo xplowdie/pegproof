@@ -120,7 +120,7 @@ const SOXX_X3 = {
 const SENT = '2026-11-04T13:16:31.000Z';
 
 describe('multiplier events of the registry tokens', () => {
-  it("the three selectors are the ones the multiplier worker read Robinhood's events with", () => {
+  it('reads the three multiplier events by their selectors', () => {
     expect(MULTIPLIER_TOPICS).toEqual({
       UIMultiplierUpdated: '0x2205df4534432b2f60654a3fdb48737ffdaf3e9edb1a498bd985bc026b15b055',
       UIMultiplierUpdateCancelled: '0x883856335ba5f60c18b9817c4505d3c7d3f6223dcf39516b30c508c46a5e1cad',
