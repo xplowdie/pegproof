@@ -80,6 +80,9 @@ const BLOCK_START = /^(#{1,3}\s|\||- |\d+\. )/;
 const FOLD_LINE = /^<\/?details>$/;
 const SUMMARY = /^<summary>(.*)<\/summary>$/;
 
+/** A short cell that starts with a figure stays on one line, so a table's numbers line up. */
+const isFigure = (cell: string) => cell.length <= 24 && /^[+\-−]?\$?\d/.test(cell);
+
 export function renderMarkdown(md: string): string {
   const lines = stripSlotMarkers(md).replace(/\r\n/g, '\n').split('\n');
   const out: string[] = [];
@@ -124,7 +127,7 @@ export function renderMarkdown(md: string): string {
       const [head, , ...body] = rows;
       out.push(
         `<div class="table-scroll"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body
-          .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`)
+          .map((r) => `<tr>${r.map((c) => `<td${isFigure(c) ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`)
           .join('')}</tbody></table></div>`
       );
       continue;

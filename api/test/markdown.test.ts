@@ -31,6 +31,12 @@ describe('renderMarkdown', () => {
     );
   });
 
+  it('marks a short table cell that starts with a figure, and no other', () => {
+    const cells = (row: string) => [...renderMarkdown(`| a | b |\n|---|---|\n${row}`).matchAll(/<td( class="num")?>/g)].map((m) => m[1] !== undefined);
+    expect(cells('| $100.58 | +0.325876%, 98.1% |')).toEqual([true, true]);
+    expect(cells('| no token | +0.126370%, 54.5% of the September dividend |')).toEqual([false, false]);
+  });
+
   describe('links', () => {
     it('renders an https link and a site-relative link', () => {
       expect(renderMarkdown('see [the docs](/docs#x) and [spec](https://example.org/a?b=1&c=2)')).toBe(

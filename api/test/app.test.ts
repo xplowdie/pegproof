@@ -121,11 +121,18 @@ describe('the home page', () => {
     const findings = [...FINDINGS_MD.matchAll(/^## (\d{4}-\d{2}-\d{2}): (.+)$/gm)].map((m) => [m[1]!, m[2]!]);
     expect(findings.length).toBe([...FINDINGS_MD.matchAll(/^## /gm)].length);
     const literal = (s: string) => escapeHtml(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const headline = (title: string) => {
+      const [where, ...what] = title.split(', ');
+      return `<span class="where">${literal(where!)}</span><span class="title">${literal(what.join(', '))}</span>`;
+    };
     for (const [date, title] of findings) {
       expect(html).toMatch(
-        new RegExp(`<article class="finding" id="([a-z0-9-]+)"><a class="serial" href="#\\1"><time datetime="${date}">${date}</time></a><div class="entry"><h3>${literal(title)}</h3>`)
+        new RegExp(`<article class="finding" id="([a-z0-9-]+)"><a class="serial" href="#\\1"><time datetime="${date}">${date}</time></a><div class="entry"><h3>${headline(title)}</h3>`)
       );
+      expect(html).toMatch(new RegExp(`<li><a href="#[a-z0-9-]+"><time class="serial" datetime="${date}">${date}</time><span>${headline(title)}</span></a></li>`));
     }
+    const listed = [...html.matchAll(/<li><a href="#([a-z0-9-]+)"><time class="serial"/g)].map((m) => m[1]);
+    expect(listed).toEqual([...html.matchAll(/<article class="finding" id="([a-z0-9-]+)"/g)].map((m) => m[1]));
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain('href="https://robinhoodchain.blockscout.com/tx/');
     expect(html).not.toContain('<script');

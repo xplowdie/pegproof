@@ -1663,7 +1663,7 @@
   {
     "ticker": "SATS",
     "name": "EchoStar • Robinhood Token",
-    "underlying": "SATS",
+    "underlying": "ECHO",
     "issuer": "robinhood",
     "chain_id": 4663,
     "address": "0x95052ddcd5dc25641657424a8cf04834997e1730",

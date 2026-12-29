@@ -4,6 +4,43 @@ What pegproof's checks found on-chain, newest first. Each entry lists the transa
 on a block explorer without trusting pegproof. An entry says what happened. It does not judge whether it was
 right.
 
+## 2026-12-29: Three chains, ten changes since May in who can mint, pause or take tokenized stocks
+
+An issuer's keys decide who can mint, burn, pause, block or take its tokens. These are the changes our records hold,
+after each issuer's first setup, newest first. Dates are UTC:
+
+| Date | Issuer, chain | What changed |
+|---|---|---|
+| Dec 15 | xStocks, Solana | Seven powers, among them freeze, pause and permanent delegate, moved from two multisigs to two plain addresses (entry of December 15) |
+| Dec 7 | Robinhood, Robinhood Chain | Five more keys can mint every token (entry of December 7) |
+| Nov 19 to 20 | Coinbase, Base | A second key could pause redemptions of the SNDK token, for about 17 hours. It paused them 23 seconds after it got that power |
+| Nov 10 | Robinhood, Robinhood Chain | A second contract can mint and burn every token |
+| Oct 22 | Robinhood, Robinhood Chain | A first contract can mint and burn every token |
+| Oct 15 to 19 | Coinbase, Base | The key that requests mints was replaced on the NOK, SONY and ARM tokens, then put back |
+| Oct 5 | Coinbase, Base | The admin key gave itself four powers over the DKNG token, among them seizure, took 0.0129 tokens from two accounts and gave the powers up, all within 7 minutes |
+| Sep 25 to 28 | Coinbase, Base | The key that could already pause 13 tokens can also pause redemptions, on those tokens and more |
+| Sep 3 | Coinbase, Base | A key can pause and unpause 13 tokens |
+| Aug 11 | Coinbase, Base | The code of the contract that mints and redeems was replaced |
+
+Read from the first event of Robinhood's role registry (May 21), from July 9 on Base, and from December 2 on Solana, where we
+saw no change at Ondo. Not read: xStocks and Ondo on Ethereum and BNB Chain, other issuers, and, apart from
+the entry of December 15, who signs for a multisig.
+Left out: test tokens, a token's first day, a key that already held a power getting it on more tokens, and two of Coinbase's
+roles, `METADATA_ROLE` and `OPERATOR_ROLE`. Also left out: on June 30 Robinhood's admin gave the mint role to the address `0x…dead` and took it
+back 17 minutes later ([given](https://robinhoodchain.blockscout.com/tx/0x4e47b94609a6617055978bdf6863bf69430195dab738f8c107de842e06d59c52), [taken back](https://robinhoodchain.blockscout.com/tx/0xb7d3455d0cf9f87ecd2c9f92fd8b10ec5eb4e12330db4e6988d777073aa6e69e)). The chain does not say why any of these changes was made.
+
+- Robinhood, October 22: [`0x13643b89b19245201b29d556edde5cf18f749c08`](https://robinhoodchain.blockscout.com/address/0x13643b89b19245201b29d556edde5cf18f749c08), [mint](https://robinhoodchain.blockscout.com/tx/0x50d52c88de0912bade41f9daa8ef7f4c54d15d434558c77b2a3f829aaa0ab6aa), block 95,361,240, and [burn](https://robinhoodchain.blockscout.com/tx/0x35867d73c0148dd45fc2df598134d4f117be761ccd592e8a5789543fc62b786b), block 95,363,462
+- Robinhood, November 10: [`0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8`](https://robinhoodchain.blockscout.com/address/0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8), [mint](https://robinhoodchain.blockscout.com/tx/0x22acf518ca5ee12bbeae55db920fb4ebfff6636ebc104c7e13d13827c0d66bc7), block 111,198,217, and [burn](https://robinhoodchain.blockscout.com/tx/0x90386b2ce9154a6f68f65be96835462573be5e886813ea757ed6f10c29f607e4), block 111,198,347
+- Coinbase, November 19 to 20: [`0xe6cb3c8fd23c66e26e091b4fc0c0b5abd8dd8c37`](https://basescan.org/address/0xe6cb3c8fd23c66e26e091b4fc0c0b5abd8dd8c37), [added](https://basescan.org/tx/0xc9c9fad02b58c7415c4da19bb2bbf652b84b9737cdc72417ab81ebf12b32c53d) 21:08, [paused redemptions](https://basescan.org/tx/0xfe747e10670f06c182d421164908c5b573f24894851076137a2cf4935bf8d54e) 21:09, [removed](https://basescan.org/tx/0x4d0f17645b3d1cc5daac43dafe7db79bd2149753d99035f2d4708a85c3a942d0) 14:33
+- Coinbase, October 15 to 19: [`0x80ddf07b2f63c7ec19a1b6a27a8e1ede1f32d1f8`](https://basescan.org/address/0x80ddf07b2f63c7ec19a1b6a27a8e1ede1f32d1f8) in place of [`0x06fb2c28169d9f82d32339bc652b66558fababa8`](https://basescan.org/address/0x06fb2c28169d9f82d32339bc652b66558fababa8).
+  On NOK: [new key added](https://basescan.org/tx/0x5f8715aa06e6d5fa51be7614fbc976a05c510251efb52b214db49bfc5a5be9f0), [old key removed](https://basescan.org/tx/0xd203f82c6870b8c3c989d4b7380deb1279b9723ffa7b9a195432d5359025f1ca), [old key added back](https://basescan.org/tx/0x03978db2fcf2182e1c9743b4d0c4c663ea103d840958e3e3e86459ca75737d12), [new key removed](https://basescan.org/tx/0x9b2bb6fae67244ab3fde9deca783afcab0f6ce31f21a1ef2fe5de159b3349ce5).
+  On SONY: [new key added](https://basescan.org/tx/0xceffb992ea6f12fcabd6cfe36817d84df3d53cbfc47584bf83dec38733a111d2), [old key removed](https://basescan.org/tx/0x6f9a3a51decc45574b9794b67b8dc118b671ba2c4170cc87668e92da3fb2b470), [old key added back](https://basescan.org/tx/0xc1d3e4bdaedba0f4deb8a64a956a604a72abf64768ea57ab4f36090c880135e2), [new key removed](https://basescan.org/tx/0xb938586b2214f0a8eecedfbe842be145a24cbf149b7cb20276bbc87a6c3aae3b).
+  On ARM: [new key added](https://basescan.org/tx/0xa8a4a599611a30b4355df2a245bd351425f1a1566a5f7bab1a858244f3bab5b6), [old key removed](https://basescan.org/tx/0xb551b6a21fccc88621ec50bbe5e4a613ed07c4899ca6b220c01ae738342b963b), [old key added back](https://basescan.org/tx/0x88388ae04d76c1a6a0b2a724120cd7da40d73ff9503aa9b259892609d08bb7a5), [new key removed](https://basescan.org/tx/0xe178137dd688d9e66343c4d5a7c7d926742ce7149bcc5cbeb830ca4aee52890b)
+- Coinbase, October 5: [`0x38467be00970af18076fd08f6b4cf38ba91572b1`](https://basescan.org/address/0x38467be00970af18076fd08f6b4cf38ba91572b1), [seizure power granted](https://basescan.org/tx/0x517b4cc9e7073802b8df754475b4f872054c5e50725f88a81dcf4bc6d457d5ee) 18:02:09, seizures of
+  [0.01290264](https://basescan.org/tx/0x243155cd747c9ff91be2795db6b0a5e1c0030de66833836832b6a22d666c88e8) and [0.00000045](https://basescan.org/tx/0x385465d3feea566163acf0de90c4524914411d712c788eeae05a219a83703a6a), [seizure power revoked](https://basescan.org/tx/0x98a95d6dcf2170cbf7a78e7780896de4097b9d05cde502587da9d77318de0178) 18:08:49. Bitquery reported it in [its review of November 4](https://bitquery.io/investigations/tokenized-stocks-issuer-powers)
+- Coinbase, September: [`0x2fb501c548aa3fe46811855c69be64ce72aebcdd`](https://basescan.org/address/0x2fb501c548aa3fe46811855c69be64ce72aebcdd), [first pause grant](https://basescan.org/tx/0x48f256a88d2607dfc905814df0e05eff0a065bfa61f8caad80d6ca8f0b557832), September 3; [first redemption pause grant](https://basescan.org/tx/0x781f54e0131e136007b9d1ce1dde3ccef885e65dfd2be6e69fcbb4b7184cb9d4), September 25
+- Coinbase, August 11: [code replaced](https://basescan.org/tx/0x83f06c00edad0bcdbeec4da9495172260fa9cf38555640f25b5b151e75254172) on [`0xd1ca4dacdf3231011d175351f1f02d15c7c5664c`](https://basescan.org/address/0xd1ca4dacdf3231011d175351f1f02d15c7c5664c)
+
 ## 2026-12-18: Solana and Robinhood Chain, Ondo credited about 98% of a Treasury fund's payout, xStocks and Robinhood about 70%
 
 Three iShares Treasury bond funds went ex-distribution on December 18 and paid on December 23. The whole payout was

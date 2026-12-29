@@ -14,7 +14,7 @@ export const PAGE_CSS = `@font-face { font-family: 'Source Serif 4'; src: url(/f
 :root { --paper: #f4f6f1; --ink: #14241d; --muted: #526158; --rule: #cbd5cd; --green: #1e6a4b; --red: #b0242b; --rings: 0.16; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --paper: #0e1512; --ink: #dde6e0; --muted: #93a39a; --rule: #26332c; --green: #7fc6a2; --red: #ff8077; --rings: 0.11; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 'Source Serif 4', Georgia, 'Times New Roman', serif; font-optical-sizing: auto; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 'Source Serif 4', Georgia, 'Times New Roman', serif; font-optical-sizing: auto; -webkit-text-size-adjust: 100%; }
 header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
 /* Linked addresses are 42 characters with no break point; on a narrow phone they wrap rather than push the page sideways. */
 main { overflow-wrap: break-word; }
@@ -27,36 +27,51 @@ a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 h1, h2, h3 { font-weight: 600; line-height: 1.2; }
-h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem); line-height: 1.08; max-width: 18ch; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(2.125rem, 1.4rem + 2.9vw, 3.125rem); line-height: 1.08; max-width: 18ch; margin: 0 0 1rem; }
 h2 { font-size: 1.5rem; margin: 3.5rem 0 1.25rem; }
 h3 { font-size: 1.25rem; line-height: 1.3; margin: 2rem 0 0.75rem; }
 p, ul, ol { margin: 0 0 1rem; }
+h1, h2, h3, .index { text-wrap: pretty; }
 ul, ol { padding-left: 1.25rem; }
 li { margin: 0.3rem 0; }
 li::marker { color: var(--muted); }
 code { font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }
 /* The hero's rosette: fine concentric rings, as on a share certificate and on a radar screen. */
-.hero { position: relative; isolation: isolate; padding: 3.5rem 0 1rem; }
-.hero::before { content: ''; position: absolute; z-index: -1; top: 0.5rem; right: 0; width: min(26rem, 100%); height: 26rem; opacity: var(--rings); pointer-events: none;
+.hero { position: relative; isolation: isolate; padding: 2.75rem 0 0.5rem; }
+.hero::before { content: ''; position: absolute; z-index: -1; top: -4.5rem; right: 0; width: 26rem; max-width: 100%; height: 26rem; opacity: var(--rings); pointer-events: none;
   background: repeating-radial-gradient(circle at 50% 50%, transparent 0 8px, var(--green) 8px 9px);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 3rem, transparent 13rem); mask-image: radial-gradient(circle at 50% 50%, #000 3rem, transparent 13rem); }
 .lede { font-size: 1.1875rem; max-width: 36rem; }
-/* Key and text: the chain beside its status, the date beside its finding. */
-.keyed > div, .finding { display: grid; grid-template-columns: 9.5rem minmax(0, 38rem); column-gap: 2rem; }
-.keyed { margin: 0; }
-.keyed > div { padding: 0.6rem 0; }
-.keyed dt { font-weight: 600; }
-.keyed dd { margin: 0; }
-.keyed time { white-space: nowrap; }
-.intro { max-width: 38rem; margin-left: 11.5rem; }
-.finding { margin: 2.75rem 0 0; }
-.finding h3 { margin-top: 0; }
-.serial { font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--red); text-decoration: none; line-height: 1.3; padding-top: 0.12rem; align-self: start; }
-.serial:hover { text-decoration: underline; }
+/* Key and text: the date beside its finding. */
+.finding, .index a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 2rem; }
+/* The register: every finding on one screen, each line a link to its entry. */
+.index { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.index li { margin: 0; border-bottom: 1px solid var(--rule); }
+.index a { padding: 0.6rem 0; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.index a:hover .title { text-decoration: underline; text-decoration-color: var(--green); }
+.where { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; }
+.title { display: block; }
+.title::first-letter { text-transform: uppercase; }
+.runs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+.runs dt { font-weight: 600; font-size: 1.0625rem; margin-bottom: 0.25rem; }
+.runs dd { margin: 0; }
+.runs time { white-space: nowrap; }
+.intro { max-width: 40rem; }
+.finding { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); scroll-margin-top: 0.5rem; }
+.finding h3 { margin-top: 0; font-size: 1.4375rem; line-height: 1.25; max-width: 34rem; }
+.finding h3 .where { margin-bottom: 0.2rem; }
+.entry > p, .entry > ul, .entry > ol, .entry > .fold { max-width: 40rem; }
+/* An entry that ends with a list ends with its evidence: the links to re-check it. */
+.entry > ul:last-child { border-left: 2px solid var(--green); padding-left: 1.75rem; font-size: 0.9375rem; line-height: 1.55; margin-top: 1.25rem; }
+.serial { font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--red); text-decoration: none; line-height: 1.4; }
+.finding .serial { position: sticky; top: 1rem; align-self: start; }
+a.serial:hover { text-decoration: underline; }
 .doc { max-width: 42rem; padding-top: 2.5rem; }
 .table-scroll { overflow-x: auto; margin: 0 0 1rem; }
-table { border-collapse: collapse; font-size: 0.94em; }
-th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+table { border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; min-width: 100%; }
+th { border-bottom-color: var(--ink); }
+.num { white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 1.25rem 0.45rem 0; border-bottom: 1px solid var(--rule); }
 .fold { margin: 0 0 1rem; }
 .fold-h { cursor: pointer; font-weight: 600; }
 .fold-h::marker { color: var(--green); }
@@ -64,10 +79,16 @@ th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem 0.4rem 0
 footer { margin-top: 4.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: 0.9375rem; }
 footer p { max-width: 40rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 @media (max-width: 40rem) {
-  .keyed > div, .finding { grid-template-columns: minmax(0, 1fr); }
-  .intro { margin-left: 0; }
-  .hero { padding-top: 2.5rem; }
-  table { font-size: 0.875em; }
+  .finding, .index a, .runs { grid-template-columns: minmax(0, 1fr); }
+  .finding .serial { position: static; }
+  .index a { grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; }
+  .index a > span { display: contents; }
+  .index .title { grid-column: 1 / -1; }
+  .hero { padding-top: 1.75rem; }
+  .hero::before { right: -13rem; top: -11rem; max-width: none; }
+  table { font-size: 0.8125rem; line-height: 1.4; }
+  th, td { padding-right: 0.6rem; }
+  .num { white-space: normal; }
 }`;
 
 type Page = 'findings' | 'methodology' | null;
@@ -135,6 +156,22 @@ function statusRows(s: Status): [string, string][] {
 
 const DATED = /^<h3 id="([a-z0-9-]+)">(\d{4}-\d{2}-\d{2}): (.*)<\/h3>\n?([\s\S]*)$/;
 
+/** A finding's heading reads "where, what happened": the chain goes on its own line above the event. */
+function headline(title: string): string {
+  const comma = title.indexOf(', ');
+  return comma < 0 ? title : `<span class="where">${title.slice(0, comma)}</span><span class="title">${title.slice(comma + 2)}</span>`;
+}
+
+/** One line per dated finding, linking to its entry on the same page. */
+export function asIndex(html: string): string {
+  const rows = html
+    .split(/(?=<h3 id=")/)
+    .map((part) => DATED.exec(part))
+    .filter((m) => m !== null)
+    .map(([, id, date, title]) => `<li><a href="#${id}"><time class="serial" datetime="${date}">${date}</time><span>${headline(title!)}</span></a></li>`);
+  return `<ol class="index">\n${rows.join('\n')}\n</ol>`;
+}
+
 /** Each dated finding becomes an article keyed by its date, which links to the finding itself; FINDINGS.md
  * keeps the date in the heading because GitHub renders the same file. */
 export function asJournal(html: string): string {
@@ -144,13 +181,15 @@ export function asJournal(html: string): string {
       const m = DATED.exec(part);
       if (!m) return part;
       const [, id, date, title, body] = m;
-      return `<article class="finding" id="${id}"><a class="serial" href="#${id}"><time datetime="${date}">${date}</time></a><div class="entry"><h3>${title}</h3>\n${body!.trimEnd()}</div></article>\n`;
+      return `<article class="finding" id="${id}"><a class="serial" href="#${id}"><time datetime="${date}">${date}</time></a><div class="entry"><h3>${headline(title!)}</h3>\n${body!.trimEnd()}</div></article>\n`;
     })
     .join('');
 }
 
 /** FINDINGS.md one level down, so the page keeps a single h1; its opening paragraph sits in the text column. */
-const FINDINGS_HTML = asJournal(renderMarkdown(FINDINGS_MD.replace(/^(#{1,2}) /gm, '#$1 '))).replace(
+const FINDINGS_BODY = renderMarkdown(FINDINGS_MD.replace(/^(#{1,2}) /gm, '#$1 '));
+const FINDINGS_INDEX = asIndex(FINDINGS_BODY);
+const FINDINGS_HTML = asJournal(FINDINGS_BODY).replace(
   /(<h2 id="findings">Findings<\/h2>\n)<p>/,
   '$1<p class="intro">'
 );
@@ -165,9 +204,10 @@ export function renderHome(status: Status): string {
     `<section class="hero">
 <h1>On-chain findings on tokenized stocks</h1>
 <p class="lede">pegproof reads tokenized stocks on Robinhood Chain, Base and Solana, and publishes what it finds with the transactions behind it, so anyone can check a finding without trusting pegproof. How the reading works: <a href="/methodology">methodology</a>.</p>
+${FINDINGS_INDEX}
 </section>
 <h2 id="what-runs-now">What runs now</h2>
-<dl class="keyed">
+<dl class="runs">
 ${rows}
 </dl>
 ${FINDINGS_HTML}`,
